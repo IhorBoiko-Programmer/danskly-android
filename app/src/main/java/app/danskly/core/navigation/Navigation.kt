@@ -15,6 +15,7 @@ sealed interface Route {
     data class Cards(val topic: String?) : Route
     data class WordDetails(val danish: String) : Route
     data class AddWord(val topic: String?) : Route
+    data object PhotoWords : Route
     data class Quiz(val topic: String?) : Route
     data object Exercises : Route
     data class Exercise(val type: ExerciseType) : Route

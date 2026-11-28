@@ -34,6 +34,7 @@ import app.danskly.feature.grammar.PronunciationScreen
 import app.danskly.feature.home.HomeScreen
 import app.danskly.feature.intro.IntroScreen
 import app.danskly.feature.onboarding.OnboardingScreen
+import app.danskly.feature.photo.PhotoWordsScreen
 import app.danskly.feature.quiz.QuizScreen
 import app.danskly.feature.reading.ReadingListScreen
 import app.danskly.feature.reading.ReadingScreen
@@ -119,6 +120,7 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     is Route.Cards -> CardsScreen(graph, route.topic)
     is Route.WordDetails -> WordDetailsScreen(graph, route.danish)
     is Route.AddWord -> AddWordScreen(graph, route.topic)
+    Route.PhotoWords -> PhotoWordsScreen(graph)
     is Route.Quiz -> QuizScreen(graph, route.topic)
     Route.Exercises -> ExercisesScreen(graph)
     is Route.Exercise -> ExerciseScreen(graph, route.type)
@@ -146,6 +148,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
         is Route.Cards -> route.topic ?: "Усі слова"
         is Route.WordDetails -> graph.repository.findWord(route.danish)?.display ?: route.danish
         is Route.AddWord -> "Нове слово"
+        Route.PhotoWords -> "Слова з фото"
         is Route.Quiz -> "Тест"
         Route.Exercises -> "Завдання"
         is Route.Exercise -> route.type.title

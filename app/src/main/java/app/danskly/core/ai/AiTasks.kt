@@ -72,6 +72,14 @@ object AiTasks {
         }
     }
 
+    /** Dictionary forms and translations for words the learner picked from a photographed text. Parse with [parseNewWords]. */
+    fun photoWordsPrompt(words: List<String>, text: String): String =
+        "$TEACHER\nСтудент сфотографував данський текст і вибрав із нього слова: ${words.joinToString(", ")}. " +
+            "Для кожного слова дай словникову форму (іменник в однині з en або et, дієслово в інфінітиві з at, прикметник у базовій формі) " +
+            "і переклад українською в тому значенні, в якому слово вжито в тексті. " +
+            "Поверни ЛИШЕ JSON-масив рядків у форматі \"словникова форма|переклад українською\" у тому ж порядку, " +
+            "наприклад [\"en bil|автомобіль\",\"at køre|їхати\"].\n\nТекст:\n${text.take(MAX_PHOTO_TEXT)}$JSON_ONLY"
+
     fun examplePrompt(word: Word): String =
         "Склади одне коротке речення данською (рівень A2–B1) зі словом «${word.display}» і дай його переклад українською. " +
             "Поверни ЛИШЕ JSON {\"da\":\"...\",\"uk\":\"...\"}$JSON_ONLY"
@@ -97,4 +105,5 @@ object AiTasks {
     private const val MAX_FORMS = 12
     private const val MAX_EXAMPLES = 10
     private const val MAX_PHRASES = 6
+    private const val MAX_PHOTO_TEXT = 1500
 }

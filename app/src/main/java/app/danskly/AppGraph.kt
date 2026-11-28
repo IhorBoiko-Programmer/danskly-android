@@ -10,6 +10,7 @@ import app.danskly.core.exercise.ExerciseGenerator
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.WordFormsBuilder
 import app.danskly.core.navigation.Navigator
+import app.danskly.core.photo.TextReader
 import app.danskly.core.speech.Speaker
 import app.danskly.core.time.SystemClock
 import app.danskly.data.AndroidSpeaker
@@ -18,6 +19,7 @@ import app.danskly.data.AssetContent
 import app.danskly.data.FileContentCache
 import app.danskly.data.HttpAiClient
 import app.danskly.data.HttpContentFetcher
+import app.danskly.data.MlKitTextReader
 import app.danskly.data.SharedPrefsProgressStore
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -38,6 +40,8 @@ class AppGraph(
     val updates: UpdateChecker = UpdateChecker.offline(),
     /** Null when the app cannot install updates itself; the "update" button then opens the download link. */
     val installer: AppInstaller? = null,
+    /** Reads text from photos for "Слова з фото". */
+    val textReader: TextReader = TextReader.NONE,
 ) {
     val forms = WordFormsBuilder(repository.content)
 
@@ -82,7 +86,7 @@ class AppGraph(
             )
             val speaker = AndroidSpeaker(context, settings = { repository.progress.value.settings })
             val installer = if (BuildConfig.SELF_UPDATE) ApkInstaller(context, http) else null
-            graph = AppGraph(repository, speaker, ai, BuildConfig.AI_SERVER_URL, updates = updates, installer = installer)
+            graph = AppGraph(repository, speaker, ai, BuildConfig.AI_SERVER_URL, updates = updates, installer = installer, textReader = MlKitTextReader(context))
             return graph
         }
     }

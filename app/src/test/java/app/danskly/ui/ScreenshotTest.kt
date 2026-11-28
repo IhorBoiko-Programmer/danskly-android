@@ -75,6 +75,18 @@ class ScreenshotTest : UiTest() {
     @Test fun wordNoun() = shoot("07b_word_noun", Route.WordDetails("kuffert"))
     @Test fun wordDark() = shoot("07_word_verb", Route.WordDetails("at gå"), dark = true)
     @Test fun addWord() = shoot("08_add_word", Route.AddWord(null))
+    @Test fun photoWords() = shoot("08b_photo_words", Route.PhotoWords) {
+        activityResults.result = true
+        click("📷 Сфотографувати")
+        clickTag("pick:beboere")
+        clickTag("pick:ulejligheden")
+    }
+    @Test fun photoWordsDark() = shoot("08b_photo_words", Route.PhotoWords, dark = true) {
+        activityResults.result = true
+        click("📷 Сфотографувати")
+        clickTag("pick:beboere")
+        click("✨ Перекласти вибрані (1)")
+    }
     @Test fun quiz() = shoot("09_quiz", Route.Quiz(null))
     @Test fun quizQuestion() = shoot("09b_quiz_question", Route.Quiz("Подорожі")) { clickTag("length:20") }
     @Test fun exercises() = shoot("10_exercises", Route.Exercises)

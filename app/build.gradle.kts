@@ -107,6 +107,8 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.coroutines.android)
     implementation(libs.okhttp)
+    // Reads text from photos on the phone (the "Слова з фото" screen).
+    implementation(libs.mlkit.text)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 

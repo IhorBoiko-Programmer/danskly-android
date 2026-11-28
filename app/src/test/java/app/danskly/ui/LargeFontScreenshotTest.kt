@@ -39,5 +39,10 @@ class LargeFontScreenshotTest : UiTest() {
     @Test fun quiz() = shoot("09_quiz", Route.Quiz("Подорожі"))
     @Test fun quizQuestion() = shoot("09b_quiz_question", Route.Quiz("Подорожі")) { clickTag("length:10") }
     @Test fun gap() = shoot("11_ex_gap", Route.Exercise(ExerciseType.GAP))
+    @Test fun photoWords() = shoot("08b_photo_words", Route.PhotoWords) {
+        activityResults.result = true
+        click("📷 Сфотографувати")
+        clickTag("pick:beboere")
+    }
     @Test fun settings() = shoot("23_settings", Route.Settings)
 }

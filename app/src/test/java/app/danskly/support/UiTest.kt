@@ -39,11 +39,17 @@ abstract class UiTest {
     val speaker: FakeSpeaker get() = graph.speaker as FakeSpeaker
     val ai: FakeAiClient get() = graph.ai as FakeAiClient
 
+    /** Answers camera and gallery requests at once, as if the learner took or picked a photo. */
+    val activityResults = FakeActivityResults()
+    private val resultsOwner = object : androidx.activity.result.ActivityResultRegistryOwner {
+        override val activityResultRegistry = activityResults
+    }
+
     /** Shows the app, optionally opening [route] on top of the home screen. */
     fun launch(route: Route? = null, g: AppGraph = testGraph(), dark: Boolean? = false, intro: Boolean = false) {
         graph = g
         route?.let { graph.navigator.open(it) }
-        compose.setContent { CompositionLocalProvider(LocalUriHandler provides uriHandler) { DansklyApp(graph, dark, showIntro = intro) } }
+        compose.setContent { CompositionLocalProvider(LocalUriHandler provides uriHandler, androidx.activity.compose.LocalActivityResultRegistryOwner provides resultsOwner) { DansklyApp(graph, dark, showIntro = intro) } }
         compose.waitForIdle()
     }
 

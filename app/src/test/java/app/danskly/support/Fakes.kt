@@ -90,6 +90,7 @@ class FakeAiClient(
         fun smart() = FakeAiClient(reply = { prompt ->
             when {
                 prompt.contains("словникову статтю") -> DETAILS_JSON
+                prompt.contains("сфотографував") -> """["en beboer|мешканець","en ulejlighed|незручність","at lukke|закривати"]"""
                 prompt.contains("12 нових") -> """["en billetautomat|квитковий автомат","et gate|вихід на посадку"]"""
                 prompt.contains("одне коротке речення") -> """{"da":"Jeg læser en bog.","uk":"Я читаю книгу."}"""
                 prompt.contains("Переклади українською") -> "Шановні слухачі курсів"
@@ -110,6 +111,7 @@ fun testGraph(
     onboarded: Boolean = true,
     level: app.danskly.core.model.Level = app.danskly.core.model.Level.DEFAULT,
     content: app.danskly.core.model.Content = TestContent.content,
+    textReader: FakeTextReader = FakeTextReader(),
 ): AppGraph = AppGraph(
     repository = LearningRepository(content, store, clock).apply {
         if (onboarded) updateSettings { it.copy(onboarded = true, level = level) }
@@ -119,4 +121,20 @@ fun testGraph(
     builtInServerUrl = serverUrl,
     navigator = Navigator(),
     random = kotlin.random.Random(7),
+    textReader = textReader,
 )
+
+/** "Reads" a photo by returning [text], or fails with [error]. Records which images it was asked to read. */
+class FakeTextReader(var text: String = SAMPLE, var error: Exception? = null) : app.danskly.core.photo.TextReader {
+    val images = mutableListOf<String>()
+
+    override suspend fun read(image: String): String {
+        images += image
+        error?.let { throw it }
+        return text
+    }
+
+    companion object {
+        const val SAMPLE = "Kære beboere!\nPå mandag bliver vandet lukket fra kl. 8 til 12.\nVi beklager ulejligheden.\nMed venlig hilsen\nVicevært"
+    }
+}

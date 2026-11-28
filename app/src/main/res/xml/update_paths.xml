@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the folder with downloaded updates is shared with the system installer. -->
+<!-- Only these folders are shared: downloaded updates (with the system installer) and new photos (with the camera app). -->
 <paths>
     <cache-path name="updates" path="updates/" />
+    <cache-path name="photos" path="photos/" />
 </paths>
