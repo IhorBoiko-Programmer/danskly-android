@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -236,8 +237,9 @@ private fun describe(v: Voice?): String {
 private fun LabeledValue(label: String, value: String, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, Modifier.weight(1f, fill = false), fontWeight = FontWeight.SemiBold, color = p.ink)
-        Text(value, Modifier.weight(1f).padding(start = 12.dp), fontWeight = FontWeight.Bold, color = p.ink, textAlign = androidx.compose.ui.text.style.TextAlign.End)
+        // The label takes the rest of the row; a long value wraps within at most half of it.
+        Text(label, Modifier.weight(1f), fontWeight = FontWeight.SemiBold, color = p.ink)
+        Text(value, Modifier.padding(start = 12.dp).widthIn(max = 160.dp), fontWeight = FontWeight.Bold, color = p.ink, textAlign = androidx.compose.ui.text.style.TextAlign.End)
     }
 }
 

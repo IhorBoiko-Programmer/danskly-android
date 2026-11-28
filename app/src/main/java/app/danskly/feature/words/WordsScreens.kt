@@ -240,9 +240,11 @@ private fun WordRow(word: Word, progress: Progress, onOpen: () -> Unit) {
                 .padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Both texts share the width, so a long phrase wraps instead of squeezing the translation into a column.
-            Text(word.display, Modifier.weight(1f, fill = false), fontWeight = FontWeight.SemiBold, color = if (progress.isKnown(word)) p.ok else p.ink)
-            Text(word.ukrainian, Modifier.weight(1f).padding(horizontal = 12.dp), color = p.muted, textAlign = TextAlign.End)
+            // The translation goes under the word, so a long phrase and a long translation each get the full width.
+            Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(word.display, fontWeight = FontWeight.SemiBold, color = if (progress.isKnown(word)) p.ok else p.ink)
+                Text(word.ukrainian, color = p.muted, fontSize = 14.sp, lineHeight = 18.sp)
+            }
             Text("›", color = p.muted, fontSize = 20.sp)
         }
         SpeakButton(word.display)
