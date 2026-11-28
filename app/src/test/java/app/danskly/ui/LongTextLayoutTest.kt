@@ -33,7 +33,12 @@ class LongTextLayoutTest : UiTest() {
                 compose.waitForIdle()
                 for (text in listOf(word.display, word.ukrainian)) {
                     val node = compose.onNode(hasText(text) and hasAnyAncestor(hasTestTag(row)), useUnmergedTree = true).fetchSemanticsNode()
-                    assertTrue("«$text» (${level.label}) is only ${node.size.width}px wide", node.size.width >= MIN_WIDTH_PX)
+                    val details = if (node.size.width >= MIN_WIDTH_PX) "" else {
+                        val all = compose.onAllNodes(hasAnyAncestor(hasTestTag(row)), useUnmergedTree = true).fetchSemanticsNodes()
+                        " ROW ${compose.onNodeWithTag(row).fetchSemanticsNode().boundsInRoot} NODES " +
+                            all.joinToString(" | ") { "${it.config} ${it.boundsInRoot}" }
+                    }
+                    assertTrue("«$text» (${level.label}) is only ${node.size.width}px wide$details", node.size.width >= MIN_WIDTH_PX)
                 }
                 graph.navigator.back()
                 compose.waitForIdle()
