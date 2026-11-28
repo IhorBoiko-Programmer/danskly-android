@@ -13,7 +13,7 @@ const KEY = (process.env.OPENCODE_KEYS || "").split(/[\s,]+/).filter(Boolean)[0]
 const BASE = process.env.AI_BASE_URL || "https://opencode.ai/inference/go/v1";
 const MODELS = (process.env.AI_MODELS || "deepseek-v4.1-flash,deepseek-v4-pro").split(",");
 const LIMIT = Number(process.env.LIMIT || 0); // 0 = all words
-const PARALLEL = Number(process.env.PARALLEL || 6);
+const PARALLEL = Number(process.env.PARALLEL || 10);
 if (!KEY) throw new Error("OPENCODE_KEYS is not set");
 
 const TEACHER =
@@ -67,8 +67,8 @@ async function ask(w) {
           "user-agent": "danskly-details/1.0",
           "x-opencode-session": "danskly-details-" + createHash("sha256").update(w.da).digest("hex").slice(0, 16),
         },
-        body: JSON.stringify({ model, messages: [{ role: "user", content: prompt(w) }], max_tokens: 1500, temperature: 0.4 }),
-        signal: AbortSignal.timeout(60000),
+        body: JSON.stringify({ model, messages: [{ role: "user", content: prompt(w) }], max_tokens: 6000, temperature: 0.4 }),
+        signal: AbortSignal.timeout(120000),
       });
       if (res.status === 429) { await new Promise((r) => setTimeout(r, 20000)); continue; }
       if (!res.ok) { console.log(`  ${w.da}: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`); continue; }

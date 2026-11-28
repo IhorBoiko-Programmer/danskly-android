@@ -17,7 +17,8 @@ const DEFAULTS = {
 };
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 24000;
-const MAX_TOKENS = 1500;
+// The model may think before answering; thinking counts toward this limit, so it must leave room for the answer.
+const MAX_TOKENS = 6000;
 const STREAM_IDLE_MS = 30000;
 const USER_AGENT = "danskly/1.0";
 const SYSTEM_PROMPT =
