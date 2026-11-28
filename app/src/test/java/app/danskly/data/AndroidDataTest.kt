@@ -190,7 +190,7 @@ class AppGraphTest {
         assertTrue(g.ai is HttpAiClient)
         assertEquals(g.builtInServerUrl, g.serverUrl)
         assertNull(g.updates.contentVersion)
-        assertEquals(BuildConfig.VERSION_NAME, g.updates.appVersion)
+        assertEquals("${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", g.updates.appVersion)
         // Tests have no server address built in, so the check fails quietly.
         assertTrue(runBlocking { g.updates.check() } is ContentUpdate.Failed)
     }

@@ -14,6 +14,9 @@ val localProps = Properties().apply {
 fun setting(name: String, env: String): String? =
     localProps.getProperty(name) ?: System.getenv(env)?.takeIf { it.isNotBlank() }
 
+// APKs shared outside Google Play update themselves; Play builds leave updates to Play.
+val selfUpdate = setting("app.selfUpdate", "DANSKLY_SELF_UPDATE") == "true"
+
 android {
     namespace = "app.danskly"
     // AndroidX 2026.11 libraries need the Android 17 (37.1) SDK to compile against.
@@ -31,7 +34,7 @@ android {
         // Address of the Danskly AI server (see danskly-server). Can also be changed in the app settings.
         buildConfigField("String", "AI_SERVER_URL", "\"${setting("ai.serverUrl", "DANSKLY_AI_URL") ?: ""}\"")
         // APKs shared outside Google Play tell the learner about a newer build; Play builds leave updates to Play.
-        buildConfigField("boolean", "SELF_UPDATE", (setting("app.selfUpdate", "DANSKLY_SELF_UPDATE") == "true").toString())
+        buildConfigField("boolean", "SELF_UPDATE", selfUpdate.toString())
     }
 
     signingConfigs {
@@ -44,6 +47,12 @@ android {
                 keyPassword = setting("release.keyPassword", "RELEASE_KEY_PASSWORD")
             }
         }
+    }
+
+    if (selfUpdate) {
+        // Adds the install permission only to self-updating builds (see src/selfUpdate/AndroidManifest.xml).
+        sourceSets.getByName("release").manifest.srcFile("src/selfUpdate/AndroidManifest.xml")
+        sourceSets.getByName("debug").manifest.srcFile("src/selfUpdate/AndroidManifest.xml")
     }
 
     buildTypes {

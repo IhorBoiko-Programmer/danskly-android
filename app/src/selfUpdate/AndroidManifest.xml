@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Merged only into APKs shared outside Google Play (DANSKLY_SELF_UPDATE=true):
+  lets the app open the system "update this app?" dialog for a downloaded update.
+  Google Play builds never get this permission; Play updates the app by itself.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

@@ -2,6 +2,7 @@ package app.danskly
 
 import android.content.Context
 import app.danskly.core.ai.AiClient
+import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppVersion
 import app.danskly.core.content.ContentUpdater
 import app.danskly.core.content.UpdateChecker
@@ -12,6 +13,7 @@ import app.danskly.core.navigation.Navigator
 import app.danskly.core.speech.Speaker
 import app.danskly.core.time.SystemClock
 import app.danskly.data.AndroidSpeaker
+import app.danskly.data.ApkInstaller
 import app.danskly.data.AssetContent
 import app.danskly.data.FileContentCache
 import app.danskly.data.HttpAiClient
@@ -34,6 +36,8 @@ class AppGraph(
     val navigator: Navigator = Navigator(),
     val random: Random = Random.Default,
     val updates: UpdateChecker = UpdateChecker.offline(),
+    /** Null when the app cannot install updates itself; the "update" button then opens the download link. */
+    val installer: AppInstaller? = null,
 ) {
     val forms = WordFormsBuilder(repository.content)
 
@@ -65,7 +69,7 @@ class AppGraph(
             val fetcher = HttpContentFetcher(http) { graph.serverUrl }
             val updates = UpdateChecker(
                 ContentUpdater(fetcher::fetch, cache),
-                AppVersion(BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME),
+                AppVersion(BuildConfig.VERSION_CODE, "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"),
                 contentVersion,
                 offerAppUpdates = BuildConfig.SELF_UPDATE,
             )
@@ -76,7 +80,8 @@ class AppGraph(
                 sessionId = store.sessionId(),
             )
             val speaker = AndroidSpeaker(context, settings = { repository.progress.value.settings })
-            graph = AppGraph(repository, speaker, ai, BuildConfig.AI_SERVER_URL, updates = updates)
+            val installer = if (BuildConfig.SELF_UPDATE) ApkInstaller(context, http) else null
+            graph = AppGraph(repository, speaker, ai, BuildConfig.AI_SERVER_URL, updates = updates, installer = installer)
             return graph
         }
     }

@@ -25,7 +25,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.R
+import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.navigation.Route
@@ -55,7 +59,9 @@ import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
+import java.io.IOException
 import java.time.LocalTime
+import kotlinx.coroutines.launch
 
 /** Greeting in Danish and Ukrainian for the time of day. */
 fun greetingFor(hour: Int): Pair<String, String> = when {
@@ -99,7 +105,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             )
         }
         val newApp by graph.updates.newApp.collectAsState()
-        newApp?.let { release -> NewVersionCard(release, onLater = graph.updates::dismissNewApp) }
+        newApp?.let { release -> NewVersionCard(release, graph.installer, onLater = graph.updates::dismissNewApp) }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
             WideTile("☀️", "Сьогодні", todaySubtitle, TileColors.today, onClick = { open(Route.Today) }) {
@@ -211,15 +217,38 @@ private fun TileIcon(icon: String, colors: Pair<Color, Color>, pressed: Boolean,
 
 /** Shown on the home screen when a newer build of the app is published (builds outside Google Play). */
 @Composable
-private fun NewVersionCard(release: AppRelease, onLater: () -> Unit) {
+private fun NewVersionCard(release: AppRelease, installer: AppInstaller?, onLater: () -> Unit) {
     val p = LocalPalette.current
     val uri = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var failed by remember { mutableStateOf(false) }
     Glass(Modifier.padding(bottom = 12.dp).testTag("new-version"), padding = 16.dp) {
-        Text("🎉 Доступна нова версія ${release.versionName}", fontWeight = FontWeight.Bold, color = p.ink)
-        Text("Завантаж і встанови її поверх цієї. Прогрес збережеться.", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp))
+        Text("🎉 Доступна нова версія ${release.versionName} (збірка ${release.versionCode})", fontWeight = FontWeight.Bold, color = p.ink)
+        val note = when {
+            failed -> "Не вдалося завантажити. Перевір інтернет або завантаж через браузер."
+            progress != null -> "Завантажую… ${Math.round(progress!! * 100)}%"
+            else -> "Оновлення встановиться поверх цієї версії. Прогрес збережеться."
+        }
+        Text(note, color = if (failed) p.bad else p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp).testTag("update-status"))
+        progress?.let { ProgressLine(it, TileColors.today.first, TileColors.today.second, Modifier.padding(top = 8.dp)) }
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             SecondaryButton("Пізніше", Modifier.weight(1f), onClick = onLater)
-            PrimaryButton("Оновити", Modifier.weight(1f)) { uri.openUri(release.url) }
+            if (installer == null || failed) {
+                PrimaryButton(if (failed) "У браузері" else "Оновити", Modifier.weight(1f)) { uri.openUri(release.url) }
+            } else {
+                PrimaryButton("Оновити", Modifier.weight(1f), enabled = progress == null) {
+                    progress = 0f
+                    scope.launch {
+                        try {
+                            installer.install(release) { progress = it }
+                        } catch (e: IOException) {
+                            failed = true
+                        }
+                        progress = null
+                    }
+                }
+            }
         }
     }
 }

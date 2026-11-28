@@ -177,3 +177,9 @@ class UpdateChecker(
 
 /** The installed build: `versionCode` and `versionName` from the build file. */
 data class AppVersion(val code: Int, val name: String)
+
+/** Downloads a newer build and hands it to the system installer, which asks the learner to confirm. */
+fun interface AppInstaller {
+    /** [progress] goes from 0 to 1 while downloading. Throws [java.io.IOException] when the download fails. */
+    suspend fun install(release: AppRelease, progress: (Float) -> Unit)
+}
