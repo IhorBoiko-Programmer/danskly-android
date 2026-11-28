@@ -111,14 +111,14 @@ fun PhotoWordsScreen(graph: AppGraph) {
         LargeTitle("Слова з фото")
         Subtitle("Сфотографуй лист, оголошення чи сторінку підручника, а потім вибери слова для свого словника.")
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            PrimaryButton("📷 Сфотографувати", Modifier.weight(1f), enabled = !busy) {
+            PrimaryButton("📷 Камера", Modifier.weight(1f), enabled = !busy) {
                 start {
                     val uri = newPhotoUri(context)
                     photoUri = uri
                     camera.launch(uri)
                 }
             }
-            SecondaryButton("🖼️ З галереї", Modifier.weight(1f), enabled = !busy) {
+            SecondaryButton("🖼️ Галерея", Modifier.weight(1f), enabled = !busy) {
                 start { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             }
         }

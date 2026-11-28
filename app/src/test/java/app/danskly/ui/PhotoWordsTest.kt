@@ -40,7 +40,7 @@ class PhotoWordsTest : UiTest() {
     fun photoFromTheCameraBecomesWordsToPickTranslateAndAdd() {
         launch(Route.PhotoWords)
         activityResults.result = true
-        click("📷 Сфотографувати")
+        click("📷 Камера")
         assertTrue(reader.images.single().startsWith("content://"))
         assertTrue(hasTag("pick:beboere"))
         assertTrue(hasTag("known:mandag"))
@@ -85,7 +85,7 @@ class PhotoWordsTest : UiTest() {
     fun photoFromTheGallery() {
         launch(Route.PhotoWords)
         activityResults.result = Uri.parse("content://media/photo/1")
-        click("🖼️ З галереї")
+        click("🖼️ Галерея")
         assertEquals(listOf("content://media/photo/1"), reader.images)
         assertTrue(hasTag("pick:beboere"))
     }
@@ -94,9 +94,9 @@ class PhotoWordsTest : UiTest() {
     fun cancelledCameraOrGalleryChangesNothing() {
         launch(Route.PhotoWords)
         activityResults.result = false
-        click("📷 Сфотографувати")
+        click("📷 Камера")
         activityResults.result = null
-        click("🖼️ З галереї")
+        click("🖼️ Галерея")
         assertTrue(reader.images.isEmpty())
         assertEquals(2, activityResults.inputs.size)
     }
@@ -105,7 +105,7 @@ class PhotoWordsTest : UiTest() {
     fun phoneWithoutACameraApp() {
         launch(Route.PhotoWords)
         activityResults.noApp = true
-        click("📷 Сфотографувати")
+        click("📷 Камера")
         assertTrue(exists(NO_APP))
     }
 
@@ -113,11 +113,11 @@ class PhotoWordsTest : UiTest() {
     fun unreadableOrEmptyPhotos() {
         launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(error = IOException("blurry"))))
         activityResults.result = true
-        click("📷 Сфотографувати")
+        click("📷 Камера")
         assertTrue(exists(CANNOT_READ))
         reader.error = null
         reader.text = "  "
-        click("📷 Сфотографувати")
+        click("📷 Камера")
         assertTrue(exists(NO_TEXT))
     }
 

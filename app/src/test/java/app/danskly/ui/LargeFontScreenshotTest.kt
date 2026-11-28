@@ -43,7 +43,7 @@ class LargeFontScreenshotTest : UiTest() {
     @Test fun gap() = shoot("11_ex_gap", Route.Exercise(ExerciseType.GAP))
     @Test fun photoWords() = shoot("08b_photo_words", Route.PhotoWords) {
         activityResults.result = true
-        click("📷 Сфотографувати")
+        click("📷 Камера")
         clickTag("pick:beboere")
     }
     /** The longest phrase: the Danish and the translation must share the row, not squeeze each other. */
