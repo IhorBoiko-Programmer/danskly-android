@@ -216,6598 +216,7705 @@
    "da": "bog",
    "uk": "книга",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hus",
    "uk": "будинок",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "ven",
    "uk": "друг",
    "topic": "Спілкування",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "job",
    "uk": "робота",
    "topic": "Робота й навчання",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "dag",
    "uk": "день",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "barn",
    "uk": "дитина",
    "topic": "Спілкування",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "by",
    "uk": "місто",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "værelse",
    "uk": "кімната",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "uge",
    "uk": "тиждень",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ord",
    "uk": "слово",
    "topic": "Робота й навчання",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "lejlighed",
    "uk": "квартира",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "møde",
    "uk": "зустріч",
    "topic": "Робота й навчання",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "regning",
    "uk": "рахунок",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at købe",
    "uk": "купувати",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bo",
    "uk": "жити, мешкати",
    "topic": "Місто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at forstå",
    "uk": "розуміти",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at glemme",
    "uk": "забувати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vente",
    "uk": "чекати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hjælpe",
    "uk": "допомагати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at besøge",
    "uk": "відвідувати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at huske",
    "uk": "пам’ятати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bestille",
    "uk": "замовляти",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ofte",
    "uk": "часто",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "aldrig",
    "uk": "ніколи",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "måske",
    "uk": "може бути",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "stadig",
    "uk": "досі",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "alligevel",
    "uk": "все одно",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "også",
    "uk": "також",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tog",
    "uk": "потяг",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "billet",
    "uk": "квиток",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lufthavn",
    "uk": "аеропорт",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "rejse",
    "uk": "подорож",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hotel",
    "uk": "готель",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "bagage",
    "uk": "багаж",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "pas",
    "uk": "паспорт",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at rejse",
    "uk": "подорожувати",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at booke",
    "uk": "бронювати",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "forsinket",
    "uk": "із запізненням",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at fortælle",
    "uk": "розповідати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at spørge",
    "uk": "питати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at svare",
    "uk": "відповідати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "samtale",
    "uk": "розмова",
    "topic": "Спілкування",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "aftale",
    "uk": "домовленість",
    "topic": "Спілкування",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at invitere",
    "uk": "запрошувати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "uenig",
    "uk": "не згодний",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "læge",
    "uk": "лікар",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "apotek",
    "uk": "аптека",
    "topic": "Здоров’я",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "recept",
    "uk": "рецепт",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "feber",
    "uk": "гарячка",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hovedpine",
    "uk": "головний біль",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "syg",
    "uk": "хворий",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at blive rask",
    "uk": "одужувати",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "chef",
    "uk": "керівник",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kollega",
    "uk": "колега",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ansøgning",
    "uk": "заява",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "løn",
    "uk": "зарплата",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "eksamen",
    "uk": "іспит",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at arbejde",
    "uk": "працювати",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lære",
    "uk": "вчити(ся)",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "pris",
    "uk": "ціна",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tilbud",
    "uk": "акція",
    "topic": "Покупки й гроші",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kvittering",
    "uk": "чек",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at betale",
    "uk": "платити",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "dyr",
    "uk": "дорогий",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "billig",
    "uk": "дешевий",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nabo",
    "uk": "сусід",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "husleje",
    "uk": "оренда",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at flytte",
    "uk": "переїжджати",
    "topic": "Місто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "i morgen",
    "uk": "завтра",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "i går",
    "uk": "вчора",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "for nylig",
    "uk": "нещодавно",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "pludselig",
    "uk": "раптом",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Undskyld",
    "uk": "Вибачте",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Kan du gentage det?",
    "uk": "Можете повторити?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Jeg forstår ikke",
    "uk": "Я не розумію",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Hvad betyder det?",
    "uk": "Що це означає?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Tal langsomt, tak",
    "uk": "Говоріть повільніше, будь ласка",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Det er rigtigt",
    "uk": "Це правильно",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Jeg er enig",
    "uk": "Я згоден",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Jeg er uenig",
    "uk": "Я не згоден",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Det afhænger af",
    "uk": "Це залежить від",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Efter min mening",
    "uk": "На мою думку",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Det er en god idé",
    "uk": "Це гарна ідея",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Hvordan staver man det?",
    "uk": "Як це пишеться?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "menu",
    "uk": "меню",
    "topic": "Ресторан",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bord",
    "uk": "стіл",
    "topic": "Ресторан",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "servitør",
    "uk": "офіціант",
    "topic": "Ресторан",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at spise",
    "uk": "їсти",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at drikke",
    "uk": "пити",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "morgenmad",
    "uk": "сніданок",
    "topic": "Ресторан",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "frokost",
    "uk": "обід",
    "topic": "Ресторан",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "aftensmad",
    "uk": "вечеря",
    "topic": "Ресторан",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "brød",
    "uk": "хліб",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "ost",
    "uk": "сир",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "æble",
    "uk": "яблуко",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kød",
    "uk": "м’ясо",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "sulten",
    "uk": "голодний",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tørstig",
    "uk": "спраглий",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mor",
    "uk": "мама",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "far",
    "uk": "тато",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "søster",
    "uk": "сестра",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bror",
    "uk": "брат",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "datter",
    "uk": "донька",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "søn",
    "uk": "син",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mand",
    "uk": "чоловік",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kone",
    "uk": "дружина",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bedstemor",
    "uk": "бабуся",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bedstefar",
    "uk": "дідусь",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "onkel",
    "uk": "дядько",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tante",
    "uk": "тітка",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bus",
    "uk": "автобус",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "cykel",
    "uk": "велосипед",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bil",
    "uk": "автомобіль",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "station",
    "uk": "станція",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "holdeplads",
    "uk": "зупинка",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "færge",
    "uk": "пором",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "taxa",
    "uk": "таксі",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vej",
    "uk": "дорога",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kort",
    "uk": "карта",
    "topic": "Транспорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "fly",
    "uk": "літак",
    "topic": "Транспорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at køre",
    "uk": "їхати",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at cykle",
    "uk": "їхати на велосипеді",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at skifte",
    "uk": "пересідати",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at parkere",
    "uk": "паркуватися",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "vejr",
    "uk": "погода",
    "topic": "Погода",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "sol",
    "uk": "сонце",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "regn",
    "uk": "дощ",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sne",
    "uk": "сніг",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vind",
    "uk": "вітер",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kold",
    "uk": "холодний",
    "topic": "Погода",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "varm",
    "uk": "теплий",
    "topic": "Погода",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "skov",
    "uk": "ліс",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hav",
    "uk": "море",
    "topic": "Природа й тварини",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "strand",
    "uk": "пляж",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "blomst",
    "uk": "квітка",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "træ",
    "uk": "дерево",
    "topic": "Природа й тварини",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at regne",
    "uk": "йти (про дощ)",
    "topic": "Погода",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "jakke",
    "uk": "куртка",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "trøje",
    "uk": "светр",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "skjorte",
    "uk": "сорочка",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kjole",
    "uk": "сукня",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "frakke",
    "uk": "пальто",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sko",
    "uk": "взуття",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hat",
    "uk": "капелюх",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lomme",
    "uk": "кишеня",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at tage på",
    "uk": "одягати",
    "topic": "Одяг",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tage af",
    "uk": "знімати",
    "topic": "Одяг",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at passe",
    "uk": "пасувати (за розміром)",
    "topic": "Одяг",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hoved",
    "uk": "голова",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "hånd",
    "uk": "кисть руки",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "arm",
    "uk": "рука",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ben",
    "uk": "нога",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "fod",
    "uk": "стопа",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ryg",
    "uk": "спина",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mave",
    "uk": "живіт",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "øje",
    "uk": "око",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "øre",
    "uk": "вухо",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "næse",
    "uk": "ніс",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mund",
    "uk": "рот",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hjerte",
    "uk": "серце",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "finger",
    "uk": "палець",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at gøre ondt",
    "uk": "боліти",
    "topic": "Тіло",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "glad",
    "uk": "радісний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ked af det",
    "uk": "засмучений",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "vred",
    "uk": "злий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bange",
    "uk": "наляканий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "træt",
    "uk": "втомлений",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "stolt",
    "uk": "гордий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nervøs",
    "uk": "нервовий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "venlig",
    "uk": "привітний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "doven",
    "uk": "ледачий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "flittig",
    "uk": "старанний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sjov",
    "uk": "смішний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at elske",
    "uk": "кохати",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at savne",
    "uk": "сумувати за",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at håbe",
    "uk": "сподіватися",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bekymre sig",
    "uk": "хвилюватися",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kommune",
    "uk": "муніципалітет",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "skat",
    "uk": "податок",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "borger",
    "uk": "громадянин",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "opholdstilladelse",
    "uk": "дозвіл на проживання",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "regering",
    "uk": "уряд",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "valg",
    "uk": "вибори",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "lov",
    "uk": "закон",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "skema",
    "uk": "бланк, форма",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "frist",
    "uk": "термін",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at ansøge",
    "uk": "подавати заяву",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at mene",
    "uk": "вважати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at foreslå",
    "uk": "пропонувати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at klage",
    "uk": "скаржитися",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at undskylde",
    "uk": "вибачатися",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at takke",
    "uk": "дякувати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at forklare",
    "uk": "пояснювати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "arbejdsplads",
    "uk": "робоче місце",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kontrakt",
    "uk": "контракт",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ferie",
    "uk": "відпустка",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at søge",
    "uk": "шукати, подавати",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "opgave",
    "uk": "завдання",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "karakter",
    "uk": "оцінка",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tandlæge",
    "uk": "стоматолог",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "medicin",
    "uk": "ліки",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "smerte",
    "uk": "біль",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at hoste",
    "uk": "кашляти",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "forkølelse",
    "uk": "застуда",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "butik",
    "uk": "магазин",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "supermarked",
    "uk": "супермаркет",
    "topic": "Покупки й гроші",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "rabat",
    "uk": "знижка",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "pose",
    "uk": "пакет",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at returnere",
    "uk": "повертати",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "måned",
    "uk": "місяць",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "år",
    "uk": "рік",
    "topic": "Дні й дати",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "time",
    "uk": "година",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "minut",
    "uk": "хвилина",
    "topic": "Дні й дати",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "i dag",
    "uk": "сьогодні",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "om morgenen",
    "uk": "вранці",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hver dag",
    "uk": "щодня",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "grænse",
    "uk": "кордон",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "afgang",
    "uk": "відправлення",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ankomst",
    "uk": "прибуття",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at have",
    "uk": "мати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at være",
    "uk": "бути",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gøre",
    "uk": "робити",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gå",
    "uk": "йти",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at komme",
    "uk": "приходити",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at se",
    "uk": "бачити",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tage",
    "uk": "брати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at give",
    "uk": "давати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sige",
    "uk": "казати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tale",
    "uk": "говорити",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at høre",
    "uk": "чути",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at læse",
    "uk": "читати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at skrive",
    "uk": "писати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at ringe",
    "uk": "телефонувати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at åbne",
    "uk": "відкривати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lukke",
    "uk": "закривати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at starte",
    "uk": "починати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at stoppe",
    "uk": "зупиняти",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at slutte",
    "uk": "закінчувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at prøve",
    "uk": "пробувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hedde",
    "uk": "називатися",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at kende",
    "uk": "знати (людину)",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vide",
    "uk": "знати (факт)",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tro",
    "uk": "вірити, думати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tænke",
    "uk": "думати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at synes",
    "uk": "вважати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lave",
    "uk": "робити",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bruge",
    "uk": "використовувати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at ligge",
    "uk": "лежати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sidde",
    "uk": "сидіти",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at stå",
    "uk": "стояти",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sove",
    "uk": "спати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vågne",
    "uk": "прокидатися",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at stå op",
    "uk": "вставати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vaske",
    "uk": "мити",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lave mad",
    "uk": "готувати їжу",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gemme",
    "uk": "зберігати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at finde",
    "uk": "знаходити",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at miste",
    "uk": "губити",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vinde",
    "uk": "вигравати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tabe",
    "uk": "програвати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at løbe",
    "uk": "бігти",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at svømme",
    "uk": "плавати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at danse",
    "uk": "танцювати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at synge",
    "uk": "співати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at spille",
    "uk": "грати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at le",
    "uk": "сміятися",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at græde",
    "uk": "плакати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at leje",
    "uk": "орендувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sende",
    "uk": "надсилати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at modtage",
    "uk": "отримувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at få",
    "uk": "отримувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bede",
    "uk": "просити",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at kræve",
    "uk": "вимагати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at ændre",
    "uk": "змінювати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vælge",
    "uk": "обирати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vise",
    "uk": "показувати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hente",
    "uk": "забирати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bringe",
    "uk": "приносити",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at skynde sig",
    "uk": "поспішати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at deltage",
    "uk": "брати участь",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at mødes",
    "uk": "зустрічатися",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at begynde",
    "uk": "починати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at forsøge",
    "uk": "намагатися",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at føle",
    "uk": "відчувати",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at mærke",
    "uk": "помічати, відчувати",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at glæde sig",
    "uk": "радіти, чекати з нетерпінням",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lytte",
    "uk": "слухати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at kigge",
    "uk": "дивитися",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at følge",
    "uk": "слідувати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at kalde",
    "uk": "кликати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at trække",
    "uk": "тягнути",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at skubbe",
    "uk": "штовхати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bære",
    "uk": "нести",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at falde",
    "uk": "падати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at stige",
    "uk": "підніматися",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at blive",
    "uk": "ставати, лишатися",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at mangle",
    "uk": "бракувати",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at betyde",
    "uk": "означати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at forbedre",
    "uk": "покращувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at udvikle",
    "uk": "розвивати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at beslutte",
    "uk": "вирішувати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at planlægge",
    "uk": "планувати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at forberede",
    "uk": "готувати(ся)",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at overveje",
    "uk": "обмірковувати",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tilbyde",
    "uk": "пропонувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at acceptere",
    "uk": "приймати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at nægte",
    "uk": "відмовлятися",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tillade",
    "uk": "дозволяти",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at forbyde",
    "uk": "забороняти",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at fortsætte",
    "uk": "продовжувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at afslutte",
    "uk": "завершувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at aflyse",
    "uk": "скасовувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at udsætte",
    "uk": "відкладати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tjekke",
    "uk": "перевіряти",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at reparere",
    "uk": "ремонтувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bygge",
    "uk": "будувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sælge",
    "uk": "продавати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tjene",
    "uk": "заробляти",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at dele",
    "uk": "ділити(ся)",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at samle",
    "uk": "збирати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at smide ud",
    "uk": "викидати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "stor",
    "uk": "великий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lille",
    "uk": "маленький",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "god",
    "uk": "добрий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "dårlig",
    "uk": "поганий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ny",
    "uk": "новий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "gammel",
    "uk": "старий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ung",
    "uk": "молодий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "høj",
    "uk": "високий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lav",
    "uk": "низький",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lang",
    "uk": "довгий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tung",
    "uk": "важкий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "let",
    "uk": "легкий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hurtig",
    "uk": "швидкий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "langsom",
    "uk": "повільний",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "rig",
    "uk": "багатий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fattig",
    "uk": "бідний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sød",
    "uk": "милий, солодкий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "pæn",
    "uk": "гарний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "grim",
    "uk": "потворний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "stærk",
    "uk": "сильний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "svag",
    "uk": "слабкий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "åben",
    "uk": "відкритий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lukket",
    "uk": "закритий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fuld",
    "uk": "повний",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tom",
    "uk": "порожній",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ren",
    "uk": "чистий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "beskidt",
    "uk": "брудний",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "vigtig",
    "uk": "важливий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "svær",
    "uk": "складний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nem",
    "uk": "простий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mærkelig",
    "uk": "дивний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "rolig",
    "uk": "спокійний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "travl",
    "uk": "зайнятий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fri",
    "uk": "вільний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ensom",
    "uk": "самотній",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tilfreds",
    "uk": "задоволений",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "interessant",
    "uk": "цікавий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kedelig",
    "uk": "нудний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nødvendig",
    "uk": "необхідний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mulig",
    "uk": "можливий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "forskellig",
    "uk": "різний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sikker",
    "uk": "впевнений, безпечний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "gammeldags",
    "uk": "старомодний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "moderne",
    "uk": "сучасний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "populær",
    "uk": "популярний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "berømt",
    "uk": "відомий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "farlig",
    "uk": "небезпечний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sund",
    "uk": "корисний для здоров’я",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "usund",
    "uk": "шкідливий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "praktisk",
    "uk": "практичний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "dejlig",
    "uk": "чудовий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "frisk",
    "uk": "свіжий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sur",
    "uk": "кислий; сердитий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bitter",
    "uk": "гіркий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "stille",
    "uk": "тихий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "våd",
    "uk": "мокрий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tør",
    "uk": "сухий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "blød",
    "uk": "м’який",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hård",
    "uk": "твердий",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "glat",
    "uk": "слизький",
    "topic": "Відчуття й якість",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "smal",
    "uk": "вузький",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bred",
    "uk": "широкий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tyk",
    "uk": "товстий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tynd",
    "uk": "тонкий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "klog",
    "uk": "розумний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "dum",
    "uk": "дурний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "rigtig",
    "uk": "правильний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "forkert",
    "uk": "неправильний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "færdig",
    "uk": "готовий, закінчений",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "og",
    "uk": "і",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "men",
    "uk": "але",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "eller",
    "uk": "або",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fordi",
    "uk": "тому що",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvis",
    "uk": "якщо",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "når",
    "uk": "коли",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "selvom",
    "uk": "хоча",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mens",
    "uk": "поки",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "før",
    "uk": "до, перед тим як",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "efter",
    "uk": "після",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "så",
    "uk": "тому; потім",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "meget",
    "uk": "дуже, багато",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lidt",
    "uk": "трохи",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mere",
    "uk": "більше",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mindre",
    "uk": "менше",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nok",
    "uk": "мабуть; достатньо",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kun",
    "uk": "лише",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bare",
    "uk": "просто",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "næsten",
    "uk": "майже",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "især",
    "uk": "особливо",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sammen",
    "uk": "разом",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "alene",
    "uk": "сам, наодинці",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "her",
    "uk": "тут",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "der",
    "uk": "там",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvor",
    "uk": "де",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvad",
    "uk": "що",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvem",
    "uk": "хто",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvornår",
    "uk": "коли (питання)",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvorfor",
    "uk": "чому",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvordan",
    "uk": "як",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvilken",
    "uk": "який",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nogen",
    "uk": "хтось",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ingen",
    "uk": "ніхто",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "alle",
    "uk": "усі",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "noget",
    "uk": "щось",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ingenting",
    "uk": "нічого",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "alt",
    "uk": "усе",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hinanden",
    "uk": "один одного",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "selv",
    "uk": "сам",
    "topic": "Питання й займенники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "gerne",
    "uk": "охоче",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "desværre",
    "uk": "на жаль",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "heldigvis",
    "uk": "на щастя",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "faktisk",
    "uk": "насправді",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "selvfølgelig",
    "uk": "звичайно",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ellers",
    "uk": "інакше",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "desuden",
    "uk": "крім того",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "derfor",
    "uk": "тому",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "dog",
    "uk": "однак",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "jo",
    "uk": "адже",
    "topic": "Сполучники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nu",
    "uk": "зараз",
    "topic": "Прислівники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ude",
    "uk": "надворі",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "inde",
    "uk": "всередині",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hjemme",
    "uk": "вдома",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hjem",
    "uk": "додому",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "op",
    "uk": "вгору",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ned",
    "uk": "вниз",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ud",
    "uk": "назовні",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ind",
    "uk": "всередину",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "over",
    "uk": "над",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "under",
    "uk": "під",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "foran",
    "uk": "перед",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bagved",
    "uk": "позаду",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ved siden af",
    "uk": "поруч з",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mellem",
    "uk": "між",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "uden",
    "uk": "без",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "med",
    "uk": "з",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "om",
    "uk": "про; через",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "for",
    "uk": "для",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "til",
    "uk": "до",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fra",
    "uk": "від, з",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hos",
    "uk": "у (когось)",
    "topic": "Місце й прийменники",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "en",
    "uk": "один",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "to",
    "uk": "два",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tre",
    "uk": "три",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fire",
    "uk": "чотири",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fem",
    "uk": "п’ять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "seks",
    "uk": "шість",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "syv",
    "uk": "сім",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "otte",
    "uk": "вісім",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ni",
    "uk": "дев’ять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ti",
    "uk": "десять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "elleve",
    "uk": "одинадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tolv",
    "uk": "дванадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tretten",
    "uk": "тринадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fjorten",
    "uk": "чотирнадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "femten",
    "uk": "п’ятнадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "seksten",
    "uk": "шістнадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sytten",
    "uk": "сімнадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "atten",
    "uk": "вісімнадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nitten",
    "uk": "дев’ятнадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tyve",
    "uk": "двадцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tredive",
    "uk": "тридцять",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fyrre",
    "uk": "сорок",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "halvtreds",
    "uk": "п’ятдесят",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tres",
    "uk": "шістдесят",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "halvfjerds",
    "uk": "сімдесят",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "firs",
    "uk": "вісімдесят",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "halvfems",
    "uk": "дев’яносто",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hundrede",
    "uk": "сто",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tusind",
    "uk": "тисяча",
    "topic": "Числа",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "million",
    "uk": "мільйон",
    "topic": "Числа",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "halvdel",
    "uk": "половина",
    "topic": "Числа",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "rød",
    "uk": "червоний",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "blå",
    "uk": "синій",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "grøn",
    "uk": "зелений",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "gul",
    "uk": "жовтий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sort",
    "uk": "чорний",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hvid",
    "uk": "білий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "grå",
    "uk": "сірий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "brun",
    "uk": "коричневий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lyserød",
    "uk": "рожевий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "orange",
    "uk": "помаранчевий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lilla",
    "uk": "фіолетовий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mørk",
    "uk": "темний",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lys",
    "uk": "світлий",
    "topic": "Кольори",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sygeplejerske",
    "uk": "медсестра",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ingeniør",
    "uk": "інженер",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kok",
    "uk": "кухар",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tømrer",
    "uk": "тесляр",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "elektriker",
    "uk": "електрик",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "frisør",
    "uk": "перукар",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "buschauffør",
    "uk": "водій автобуса",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "rengøringsassistent",
    "uk": "прибиральник",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "pædagog",
    "uk": "вихователь",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sælger",
    "uk": "продавець",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "politibetjent",
    "uk": "поліцейський",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "advokat",
    "uk": "юрист",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "journalist",
    "uk": "журналіст",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "programmør",
    "uk": "програміст",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "landmand",
    "uk": "фермер",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mekaniker",
    "uk": "механік",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ekspedient",
    "uk": "продавець-консультант",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "håndværker",
    "uk": "майстер",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "arbejdsløs",
    "uk": "безробітний",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "selvstændig",
    "uk": "підприємець",
    "topic": "Професії",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "køkken",
    "uk": "кухня",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "badeværelse",
    "uk": "ванна кімната",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "soveværelse",
    "uk": "спальня",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "stue",
    "uk": "вітальня",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "dør",
    "uk": "двері",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vindue",
    "uk": "вікно",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "seng",
    "uk": "ліжко",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "stol",
    "uk": "стілець",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lampe",
    "uk": "лампа",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "køleskab",
    "uk": "холодильник",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "vaskemaskine",
    "uk": "пральна машина",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gulv",
    "uk": "підлога",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "loft",
    "uk": "стеля; горище",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "væg",
    "uk": "стіна",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "nøgle",
    "uk": "ключ",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "have",
    "uk": "сад",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "altan",
    "uk": "балкон",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "trappe",
    "uk": "сходи",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "elevator",
    "uk": "ліфт",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tæppe",
    "uk": "ковдра; килим",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "håndklæde",
    "uk": "рушник",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "sæbe",
    "uk": "мило",
    "topic": "Дім і побут",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fjernsyn",
    "uk": "телевізор",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "skab",
    "uk": "шафа",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "spejl",
    "uk": "дзеркало",
    "topic": "Дім і побут",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at rydde op",
    "uk": "прибирати",
    "topic": "Дім і побут",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gøre rent",
    "uk": "чистити",
    "topic": "Дім і побут",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lufte ud",
    "uk": "провітрювати",
    "topic": "Дім і побут",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fritid",
    "uk": "вільний час",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hobby",
    "uk": "хобі",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "film",
    "uk": "фільм",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "musik",
    "uk": "музика",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "koncert",
    "uk": "концерт",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fest",
    "uk": "вечірка",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "museum",
    "uk": "музей",
    "topic": "Дозвілля й спорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "biograf",
    "uk": "кінотеатр",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sport",
    "uk": "спорт",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fodbold",
    "uk": "футбол",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "træning",
    "uk": "тренування",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "svømmehal",
    "uk": "басейн",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tur",
    "uk": "прогулянка, поїздка",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "park",
    "uk": "парк",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "legeplads",
    "uk": "дитячий майданчик",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gave",
    "uk": "подарунок",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fødselsdag",
    "uk": "день народження",
    "topic": "Дозвілля й спорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "spil",
    "uk": "гра",
    "topic": "Дозвілля й спорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "billede",
    "uk": "картина, фото",
    "topic": "Дозвілля й спорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kamera",
    "uk": "камера",
    "topic": "Дозвілля й спорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at fiske",
    "uk": "рибалити",
    "topic": "Дозвілля й спорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at male",
    "uk": "малювати",
    "topic": "Дозвілля й спорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gå en tur",
    "uk": "гуляти",
    "topic": "Дозвілля й спорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hygge sig",
    "uk": "затишно проводити час",
    "topic": "Дозвілля й спорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at more sig",
    "uk": "розважатися",
    "topic": "Дозвілля й спорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "jul",
    "uk": "Різдво",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "påske",
    "uk": "Великдень",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "nytår",
    "uk": "Новий рік",
    "topic": "Свята й традиції",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "fastelavn",
    "uk": "данський карнавал (лютий)",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tradition",
    "uk": "традиція",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "flag",
    "uk": "прапор",
    "topic": "Свята й традиції",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "konfirmation",
    "uk": "конфірмація",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bryllup",
    "uk": "весілля",
    "topic": "Свята й традиції",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "begravelse",
    "uk": "похорон",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gæst",
    "uk": "гість",
    "topic": "Свята й традиції",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at fejre",
    "uk": "святкувати",
    "topic": "Свята й традиції",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at ønske",
    "uk": "бажати",
    "topic": "Свята й традиції",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Tillykke!",
    "uk": "Вітаю!",
    "topic": "Свята й традиції",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Glædelig jul!",
    "uk": "Веселого Різдва!",
    "topic": "Свята й традиції",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Godt nytår!",
    "uk": "З Новим роком!",
    "topic": "Свята й традиції",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "skole",
    "uk": "школа",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "klasseværelse",
    "uk": "клас (кімната)",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "lærer",
    "uk": "вчитель",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "elev",
    "uk": "учень",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kursist",
    "uk": "слухач курсів",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hold",
    "uk": "група",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "lektion",
    "uk": "заняття",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fag",
    "uk": "предмет",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "prøve",
    "uk": "тест, іспит",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sprog",
    "uk": "мова",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "ordbog",
    "uk": "словник",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tavle",
    "uk": "дошка",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tekst",
    "uk": "текст",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "spørgsmål",
    "uk": "питання",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "svar",
    "uk": "відповідь",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "fejl",
    "uk": "помилка",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at øve sig",
    "uk": "тренуватися",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at stave",
    "uk": "писати по літерах",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at oversætte",
    "uk": "перекладати",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gentage",
    "uk": "повторювати",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at rette",
    "uk": "виправляти",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bestå",
    "uk": "скласти (іспит)",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at dumpe",
    "uk": "провалити (іспит)",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bank",
    "uk": "банк",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "konto",
    "uk": "рахунок",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kreditkort",
    "uk": "кредитна картка",
    "topic": "Банк і пошта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "betaling",
    "uk": "платіж",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lån",
    "uk": "позика",
    "topic": "Банк і пошта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "post",
    "uk": "пошта",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "brev",
    "uk": "лист",
    "topic": "Банк і пошта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "pakke",
    "uk": "посилка",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "adresse",
    "uk": "адреса",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "postnummer",
    "uk": "поштовий індекс",
    "topic": "Банк і пошта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "underskrift",
    "uk": "підпис",
    "topic": "Банк і пошта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "dokument",
    "uk": "документ",
    "topic": "Банк і пошта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kørekort",
    "uk": "водійські права",
    "topic": "Банк і пошта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at underskrive",
    "uk": "підписувати",
    "topic": "Банк і пошта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at udfylde",
    "uk": "заповнювати",
    "topic": "Банк і пошта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hæve",
    "uk": "знімати (гроші)",
    "topic": "Банк і пошта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at overføre",
    "uk": "переказувати",
    "topic": "Банк і пошта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hjemmeside",
    "uk": "вебсайт",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mail",
    "uk": "електронний лист",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "adgangskode",
    "uk": "пароль",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "skærm",
    "uk": "екран",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tastatur",
    "uk": "клавіатура",
    "topic": "Техніка й інтернет",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "app",
    "uk": "застосунок",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "besked",
    "uk": "повідомлення",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "oplader",
    "uk": "зарядний пристрій",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "printer",
    "uk": "принтер",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "netværk",
    "uk": "мережа",
    "topic": "Техніка й інтернет",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "computer",
    "uk": "комп’ютер",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "telefon",
    "uk": "телефон",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at downloade",
    "uk": "завантажувати",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at logge ind",
    "uk": "увійти (в акаунт)",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at klikke",
    "uk": "натискати",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at opdatere",
    "uk": "оновлювати",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Godmorgen",
    "uk": "Доброго ранку",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Godaften",
    "uk": "Добрий вечір",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Farvel",
    "uk": "До побачення",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Tak for sidst",
    "uk": "Дякую за минулу зустріч",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Velbekomme",
    "uk": "Смачного / на здоров’я",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Held og lykke",
    "uk": "Щасти",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Det var så lidt",
    "uk": "Нема за що",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Hvad hedder du?",
    "uk": "Як тебе звати?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Hvor kommer du fra?",
    "uk": "Звідки ти?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Hvordan har du det?",
    "uk": "Як ти?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Jeg har brug for hjælp",
    "uk": "Мені потрібна допомога",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Må jeg spørge om noget?",
    "uk": "Можна дещо запитати?",
    "topic": "Корисні фрази",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at diskutere",
    "uk": "обговорювати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at love",
    "uk": "обіцяти",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lyve",
    "uk": "брехати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at råbe",
    "uk": "кричати",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hviske",
    "uk": "шепотіти",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at blive enig",
    "uk": "домовитися",
    "topic": "Спілкування",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "emne",
    "uk": "тема",
    "topic": "Спілкування",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "mening",
    "uk": "думка",
    "topic": "Спілкування",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "råd",
    "uk": "порада",
    "topic": "Спілкування",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "problem",
    "uk": "проблема",
    "topic": "Спілкування",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "løsning",
    "uk": "розв’язання",
    "topic": "Спілкування",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kuffert",
    "uk": "валіза",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "visum",
    "uk": "віза",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "turist",
    "uk": "турист",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sted",
    "uk": "місце",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "seværdighed",
    "uk": "пам’ятка",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "rute",
    "uk": "маршрут",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hostel",
    "uk": "хостел",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "reservation",
    "uk": "бронювання",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at pakke",
    "uk": "пакувати",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lande",
    "uk": "приземлятися",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at flyve",
    "uk": "летіти",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lastbil",
    "uk": "вантажівка",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "motorvej",
    "uk": "автострада",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lyskryds",
    "uk": "перехрестя зі світлофором",
    "topic": "Транспорт",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "cykelsti",
    "uk": "велодоріжка",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "metro",
    "uk": "метро",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "motorcykel",
    "uk": "мотоцикл",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "parkeringsplads",
    "uk": "парковка",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "benzin",
    "uk": "бензин",
    "topic": "Транспорт",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at dreje",
    "uk": "повертати",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ligeud",
    "uk": "прямо",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "til venstre",
    "uk": "ліворуч",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "til højre",
    "uk": "праворуч",
    "topic": "Транспорт",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kage",
    "uk": "торт, тістечко",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kaffe",
    "uk": "кава",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "te",
    "uk": "чай",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mælk",
    "uk": "молоко",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "æg",
    "uk": "яйце",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "fisk",
    "uk": "риба",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kylling",
    "uk": "курка",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kartoffel",
    "uk": "картопля",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "grøntsag",
    "uk": "овоч",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "frugt",
    "uk": "фрукт",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "suppe",
    "uk": "суп",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "salt",
    "uk": "сіль",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "sukker",
    "uk": "цукор",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "vin",
    "uk": "вино",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "juice",
    "uk": "сік",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "opskrift",
    "uk": "рецепт",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "måltid",
    "uk": "прийом їжі",
    "topic": "Ресторан",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at koge",
    "uk": "варити",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at stege",
    "uk": "смажити",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bage",
    "uk": "пекти",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lækker",
    "uk": "смачний",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "gade",
    "uk": "вулиця",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "torv",
    "uk": "площа",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "bro",
    "uk": "міст",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kirke",
    "uk": "церква",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bibliotek",
    "uk": "бібліотека",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "posthus",
    "uk": "поштове відділення",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "politistation",
    "uk": "поліцейська дільниця",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "rådhus",
    "uk": "ратуша",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "landsby",
    "uk": "село",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "område",
    "uk": "район",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "søskende",
    "uk": "брати й сестри",
    "topic": "Сім’я й люди",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "baby",
    "uk": "немовля",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "teenager",
    "uk": "підліток",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "voksen",
    "uk": "дорослий",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gift",
    "uk": "одружений",
    "topic": "Сім’я й люди",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "single",
    "uk": "неодружений",
    "topic": "Сім’я й люди",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "skilt",
    "uk": "розлучений",
    "topic": "Сім’я й люди",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kæreste",
    "uk": "кохана людина",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "familie",
    "uk": "сім’я",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "stilling",
    "uk": "посада",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "firma",
    "uk": "фірма",
    "topic": "Робота й навчання",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "arbejdstid",
    "uk": "робочий час",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kunde",
    "uk": "клієнт",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "erfaring",
    "uk": "досвід",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "uddannelse",
    "uk": "освіта, фах",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "praktik",
    "uk": "практика, стажування",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vagt",
    "uk": "зміна",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "pension",
    "uk": "пенсія",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "cv",
    "uk": "резюме",
    "topic": "Робота й навчання",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at ansætte",
    "uk": "наймати",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at fyre",
    "uk": "звільняти",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at have fri",
    "uk": "мати вихідний",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at melde sig syg",
    "uk": "повідомити, що хворієш",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sygdom",
    "uk": "хвороба",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "operation",
    "uk": "операція",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hospital",
    "uk": "лікарня",
    "topic": "Здоров’я",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "skadestue",
    "uk": "травмпункт",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tablet",
    "uk": "таблетка",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "allergi",
    "uk": "алергія",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "blodprøve",
    "uk": "аналіз крові",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at blive syg",
    "uk": "захворіти",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at undersøge",
    "uk": "обстежувати",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hvile",
    "uk": "відпочивати",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tå",
    "uk": "палець ноги",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tand",
    "uk": "зуб",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hals",
    "uk": "горло, шия",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "skulder",
    "uk": "плече",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "knæ",
    "uk": "коліно",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "ansigt",
    "uk": "обличчя",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "hår",
    "uk": "волосся",
    "topic": "Тіло",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "hud",
    "uk": "шкіра",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "nakke",
    "uk": "потилиця",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "albue",
    "uk": "лікоть",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "krop",
    "uk": "тіло",
    "topic": "Тіло",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lykkelig",
    "uk": "щасливий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bekymret",
    "uk": "стурбований",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "overrasket",
    "uk": "здивований",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "flov",
    "uk": "присоромлений",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "utålmodig",
    "uk": "нетерплячий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tålmodig",
    "uk": "терплячий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "høflig",
    "uk": "ввічливий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "ærlig",
    "uk": "чесний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "genert",
    "uk": "сором’язливий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "modig",
    "uk": "сміливий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "storm",
    "uk": "буря",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tåge",
    "uk": "туман",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lyn",
    "uk": "блискавка",
    "topic": "Погода",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "himmel",
    "uk": "небо",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sky",
    "uk": "хмара",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "temperatur",
    "uk": "температура",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "grad",
    "uk": "градус",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sommer",
    "uk": "літо",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vinter",
    "uk": "зима",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "forår",
    "uk": "весна",
    "topic": "Погода",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "efterår",
    "uk": "осінь",
    "topic": "Погода",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "frost",
    "uk": "мороз",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fugl",
    "uk": "птах",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hund",
    "uk": "собака",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kat",
    "uk": "кіт",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mark",
    "uk": "поле",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sø",
    "uk": "озеро",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bjerg",
    "uk": "гора",
    "topic": "Природа й тварини",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "bluse",
    "uk": "блуза",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "nederdel",
    "uk": "спідниця",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sok",
    "uk": "шкарпетка",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "handske",
    "uk": "рукавичка",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hue",
    "uk": "шапка",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "halstørklæde",
    "uk": "шарф",
    "topic": "Одяг",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "pyjamas",
    "uk": "піжама",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bælte",
    "uk": "пасок",
    "topic": "Одяг",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "størrelse",
    "uk": "розмір",
    "topic": "Одяг",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bukser",
    "uk": "штани",
    "topic": "Одяг",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "morgen",
    "uk": "ранок",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "eftermiddag",
    "uk": "пообідній час",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "aften",
    "uk": "вечір",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "nat",
    "uk": "ніч",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "weekend",
    "uk": "вихідні",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "mandag",
    "uk": "понеділок",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tirsdag",
    "uk": "вівторок",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "onsdag",
    "uk": "середа",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "torsdag",
    "uk": "четвер",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fredag",
    "uk": "п’ятниця",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lørdag",
    "uk": "субота",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "søndag",
    "uk": "неділя",
    "topic": "Дні й дати",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sekund",
    "uk": "секунда",
    "topic": "Дні й дати",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kalender",
    "uk": "календар",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "snart",
    "uk": "скоро",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "senere",
    "uk": "пізніше",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tidligere",
    "uk": "раніше",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "altid",
    "uk": "завжди",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "nogle gange",
    "uk": "іноді",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sjældent",
    "uk": "рідко",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "allerede",
    "uk": "вже",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "endnu",
    "uk": "ще",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "først",
    "uk": "спочатку",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "derefter",
    "uk": "потім",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "politik",
    "uk": "політика",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "demokrati",
    "uk": "демократія",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "integration",
    "uk": "інтеграція",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ret",
    "uk": "право",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "pligt",
    "uk": "обов’язок",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "frihed",
    "uk": "свобода",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fred",
    "uk": "мир",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "krig",
    "uk": "війна",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "flygtning",
    "uk": "біженець",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ambassade",
    "uk": "посольство",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "statsborgerskab",
    "uk": "громадянство",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "at stemme",
    "uk": "голосувати",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kasse",
    "uk": "каса",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kurv",
    "uk": "кошик",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vare",
    "uk": "товар",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "garanti",
    "uk": "гарантія",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gratis",
    "uk": "безкоштовно",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at spare",
    "uk": "заощаджувати",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at koste",
    "uk": "коштувати",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at låne",
    "uk": "позичати",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at veksle",
    "uk": "обмінювати (гроші)",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sætte",
    "uk": "ставити, класти",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lægge",
    "uk": "класти",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at holde",
    "uk": "тримати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at hjælpe til",
    "uk": "допомагати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lukke op",
    "uk": "відчиняти",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at ankomme",
    "uk": "прибувати",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at rejse sig",
    "uk": "підводитися",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sætte sig",
    "uk": "сідати",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at klæde sig på",
    "uk": "одягатися",
    "topic": "Щоденні дії",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at gifte sig",
    "uk": "одружуватися",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at føde",
    "uk": "народжувати",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at dø",
    "uk": "помирати",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at leve",
    "uk": "жити",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at vokse",
    "uk": "рости",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at passe på",
    "uk": "берегти, пильнувати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at undgå",
    "uk": "уникати",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at opleve",
    "uk": "переживати, відчувати",
    "topic": "Життя й почуття",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at lære at kende",
    "uk": "знайомитися",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at regne med",
    "uk": "розраховувати на",
    "topic": "Мова й думки",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sørge for",
    "uk": "подбати про",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at være med",
    "uk": "брати участь",
    "topic": "Рух і дозвілля",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at holde op",
    "uk": "припиняти",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at prøve på",
    "uk": "намагатися",
    "topic": "Справи й рішення",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "glad for",
    "uk": "задоволений чимось",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "træt af",
    "uk": "втомлений від",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "bekendt",
    "uk": "знайомий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "fremmed",
    "uk": "чужий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "lokal",
    "uk": "місцевий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "offentlig",
    "uk": "державний, публічний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "privat",
    "uk": "приватний",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "personlig",
    "uk": "особистий",
    "topic": "Люди й настрій",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sidste",
    "uk": "останній",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "næste",
    "uk": "наступний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hel",
    "uk": "цілий",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "halv",
    "uk": "половинний",
    "topic": "Розмір і форма",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "eneste",
    "uk": "єдиний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "almindelig",
    "uk": "звичайний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "speciel",
    "uk": "особливий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "perfekt",
    "uk": "ідеальний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sjælden",
    "uk": "рідкісний",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hyppig",
    "uk": "частий",
    "topic": "Оцінка",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tallerken",
    "uk": "тарілка",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "glas",
    "uk": "склянка",
    "topic": "Напої й кухня",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kop",
    "uk": "чашка",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kniv",
    "uk": "ніж",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gaffel",
    "uk": "виделка",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ske",
    "uk": "ложка",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "smørrebrød",
    "uk": "бутерброд (данський)",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "pølse",
    "uk": "сосиска",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ris",
    "uk": "рис",
    "topic": "Продукти",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "pasta",
    "uk": "макарони",
    "topic": "Продукти",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tomat",
    "uk": "помідор",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "agurk",
    "uk": "огірок",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "løg",
    "uk": "цибуля",
    "topic": "Продукти",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "gulerod",
    "uk": "морква",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "banan",
    "uk": "банан",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "appelsin",
    "uk": "апельсин",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "smør",
    "uk": "масло",
    "topic": "Продукти",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "yoghurt",
    "uk": "йогурт",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "is",
    "uk": "морозиво",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "chokolade",
    "uk": "шоколад",
    "topic": "Продукти",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vand",
    "uk": "вода",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sodavand",
    "uk": "газована вода",
    "topic": "Напої й кухня",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "drikkepenge",
    "uk": "чайові",
    "topic": "Ресторан",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "krydret",
    "uk": "гострий",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mæt",
    "uk": "ситий",
    "topic": "Напої й кухня",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kø",
    "uk": "черга",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "udgang",
    "uk": "вихід",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "indgang",
    "uk": "вхід",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "perron",
    "uk": "платформа",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sæde",
    "uk": "місце (сидіння)",
    "topic": "Подорожі",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "tidsplan",
    "uk": "розклад",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "køreplan",
    "uk": "розклад руху",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "guide",
    "uk": "гід",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "souvenir",
    "uk": "сувенір",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "grænsekontrol",
    "uk": "прикордонний контроль",
    "topic": "Подорожі",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "enkeltbillet",
    "uk": "квиток в один бік",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "returbillet",
    "uk": "квиток туди й назад",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at checke ind",
    "uk": "зареєструватися",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at checke ud",
    "uk": "виписатися",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at komme for sent",
    "uk": "запізнюватися",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at nå",
    "uk": "встигнути",
    "topic": "Подорожі",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "rundkørsel",
    "uk": "кільце (дорожнє)",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fortov",
    "uk": "тротуар",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "hjørne",
    "uk": "ріг (вулиці)",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kryds",
    "uk": "перехрестя",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "centrum",
    "uk": "центр",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "forstad",
    "uk": "передмістя",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "indkøbscenter",
    "uk": "торговий центр",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "havn",
    "uk": "порт",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "plads",
    "uk": "площа; місце",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bygning",
    "uk": "будівля",
    "topic": "Місто",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "tårn",
    "uk": "вежа",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "slot",
    "uk": "замок, палац",
    "topic": "Місто",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "barnebarn",
    "uk": "онук",
    "topic": "Сім’я й люди",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "fætter",
    "uk": "двоюрідний брат",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kusine",
    "uk": "двоюрідна сестра",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "nevø",
    "uk": "племінник",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "niece",
    "uk": "племінниця",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "svigermor",
    "uk": "свекруха, теща",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "forælder",
    "uk": "батько або мати",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "forældre",
    "uk": "батьки",
    "topic": "Сім’я й люди",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "pige",
    "uk": "дівчина",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "dreng",
    "uk": "хлопець",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kvinde",
    "uk": "жінка",
    "topic": "Сім’я й люди",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "menneske",
    "uk": "людина",
    "topic": "Сім’я й люди",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "medarbejder",
    "uk": "працівник",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "leder",
    "uk": "керівник",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "afdeling",
    "uk": "відділ",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "arbejdsgiver",
    "uk": "роботодавець",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "lønseddel",
    "uk": "розрахунковий лист",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fagforening",
    "uk": "профспілка",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "a-kasse",
    "uk": "фонд страхування на випадок безробіття",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "jobsamtale",
    "uk": "співбесіда",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "deadline",
    "uk": "дедлайн",
    "topic": "Робота й навчання",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fuldtid",
    "uk": "повний робочий день",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "deltid",
    "uk": "неповний робочий день",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at søge job",
    "uk": "шукати роботу",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at sige op",
    "uk": "звільнитися",
    "topic": "Робота й навчання",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "tid",
    "uk": "запис (до лікаря)",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "egen læge",
    "uk": "сімейний лікар",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sundhedskort",
    "uk": "медична картка (жовта)",
    "topic": "Здоров’я",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "ambulance",
    "uk": "швидка допомога",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "skade",
    "uk": "травма",
    "topic": "Здоров’я",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sår",
    "uk": "рана",
    "topic": "Здоров’я",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "kvalme",
    "uk": "нудота",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "svimmel",
    "uk": "запаморочений",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at tage medicin",
    "uk": "приймати ліки",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bestille tid",
    "uk": "записатися на прийом",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at brække",
    "uk": "зламати",
    "topic": "Здоров’я",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "skuffet",
    "uk": "розчарований",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "jaloux",
    "uk": "ревнивий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "forelsket",
    "uk": "закоханий",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "stresset",
    "uk": "у стресі",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "alvorlig",
    "uk": "серйозний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "hjælpsom",
    "uk": "готовий допомогти",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "positiv",
    "uk": "позитивний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "negativ",
    "uk": "негативний",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "følelse",
    "uk": "почуття",
    "topic": "Почуття й характер",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "glæde",
    "uk": "радість",
    "topic": "Почуття й характер",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "sorg",
    "uk": "горе",
    "topic": "Почуття й характер",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "angst",
    "uk": "тривога",
    "topic": "Почуття й характер",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "byge",
    "uk": "злива",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hagl",
    "uk": "град",
    "topic": "Погода",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "orkan",
    "uk": "ураган",
    "topic": "Погода",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "solnedgang",
    "uk": "захід сонця",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "solopgang",
    "uk": "схід сонця",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kyst",
    "uk": "узбережжя",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "ø",
    "uk": "острів",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "flod",
    "uk": "річка",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "blad",
    "uk": "листок",
    "topic": "Природа й тварини",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "ko",
    "uk": "корова",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "hest",
    "uk": "кінь",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "gris",
    "uk": "свиня",
    "topic": "Природа й тварини",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "får",
    "uk": "вівця",
    "topic": "Природа й тварини",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "overskyet",
    "uk": "похмуро",
    "topic": "Погода",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "solrig",
    "uk": "сонячно",
    "topic": "Погода",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "blæsende",
    "uk": "вітряно",
    "topic": "Погода",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "krone",
    "uk": "крона",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kontanter",
    "uk": "готівка",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "pung",
    "uk": "гаманець",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "bon",
    "uk": "чек",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "udsalg",
    "uk": "розпродаж",
    "topic": "Покупки й гроші",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "prøverum",
    "uk": "примірочна",
    "topic": "Покупки й гроші",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "tilbudsavis",
    "uk": "рекламна газета знижок",
    "topic": "Покупки й гроші",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at handle",
    "uk": "робити покупки",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at prøve tøj",
    "uk": "приміряти одяг",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at bytte",
    "uk": "обмінювати (товар)",
    "topic": "Покупки й гроші",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "kvarter",
    "uk": "чверть години",
    "topic": "Дні й дати",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "døgn",
    "uk": "доба",
    "topic": "Дні й дати",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "årstid",
    "uk": "пора року",
    "topic": "Дні й дати",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "århundrede",
    "uk": "століття",
    "topic": "Дні й дати",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "om aftenen",
    "uk": "увечері",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "om natten",
    "uk": "уночі",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "i weekenden",
    "uk": "на вихідних",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "i sidste uge",
    "uk": "минулого тижня",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "i næste uge",
    "uk": "наступного тижня",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "for to år siden",
    "uk": "два роки тому",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "om en uge",
    "uk": "через тиждень",
    "topic": "Коли й як часто",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Borgerservice",
    "uk": "центр обслуговування громадян",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "CPR-nummer",
    "uk": "персональний номер CPR",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "MitID",
    "uk": "данський цифровий ID",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "e-Boks",
    "uk": "державна електронна скринька",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "sygesikringsbevis",
    "uk": "картка медичного страхування",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "Folketinget",
    "uk": "данський парламент",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "dronning",
    "uk": "королева",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "konge",
    "uk": "король",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "statsminister",
    "uk": "прем’єр-міністр",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kommunalvalg",
    "uk": "муніципальні вибори",
    "topic": "Суспільство й держава",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "rettighed",
    "uk": "право",
    "topic": "Суспільство й держава",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at integrere sig",
    "uk": "інтегруватися",
    "topic": "Суспільство й держава",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "universitet",
    "uk": "університет",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "gymnasium",
    "uk": "гімназія (старша школа)",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "børnehave",
    "uk": "дитячий садок",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "vuggestue",
    "uk": "ясла",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kursus",
    "uk": "курс",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "lektie",
    "uk": "домашнє завдання",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "eksempel",
    "uk": "приклад",
    "topic": "Освіта",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "forklaring",
    "uk": "пояснення",
    "topic": "Освіта",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "at lære udenad",
    "uk": "вчити напам’ять",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at aflevere",
    "uk": "здавати (роботу)",
    "topic": "Освіта",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "mobil",
    "uk": "мобільний",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "kode",
    "uk": "код",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "fil",
    "uk": "файл",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "video",
    "uk": "відео",
    "topic": "Техніка й інтернет",
-   "article": "en"
+   "article": "en",
+   "level": 2
   },
   {
    "da": "opslag",
    "uk": "допис",
    "topic": "Техніка й інтернет",
-   "article": "et"
+   "article": "et",
+   "level": 2
   },
   {
    "da": "sociale medier",
    "uk": "соцмережі",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at søge på nettet",
    "uk": "шукати в інтернеті",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "at slette",
    "uk": "видаляти",
    "topic": "Техніка й інтернет",
-   "article": null
+   "article": null,
+   "level": 2
   },
   {
    "da": "Hej",
    "uk": "Привіт",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hej hej",
    "uk": "Бувай",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Vi ses",
    "uk": "Побачимось",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Tak",
    "uk": "Дякую",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Mange tak",
    "uk": "Щиро дякую",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Selv tak",
    "uk": "Будь ласка (у відповідь на дякую)",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Ja tak",
    "uk": "Так, будь ласка",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Nej tak",
    "uk": "Ні, дякую",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Det er i orden",
    "uk": "Усе гаразд",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Det gør ikke noget",
    "uk": "Нічого страшного",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hvad koster det?",
    "uk": "Скільки це коштує?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Kan jeg betale med kort?",
    "uk": "Можна заплатити карткою?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg vil gerne have…",
    "uk": "Я хотів би…",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hvor ligger…?",
    "uk": "Де знаходиться…?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hvad er klokken?",
    "uk": "Котра година?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg taler lidt dansk",
    "uk": "Я трохи розмовляю данською",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Kan du tale engelsk?",
    "uk": "Ви говорите англійською?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hvad siger du?",
    "uk": "Що ви сказали?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Kan du skrive det ned?",
    "uk": "Можете це записати?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg skal til lægen",
    "uk": "Мені треба до лікаря",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg har ondt i hovedet",
    "uk": "У мене болить голова",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg vil gerne bestille en tid",
    "uk": "Я хотів би записатися на прийом",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg er forsinket",
    "uk": "Я запізнююсь",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg kommer fra Ukraine",
    "uk": "Я з України",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg bor i Danmark",
    "uk": "Я живу в Данії",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg har boet her i to år",
    "uk": "Я живу тут два роки",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg arbejder som…",
    "uk": "Я працюю…",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg går på sprogskole",
    "uk": "Я ходжу на мовні курси",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hvad laver du i din fritid?",
    "uk": "Що ти робиш у вільний час?",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Det lyder godt",
    "uk": "Звучить добре",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Det ved jeg ikke",
    "uk": "Я не знаю",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg er ikke sikker",
    "uk": "Я не впевнений",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Jeg tror, at…",
    "uk": "Я думаю, що…",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Til gengæld…",
    "uk": "Натомість…",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "For eksempel",
    "uk": "Наприклад",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Med andre ord",
    "uk": "Іншими словами",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Det kommer an på",
    "uk": "Це залежить",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "På den ene side… på den anden side…",
    "uk": "З одного боку… з іншого боку…",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Hav en god dag",
    "uk": "Гарного дня",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "God weekend",
    "uk": "Гарних вихідних",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "God bedring",
    "uk": "Одужуй",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Tillykke med fødselsdagen",
    "uk": "З днем народження",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Glædelig jul",
    "uk": "Веселого Різдва",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Godt nytår",
    "uk": "З Новим роком",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   },
   {
    "da": "Skål",
    "uk": "Будьмо!",
-   "topic": "Корисні фрази"
+   "topic": "Корисні фрази",
+   "level": 2
   }
  ]
 }
