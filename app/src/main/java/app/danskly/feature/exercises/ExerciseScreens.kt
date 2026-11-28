@@ -159,7 +159,7 @@ fun ExerciseScreen(graph: AppGraph, type: ExerciseType) {
 private fun ChoiceExercise(q: ChoiceQuestion, verdict: Verdict?, onAnswer: (String) -> Unit) {
     val p = LocalPalette.current
     var chosen by remember { mutableStateOf<String?>(null) }
-    Text(q.prompt, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(vertical = 8.dp))
+    Text(q.prompt, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(vertical = 8.dp))
     q.hint?.let { Text(it, color = p.muted, modifier = Modifier.padding(bottom = 10.dp)) }
     q.options.forEach { option ->
         val state = when {
@@ -181,7 +181,7 @@ private fun TilesExercise(q: TilesQuestion, answered: Boolean, onAnswer: (List<S
     val p = LocalPalette.current
     val picked = remember { mutableStateListOf<Int>() }
     Text("Склади речення данською", color = p.muted)
-    Text(q.prompt, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(vertical = 8.dp))
+    Text(q.prompt, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(vertical = 8.dp))
     FlowRow(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp).testTag("tile-slot"),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -230,7 +230,7 @@ private fun TypingExercise(q: TypingQuestion, answered: Boolean, onAnswer: (Stri
             Text(q.prompt, color = p.muted, modifier = Modifier.padding(start = 14.dp))
         }
     } else {
-        Text(q.prompt, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(vertical = 8.dp))
+        Text(q.prompt, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(vertical = 8.dp))
         q.hint?.let { Text(it, color = p.muted) }
     }
     val submit = { if (value.text.isNotBlank() && !answered) onAnswer(value.text) }

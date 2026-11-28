@@ -34,7 +34,11 @@ class ContentParserTest {
         assertEquals(9, content.topics.map { it.group }.filter { it.isNotEmpty() }.distinct().size)
         val sizes = content.topics.associate { t -> t.name to content.words.count { it.topic == t.name } }
         assertTrue("every topic has words: $sizes", sizes.values.all { it > 0 })
-        assertTrue("subtopics stay small: $sizes", sizes.filterKeys { it != "Корисні фрази" }.values.all { it <= 50 })
+        // At one level a subtopic stays short enough to learn in a few days.
+        for (level in 1..3) {
+            val atLevel = content.topics.associate { t -> t.name to content.words.count { it.topic == t.name && it.level == level } }
+            assertTrue("level $level subtopics stay small: $atLevel", atLevel.values.all { it <= 40 })
+        }
     }
 
     @Test

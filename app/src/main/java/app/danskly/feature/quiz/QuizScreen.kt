@@ -25,10 +25,8 @@ import app.danskly.AppGraph
 import app.danskly.core.exercise.QuizGenerator
 import app.danskly.core.exercise.QuizMode
 import app.danskly.core.exercise.QuizRound
-import app.danskly.core.model.Level
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
-import app.danskly.feature.words.LevelChips
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.Glass
@@ -54,18 +52,15 @@ fun QuizScreen(graph: AppGraph, topic: String?) {
         ScreenColumn { Note("Для тесту потрібно щонайменше два слова в темі.") }
         return
     }
-    var level by remember { mutableStateOf<Level?>(repo.level) }
-    val words = remember(level) { repo.quizWords(topic, level) }
-    val generator = remember(level) { QuizGenerator(words, graph.random) }
+    val words = remember { repo.wordsIn(topic) }
+    val generator = remember { QuizGenerator(words, graph.random) }
     var mode by remember { mutableStateOf(QuizMode.TRANSLATE) }
     var round by remember { mutableStateOf<QuizRound?>(null) }
     val start = { length: Int -> round = generator.round(mode, length) }
 
     val current = round
     when {
-        current == null -> QuizSetup(topic ?: "Усі слова", words.size, generator.modes(), mode, onMode = { mode = it }, onStart = start) {
-            LevelChips(repo.wordsIn(topic), level, repo) { level = it }
-        }
+        current == null -> QuizSetup(topic ?: "Усі слова", words.size, repo.level.label, generator.modes(), mode, onMode = { mode = it }, onStart = start)
         current.isFinished -> QuizResult(current, onAgain = { start(current.size) }, onNew = { round = null })
         else -> QuizQuestionView(
             current,
@@ -86,17 +81,15 @@ fun QuizScreen(graph: AppGraph, topic: String?) {
 private fun QuizSetup(
     title: String,
     wordCount: Int,
+    level: String,
     modes: List<QuizMode>,
     mode: QuizMode,
     onMode: (QuizMode) -> Unit,
     onStart: (Int) -> Unit,
-    levelChips: @Composable () -> Unit,
 ) {
     ScreenColumn {
         LargeTitle("Тест")
-        Subtitle("$title · $wordCount слів")
-        SectionTitle("Рівень")
-        levelChips()
+        Subtitle("$title · $wordCount слів · $level")
         SectionTitle("Що перевіряємо")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             modes.forEach { m -> Chip(m.label, selected = m == mode) { onMode(m) } }
@@ -137,7 +130,7 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
                 )
             }
         } else {
-            Text(question.prompt, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(bottom = 14.dp))
+            Text(question.prompt, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(bottom = 14.dp))
         }
         question.options.forEach { option ->
             val state = when {

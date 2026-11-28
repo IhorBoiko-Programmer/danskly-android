@@ -169,10 +169,10 @@ fun FlipCard(word: Word, flipped: Boolean, onFlip: () -> Unit) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (flipped) {
-                    Text(word.ukrainian, fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
+                    Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
                     Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
                 } else {
-                    Text(word.display, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
+                    Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
                     Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
                 }
             }

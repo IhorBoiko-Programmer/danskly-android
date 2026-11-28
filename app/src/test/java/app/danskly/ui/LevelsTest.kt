@@ -2,6 +2,7 @@ package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithTag
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
@@ -72,24 +73,20 @@ class LevelsScreensTest : UiTest() {
     }
 
     @Test
-    fun topicListFiltersByLevel() {
+    fun topicShowsOnlyTheLearnersLevel() {
         launch(Route.Topic("Подорожі"))
-        val all = graph.repository.wordsIn("Подорожі")
-        val mine = graph.repository.atLevel(all, Level.INTERMEDIATE)
-        assertTrue(exists("${mine.size} слів", substring = true))
-        clickTag("level:all")
-        assertTrue(exists("${all.size} слів · вивчено 0"))
-        Level.entries.filter { graph.repository.atLevel(all, it).isNotEmpty() }.forEach { l ->
-            clickTag("level:${l.number}")
-            assertTrue(exists("${graph.repository.atLevel(all, l).size} слів · вивчено 0"))
-        }
+        val words = graph.repository.wordsIn("Подорожі")
+        assertTrue(words.all { it.level == Level.INTERMEDIATE.number })
+        assertTrue(exists("${words.size} слів · вивчено 0 · ${Level.INTERMEDIATE.label}"))
+        val easy = graph.repository.allWords.first { it.topic == "Подорожі" && it.level == 1 }
+        assertFalse(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test
-    fun quizCanChooseALevel() {
-        launch(Route.Quiz("Подорожі"))
-        assertTrue(exists("Рівень"))
-        clickTag("level:all")
-        assertTrue(exists("Подорожі · ${graph.repository.wordsIn("Подорожі").size} слів"))
+    fun quizUsesTheLearnersLevel() {
+        launch(Route.Quiz("Подорожі"), testGraph(level = Level.ADVANCED))
+        val words = graph.repository.wordsIn("Подорожі")
+        assertTrue(words.all { it.level == Level.ADVANCED.number })
+        assertTrue(exists("Подорожі · ${words.size} слів · ${Level.ADVANCED.label}"))
     }
 }

@@ -151,7 +151,7 @@ fun Subtitle(text: String, modifier: Modifier = Modifier, center: Boolean = fals
 
 @Composable
 fun SectionTitle(text: String) {
-    Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
+    Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
 }
 
 @Composable

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performTextReplacement
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.Article
+import app.danskly.core.model.Level
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.support.FakeAiClient
@@ -68,9 +69,8 @@ class TopicScreenTest : UiTest() {
 
     @Test
     fun showsWordsAndActions() {
-        launch(Route.Topic("Подорожі"))
+        launch(Route.Topic("Подорожі"), testGraph(level = Level.BEGINNER))
         assertTrue(exists("вивчено 0", substring = true))
-        clickTag("level:all")
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:kuffert"))
         compose.onNodeWithTag("word:kuffert").assertExists()
         click("en kuffert")
@@ -88,11 +88,10 @@ class TopicScreenTest : UiTest() {
 
     @Test
     fun speaksWordsAndMarksKnownOnes() {
-        val g = testGraph()
+        val g = testGraph(level = Level.BEGINNER)
         val w = g.repository.findWord("tog")!!
         repeat(3) { g.repository.grade(w, true) }
         launch(Route.Topic("Подорожі"), g)
-        clickTag("level:1")
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:tog"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: et tog")).performClick()
         assertEquals("et tog", speaker.last)

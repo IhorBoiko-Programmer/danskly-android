@@ -42,15 +42,20 @@ class LearningRepository(
 
     // ---------- words & topics ----------
 
+    /** Every word, of every level: for looking a word up. */
     val allWords: List<Word> get() = content.words + current.customWords
 
-    /** Content topics, with "My words" first if the learner added any. */
+    /** The words the learner sees: their level only, plus their own words. */
+    val words: List<Word> get() = allWords.filter { it.isCustom || it.level == level.number }
+
+    /** Content topics that have words at the learner's level, with "My words" first if the learner added any. */
     val topics: List<Topic>
         get() {
             val extra = current.customWords.map { it.topic }.distinct()
                 .filter { name -> content.topics.none { it.name == name } }
                 .map { Topic(it, if (it == MY_WORDS) MY_WORDS_ICON else "•") }
-            return extra.sortedByDescending { it.name == MY_WORDS } + content.topics
+            val names = words.map { it.topic }.toSet()
+            return extra.sortedByDescending { it.name == MY_WORDS } + content.topics.filter { it.name in names }
         }
 
     /** Topics without a group (useful phrases, the learner's own topics), shown above the groups. */
@@ -60,7 +65,7 @@ class LearningRepository(
     val topicGroups: List<TopicGroup>
         get() = topics.filter { it.group.isNotEmpty() }.groupBy { it.group }.map { (name, list) -> TopicGroup(name, list) }
 
-    fun wordsIn(topic: String?): List<Word> = if (topic == null) allWords else allWords.filter { it.topic == topic }
+    fun wordsIn(topic: String?): List<Word> = if (topic == null) words else words.filter { it.topic == topic }
 
     fun findWord(danish: String): Word? = allWords.firstOrNull { it.danish == danish }
 
@@ -124,19 +129,6 @@ class LearningRepository(
 
     val level: Level get() = current.settings.level
 
-    /** Words for exercises: up to the learner's level, plus their own words. */
-    val exerciseWords: List<Word> get() = allWords.filter { it.isCustom || it.level <= level.number }
-
-    /** Words of one level; the learner's own words belong to every level. */
-    fun atLevel(words: List<Word>, level: Level?): List<Word> =
-        if (level == null) words else words.filter { it.isCustom || it.level == level.number }
-
-    /** Words for a test of [topic] at [level]; all words of the topic when the level has fewer than two. */
-    fun quizWords(topic: String?, level: Level?): List<Word> {
-        val all = wordsIn(topic)
-        return atLevel(all, level).takeIf { it.size >= 2 } ?: all
-    }
-
     /** Topics for the learner's goal, in the goal's order (empty without a goal). */
     val recommendedTopics: List<Topic>
         get() = current.settings.goal?.topics.orEmpty().mapNotNull { name -> topics.firstOrNull { it.name == name } }
@@ -150,16 +142,14 @@ class LearningRepository(
     fun setGoal(goal: LearningGoal) = update { it.copy(settings = it.settings.copy(goal = goal), plan = null) }
 
     /**
-     * Up to [limit] unseen words for today, fixed for the whole day: words of the learner's level first
-     * (topics of their goal first, then the usual topic order), then easier and then harder words.
+     * Up to [limit] unseen words of the learner's level for today, fixed for the whole day:
+     * topics of their goal first, then the usual topic order.
      */
     fun newWordsToday(limit: Int = NEW_WORDS_PER_DAY): List<Word> {
         val today = clock.today().toString()
         val plan = current.plan?.takeIf { it.date == today } ?: run {
             val order = (recommendedTopics + topics).map { it.name }.distinct()
-            val byTopic = order.flatMap { t -> allWords.filter { it.topic == t } }.filter { it.danish !in current.cards }
-            val mine = level.number
-            val unseen = byTopic.sortedBy { w -> if (w.level == mine) 0 else if (w.level < mine) 1 else 2 }
+            val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }
             DailyPlan(today, unseen.take(limit).map { it.danish }).also { p -> update { it.copy(plan = p) } }
         }
         return plan.newWords.mapNotNull { findWord(it) }.filter { it.danish !in current.cards }

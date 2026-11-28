@@ -16,6 +16,7 @@ import app.danskly.core.time.FixedClock
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -100,7 +101,7 @@ class LearningRepositoryTest {
         assertEquals(LearningRepository.MY_WORDS, repo.topics.first().name)
         assertEquals("⭐", repo.topics.first().icon)
         assertEquals(listOf(word.copy(isCustom = true)), repo.wordsIn(LearningRepository.MY_WORDS))
-        assertEquals(repo.allWords.size, repo.wordsIn(null).size)
+        assertEquals(repo.words.size, repo.wordsIn(null).size)
         repo.addCustomWord(Word("x-ord", "x", "Власна тема"))
         assertEquals("•", repo.topics.first { it.name == "Власна тема" }.icon)
         repo.addCustomWord(Word("y-ord", "y", "Подорожі"))
@@ -119,23 +120,21 @@ class LearningRepositoryTest {
     }
 
     @Test
-    fun wordsByLevel() {
-        val easy = Word("a", "a", "T", level = 1)
-        val hard = Word("b", "b", "T", level = 3)
-        val own = Word("c", "c", "T", isCustom = true, level = 2)
-        assertEquals(listOf(easy, own), repo.atLevel(listOf(easy, hard, own), Level.BEGINNER))
-        assertEquals(listOf(easy, hard, own), repo.atLevel(listOf(easy, hard, own), null))
+    fun learnerSeesOnlyTheirLevel() {
         assertEquals(Level.INTERMEDIATE, repo.level)
-        val travel = repo.wordsIn("Подорожі")
-        assertEquals(repo.atLevel(travel, Level.INTERMEDIATE).takeIf { it.size >= 2 } ?: travel, repo.quizWords("Подорожі", Level.INTERMEDIATE))
-        assertEquals(travel, repo.quizWords("Подорожі", null))
-        // A level with fewer than two words in the topic falls back to the whole topic.
-        repo.addCustomWord(Word("x-ord", "x", "Тема з одним словом"))
-        assertEquals(1, repo.quizWords("Тема з одним словом", Level.ADVANCED).size)
-        // Exercises use words up to the learner's level, and always their own words.
-        assertTrue(repo.exerciseWords.all { it.isCustom || it.level <= 2 })
-        assertTrue(repo.exerciseWords.any { it.danish == "x-ord" })
-        assertTrue(repo.allWords.any { it.level == 3 })
+        repo.addCustomWord(Word("x-ord", "x", "Тема з одним словом", level = 3))
+        for (level in Level.entries) {
+            repo.setLevel(level)
+            // Every word of the level, plus the learner's own words; nothing else.
+            assertEquals(repo.allWords.filter { it.level == level.number || it.isCustom }, repo.words)
+            assertEquals(repo.words, repo.wordsIn(null))
+            assertTrue(repo.wordsIn("Подорожі").all { it.level == level.number })
+            assertTrue(repo.words.any { it.danish == "x-ord" })
+            // Topics without words at this level are hidden; every shown topic has words.
+            assertTrue(repo.topics.all { t -> repo.wordsIn(t.name).isNotEmpty() })
+        }
+        assertEquals(TestContent.content.words.size + 1, repo.allWords.size)
+        assertNotNull(repo.findWord("tog"))
     }
 
     @Test
@@ -161,7 +160,7 @@ class LearningRepositoryTest {
     }
 
     @Test
-    fun newWordsComeFromTheLearnersLevelFirst() {
+    fun newWordsComeOnlyFromTheLearnersLevel() {
         for (level in Level.entries) {
             repo.setLevel(level)
             val words = repo.newWordsToday()

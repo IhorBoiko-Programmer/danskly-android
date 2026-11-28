@@ -76,7 +76,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
     val progress by repo.progress.collectAsState()
     val p = LocalPalette.current
     val content = repo.content
-    val known = repo.allWords.count { progress.isKnown(it) }
+    val known = repo.words.count { progress.isKnown(it) }
     val log = repo.todayLog()
     val due = repo.dueWords().size
     val fresh = repo.newWordsToday().size
@@ -123,8 +123,8 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 val streak = if (progress.streak > 0) " · серія ${progress.streak} дн." else ""
                 Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій$streak", color = p.muted, fontSize = 13.sp)
             }
-            WideTile("📚", "Слова", "${repo.allWords.size} слів · ${repo.topics.size} тем", TileColors.words, onClick = { open(Route.Topics) }) {
-                ProgressLine(known / repo.allWords.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
+            WideTile("📚", "Слова", "${repo.words.size} слів · ${repo.topics.size} тем", TileColors.words, onClick = { open(Route.Topics) }) {
+                ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
             }
             TileRow(

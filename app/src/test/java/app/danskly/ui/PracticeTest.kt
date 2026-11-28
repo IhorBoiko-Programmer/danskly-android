@@ -31,7 +31,7 @@ class QuizScreenTest : UiTest() {
 
     /** The same questions the screen will ask: same words, same seed as [testGraph]'s random. */
     private fun mirror(topic: String?, mode: QuizMode, length: Int) =
-        QuizGenerator(graph.repository.quizWords(topic, graph.repository.level), Random(7)).round(mode, length)
+        QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, length)
 
     private fun start(topic: String?, mode: QuizMode = QuizMode.TRANSLATE, length: Int = 10): QuizRound {
         launch(Route.Quiz(topic))
@@ -53,7 +53,7 @@ class QuizScreenTest : UiTest() {
     @Test
     fun setupOffersModesAndThreeLengths() {
         launch(Route.Quiz("Подорожі"))
-        assertTrue(exists("Подорожі · ${graph.repository.quizWords("Подорожі", graph.repository.level).size} слів"))
+        assertTrue(exists("Подорожі · ${graph.repository.wordsIn("Подорожі").size} слів", substring = true))
         QuizMode.entries.forEach { assertTrue(it.label, exists(it.label)) }
         listOf(10, 20, 50).forEach { assertTrue(exists("Тест: $it питань")) }
     }
@@ -168,7 +168,7 @@ class ExerciseSessionScreenTest : UiTest() {
     private fun start(type: ExerciseType, g: AppGraph = testGraph()) {
         launch(Route.Exercise(type), g)
         val repo = g.repository
-        mirror = ExerciseSession(type, ExerciseGenerator(repo.content, { repo.exerciseWords }, { repo.progress.value.boxOf(it) >= 1 }, Random(7), g.speaker.isAvailable.value))
+        mirror = ExerciseSession(type, ExerciseGenerator(repo.content, { repo.words }, { repo.progress.value.boxOf(it) >= 1 }, Random(7), g.speaker.isAvailable.value))
     }
 
     private fun answerChoice(correct: Boolean) {

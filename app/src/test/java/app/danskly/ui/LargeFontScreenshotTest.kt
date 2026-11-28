@@ -1,0 +1,43 @@
+package app.danskly.ui
+
+import androidx.compose.ui.test.onRoot
+import app.danskly.core.exercise.ExerciseType
+import app.danskly.core.navigation.Route
+import app.danskly.support.UiTest
+import app.danskly.support.testGraph
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Test
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * The busiest screens with the phone's font set to large (130%), the way many learners use it.
+ * Text must wrap or grow its box, never overlap. Images land in app/screenshots/large/.
+ */
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(fontScale = 1.3f)
+class LargeFontScreenshotTest : UiTest() {
+
+    private fun shoot(name: String, route: Route?, prepare: () -> Unit = {}) {
+        launch(route, testGraph())
+        prepare()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/large/$name.png")
+    }
+
+    @Test fun onboarding() {
+        launch(g = testGraph(onboarded = false))
+        clickTag("choice:Іспит Prøve i Dansk")
+        click("Далі")
+        compose.onRoot().captureRoboImage("screenshots/large/00c_onboarding_level.png")
+    }
+
+    @Test fun home() = shoot("01_home", null)
+    @Test fun today() = shoot("02_today", Route.Today)
+    @Test fun topics() = shoot("04_topics", Route.Topics)
+    @Test fun topic() = shoot("05_topic", Route.Topic("Подорожі"))
+    @Test fun quiz() = shoot("09_quiz", Route.Quiz("Подорожі"))
+    @Test fun quizQuestion() = shoot("09b_quiz_question", Route.Quiz("Подорожі")) { clickTag("length:10") }
+    @Test fun gap() = shoot("11_ex_gap", Route.Exercise(ExerciseType.GAP))
+    @Test fun settings() = shoot("23_settings", Route.Settings)
+}

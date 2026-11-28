@@ -108,9 +108,10 @@ fun testGraph(
     clock: FixedClock = FixedClock(20_000 * FixedClock.DAY_MILLIS),
     store: InMemoryProgressStore = InMemoryProgressStore(),
     onboarded: Boolean = true,
+    level: app.danskly.core.model.Level = app.danskly.core.model.Level.DEFAULT,
 ): AppGraph = AppGraph(
     repository = LearningRepository(TestContent.content, store, clock).apply {
-        if (onboarded) updateSettings { it.copy(onboarded = true) }
+        if (onboarded) updateSettings { it.copy(onboarded = true, level = level) }
     },
     speaker = speaker,
     ai = ai,

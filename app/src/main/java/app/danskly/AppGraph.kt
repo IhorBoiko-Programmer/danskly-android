@@ -49,7 +49,7 @@ class AppGraph(
     fun exerciseGenerator() = ExerciseGenerator(
         content = repository.content,
         // Exercises use words up to the learner's level.
-        words = { repository.exerciseWords },
+        words = { repository.words },
         isStudied = { repository.progress.value.boxOf(it) >= 1 },
         random = random,
         speechAvailable = speaker.isAvailable.value,

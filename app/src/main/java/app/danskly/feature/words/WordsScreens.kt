@@ -3,23 +3,24 @@ package app.danskly.feature.words
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -56,7 +57,6 @@ import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.NewWordResult
 import app.danskly.core.learning.WordKind
-import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
 import app.danskly.core.model.Word
@@ -88,10 +88,10 @@ fun TopicsScreen(graph: AppGraph) {
     val progress by repo.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Слова")
-        Subtitle("${repo.allWords.size} слів у ${repo.topics.size} темах")
+        Subtitle("${repo.words.size} слів у ${repo.topics.size} темах · ${repo.level.label}")
         val rows = listOf(
             Triple("➕", "Додати своє слово", "Слова з уроків чи з життя") to Route.AddWord(null),
-            Triple("🗂️", "Усі слова", "${repo.allWords.size} слів") to Route.Topic(null),
+            Triple("🗂️", "Усі слова", "${repo.words.size} слів") to Route.Topic(null),
         ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
@@ -121,7 +121,8 @@ private fun topicProgress(words: List<Word>, progress: Progress) =
 private fun TopicGrid(topics: List<Topic>, colorOffset: Int, tile: @Composable RowScope.(Topic, Color) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         topics.chunked(TOPICS_PER_ROW).forEachIndexed { r, row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Tiles in a row share the tallest tile's height, so large fonts never push text out.
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEachIndexed { c, topic ->
                     val color = TileColors.list[(colorOffset * 2 + r * TOPICS_PER_ROW + c) % TileColors.list.size]
                     tile(topic, color)
@@ -139,7 +140,8 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
     Column(
         Modifier
             .weight(1f)
-            .aspectRatio(1f)
+            .fillMaxHeight()
+            .heightIn(min = 112.dp)
             .clip(shape)
             .background(p.glass)
             .border(1.dp, p.line, shape)
@@ -160,6 +162,8 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             lineHeight = 15.sp,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
+            // Always two lines tall, so the counts line up across a row.
+            minLines = 2,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -169,21 +173,6 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
 
 private const val TOPICS_PER_ROW = 3
 
-/** "Усі · 40", "A1–A2 · 12", … — filters a word list by level. Levels without words are not shown. */
-@Composable
-fun LevelChips(words: List<Word>, selected: Level?, repo: LearningRepository, onSelect: (Level?) -> Unit) {
-    Row(
-        Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Chip("Усі · ${words.size}", selected = selected == null, modifier = Modifier.testTag("level:all")) { onSelect(null) }
-        Level.entries.forEach { l ->
-            val count = repo.atLevel(words, l).size
-            if (count > 0) Chip("${l.cefr} · $count", selected = selected == l, modifier = Modifier.testTag("level:${l.number}")) { onSelect(l) }
-        }
-    }
-}
-
 @Composable
 fun TopicScreen(graph: AppGraph, topic: String?) {
     val repo = graph.repository
@@ -192,16 +181,12 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
-    val all = repo.wordsIn(topic)
-    // Starts on the learner's level when the topic has words of it; "Усі" shows everything.
-    var level by remember(topic) { mutableStateOf(repo.level.takeIf { repo.atLevel(all, it).isNotEmpty() }) }
-    val words = repo.atLevel(all, level)
+    val words = repo.wordsIn(topic)
 
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), contentPadding = PaddingValues(16.dp)) {
         item {
             LargeTitle(topic ?: "Усі слова")
-            Subtitle("${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}")
-            LevelChips(all, level, repo) { level = it }
+            Subtitle("${words.size} слів · вивчено ${words.count { progress.isKnown(it) }} · ${repo.level.label}")
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
                 SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
