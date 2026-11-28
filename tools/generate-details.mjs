@@ -13,7 +13,11 @@ const KEY = (process.env.OPENCODE_KEYS || "").split(/[\s,]+/).filter(Boolean)[0]
 const BASE = process.env.AI_BASE_URL || "https://opencode.ai/inference/go/v1";
 const MODELS = (process.env.AI_MODELS || "deepseek-v4.1-flash,deepseek-v4-pro").split(",");
 const LIMIT = Number(process.env.LIMIT || 0); // 0 = all words
-const PARALLEL = Number(process.env.PARALLEL || 10);
+const PARALLEL = Number(process.env.PARALLEL || 4);
+// After this many "too many requests" answers in a row the quota is used up: save and stop,
+// the next run continues where this one ended.
+const MAX_RATE_LIMITED = 40;
+let rateLimitedInARow = 0;
 if (!KEY) throw new Error("OPENCODE_KEYS is not set");
 
 const TEACHER =
@@ -70,7 +74,12 @@ async function ask(w) {
         body: JSON.stringify({ model, messages: [{ role: "user", content: prompt(w) }], max_tokens: 6000, temperature: 0.4 }),
         signal: AbortSignal.timeout(120000),
       });
-      if (res.status === 429) { await new Promise((r) => setTimeout(r, 20000)); continue; }
+      if (res.status === 429) {
+        if (++rateLimitedInARow >= MAX_RATE_LIMITED) return null;
+        await new Promise((r) => setTimeout(r, 20000));
+        continue;
+      }
+      rateLimitedInARow = 0;
       if (!res.ok) { console.log(`  ${w.da}: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`); continue; }
       const data = await res.json();
       const choice = data?.choices?.[0];
@@ -98,7 +107,7 @@ const save = () => {
 };
 let done = 0, failed = 0;
 async function worker() {
-  while (todo.length) {
+  while (todo.length && rateLimitedInARow < MAX_RATE_LIMITED) {
     const w = todo.shift();
     const entry = await ask(w);
     if (entry) out[w.da] = entry; else failed++;
@@ -107,4 +116,5 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: PARALLEL }, worker));
 save();
+if (rateLimitedInARow >= MAX_RATE_LIMITED) console.log("Stopped early: the AI quota is used up. Run again later to continue.");
 console.log(`Finished: ${Object.keys(out).length}/${words.length} words have entries, ${failed} failed this run.`);

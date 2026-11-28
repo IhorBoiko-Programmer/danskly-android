@@ -8,6 +8,9 @@ on:
       limit:
         description: "How many missing words to write (0 = all)"
         default: "0"
+      parallel:
+        description: "Requests at the same time"
+        default: "4"
 
 permissions:
   contents: write
@@ -29,6 +32,7 @@ jobs:
         env:
           OPENCODE_KEYS: ${{ secrets.OPENCODE_KEYS }}
           LIMIT: ${{ inputs.limit }}
+          PARALLEL: ${{ inputs.parallel }}
         run: node tools/generate-details.mjs
       - name: Commit the dictionary
         if: always()
