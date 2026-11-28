@@ -1,6 +1,7 @@
 package app.danskly
 
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -29,6 +30,9 @@ class MainActivityTest {
         val graph = testGraph()
         app.graph = graph
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            // A fresh start greets with the welcome screen; a tap skips it.
+            compose.onNodeWithTag("intro").performClick()
+            compose.waitUntil(5_000) { compose.onAllNodesWithTag("tile:Граматика").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag("tile:Граматика").performScrollTo().performClick()
             compose.waitForIdle()
             assertEquals(Route.Grammar, graph.navigator.current)
