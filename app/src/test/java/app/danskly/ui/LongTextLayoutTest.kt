@@ -11,11 +11,13 @@ import app.danskly.support.UiTest
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * The longest words and phrases of every level, in their topic lists, with normal and large fonts:
  * the Danish text and the translation must both get a readable width (never one letter per line).
  */
+@GraphicsMode(GraphicsMode.Mode.NATIVE) // real text measuring; without it Robolectric makes every letter 1px wide
 class LongTextLayoutTest : UiTest() {
 
     private fun checkLongestWords() {
