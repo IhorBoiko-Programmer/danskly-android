@@ -15,5 +15,8 @@ object TestContent {
 
     val content: Content by lazy { ContentParser.parse { name -> File(dir, name).readText() } }
 
+    /** The same content without the bundled dictionary entries, so word pages ask the (fake) AI. */
+    val withoutDetails: Content by lazy { content.copy(details = emptyMap()) }
+
     fun read(name: String): String = File(dir, name).readText()
 }

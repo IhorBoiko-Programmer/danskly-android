@@ -12,6 +12,7 @@ import app.danskly.core.model.Article
 import app.danskly.core.model.Level
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.core.TestContent
 import app.danskly.support.FakeAiClient
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
@@ -241,9 +242,20 @@ class AddWordScreenTest : UiTest() {
 
 class WordDetailsScreenTest : UiTest() {
 
+    /** Most words ship with a ready entry; these tests drop them so the page asks the AI. */
+    private fun aiGraph(ai: FakeAiClient = FakeAiClient.smart(), serverUrl: String = "https://danskly.test") =
+        testGraph(ai = ai, serverUrl = serverUrl, content = TestContent.withoutDetails)
+
+    @Test
+    fun bundledEntryIsShownWithoutAskingTheAi() {
+        launch(Route.WordDetails("senere"))
+        assertTrue(exists("Коли вживається"))
+        assertEquals(0, ai.requests.size)
+    }
+
     @Test
     fun verbShowsAllTensesAiDetailsAndGrammarExamples() {
-        launch(Route.WordDetails("at gå"))
+        launch(Route.WordDetails("at gå"), aiGraph())
         assertTrue(exists("Усі часи й форми"))
         assertTrue(exists("er gået"))
         assertTrue(exists("Завершена дія з точним часом (i går, sidste år)."))
@@ -258,7 +270,7 @@ class WordDetailsScreenTest : UiTest() {
 
     @Test
     fun aiFormsAreUsedWhenNoTableExists() {
-        launch(Route.WordDetails("kuffert"))
+        launch(Route.WordDetails("kuffert"), aiGraph())
         assertTrue(exists("kufferter"))
         assertTrue(exists("Форми згенерував ШІ, вони можуть містити помилки."))
         assertTrue(exists("pakke kufferten"))
@@ -277,7 +289,7 @@ class WordDetailsScreenTest : UiTest() {
     @Test
     fun errorsAndRetry() {
         val fake = FakeAiClient(error = AiErrorKind.UNAVAILABLE)
-        launch(Route.WordDetails("senere"), testGraph(ai = fake))
+        launch(Route.WordDetails("senere"), aiGraph(ai = fake))
         assertTrue(exists(AiErrorKind.UNAVAILABLE.message))
         fake.error = null
         fake.reply = { FakeAiClient.DETAILS_JSON.replace("\"phrases\":[{\"da\":\"pakke kufferten\",\"uk\":\"пакувати валізу\"}]", "\"phrases\":[]").replace("\"usage\":\"Вживається в подорожах.\"", "\"usage\":\"\"") }
@@ -289,7 +301,7 @@ class WordDetailsScreenTest : UiTest() {
 
     @Test
     fun withoutServerExplainsWhereExamplesComeFrom() {
-        launch(Route.WordDetails("senere"), testGraph(serverUrl = ""))
+        launch(Route.WordDetails("senere"), aiGraph(serverUrl = ""))
         assertTrue(exists("Приклади від ШІ з’являться, коли в Налаштуваннях буде вказано сервер ШІ."))
     }
 
@@ -316,7 +328,7 @@ class WordDetailsScreenTest : UiTest() {
                 kotlinx.coroutines.awaitCancellation()
             }
         }
-        val g = testGraph()
+        val g = aiGraph()
         launch(Route.WordDetails("senere"), app.danskly.AppGraph(g.repository, g.speaker, slow, "https://x", g.navigator, g.random))
         assertTrue(exists("Готую пояснення й приклади…"))
     }
