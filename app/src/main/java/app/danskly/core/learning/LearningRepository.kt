@@ -124,6 +124,9 @@ class LearningRepository(
 
     val level: Level get() = current.settings.level
 
+    /** Words for exercises: up to the learner's level, plus their own words. */
+    val exerciseWords: List<Word> get() = allWords.filter { it.isCustom || it.level <= level.number }
+
     /** Words of one level; the learner's own words belong to every level. */
     fun atLevel(words: List<Word>, level: Level?): List<Word> =
         if (level == null) words else words.filter { it.isCustom || it.level == level.number }

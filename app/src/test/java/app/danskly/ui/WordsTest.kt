@@ -70,6 +70,7 @@ class TopicScreenTest : UiTest() {
     fun showsWordsAndActions() {
         launch(Route.Topic("Подорожі"))
         assertTrue(exists("вивчено 0", substring = true))
+        clickTag("level:all")
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:kuffert"))
         compose.onNodeWithTag("word:kuffert").assertExists()
         click("en kuffert")
@@ -91,6 +92,7 @@ class TopicScreenTest : UiTest() {
         val w = g.repository.findWord("tog")!!
         repeat(3) { g.repository.grade(w, true) }
         launch(Route.Topic("Подорожі"), g)
+        clickTag("level:1")
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:tog"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: et tog")).performClick()
         assertEquals("et tog", speaker.last)
@@ -276,7 +278,7 @@ class WordDetailsScreenTest : UiTest() {
     @Test
     fun errorsAndRetry() {
         val fake = FakeAiClient(error = AiErrorKind.UNAVAILABLE)
-        launch(Route.WordDetails("måske"), testGraph(ai = fake))
+        launch(Route.WordDetails("senere"), testGraph(ai = fake))
         assertTrue(exists(AiErrorKind.UNAVAILABLE.message))
         fake.error = null
         fake.reply = { FakeAiClient.DETAILS_JSON.replace("\"phrases\":[{\"da\":\"pakke kufferten\",\"uk\":\"пакувати валізу\"}]", "\"phrases\":[]").replace("\"usage\":\"Вживається в подорожах.\"", "\"usage\":\"\"") }
@@ -288,7 +290,7 @@ class WordDetailsScreenTest : UiTest() {
 
     @Test
     fun withoutServerExplainsWhereExamplesComeFrom() {
-        launch(Route.WordDetails("måske"), testGraph(serverUrl = ""))
+        launch(Route.WordDetails("senere"), testGraph(serverUrl = ""))
         assertTrue(exists("Приклади від ШІ з’являться, коли в Налаштуваннях буде вказано сервер ШІ."))
     }
 
@@ -316,7 +318,7 @@ class WordDetailsScreenTest : UiTest() {
             }
         }
         val g = testGraph()
-        launch(Route.WordDetails("måske"), app.danskly.AppGraph(g.repository, g.speaker, slow, "https://x", g.navigator, g.random))
+        launch(Route.WordDetails("senere"), app.danskly.AppGraph(g.repository, g.speaker, slow, "https://x", g.navigator, g.random))
         assertTrue(exists("Готую пояснення й приклади…"))
     }
 }

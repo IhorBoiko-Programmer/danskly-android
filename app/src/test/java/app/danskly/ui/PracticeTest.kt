@@ -168,7 +168,7 @@ class ExerciseSessionScreenTest : UiTest() {
     private fun start(type: ExerciseType, g: AppGraph = testGraph()) {
         launch(Route.Exercise(type), g)
         val repo = g.repository
-        mirror = ExerciseSession(type, ExerciseGenerator(repo.content, { repo.allWords }, { repo.progress.value.boxOf(it) >= 1 }, Random(7), g.speaker.isAvailable.value))
+        mirror = ExerciseSession(type, ExerciseGenerator(repo.content, { repo.exerciseWords }, { repo.progress.value.boxOf(it) >= 1 }, Random(7), g.speaker.isAvailable.value))
     }
 
     private fun answerChoice(correct: Boolean) {

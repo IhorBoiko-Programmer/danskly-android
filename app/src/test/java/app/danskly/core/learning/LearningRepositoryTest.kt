@@ -132,6 +132,10 @@ class LearningRepositoryTest {
         // A level with fewer than two words in the topic falls back to the whole topic.
         repo.addCustomWord(Word("x-ord", "x", "Тема з одним словом"))
         assertEquals(1, repo.quizWords("Тема з одним словом", Level.ADVANCED).size)
+        // Exercises use words up to the learner's level, and always their own words.
+        assertTrue(repo.exerciseWords.all { it.isCustom || it.level <= 2 })
+        assertTrue(repo.exerciseWords.any { it.danish == "x-ord" })
+        assertTrue(repo.allWords.any { it.level == 3 })
     }
 
     @Test
