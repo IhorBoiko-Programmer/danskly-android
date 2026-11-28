@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextRange
@@ -136,6 +137,7 @@ private fun TopicGrid(topics: List<Topic>, colorOffset: Int, tile: @Composable R
 @Composable
 private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progress, color: Color, onClick: () -> Unit) {
     val p = LocalPalette.current
+    val nameScale = minOf(1f, MAX_NAME_SCALE / LocalDensity.current.fontScale)
     val shape = RoundedCornerShape(18.dp)
     Column(
         Modifier
@@ -158,8 +160,9 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             topic.name,
             Modifier.padding(top = 6.dp),
             color = p.ink,
-            fontSize = 13.sp,
-            lineHeight = 15.sp,
+            // Large phone fonts grow the name only a little, so long names never break inside a word.
+            fontSize = 13.sp * nameScale,
+            lineHeight = 15.sp * nameScale,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             // Always two lines tall, so the counts line up across a row.
@@ -172,6 +175,7 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
 }
 
 private const val TOPICS_PER_ROW = 3
+private const val MAX_NAME_SCALE = 1.1f
 
 @Composable
 fun TopicScreen(graph: AppGraph, topic: String?) {
