@@ -236,8 +236,8 @@ private fun describe(v: Voice?): String {
 private fun LabeledValue(label: String, value: String, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, fontWeight = FontWeight.SemiBold, color = p.ink)
-        Text(value, fontWeight = FontWeight.Bold, color = p.ink)
+        Text(label, Modifier.weight(1f, fill = false), fontWeight = FontWeight.SemiBold, color = p.ink)
+        Text(value, Modifier.weight(1f).padding(start = 12.dp), fontWeight = FontWeight.Bold, color = p.ink, textAlign = androidx.compose.ui.text.style.TextAlign.End)
     }
 }
 

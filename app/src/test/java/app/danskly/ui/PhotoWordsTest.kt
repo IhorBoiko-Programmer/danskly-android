@@ -51,7 +51,7 @@ class PhotoWordsTest : UiTest() {
         tag("pick:beboere").assertIsSelected()
         click("✨ Перекласти вибрані (3)")
         val prompt = ai.requests.last().last().content
-        assertTrue(prompt.contains("beboere, ulejligheden, beklager"))
+        assertTrue(prompt.contains("beboere, beklager, ulejligheden"))
         assertTrue(exists("мешканець"))
 
         clickTag("remove:ulejlighed")
