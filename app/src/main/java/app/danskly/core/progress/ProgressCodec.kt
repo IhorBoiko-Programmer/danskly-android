@@ -21,6 +21,8 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
 import app.danskly.core.model.LabeledExample
+import app.danskly.core.model.LearningGoal
+import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
 import app.danskly.core.model.Word
@@ -53,6 +55,9 @@ object ProgressCodec {
                     "auto" to it.autoSpeak,
                     "code" to it.accessCode,
                     "server" to it.serverUrl,
+                    "level" to it.level.number,
+                    "goal" to it.goal?.name,
+                    "onboarded" to it.onboarded,
                 )
             },
         ),
@@ -93,6 +98,9 @@ object ProgressCodec {
                     autoSpeak = s.bool("auto"),
                     accessCode = s.strOrNull("code").orEmpty(),
                     serverUrl = s.strOrNull("server").orEmpty(),
+                    level = Level.of(s.int("level", Level.DEFAULT.number)),
+                    goal = LearningGoal.entries.firstOrNull { it.name == s.strOrNull("goal") },
+                    onboarded = s.bool("onboarded"),
                 )
             } ?: Settings(),
         )

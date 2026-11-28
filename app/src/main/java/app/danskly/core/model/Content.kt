@@ -17,6 +17,8 @@ data class Word(
     val topic: String,
     val article: Article? = null,
     val isCustom: Boolean = false,
+    /** 1 = A1–A2, 2 = A2–B1, 3 = B2+ (see [Level]). */
+    val level: Int = Level.DEFAULT.number,
 ) {
     /** How the word is shown and spoken, e.g. "en bog" or "at gå". */
     val display: String get() = article?.let { "${it.text} $danish" } ?: danish

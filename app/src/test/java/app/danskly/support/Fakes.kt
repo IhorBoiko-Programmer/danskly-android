@@ -107,8 +107,11 @@ fun testGraph(
     serverUrl: String = "https://danskly.test",
     clock: FixedClock = FixedClock(20_000 * FixedClock.DAY_MILLIS),
     store: InMemoryProgressStore = InMemoryProgressStore(),
+    onboarded: Boolean = true,
 ): AppGraph = AppGraph(
-    repository = LearningRepository(TestContent.content, store, clock),
+    repository = LearningRepository(TestContent.content, store, clock).apply {
+        if (onboarded) updateSettings { it.copy(onboarded = true) }
+    },
     speaker = speaker,
     ai = ai,
     builtInServerUrl = serverUrl,

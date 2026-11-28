@@ -82,8 +82,6 @@ if (ADD_PER_TOPIC > 0) {
   }
 }
 
-// Words the model did not label keep a safe middle level.
-for (const w of data.words) if (!w.level) w.level = 2;
 writeFileSync(FILE, JSON.stringify(data, null, 1) + "\n");
 const count = [1, 2, 3].map((l) => data.words.filter((w) => w.level === l).length);
 console.log(`Levels: 1=${count[0]} 2=${count[1]} 3=${count[2]} (total ${data.words.length})`);

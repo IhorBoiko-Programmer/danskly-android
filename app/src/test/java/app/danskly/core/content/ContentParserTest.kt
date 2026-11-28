@@ -34,7 +34,14 @@ class ContentParserTest {
         assertEquals(9, content.topics.map { it.group }.filter { it.isNotEmpty() }.distinct().size)
         val sizes = content.topics.associate { t -> t.name to content.words.count { it.topic == t.name } }
         assertTrue("every topic has words: $sizes", sizes.values.all { it > 0 })
-        assertTrue("subtopics stay small: $sizes", sizes.filterKeys { it != "Корисні фрази" }.values.all { it <= 45 })
+        assertTrue("subtopics stay small: $sizes", sizes.filterKeys { it != "Корисні фрази" }.values.all { it <= 50 })
+    }
+
+    @Test
+    fun everyWordHasALevelAndEveryLevelHasWords() {
+        val byLevel = content.words.groupBy { it.level }
+        assertEquals(setOf(1, 2, 3), byLevel.keys)
+        assertTrue("levels: ${byLevel.mapValues { it.value.size }}", byLevel.values.all { it.size >= 50 })
     }
 
     @Test

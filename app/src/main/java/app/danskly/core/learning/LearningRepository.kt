@@ -5,6 +5,8 @@ import app.danskly.core.model.DailyPlan
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
+import app.danskly.core.model.LearningGoal
+import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
 import app.danskly.core.model.Topic
@@ -118,12 +120,43 @@ class LearningRepository(
         return allWords.filter { w -> current.cards[w.danish]?.let { srs.isDue(it, now) } ?: false }
     }
 
-    /** Up to [limit] unseen words for today, chosen in topic order and fixed for the whole day. */
+    // ---------- level and goal ----------
+
+    val level: Level get() = current.settings.level
+
+    /** Words of one level; the learner's own words belong to every level. */
+    fun atLevel(words: List<Word>, level: Level?): List<Word> =
+        if (level == null) words else words.filter { it.isCustom || it.level == level.number }
+
+    /** Words for a test of [topic] at [level]; all words of the topic when the level has fewer than two. */
+    fun quizWords(topic: String?, level: Level?): List<Word> {
+        val all = wordsIn(topic)
+        return atLevel(all, level).takeIf { it.size >= 2 } ?: all
+    }
+
+    /** Topics for the learner's goal, in the goal's order (empty without a goal). */
+    val recommendedTopics: List<Topic>
+        get() = current.settings.goal?.topics.orEmpty().mapNotNull { name -> topics.firstOrNull { it.name == name } }
+
+    fun completeOnboarding(goal: LearningGoal, level: Level) =
+        update { it.copy(settings = it.settings.copy(goal = goal, level = level, onboarded = true), plan = null) }
+
+    /** A new level or goal picks today's new words again. */
+    fun setLevel(level: Level) = update { it.copy(settings = it.settings.copy(level = level), plan = null) }
+
+    fun setGoal(goal: LearningGoal) = update { it.copy(settings = it.settings.copy(goal = goal), plan = null) }
+
+    /**
+     * Up to [limit] unseen words for today, fixed for the whole day: words of the learner's level first
+     * (topics of their goal first, then the usual topic order), then easier and then harder words.
+     */
     fun newWordsToday(limit: Int = NEW_WORDS_PER_DAY): List<Word> {
         val today = clock.today().toString()
         val plan = current.plan?.takeIf { it.date == today } ?: run {
-            val order = topics.map { it.name }
-            val unseen = order.flatMap { t -> allWords.filter { it.topic == t } }.filter { it.danish !in current.cards }
+            val order = (recommendedTopics + topics).map { it.name }.distinct()
+            val byTopic = order.flatMap { t -> allWords.filter { it.topic == t } }.filter { it.danish !in current.cards }
+            val mine = level.number
+            val unseen = byTopic.sortedBy { w -> if (w.level == mine) 0 else if (w.level < mine) 1 else 2 }
             DailyPlan(today, unseen.take(limit).map { it.danish }).also { p -> update { it.copy(plan = p) } }
         }
         return plan.newWords.mapNotNull { findWord(it) }.filter { it.danish !in current.cards }

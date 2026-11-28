@@ -22,11 +22,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
+import app.danskly.core.model.LearningGoal
+import app.danskly.core.model.Level
 import app.danskly.core.model.VoiceGender
 import app.danskly.core.speech.Voice
 import app.danskly.core.speech.VoiceSelector
@@ -42,6 +45,7 @@ import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.RowDivider
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
+import app.danskly.ui.components.Segmented
 import app.danskly.ui.theme.LocalPalette
 import java.util.Locale
 import kotlinx.coroutines.launch
@@ -67,6 +71,15 @@ fun SettingsScreen(graph: AppGraph) {
 
     ScreenColumn {
         LargeTitle("Налаштування")
+
+        SectionTitle("Мій рівень")
+        Segmented(Level.entries.map { it to "${it.number} · ${it.cefr}" }, s.level) { repo.setLevel(it) }
+        Text(s.level.description, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+
+        SectionTitle("Для чого вчу данську")
+        GroupedList(LearningGoal.entries) { g ->
+            ListRow(g.emoji, g.title, null, trailing = if (s.goal == g) "✓" else "") { repo.setGoal(g) }
+        }
 
         SectionTitle("Голос")
         if (voices.isEmpty()) {

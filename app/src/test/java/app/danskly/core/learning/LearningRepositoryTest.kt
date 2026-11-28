@@ -6,6 +6,8 @@ import app.danskly.core.model.CardState
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Example
 import app.danskly.core.model.LabeledExample
+import app.danskly.core.model.LearningGoal
+import app.danskly.core.model.Level
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 import app.danskly.core.progress.InMemoryProgressStore
@@ -73,7 +75,7 @@ class LearningRepositoryTest {
     fun newWordsAreStableForTheDayAndSkipSeenWords() {
         val first = repo.newWordsToday()
         assertEquals(10, first.size)
-        assertEquals(TestContent.content.topics.first().name, first.first().topic)
+        assertTrue(first.all { it.level == Level.INTERMEDIATE.number })
         repo.grade(first.first(), true)
         assertEquals(first.drop(1), repo.newWordsToday())
         clock.advanceDays(1)
@@ -114,6 +116,61 @@ class LearningRepositoryTest {
         repo.addCustomWord(Word("skraldespand", "смітник", LearningRepository.MY_WORDS, Article.EN))
         assertEquals(listOf(LearningRepository.MY_WORDS, "Корисні фрази"), repo.topTopics.map { it.name })
         assertEquals(repo.topics.size, repo.topTopics.size + repo.topicGroups.sumOf { it.topics.size })
+    }
+
+    @Test
+    fun wordsByLevel() {
+        val easy = Word("a", "a", "T", level = 1)
+        val hard = Word("b", "b", "T", level = 3)
+        val own = Word("c", "c", "T", isCustom = true, level = 2)
+        assertEquals(listOf(easy, own), repo.atLevel(listOf(easy, hard, own), Level.BEGINNER))
+        assertEquals(listOf(easy, hard, own), repo.atLevel(listOf(easy, hard, own), null))
+        assertEquals(Level.INTERMEDIATE, repo.level)
+        val travel = repo.wordsIn("Подорожі")
+        assertEquals(repo.atLevel(travel, Level.INTERMEDIATE).takeIf { it.size >= 2 } ?: travel, repo.quizWords("Подорожі", Level.INTERMEDIATE))
+        assertEquals(travel, repo.quizWords("Подорожі", null))
+        // A level with fewer than two words in the topic falls back to the whole topic.
+        repo.addCustomWord(Word("x-ord", "x", "Тема з одним словом"))
+        assertEquals(1, repo.quizWords("Тема з одним словом", Level.ADVANCED).size)
+    }
+
+    @Test
+    fun onboardingSetsGoalAndLevelAndRepicksToday() {
+        assertFalse(repo.progress.value.settings.onboarded)
+        assertTrue(repo.recommendedTopics.isEmpty())
+        repo.newWordsToday()
+        repo.completeOnboarding(LearningGoal.WORK, Level.BEGINNER)
+        val s = repo.progress.value.settings
+        assertTrue(s.onboarded)
+        assertEquals(LearningGoal.WORK, s.goal)
+        assertEquals(Level.BEGINNER, s.level)
+        assertEquals(null, repo.progress.value.plan)
+        assertEquals("Робота й навчання", repo.recommendedTopics.first().name)
+        assertEquals(LearningGoal.WORK.topics.size, repo.recommendedTopics.size)
+        repo.newWordsToday()
+        repo.setLevel(Level.ADVANCED)
+        assertEquals(null, repo.progress.value.plan)
+        repo.newWordsToday()
+        repo.setGoal(LearningGoal.TRAVEL)
+        assertEquals(null, repo.progress.value.plan)
+        assertEquals("Подорожі", repo.recommendedTopics.first().name)
+    }
+
+    @Test
+    fun newWordsComeFromTheLearnersLevelFirst() {
+        for (level in Level.entries) {
+            repo.setLevel(level)
+            val words = repo.newWordsToday()
+            assertEquals(10, words.size)
+            assertTrue("${level.name}: ${words.map { it.level }}", words.all { it.level == level.number })
+        }
+    }
+
+    @Test
+    fun goalTopicsComeFirstForNewWords() {
+        repo.completeOnboarding(LearningGoal.TRAVEL, Level.INTERMEDIATE)
+        val first = repo.newWordsToday().first()
+        assertTrue(first.topic in LearningGoal.TRAVEL.topics)
     }
 
     @Test

@@ -104,6 +104,16 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 fontWeight = FontWeight.Bold,
             )
         }
+        val goal = progress.settings.goal
+        Text(
+            listOfNotNull(goal?.let { "${it.emoji} ${it.title}" }, progress.settings.level.label).joinToString(" · "),
+            color = p.muted,
+            fontSize = 13.sp,
+            modifier = Modifier
+                .padding(bottom = 12.dp)
+                .clickable(onClickLabel = "Змінити рівень") { open(Route.Settings) }
+                .testTag("my-level"),
+        )
         val newApp by graph.updates.newApp.collectAsState()
         newApp?.let { release -> NewVersionCard(release, graph.installer, onLater = graph.updates::dismissNewApp) }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

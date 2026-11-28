@@ -38,6 +38,22 @@ class ScreenshotTest : UiTest() {
         compose.onRoot().captureRoboImage("screenshots/light/00_intro.png")
     }
 
+    @Test
+    fun onboardingGoal() {
+        launch(g = testGraph(onboarded = false))
+        clickTag("choice:Іспит Prøve i Dansk")
+        compose.onRoot().captureRoboImage("screenshots/light/00b_onboarding_goal.png")
+    }
+
+    @Test
+    fun onboardingLevel() {
+        launch(g = testGraph(onboarded = false))
+        clickTag("choice:Іспит Prøve i Dansk")
+        click("Далі")
+        clickTag("choice:Рівень 2 · A2–B1 · Середній")
+        compose.onRoot().captureRoboImage("screenshots/light/00c_onboarding_level.png")
+    }
+
     @Test fun home() = shoot("01_home", null)
     @Test fun homeDark() = shoot("01_home", null, dark = true)
     @Test fun today() = shoot("02_today", Route.Today)

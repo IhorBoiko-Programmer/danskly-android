@@ -9,6 +9,8 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
 import app.danskly.core.model.LabeledExample
+import app.danskly.core.model.LearningGoal
+import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
 import app.danskly.core.model.Word
@@ -31,7 +33,7 @@ class ProgressCodecTest {
         customWords = listOf(Word("skraldespand", "смітник", "Мої слова", Article.EN, true), Word("at støvsuge", "пилососити", "Мої слова", null, true)),
         wordDetails = mapOf("bog" to WordDetails("іменник", "часто", listOf("Множина" to "bøger"), listOf(LabeledExample("Дім", "Jeg læser.", "Я читаю.")), listOf(Example("en god bog", "добра книга")))),
         exampleSentences = mapOf("hus" to Example("Huset er stort.", "Будинок великий.")),
-        settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example"),
+        settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example", Level.ADVANCED, LearningGoal.WORK, onboarded = true),
     )
 
     @Test

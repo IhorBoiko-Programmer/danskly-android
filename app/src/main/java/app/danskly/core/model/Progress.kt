@@ -24,6 +24,10 @@ data class Settings(
     val accessCode: String = "",
     /** Overrides the AI server address built into the app (empty = use the built-in one). */
     val serverUrl: String = "",
+    val level: Level = Level.DEFAULT,
+    val goal: LearningGoal? = null,
+    /** False until the learner has chosen a goal and a level on first start. */
+    val onboarded: Boolean = false,
 )
 
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)

@@ -3,6 +3,7 @@ package app.danskly.core.content
 import app.danskly.core.json.Json
 import app.danskly.core.json.JsonValue
 import app.danskly.core.json.arr
+import app.danskly.core.json.int
 import app.danskly.core.json.list
 import app.danskly.core.json.obj
 import app.danskly.core.json.str
@@ -15,6 +16,7 @@ import app.danskly.core.model.Example
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
+import app.danskly.core.model.Level
 import app.danskly.core.model.NounEntry
 import app.danskly.core.model.ReadingQuestion
 import app.danskly.core.model.ReadingText
@@ -68,7 +70,7 @@ object ContentParser {
     }
 
     private fun JsonValue.Obj.toWord() =
-        Word(danish = str("da"), ukrainian = str("uk"), topic = str("topic"), article = Article.fromText(strOrNull("article")))
+        Word(danish = str("da"), ukrainian = str("uk"), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
 
     private fun JsonValue.Obj.examples() = list("examples").map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } }
 

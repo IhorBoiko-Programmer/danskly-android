@@ -33,6 +33,7 @@ import app.danskly.feature.grammar.GrammarSectionScreen
 import app.danskly.feature.grammar.PronunciationScreen
 import app.danskly.feature.home.HomeScreen
 import app.danskly.feature.intro.IntroScreen
+import app.danskly.feature.onboarding.OnboardingScreen
 import app.danskly.feature.quiz.QuizScreen
 import app.danskly.feature.reading.ReadingListScreen
 import app.danskly.feature.reading.ReadingScreen
@@ -59,13 +60,29 @@ fun DansklyApp(graph: AppGraph, dark: Boolean? = null, showIntro: Boolean = fals
     // Once per start: fetch new learning content (used from the next start) and look for a newer app.
     LaunchedEffect(graph) { graph.updates.check() }
     var intro by rememberSaveable { mutableStateOf(showIntro) }
+    val progress by graph.repository.progress.collectAsState()
+    // Welcome screen first, then (only on the very first start) goal and level, then the app.
+    val stage = when {
+        intro -> Stage.INTRO
+        !progress.settings.onboarded -> Stage.ONBOARDING
+        else -> Stage.APP
+    }
     val content: @Composable () -> Unit = {
-        Crossfade(intro, animationSpec = tween(INTRO_FADE_MS), label = "intro") { showing ->
-            if (showing) IntroScreen(onDone = { intro = false }) else MainScreen(graph)
+        Crossfade(stage, animationSpec = tween(INTRO_FADE_MS), label = "stage") { s ->
+            // if/else rather than `when`: no generated fallback branch that could never run.
+            if (s == Stage.INTRO) {
+                IntroScreen(onDone = { intro = false })
+            } else if (s == Stage.ONBOARDING) {
+                OnboardingScreen(graph.repository)
+            } else {
+                MainScreen(graph)
+            }
         }
     }
     if (dark == null) DansklyTheme(content = content) else DansklyTheme(dark = dark, content = content)
 }
+
+private enum class Stage { INTRO, ONBOARDING, APP }
 
 private const val INTRO_FADE_MS = 450
 

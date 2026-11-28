@@ -3,6 +3,7 @@ package app.danskly.feature.words
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -54,6 +56,7 @@ import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.NewWordResult
 import app.danskly.core.learning.WordKind
+import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
 import app.danskly.core.model.Word
@@ -93,6 +96,13 @@ fun TopicsScreen(graph: AppGraph) {
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
             ListRow(icon, title, subtitle, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(row.second) }
+        }
+        val goal = progress.settings.goal
+        if (goal != null && repo.recommendedTopics.isNotEmpty()) {
+            SectionTitle("Для тебе · ${goal.emoji} ${goal.title}")
+            TopicGrid(repo.recommendedTopics, colorOffset = 3) { topic, color ->
+                TopicTile(topic, repo.wordsIn(topic.name), progress, color) { graph.navigator.open(Route.Topic(topic.name)) }
+            }
         }
         repo.topicGroups.forEachIndexed { g, group ->
             SectionTitle(group.name)
@@ -159,6 +169,21 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
 
 private const val TOPICS_PER_ROW = 3
 
+/** "Усі · 40", "A1–A2 · 12", … — filters a word list by level. Levels without words are not shown. */
+@Composable
+fun LevelChips(words: List<Word>, selected: Level?, repo: LearningRepository, onSelect: (Level?) -> Unit) {
+    Row(
+        Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Chip("Усі · ${words.size}", selected = selected == null, modifier = Modifier.testTag("level:all")) { onSelect(null) }
+        Level.entries.forEach { l ->
+            val count = repo.atLevel(words, l).size
+            if (count > 0) Chip("${l.cefr} · $count", selected = selected == l, modifier = Modifier.testTag("level:${l.number}")) { onSelect(l) }
+        }
+    }
+}
+
 @Composable
 fun TopicScreen(graph: AppGraph, topic: String?) {
     val repo = graph.repository
@@ -167,12 +192,16 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
-    val words = repo.wordsIn(topic)
+    val all = repo.wordsIn(topic)
+    // Starts on the learner's level when the topic has words of it; "Усі" shows everything.
+    var level by remember(topic) { mutableStateOf(repo.level.takeIf { repo.atLevel(all, it).isNotEmpty() }) }
+    val words = repo.atLevel(all, level)
 
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), contentPadding = PaddingValues(16.dp)) {
         item {
             LargeTitle(topic ?: "Усі слова")
             Subtitle("${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}")
+            LevelChips(all, level, repo) { level = it }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
                 SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
