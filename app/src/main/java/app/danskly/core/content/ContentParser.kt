@@ -23,6 +23,7 @@ import app.danskly.core.model.Topic
 import app.danskly.core.model.VerbEntry
 import app.danskly.core.model.Word
 import app.danskly.core.model.WritingTask
+import app.danskly.core.progress.ProgressCodec
 
 /** Names of the bundled content files (in `assets/content/`). */
 object ContentFiles {
@@ -32,7 +33,8 @@ object ContentFiles {
     const val READING = "reading.json"
     const val FORMS = "forms.json"
     const val PRONUNCIATION = "pronunciation.json"
-    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION)
+    const val DETAILS = "details.json"
+    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS)
 }
 
 /** Turns the bundled JSON files into a [Content] model. `read` returns a file's text by name. */
@@ -61,6 +63,7 @@ object ContentParser {
             sounds = pronunciation.list("sounds").map {
                 it.obj().let { o -> SoundTopic(o.str("title"), o.str("body"), o.examples()) }
             },
+            details = Json.parse(read(ContentFiles.DETAILS)).obj().fields.mapValues { (_, v) -> ProgressCodec.decodeDetails(v.obj()) },
         )
     }
 

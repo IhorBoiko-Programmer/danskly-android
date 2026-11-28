@@ -12,8 +12,11 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -129,10 +132,11 @@ private data class Tile(val icon: String, val title: String, val subtitle: Strin
 
 @Composable
 private fun TileRow(left: Tile, right: Tile) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    // Both tiles take the height of the taller one, so the row lines up even when a title wraps.
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         listOf(left, right).forEach { t ->
-            Box(Modifier.weight(1f)) {
-                TileCard(t.title, t.colors, wide = false, onClick = t.onClick) { pressed ->
+            Box(Modifier.weight(1f).fillMaxHeight()) {
+                TileCard(t.title, t.colors, wide = false, onClick = t.onClick, modifier = Modifier.fillMaxHeight()) { pressed ->
                     Column {
                         TileIcon(t.icon, t.colors, pressed, size = 64)
                         Text(t.title, Modifier.padding(top = 12.dp), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = LocalPalette.current.ink)
@@ -160,14 +164,21 @@ private fun WideTile(icon: String, title: String, subtitle: String, colors: Pair
 
 /** A big tile that shrinks a little while pressed, with a springy bounce back. */
 @Composable
-private fun TileCard(label: String, colors: Pair<Color, Color>, wide: Boolean, onClick: () -> Unit, content: @Composable (Boolean) -> Unit) {
+private fun TileCard(
+    label: String,
+    colors: Pair<Color, Color>,
+    wide: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (Boolean) -> Unit,
+) {
     val p = LocalPalette.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.95f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "tile")
     val shape = RoundedCornerShape(26.dp)
     Box(
-        Modifier
+        modifier
             .fillMaxWidth()
             .heightIn(min = if (wide) 0.dp else 160.dp)
             .scale(scale)

@@ -53,7 +53,8 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    val details = progress.wordDetails[word.danish]
+    // The learner's own (re)generated entry wins; otherwise the ready-made one shipped with the content.
+    val details = progress.wordDetails[word.danish] ?: repo.content.details[word.danish]
     val forms = graph.forms.formsOf(word)
 
     fun load() {

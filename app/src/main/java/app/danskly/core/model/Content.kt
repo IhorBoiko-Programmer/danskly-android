@@ -90,6 +90,8 @@ data class Content(
     val adjectives: Map<String, AdjectiveEntry>,
     val alphabet: List<Letter>,
     val sounds: List<SoundTopic>,
+    /** Ready-made dictionary entries for bundled words, so the word page opens instantly and offline. */
+    val details: Map<String, WordDetails> = emptyMap(),
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }

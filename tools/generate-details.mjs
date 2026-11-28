@@ -73,9 +73,11 @@ async function ask(w) {
       if (res.status === 429) { await new Promise((r) => setTimeout(r, 20000)); continue; }
       if (!res.ok) { console.log(`  ${w.da}: HTTP ${res.status} ${(await res.text()).slice(0, 120)}`); continue; }
       const data = await res.json();
-      const entry = clean(data?.choices?.[0]?.message?.content || "");
+      const choice = data?.choices?.[0];
+      const entry = clean(choice?.message?.content || "");
       if (entry) return entry;
-      console.log(`  ${w.da}: unusable answer, retrying`);
+      const c = choice?.message?.content || "";
+      console.log(`  ${w.da}: unusable answer (${model}, finish=${choice?.finish_reason}, ${c.length} chars): ${JSON.stringify(c.slice(0, 160))}…${JSON.stringify(c.slice(-80))}`);
     } catch (e) {
       console.log(`  ${w.da}: ${e.message}`);
     }
