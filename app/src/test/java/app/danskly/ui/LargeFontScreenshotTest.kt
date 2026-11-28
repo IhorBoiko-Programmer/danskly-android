@@ -1,6 +1,8 @@
 package app.danskly.ui
 
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.onNodeWithTag
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.navigation.Route
 import app.danskly.support.UiTest
@@ -43,6 +45,13 @@ class LargeFontScreenshotTest : UiTest() {
         activityResults.result = true
         click("📷 Сфотографувати")
         clickTag("pick:beboere")
+    }
+    /** The longest phrase: the Danish and the translation must share the row, not squeeze each other. */
+    @Test fun longPhrase() {
+        launch(Route.Topic("Корисні фрази"), testGraph(level = app.danskly.core.model.Level.ADVANCED))
+        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasTestTag("word:På den ene side… på den anden side…"))
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/large/05c_long_phrase.png")
     }
     @Test fun settings() = shoot("23_settings", Route.Settings)
 }

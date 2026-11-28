@@ -2,6 +2,8 @@ package app.danskly.ui
 
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import app.danskly.core.exercise.ExerciseType
@@ -74,6 +76,13 @@ class ScreenshotTest : UiTest() {
     @Test fun wordVerb() = shoot("07_word_verb", Route.WordDetails("at gå"))
     @Test fun wordNoun() = shoot("07b_word_noun", Route.WordDetails("kuffert"))
     @Test fun wordDark() = shoot("07_word_verb", Route.WordDetails("at gå"), dark = true)
+    /** The longest phrase: the Danish and the translation must share the row, not squeeze each other. */
+    @Test fun longPhrase() {
+        launch(Route.Topic("Корисні фрази"), testGraph(level = app.danskly.core.model.Level.ADVANCED))
+        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasTestTag("word:På den ene side… på den anden side…"))
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/light/05c_long_phrase.png")
+    }
     @Test fun addWord() = shoot("08_add_word", Route.AddWord(null))
     @Test fun photoWords() = shoot("08b_photo_words", Route.PhotoWords) {
         activityResults.result = true

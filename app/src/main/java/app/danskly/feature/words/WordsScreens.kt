@@ -240,7 +240,8 @@ private fun WordRow(word: Word, progress: Progress, onOpen: () -> Unit) {
                 .padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(word.display, fontWeight = FontWeight.SemiBold, color = if (progress.isKnown(word)) p.ok else p.ink)
+            // Both texts share the width, so a long phrase wraps instead of squeezing the translation into a column.
+            Text(word.display, Modifier.weight(1f, fill = false), fontWeight = FontWeight.SemiBold, color = if (progress.isKnown(word)) p.ok else p.ink)
             Text(word.ukrainian, Modifier.weight(1f).padding(horizontal = 12.dp), color = p.muted, textAlign = TextAlign.End)
             Text("›", color = p.muted, fontSize = 20.sp)
         }
