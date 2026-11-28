@@ -45,6 +45,21 @@ abstract class UiTest {
         override val activityResultRegistry = activityResults
     }
 
+    /**
+     * FileProvider remembers the app's folders in a static cache, but Robolectric gives every test a new
+     * data folder in the same class loader. Forget the cache so the camera's photo file can be shared.
+     */
+    @org.junit.Before
+    fun forgetFileProviderFolders() {
+        androidx.core.content.FileProvider::class.java.declaredFields
+            .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && Map::class.java.isAssignableFrom(it.type) }
+            .forEach { field ->
+                field.isAccessible = true
+                val cache = field.get(null) as MutableMap<*, *>
+                synchronized(cache) { cache.clear() }
+            }
+    }
+
     /** Shows the app, optionally opening [route] on top of the home screen. */
     fun launch(route: Route? = null, g: AppGraph = testGraph(), dark: Boolean? = false, intro: Boolean = false) {
         graph = g
