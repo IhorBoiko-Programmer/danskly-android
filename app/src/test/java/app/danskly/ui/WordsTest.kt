@@ -42,7 +42,7 @@ class TopicsScreenTest : UiTest() {
 
     @Test
     fun topicsAreGroupedIntoTilesWithProgress() {
-        val g = testGraph()
+        val g = testGraph(level = Level.BEGINNER)
         g.repository.grade(g.repository.findWord("at gå")!!, true)
         g.repository.grade(g.repository.findWord("at gå")!!, true)
         g.repository.grade(g.repository.findWord("at gå")!!, true)
