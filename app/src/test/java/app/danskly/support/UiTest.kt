@@ -40,10 +40,10 @@ abstract class UiTest {
     val ai: FakeAiClient get() = graph.ai as FakeAiClient
 
     /** Shows the app, optionally opening [route] on top of the home screen. */
-    fun launch(route: Route? = null, g: AppGraph = testGraph(), dark: Boolean? = false) {
+    fun launch(route: Route? = null, g: AppGraph = testGraph(), dark: Boolean? = false, intro: Boolean = false) {
         graph = g
         route?.let { graph.navigator.open(it) }
-        compose.setContent { CompositionLocalProvider(LocalUriHandler provides uriHandler) { DansklyApp(graph, dark) } }
+        compose.setContent { CompositionLocalProvider(LocalUriHandler provides uriHandler) { DansklyApp(graph, dark, showIntro = intro) } }
         compose.waitForIdle()
     }
 

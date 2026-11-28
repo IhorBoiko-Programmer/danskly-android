@@ -30,6 +30,14 @@ class ScreenshotTest : UiTest() {
         compose.onRoot().captureRoboImage("screenshots/${if (dark) "dark" else "light"}/$name.png")
     }
 
+    @Test
+    fun intro() {
+        compose.mainClock.autoAdvance = false
+        launch(intro = true)
+        compose.mainClock.advanceTimeBy(1_200)
+        compose.onRoot().captureRoboImage("screenshots/light/00_intro.png")
+    }
+
     @Test fun home() = shoot("01_home", null)
     @Test fun homeDark() = shoot("01_home", null, dark = true)
     @Test fun today() = shoot("02_today", Route.Today)

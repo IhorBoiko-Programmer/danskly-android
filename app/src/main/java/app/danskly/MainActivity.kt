@@ -21,6 +21,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val graph = (application as DansklyApplication).graph()
-        setContent { DansklyApp(graph) }
+        // The welcome screen shows on a fresh start, not when the screen rotates.
+        val fresh = savedInstanceState == null
+        setContent { DansklyApp(graph, showIntro = fresh) }
     }
 }

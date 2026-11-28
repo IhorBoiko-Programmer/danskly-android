@@ -1,6 +1,8 @@
 package app.danskly.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,6 +19,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.danskly.AppGraph
@@ -27,6 +32,7 @@ import app.danskly.feature.grammar.GrammarScreen
 import app.danskly.feature.grammar.GrammarSectionScreen
 import app.danskly.feature.grammar.PronunciationScreen
 import app.danskly.feature.home.HomeScreen
+import app.danskly.feature.intro.IntroScreen
 import app.danskly.feature.quiz.QuizScreen
 import app.danskly.feature.reading.ReadingListScreen
 import app.danskly.feature.reading.ReadingScreen
@@ -47,33 +53,43 @@ import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.TopBar
 import app.danskly.ui.theme.DansklyTheme
 
-/** The whole app: theme, top bar, back handling and the current screen. */
+/** The whole app: welcome screen, theme, top bar, back handling and the current screen. */
 @Composable
-fun DansklyApp(graph: AppGraph, dark: Boolean? = null) {
+fun DansklyApp(graph: AppGraph, dark: Boolean? = null, showIntro: Boolean = false) {
     // Once per start: fetch new learning content (used from the next start) and look for a newer app.
     LaunchedEffect(graph) { graph.updates.check() }
+    var intro by rememberSaveable { mutableStateOf(showIntro) }
     val content: @Composable () -> Unit = {
-        CompositionLocalProvider(LocalSpeaker provides graph.speaker) {
-            val stack by graph.navigator.backStack.collectAsState()
-            val route = stack.last()
-            BackHandler(enabled = stack.size > 1) { graph.navigator.back() }
-            AppBackground {
-                Column(Modifier.fillMaxSize()) {
-                    TopBar(
-                        title = titleOf(route, graph),
-                        showBack = stack.size > 1,
-                        onBack = { graph.navigator.back() },
-                        showSettings = route != Route.Settings,
-                        onSettings = { graph.navigator.open(Route.Settings) },
-                    )
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        key(stack.size, route) { RouteScreen(route, graph) }
-                    }
+        Crossfade(intro, animationSpec = tween(INTRO_FADE_MS), label = "intro") { showing ->
+            if (showing) IntroScreen(onDone = { intro = false }) else MainScreen(graph)
+        }
+    }
+    if (dark == null) DansklyTheme(content = content) else DansklyTheme(dark = dark, content = content)
+}
+
+private const val INTRO_FADE_MS = 450
+
+@Composable
+private fun MainScreen(graph: AppGraph) {
+    CompositionLocalProvider(LocalSpeaker provides graph.speaker) {
+        val stack by graph.navigator.backStack.collectAsState()
+        val route = stack.last()
+        BackHandler(enabled = stack.size > 1) { graph.navigator.back() }
+        AppBackground {
+            Column(Modifier.fillMaxSize()) {
+                TopBar(
+                    title = titleOf(route, graph),
+                    showBack = stack.size > 1,
+                    onBack = { graph.navigator.back() },
+                    showSettings = route != Route.Settings,
+                    onSettings = { graph.navigator.open(Route.Settings) },
+                )
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    key(stack.size, route) { RouteScreen(route, graph) }
                 }
             }
         }
     }
-    if (dark == null) DansklyTheme(content = content) else DansklyTheme(dark = dark, content = content)
 }
 
 @Composable
