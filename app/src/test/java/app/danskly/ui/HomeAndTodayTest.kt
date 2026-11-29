@@ -192,13 +192,13 @@ class ReviewScreenTest : UiTest() {
         launch(Route.Review)
         assertTrue(exists("0 з 10 · нове слово"))
         tag("flip-card").assertExists()
-        text("Знаю").assertIsNotEnabled()
+        text("✓ Знаю").assertIsNotEnabled()
         clickTag("flip-card")
-        click("Ще раз")
+        click("🔁 Ще раз")
         assertTrue(exists("0 з 10", substring = true))
         repeat(10) {
             clickTag("flip-card")
-            click("Знаю")
+            click("✓ Знаю")
         }
         assertTrue(exists("Готово!"))
         assertTrue(DailyTask.REVIEW in graph.repository.todayLog().done)

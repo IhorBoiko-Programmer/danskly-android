@@ -144,13 +144,13 @@ fun ReviewScreen(graph: AppGraph) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("Ще раз", Modifier.weight(1f), enabled = flipped, color = p.accent) {
+            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, color = TileColors.today.first) {
                 repo.grade(word, correct = false)
                 queue.add(queue.removeAt(0))
                 flipped = false
                 current = queue.first()
             }
-            PrimaryButton("Знаю", Modifier.weight(1f), enabled = flipped) {
+            PrimaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, fill = p.ok) {
                 repo.grade(word, correct = true)
                 queue.removeAt(0)
                 done++
