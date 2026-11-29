@@ -113,6 +113,7 @@ fun testGraph(
     level: app.danskly.core.model.Level = app.danskly.core.model.Level.DEFAULT,
     content: app.danskly.core.model.Content = TestContent.content,
     textReader: FakeTextReader = FakeTextReader(),
+    reminders: app.danskly.core.reminder.ReminderAlarm = FakeReminderAlarm(),
 ): AppGraph = AppGraph(
     repository = LearningRepository(content, store, clock).apply {
         if (onboarded) updateSettings { it.copy(onboarded = true, level = level) }
@@ -123,7 +124,17 @@ fun testGraph(
     navigator = Navigator(),
     random = kotlin.random.Random(7),
     textReader = textReader,
+    reminders = reminders,
 )
+
+/** Remembers every reminder time it was asked to set (null = cancelled). */
+class FakeReminderAlarm : app.danskly.core.reminder.ReminderAlarm {
+    val scheduled = mutableListOf<Int?>()
+
+    override fun schedule(minutes: Int?) {
+        scheduled += minutes
+    }
+}
 
 /** "Reads" a photo by returning [text], or fails with [error]. Records which images it was asked to read. */
 class FakeTextReader(var text: String = SAMPLE, var error: Exception? = null) : app.danskly.core.photo.TextReader {

@@ -1,6 +1,14 @@
 package app.danskly.feature.settings
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -19,11 +27,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
@@ -32,6 +42,7 @@ import app.danskly.core.ai.Role
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.model.VoiceGender
+import app.danskly.core.reminder.Reminders
 import app.danskly.core.speech.Voice
 import app.danskly.core.speech.VoiceSelector
 import app.danskly.ui.ScreenColumn
@@ -57,6 +68,7 @@ const val VOICE_HELP =
 
 private val RATE_PRESETS = listOf("Повільно" to 0.6f, "Нормально" to 0.95f, "Швидко" to 1.25f)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(graph: AppGraph) {
     val repo = graph.repository
@@ -69,6 +81,16 @@ fun SettingsScreen(graph: AppGraph) {
     val chosen = VoiceSelector.choose(voices, s)
     var aiStatus by remember { mutableStateOf<String?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    var reminderNote by remember { mutableStateOf<String?>(null) }
+    fun setReminder(minutes: Int?) {
+        repo.updateSettings { it.copy(reminderMinutes = minutes) }
+        graph.reminders.schedule(minutes)
+    }
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        setReminder(Reminders.DEFAULT_TIME)
+        reminderNote = if (granted) null else NO_NOTIFICATIONS
+    }
 
     ScreenColumn {
         LargeTitle("Налаштування")
@@ -170,6 +192,33 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
 
+        SectionTitle("Нагадування")
+        val reminder = s.reminderMinutes
+        GroupedList(listOf(0)) {
+            ListRow(
+                "🔔",
+                "Щоденне нагадування",
+                if (reminder != null) "Щодня о ${Reminders.label(reminder)}" else "Вимкнено",
+                trailing = if (reminder != null) "✓" else "",
+            ) {
+                if (reminder != null) {
+                    setReminder(null)
+                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || hasPermission(context, Manifest.permission.POST_NOTIFICATIONS)) {
+                    setReminder(Reminders.DEFAULT_TIME)
+                } else {
+                    askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
+        }
+        if (reminder != null) {
+            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Reminders.TIMES.forEach { t ->
+                    Chip(Reminders.label(t), selected = t == reminder, modifier = Modifier.testTag("reminder:${Reminders.label(t)}")) { setReminder(t) }
+                }
+            }
+        }
+        Note(reminderNote ?: REMINDER_HELP, Modifier.padding(top = 10.dp))
+
         SectionTitle("Про застосунок")
         Glass(padding = 16.dp) {
             LabeledValue("Версія", graph.updates.appVersion)
@@ -246,3 +295,9 @@ private fun LabeledValue(label: String, value: String, modifier: Modifier = Modi
 private const val HIGH_QUALITY = 10
 private const val RATE_EPSILON = 0.01f
 private const val PING_PREVIEW = 40
+
+private fun hasPermission(context: Context, permission: String): Boolean =
+    ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+
+const val REMINDER_HELP = "Нагадування не приходить, якщо мету дня вже виконано."
+const val NO_NOTIFICATIONS = "Сповіщення вимкнені. Дозволь їх для Danskly в налаштуваннях телефону, інакше нагадування не з’являться."

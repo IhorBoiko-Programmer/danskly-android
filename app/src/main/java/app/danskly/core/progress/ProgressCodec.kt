@@ -58,6 +58,7 @@ object ProgressCodec {
                     "level" to it.level.number,
                     "goal" to it.goal?.name,
                     "onboarded" to it.onboarded,
+                    "reminder" to it.reminderMinutes,
                 )
             },
         ),
@@ -101,6 +102,7 @@ object ProgressCodec {
                     level = Level.of(s.int("level", Level.DEFAULT.number)),
                     goal = LearningGoal.entries.firstOrNull { it.name == s.strOrNull("goal") },
                     onboarded = s.bool("onboarded"),
+                    reminderMinutes = s.int("reminder", -1).takeIf { it >= 0 },
                 )
             } ?: Settings(),
         )

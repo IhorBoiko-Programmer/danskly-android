@@ -28,6 +28,8 @@ data class Settings(
     val goal: LearningGoal? = null,
     /** False until the learner has chosen a goal and a level on first start. */
     val onboarded: Boolean = false,
+    /** Daily reminder time in minutes after midnight; null = no reminder. */
+    val reminderMinutes: Int? = null,
 )
 
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)

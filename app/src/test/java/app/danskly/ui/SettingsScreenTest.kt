@@ -123,4 +123,44 @@ class SettingsScreenTest : UiTest() {
         clickTag("server-url") // Material 3 shows the placeholder once the field is focused
         assertTrue(exists("https://danskly.….workers.dev"))
     }
+
+    private val reminders get() = graph.reminders as app.danskly.support.FakeReminderAlarm
+
+    @Test
+    fun dailyReminderAsksForNotificationsThenSetsTheTime() {
+        launch(Route.Settings)
+        activityResults.result = true
+        clickTag("row:Щоденне нагадування")
+        assertEquals(20 * 60, graph.repository.progress.value.settings.reminderMinutes)
+        assertEquals(listOf<Int?>(20 * 60), reminders.scheduled)
+        assertEquals(listOf<Any?>(android.Manifest.permission.POST_NOTIFICATIONS), activityResults.inputs)
+        assertTrue(exists("Щодня о 20:00"))
+
+        clickTag("reminder:07:00")
+        assertEquals(7 * 60, graph.repository.progress.value.settings.reminderMinutes)
+        assertTrue(exists("Щодня о 07:00"))
+
+        clickTag("row:Щоденне нагадування")
+        assertEquals(null, graph.repository.progress.value.settings.reminderMinutes)
+        assertEquals(listOf<Int?>(20 * 60, 7 * 60, null), reminders.scheduled)
+        assertTrue(exists("Вимкнено"))
+    }
+
+    @Test
+    fun withoutNotificationPermissionTheLearnerIsTold() {
+        launch(Route.Settings)
+        activityResults.result = false
+        clickTag("row:Щоденне нагадування")
+        assertTrue(exists(app.danskly.feature.settings.NO_NOTIFICATIONS))
+    }
+
+    @Test
+    fun withPermissionAlreadyGrantedNothingIsAsked() {
+        org.robolectric.Shadows.shadowOf(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>())
+            .grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+        launch(Route.Settings)
+        clickTag("row:Щоденне нагадування")
+        assertTrue(activityResults.inputs.isEmpty())
+        assertEquals(listOf<Int?>(20 * 60), reminders.scheduled)
+    }
 }

@@ -11,8 +11,10 @@ import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.WordFormsBuilder
 import app.danskly.core.navigation.Navigator
 import app.danskly.core.photo.TextReader
+import app.danskly.core.reminder.ReminderAlarm
 import app.danskly.core.speech.Speaker
 import app.danskly.core.time.SystemClock
+import app.danskly.data.AndroidReminderAlarm
 import app.danskly.data.AndroidSpeaker
 import app.danskly.data.ApkInstaller
 import app.danskly.data.AssetContent
@@ -42,6 +44,8 @@ class AppGraph(
     val installer: AppInstaller? = null,
     /** Reads text from photos for "Слова з фото". */
     val textReader: TextReader = TextReader.NONE,
+    /** Sets the daily reminder on the phone. */
+    val reminders: ReminderAlarm = ReminderAlarm.NONE,
 ) {
     val forms = WordFormsBuilder(repository.content)
 
@@ -86,7 +90,12 @@ class AppGraph(
             )
             val speaker = AndroidSpeaker(context, settings = { repository.progress.value.settings })
             val installer = if (BuildConfig.SELF_UPDATE) ApkInstaller(context, http) else null
-            graph = AppGraph(repository, speaker, ai, BuildConfig.AI_SERVER_URL, updates = updates, installer = installer, textReader = MlKitTextReader(context))
+            graph = AppGraph(
+                repository, speaker, ai, BuildConfig.AI_SERVER_URL,
+                updates = updates, installer = installer, textReader = MlKitTextReader(context), reminders = AndroidReminderAlarm(context),
+            )
+            // Android forgets alarms when the app is force-stopped; setting it on every start keeps it alive.
+            graph.reminders.schedule(repository.progress.value.settings.reminderMinutes)
             return graph
         }
     }
