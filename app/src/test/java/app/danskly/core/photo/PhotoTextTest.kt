@@ -63,4 +63,35 @@ class PhotoTextTest {
         val words = AiTasks.parseNewWords("""["en beboer|мешканець","at beklage|шкодувати"]""", "Мої слова")
         assertEquals(listOf("beboer", "at beklage"), words.map { it.danish })
     }
+
+    @Test
+    fun recognizerLettersBecomeDanishOnes() {
+        assertEquals("tår, øl, æble à 20 kr", PhotoText.clean("tàr, öl, äble à 20 kr"))
+    }
+
+    @Test
+    fun wordsMisreadWithoutDanishLettersAreCorrectedFromTheDictionary() {
+        val found = photo.find("Bornene har bogerne. Bornene.").associate { it.text to it.known?.danish }
+        assertEquals("barn", found["børnene"])
+        assertEquals("bog", found["bøgerne"])
+        assertEquals(listOf("børnene", "har", "bøgerne"), photo.find("Bornene har bogerne. Børnene.").map { it.text })
+        assertNull(photo.find("xyzo").single().known)
+    }
+
+    @Test
+    fun variantsTryFewestChangesFirst() {
+        assertEquals(listOf("børa", "borå", "børå"), PhotoText.danishVariants("bora"))
+        assertEquals(listOf("hæj"), PhotoText.danishVariants("hej"))
+        assertTrue(PhotoText.danishVariants("bil").isEmpty())
+    }
+
+    @Test
+    fun aiFixIsUsedOnlyWhenItLooksLikeACorrection() {
+        assertEquals("Børnene leger", PhotoText.acceptFix("Bornene leger", "```Børnene leger```"))
+        assertEquals("Bornene leger", PhotoText.acceptFix("Bornene leger", "  "))
+        assertEquals("Bornene leger", PhotoText.acceptFix("Bornene leger", "x".repeat(200)))
+        val prompt = AiTasks.ocrFixPrompt("Bornene leger udendors")
+        assertTrue(prompt.contains("Bornene leger udendors"))
+        assertTrue(prompt.contains("ø з o"))
+    }
 }

@@ -78,6 +78,18 @@ fun PhotoWordsScreen(graph: AppGraph) {
     val photo = remember { PhotoText(repo.allWords, graph.forms) }
     val found = remember(text, repo.allWords.size) { photo.find(text) }
 
+    /** Lets the AI fix the recognizer's mistakes (ø read as o, b as d…); keeps the raw text if that fails. */
+    suspend fun fixWithAi(recognized: String): String? {
+        status = FIXING
+        return try {
+            val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.ocrFixPrompt(recognized))))
+            text = PhotoText.acceptFix(recognized, reply.text)
+            FIXED
+        } catch (e: AiException) {
+            null
+        }
+    }
+
     fun read(image: String) {
         busy = true
         status = READING
@@ -90,7 +102,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
                     text = recognized
                     selected = emptySet()
                     proposals = emptyList()
-                    null
+                    if (graph.isAiConfigured) fixWithAi(recognized) else null
                 }
             } catch (e: Exception) {
                 "$CANNOT_READ\n(${e.message ?: e.javaClass.simpleName})"
@@ -219,4 +231,6 @@ const val NO_TEXT = "На фото не знайшлося тексту. Спр�
 const val CANNOT_READ = "Не вдалося прочитати фото."
 const val NO_APP = "На телефоні немає програми для фото."
 const val TRANSLATING = "Перекладаю слова…"
+const val FIXING = "Виправляю помилки розпізнавання…"
+const val FIXED = "ШІ виправив помилки розпізнавання. Перевір текст і за потреби виправ."
 const val NOTHING_BACK = "ШІ не повернув жодного слова, спробуй ще раз."

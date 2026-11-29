@@ -8,6 +8,7 @@ import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.navigation.Route
 import app.danskly.feature.photo.CANNOT_READ
+import app.danskly.feature.photo.FIXED
 import app.danskly.feature.photo.NOTHING_BACK
 import app.danskly.feature.photo.NO_APP
 import app.danskly.feature.photo.NO_TEXT
@@ -142,5 +143,35 @@ class PhotoWordsTest : UiTest() {
         fake.reply = { "[]" }
         click("✨ Перекласти вибрані (1)")
         assertTrue(exists(NOTHING_BACK))
+    }
+
+    @Test
+    fun aiFixesWhatTheRecognizerMisread() {
+        launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(text = "Kare beboere! Pa mandag bliver vandet lukket")))
+        activityResults.result = true
+        click("📷 Камера")
+        assertTrue(exists(FIXED))
+        assertTrue(ai.requests.last().last().content.contains("Kare beboere! Pa mandag"))
+        assertTrue(hasTag("pick:ulejligheden"))
+    }
+
+    @Test
+    fun withoutAiTheDictionaryStillFixesDanishLetters() {
+        val reader = FakeTextReader(text = "Bornene leger")
+        launch(Route.PhotoWords, testGraph(ai = FakeAiClient(error = AiErrorKind.UNAVAILABLE), textReader = reader))
+        activityResults.result = true
+        click("📷 Камера")
+        assertTrue(exists("Bornene leger"))
+        assertFalse(exists(FIXED))
+        assertTrue(hasTag("known:børnene"))
+    }
+
+    @Test
+    fun withoutAServerTheRecognizedTextIsKept() {
+        launch(Route.PhotoWords, testGraph(serverUrl = "", textReader = FakeTextReader(text = "Bornene leger")))
+        activityResults.result = true
+        click("📷 Камера")
+        assertTrue(exists("Bornene leger"))
+        assertTrue(ai.requests.isEmpty())
     }
 }

@@ -72,6 +72,13 @@ object AiTasks {
         }
     }
 
+    /** Fixes what the phone's text recognizer got wrong in a photographed Danish text; plain text back. */
+    fun ocrFixPrompt(text: String): String =
+        "Нижче текст, розпізнаний з фото данського тексту. Розпізнавач не знає данської: він плутає ø з o, å з a чи à, " +
+            "æ з ae чи e, схожі літери (b і d, l і I, rn і m), рве і злипає слова. Виправ лише такі помилки розпізнавання, " +
+            "збережи рядки, нічого не перекладай, не додавай і не пояснюй. Поверни лише виправлений данський текст.\n\n" +
+            text.take(MAX_PHOTO_TEXT * 2)
+
     /** Dictionary forms and translations for words the learner picked from a photographed text. Parse with [parseNewWords]. */
     fun photoWordsPrompt(words: List<String>, text: String): String =
         "$TEACHER\nСтудент сфотографував данський текст і вибрав із нього слова: ${words.joinToString(", ")}. " +

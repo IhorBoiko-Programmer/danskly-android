@@ -90,6 +90,7 @@ class FakeAiClient(
         fun smart() = FakeAiClient(reply = { prompt ->
             when {
                 prompt.contains("словникову статтю") -> DETAILS_JSON
+                prompt.contains("розпізнаний з фото") -> FakeTextReader.SAMPLE
                 prompt.contains("сфотографував") -> """["en beboer|мешканець","en ulejlighed|незручність","at lukke|закривати"]"""
                 prompt.contains("12 нових") -> """["en billetautomat|квитковий автомат","et gate|вихід на посадку"]"""
                 prompt.contains("одне коротке речення") -> """{"da":"Jeg læser en bog.","uk":"Я читаю книгу."}"""
