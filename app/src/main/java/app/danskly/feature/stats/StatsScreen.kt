@@ -1,0 +1,144 @@
+package app.danskly.feature.stats
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.danskly.AppGraph
+import app.danskly.core.learning.LearningRepository
+import app.danskly.core.navigation.Route
+import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.Glass
+import app.danskly.ui.components.GroupedList
+import app.danskly.ui.components.LargeTitle
+import app.danskly.ui.components.ListRow
+import app.danskly.ui.components.Note
+import app.danskly.ui.components.PrimaryButton
+import app.danskly.ui.components.ProgressLine
+import app.danskly.ui.components.SectionTitle
+import app.danskly.ui.components.Subtitle
+import app.danskly.ui.theme.LocalPalette
+import app.danskly.ui.theme.TileColors
+import java.time.LocalDate
+
+/** "Мій прогрес": streak, the last seven days, words of the learner's level and their hard words. */
+@Composable
+fun StatsScreen(graph: AppGraph) {
+    val repo = graph.repository
+    val progress by repo.progress.collectAsState()
+    val p = LocalPalette.current
+    val week = repo.lastDays()
+    val words = repo.words
+    val known = words.count { progress.isKnown(it) }
+    val started = words.count { it.danish in progress.cards }
+    val hard = repo.hardWords()
+    val goal = LearningRepository.DAILY_GOAL
+    val quiz = if (progress.quizTotal == 0) "—" else "${progress.quizCorrect * PERCENT / progress.quizTotal}%"
+
+    ScreenColumn {
+        LargeTitle("Мій прогрес")
+        Subtitle(repo.level.label)
+        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatBox("🔥", "${progress.streak}", "дн. поспіль")
+            StatBox("📚", "$known", "слів вивчено")
+            StatBox("🎯", quiz, "правильно в тестах")
+        }
+
+        SectionTitle("Останні 7 днів")
+        Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
+            WeekChart(week, goal)
+            Text(
+                "Разом ${week.sumOf { it.second }} дій · мету ($goal) виконано ${week.count { it.second >= goal }} з 7 днів",
+                Modifier.padding(top = 10.dp),
+                color = p.muted,
+                fontSize = 13.sp,
+            )
+        }
+
+        SectionTitle("Слова твого рівня")
+        Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
+            ProgressLine(if (words.isEmpty()) 0f else known / words.size.toFloat(), TileColors.words.first, TileColors.words.second)
+            Text("Вивчено $known з ${words.size} · почато $started", Modifier.padding(top = 8.dp), color = p.ink)
+            Text("Тексти: прочитано ${progress.readingScores.size} з ${repo.content.reading.size}", Modifier.padding(top = 4.dp), color = p.muted, fontSize = 13.sp)
+        }
+
+        SectionTitle("Важкі слова")
+        if (hard.isEmpty()) {
+            Note("Поки що важких слів немає. Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
+        } else {
+            PrimaryButton("Повторити важкі слова (${hard.size})", Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
+                graph.navigator.open(Route.Cards(LearningRepository.HARD_WORDS))
+            }
+            GroupedList(hard.take(MAX_HARD_SHOWN).withIndex().toList()) { (i, w) ->
+                val misses = progress.mistakes[w.danish] ?: 0
+                ListRow("❗", w.display, "${w.ukrainian} · помилок: $misses", TileColors.list[i % TileColors.list.size]) {
+                    graph.navigator.open(Route.WordDetails(w.danish))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.StatBox(icon: String, value: String, label: String) {
+    val p = LocalPalette.current
+    Glass(Modifier.weight(1f).testTag("stat:$label"), padding = 12.dp) {
+        Text(icon, fontSize = 22.sp)
+        Text(value, color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = p.muted, fontSize = 12.sp, lineHeight = 15.sp)
+    }
+}
+
+/** Seven bars, one per day; full-coloured on days the daily goal was met. */
+@Composable
+private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
+    val p = LocalPalette.current
+    val top = maxOf(goal, week.maxOf { it.second })
+    Row(Modifier.fillMaxWidth().height(CHART_HEIGHT.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        week.forEach { (day, actions) ->
+            Column(
+                Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = "${DAYS[day.dayOfWeek.value - 1]}: $actions" },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Bottom,
+            ) {
+                Text("$actions", color = p.muted, fontSize = 11.sp)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height((BAR_HEIGHT * actions / top).coerceAtLeast(MIN_BAR).dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(if (actions >= goal) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
+                )
+                Text(DAYS[day.dayOfWeek.value - 1], color = p.ink, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
+    }
+}
+
+private val DAYS = listOf("пн", "вт", "ср", "чт", "пт", "сб", "нд")
+private const val PERCENT = 100
+private const val MAX_HARD_SHOWN = 10
+private const val CHART_HEIGHT = 130
+private const val BAR_HEIGHT = 80
+private const val MIN_BAR = 3

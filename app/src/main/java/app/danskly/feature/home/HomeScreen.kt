@@ -140,6 +140,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 Tile("🎯", "Тест", "Перевір себе", TileColors.quiz) { open(Route.Quiz(null)) },
             )
             WideTile("✨", "ШІ-тренер", "Розмова, вправи, перевірка тексту", TileColors.tutor, onClick = { open(Route.Tutor) })
+            WideTile("📊", "Мій прогрес", "Серія ${progress.streak} дн. · тиждень навчання · важкі слова", TileColors.stats, onClick = { open(Route.Stats) })
         }
     }
 }

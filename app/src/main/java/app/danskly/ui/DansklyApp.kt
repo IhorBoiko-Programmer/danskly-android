@@ -40,12 +40,14 @@ import app.danskly.feature.reading.ReadingListScreen
 import app.danskly.feature.reading.ReadingScreen
 import app.danskly.feature.settings.SettingsScreen
 import app.danskly.feature.speaking.SpeakingScreen
+import app.danskly.feature.stats.StatsScreen
 import app.danskly.feature.today.ReviewScreen
 import app.danskly.feature.today.RuleScreen
 import app.danskly.feature.today.TodayScreen
 import app.danskly.feature.tutor.TutorScreen
 import app.danskly.feature.words.AddWordScreen
 import app.danskly.feature.words.CardsScreen
+import app.danskly.feature.words.SearchScreen
 import app.danskly.feature.words.TopicScreen
 import app.danskly.feature.words.TopicsScreen
 import app.danskly.feature.words.WordDetailsScreen
@@ -123,6 +125,8 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     is Route.AddWord -> AddWordScreen(graph, route.topic)
     Route.PhotoWords -> PhotoWordsScreen(graph)
     Route.Speaking -> SpeakingScreen(graph)
+    Route.Search -> SearchScreen(graph)
+    Route.Stats -> StatsScreen(graph)
     is Route.Quiz -> QuizScreen(graph, route.topic)
     Route.Exercises -> ExercisesScreen(graph)
     is Route.Exercise -> ExerciseScreen(graph, route.type)
@@ -152,6 +156,8 @@ fun titleOf(route: Route, graph: AppGraph): String {
         is Route.AddWord -> "Нове слово"
         Route.PhotoWords -> "Слова з фото"
         Route.Speaking -> "Говоримо вголос"
+        Route.Search -> "Пошук"
+        Route.Stats -> "Мій прогрес"
         is Route.Quiz -> "Тест"
         Route.Exercises -> "Завдання"
         is Route.Exercise -> route.type.title

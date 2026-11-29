@@ -61,6 +61,7 @@ import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.NewWordResult
 import app.danskly.core.learning.WordKind
+import app.danskly.core.learning.WordSearch
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
 import app.danskly.core.model.Word
@@ -95,6 +96,7 @@ fun TopicsScreen(graph: AppGraph) {
         LargeTitle("Слова")
         Subtitle("${repo.words.size} слів у ${repo.topics.size} темах · ${repo.level.label}")
         val rows = listOf(
+            Triple("🔍", "Пошук слова", "Данською чи українською, на всіх рівнях") to Route.Search,
             Triple("➕", "Додати своє слово", "Слова з уроків чи з життя") to Route.AddWord(null),
             Triple("📷", "Слова з фото", "Сфотографуй текст і вибери нові слова") to Route.PhotoWords,
             Triple("🗂️", "Усі слова", "${repo.words.size} слів") to Route.Topic(null),
@@ -442,3 +444,35 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
         }
     }
 }
+
+/** Finds any word, on every level and among the learner's own, by Danish (any form) or Ukrainian. */
+@Composable
+fun SearchScreen(graph: AppGraph) {
+    val progress by graph.repository.progress.collectAsState()
+    var query by remember { mutableStateOf("") }
+    val results = remember(query, progress.customWords.size) { graph.search.find(query) }
+    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("search-list"), contentPadding = PaddingValues(16.dp)) {
+        item {
+            LargeTitle("Пошук слова")
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                label = { Text("Данською чи українською") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp).testTag("search-field"),
+            )
+            when {
+                query.trim().length < WordSearch.MIN_LENGTH -> Note(SEARCH_HELP)
+                results.isEmpty() -> {
+                    Note("Нічого не знайдено. Це слово можна додати самому.")
+                    SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.AddWord(null)) }
+                }
+            }
+        }
+        items(results, key = { it.danish }) { word ->
+            WordRow(word, progress) { graph.navigator.open(Route.WordDetails(word.danish)) }
+        }
+    }
+}
+
+const val SEARCH_HELP = "Шукає по всіх словах усіх рівнів і по твоїх власних. Можна вводити й форми: «bøger», «gik»."

@@ -2,6 +2,7 @@ package app.danskly.ui
 
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -136,6 +137,27 @@ class ScreenshotTest : UiTest() {
             )
         }
         click("🎤 Сказати")
+    }
+    @Test fun stats() {
+        val g = app.danskly.support.testGraph()
+        val words = g.repository.words.take(6)
+        words.take(3).forEach { g.repository.grade(it, false) }
+        repeat(26) { g.repository.recordAction() }
+        g.repository.recordQuizAnswer(true)
+        launch(Route.Stats, g)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/light/24_stats.png")
+    }
+    @Test fun statsDark() {
+        val g = app.danskly.support.testGraph()
+        g.repository.words.take(2).forEach { g.repository.grade(it, false) }
+        repeat(8) { g.repository.recordAction() }
+        launch(Route.Stats, g, dark = true)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/dark/24_stats.png")
+    }
+    @Test fun search() = shoot("25_search", Route.Search) {
+        compose.onNodeWithTag("search-field").performTextInput("bog")
     }
     @Test fun settings() = shoot("23_settings", Route.Settings)
     @Test fun settingsVoices() = shoot("23b_settings_voices", Route.Settings) { click("Magnus (Enhanced)") }

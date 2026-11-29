@@ -1,6 +1,7 @@
 package app.danskly.ui
 
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
@@ -67,6 +68,19 @@ class LargeFontScreenshotTest : UiTest() {
             )
         }
         click("🎤 Сказати")
+    }
+    @Test fun stats() {
+        val g = app.danskly.support.testGraph()
+        val words = g.repository.words.take(6)
+        words.take(3).forEach { g.repository.grade(it, false) }
+        repeat(26) { g.repository.recordAction() }
+        g.repository.recordQuizAnswer(true)
+        launch(Route.Stats, g)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/large/24_stats.png")
+    }
+    @Test fun search() = shoot("25_search", Route.Search) {
+        compose.onNodeWithTag("search-field").performTextInput("bog")
     }
     @Test fun settings() = shoot("23_settings", Route.Settings)
 }

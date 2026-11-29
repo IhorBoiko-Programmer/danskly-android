@@ -57,6 +57,10 @@ data class Progress(
     val wordDetails: Map<String, WordDetails> = emptyMap(),
     val exampleSentences: Map<String, Example> = emptyMap(),
     val settings: Settings = Settings(),
+    /** Learning actions per day ("2026-11-29" → 14), the last [HISTORY_DAYS] days. */
+    val history: Map<String, Int> = emptyMap(),
+    /** How often each word was answered wrong (by its Danish form). */
+    val mistakes: Map<String, Int> = emptyMap(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX
@@ -67,6 +71,7 @@ data class Progress(
     fun boxOf(word: Word): Int = cards[word.danish]?.box ?: 0
 
     companion object {
+        const val HISTORY_DAYS = 60
         const val KNOWN_BOX = 3
     }
 }

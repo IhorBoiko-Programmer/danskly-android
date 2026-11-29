@@ -47,6 +47,8 @@ object ProgressCodec {
             "custom" to p.customWords.map { json("da" to it.danish, "uk" to it.ukrainian, "topic" to it.topic, "article" to it.article?.text) },
             "details" to p.wordDetails.mapValues { (_, d) -> encodeDetails(d) },
             "examples" to p.exampleSentences.mapValues { (_, e) -> json("da" to e.danish, "uk" to e.ukrainian) },
+            "history" to p.history,
+            "mistakes" to p.mistakes,
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -99,6 +101,8 @@ object ProgressCodec {
             },
             wordDetails = o.child("details")?.fields.orEmpty().mapValues { (_, v) -> decodeDetails(v.obj()) },
             exampleSentences = o.child("examples")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { Example(it.str("da"), it.str("uk")) } },
+            history = counts(o.child("history")),
+            mistakes = counts(o.child("mistakes")),
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),
@@ -115,6 +119,9 @@ object ProgressCodec {
             } ?: Settings(),
         )
     }
+
+    private fun counts(o: JsonValue.Obj?): Map<String, Int> =
+        o?.fields.orEmpty().mapValues { (_, v) -> (v as? JsonValue.Num)?.value?.toInt() ?: 0 }
 
     private fun scores(o: JsonValue.Obj?): Map<Int, Int> = o?.fields.orEmpty().mapNotNull { (k, v) ->
         val index = k.toIntOrNull() ?: return@mapNotNull null

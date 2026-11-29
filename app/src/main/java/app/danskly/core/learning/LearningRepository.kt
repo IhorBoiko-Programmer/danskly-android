@@ -65,7 +65,22 @@ class LearningRepository(
     val topicGroups: List<TopicGroup>
         get() = topics.filter { it.group.isNotEmpty() }.groupBy { it.group }.map { (name, list) -> TopicGroup(name, list) }
 
-    fun wordsIn(topic: String?): List<Word> = if (topic == null) words else words.filter { it.topic == topic }
+    fun wordsIn(topic: String?): List<Word> = when (topic) {
+        null -> words
+        HARD_WORDS -> hardWords()
+        else -> words.filter { it.topic == topic }
+    }
+
+    /** Words answered wrong that are not learned yet, the most often missed first (any level). */
+    fun hardWords(): List<Word> = allWords
+        .filter { (current.mistakes[it.danish] ?: 0) > 0 && !current.isKnown(it) }
+        .sortedByDescending { current.mistakes[it.danish] }
+
+    /** Actions per day for the last [days] days, oldest first (today last). */
+    fun lastDays(days: Int = WEEK): List<Pair<java.time.LocalDate, Int>> {
+        val today = clock.today()
+        return (days - 1 downTo 0).map { today.minusDays(it.toLong()) }.map { it to (current.history[it.toString()] ?: 0) }
+    }
 
     fun findWord(danish: String): Word? = allWords.firstOrNull { it.danish == danish }
 
@@ -89,7 +104,10 @@ class LearningRepository(
 
     /** Records an answer about a word: moves it through the boxes and counts a daily action. */
     fun grade(word: Word, correct: Boolean) {
-        update { it.copy(cards = it.cards + (word.danish to srs.grade(it.cards[word.danish], correct, clock.nowMillis()))) }
+        update { p ->
+            val mistakes = if (correct) p.mistakes else p.mistakes + (word.danish to (p.mistakes[word.danish] ?: 0) + 1)
+            p.copy(cards = p.cards + (word.danish to srs.grade(p.cards[word.danish], correct, clock.nowMillis())), mistakes = mistakes)
+        }
         recordAction()
     }
 
@@ -97,7 +115,9 @@ class LearningRepository(
     fun recordAction(task: DailyTask? = null) = update { p ->
         val today = clock.today().toString()
         val log = p.todayLog(today)
-        p.withStreak(today).copy(day = log.copy(actions = log.actions + 1, done = log.done + listOfNotNull(task)))
+        val history = (p.history + (today to (p.history[today] ?: 0) + 1)).toSortedMap().entries.toList()
+            .takeLast(Progress.HISTORY_DAYS).associate { it.key to it.value }
+        p.withStreak(today).copy(day = log.copy(actions = log.actions + 1, done = log.done + listOfNotNull(task)), history = history)
     }
 
     /** Ticks a daily task without counting an extra action. */
@@ -211,5 +231,8 @@ class LearningRepository(
         const val MY_WORDS_ICON = "⭐"
         const val NEW_WORDS_PER_DAY = 10
         const val DAILY_GOAL = 20
+        /** A virtual topic: the learner's hard words (see [hardWords]). */
+        const val HARD_WORDS = "Важкі слова"
+        const val WEEK = 7
     }
 }
