@@ -22,7 +22,7 @@ class FakeActivityResults : ActivityResultRegistry() {
     override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
         if (noApp) throw ActivityNotFoundException()
         inputs += input
-        val reply = { dispatchResult(requestCode, answer?.invoke(input) ?: result) }
+        val reply: () -> Unit = { dispatchResult(requestCode, answer?.invoke(input) ?: result) }
         if (hold) waiting = reply else reply()
     }
 
