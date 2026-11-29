@@ -38,6 +38,7 @@ import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
 import kotlinx.coroutines.launch
 
@@ -93,7 +94,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         when {
             details != null -> AiDetails(details)
-            loading -> Note("Готую пояснення й приклади…")
+            loading -> Thinking("Готую пояснення й приклади")
             error != null -> Note(error.orEmpty())
             !graph.isAiConfigured -> Note("Приклади від ШІ з’являться, коли в Налаштуваннях буде вказано сервер ШІ.")
         }

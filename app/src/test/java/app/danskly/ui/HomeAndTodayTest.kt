@@ -84,7 +84,8 @@ class HomeScreenTest : UiTest() {
         val g = testGraph()
         repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL) { g.repository.recordAction() }
         launch(g = g)
-        assertTrue(exists("🎉 Мету дня виконано! · серія 1 дн."))
+        assertTrue(exists("🎉 Мету дня виконано!"))
+        assertTrue(exists(" серія 1 дн."))
     }
 
 

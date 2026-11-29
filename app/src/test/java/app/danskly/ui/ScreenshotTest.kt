@@ -144,6 +144,17 @@ class ScreenshotTest : UiTest() {
         }
         click("🎤 Сказати")
     }
+    @Test fun speakingListening() = shoot("19e_speaking_listening", Route.Speaking) {
+        activityResults.hold = true
+        click("🎤 Сказати")
+    }
+    @Test fun blitzLastSeconds() {
+        launch(Route.Quiz(null), testGraph())
+        compose.mainClock.autoAdvance = false
+        click("Старт")
+        compose.mainClock.advanceTimeBy(52_100)
+        compose.onRoot().captureRoboImage("screenshots/light/09f_blitz_last_seconds.png")
+    }
     /** The home screen of a learner who closed «З чого почати». */
     @Test fun homeReturning() {
         val g = app.danskly.support.testGraph()

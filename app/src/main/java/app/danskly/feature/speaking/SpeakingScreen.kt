@@ -7,6 +7,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,6 +33,7 @@ import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
+import app.danskly.ui.components.ListeningMic
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
@@ -55,9 +57,11 @@ fun SpeakingScreen(graph: AppGraph) {
     var right by remember(round) { mutableIntStateOf(0) }
     var check by remember(round) { mutableStateOf<SpeakingCheck?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
+    var listening by remember { mutableStateOf(false) }
     val word = words.getOrNull(index)
 
     val listen = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        listening = false
         val heard = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS).orEmpty()
         if (result.resultCode == Activity.RESULT_OK && word != null) {
             val checked = SpeakingPractice.check(word.display, heard)
@@ -83,12 +87,21 @@ fun SpeakingScreen(graph: AppGraph) {
                 SpeakPair(word.display, big = true)
             }
         }
-        PrimaryButton("🎤 Сказати", Modifier.fillMaxWidth().padding(top = 14.dp)) {
-            note = null
-            try {
-                listen.launch(recognizeIntent(word.display))
-            } catch (e: ActivityNotFoundException) {
-                note = NO_RECOGNIZER
+        if (listening) {
+            Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                ListeningMic(TileColors.pronunciation.first)
+                Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
+            }
+        } else {
+            PrimaryButton("🎤 Сказати", Modifier.fillMaxWidth().padding(top = 14.dp)) {
+                note = null
+                listening = true
+                try {
+                    listen.launch(recognizeIntent(word.display))
+                } catch (e: ActivityNotFoundException) {
+                    listening = false
+                    note = NO_RECOGNIZER
+                }
             }
         }
         note?.let { Note(it, Modifier.padding(top = 10.dp)) }

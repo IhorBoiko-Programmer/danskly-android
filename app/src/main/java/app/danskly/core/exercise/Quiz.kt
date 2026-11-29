@@ -101,6 +101,13 @@ data class BlitzState(val question: QuizQuestion, val score: Int = 0, val lives:
     /** The next question, keeping the score and the lives. */
     fun next(question: QuizQuestion): BlitzState = copy(question = question, chosen = null)
 
+    /** ❤️ for each life left and 🤍 for each lost one; while a wrong answer is on screen, the life it cost is 💔. */
+    val hearts: String
+        get() {
+            val justLost = chosen != null && chosen != question.answer
+            return (0 until LIVES).joinToString("") { i -> if (i < lives) "❤️" else if (i == lives && justLost) "💔" else "🤍" }
+        }
+
     companion object {
         const val LIVES = 3
         const val SECONDS = 60

@@ -365,6 +365,6 @@ class WordDetailsScreenTest : UiTest() {
         }
         val g = aiGraph()
         launch(Route.WordDetails("senere"), app.danskly.AppGraph(g.repository, g.speaker, slow, "https://x", g.navigator, g.random))
-        assertTrue(exists("Готую пояснення й приклади…"))
+        assertTrue(exists("Готую пояснення й приклади"))
     }
 }

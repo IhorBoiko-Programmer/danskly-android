@@ -32,7 +32,9 @@ import app.danskly.AppGraph
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
+import app.danskly.ui.components.countUp
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
@@ -57,15 +59,15 @@ fun StatsScreen(graph: AppGraph) {
     val started = words.count { it.danish in progress.cards }
     val hard = repo.hardWords()
     val goal = LearningRepository.DAILY_GOAL
-    val quiz = if (progress.quizTotal == 0) "—" else "${progress.quizCorrect * PERCENT / progress.quizTotal}%"
+    val quiz = if (progress.quizTotal == 0) null else progress.quizCorrect * PERCENT / progress.quizTotal
 
     ScreenColumn {
         LargeTitle("Мій прогрес")
         Subtitle(repo.level.label)
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatBox("🔥", "${progress.streak}", "дн. поспіль")
-            StatBox("📚", "$known", "слів вивчено")
-            StatBox("🎯", quiz, "правильно в тестах")
+            StatBox({ Flame(progress.streak, 22.sp) }, progress.streak, "", "дн. поспіль")
+            StatBox({ Text("📚", fontSize = 22.sp) }, known, "", "слів вивчено")
+            StatBox({ Text("🎯", fontSize = 22.sp) }, quiz, "%", "правильно в тестах")
         }
 
         SectionTitle("Останні 7 днів")
@@ -104,11 +106,12 @@ fun StatsScreen(graph: AppGraph) {
 }
 
 @Composable
-private fun RowScope.StatBox(icon: String, value: String, label: String) {
+private fun RowScope.StatBox(icon: @Composable () -> Unit, value: Int?, unit: String, label: String) {
     val p = LocalPalette.current
     Glass(Modifier.weight(1f).testTag("stat:$label"), padding = 12.dp) {
-        Text(icon, fontSize = 22.sp)
-        Text(value, color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        icon()
+        // The number counts up from zero when the screen opens.
+        Text(value?.let { "${countUp(it)}$unit" } ?: "—", color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text(label, color = p.muted, fontSize = 12.sp, lineHeight = 15.sp)
     }
 }

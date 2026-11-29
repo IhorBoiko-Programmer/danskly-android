@@ -14,6 +14,7 @@ import app.danskly.core.progress.InMemoryProgressStore
 import app.danskly.core.speech.Speaker
 import app.danskly.core.speech.Voice
 import app.danskly.core.time.FixedClock
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,12 +49,15 @@ class FakeAiClient(
     var model: String? = "deepseek-v4.1-flash",
     var streamParts: List<String>? = null,
 ) : AiClient {
+    /** When set, every answer waits until it is completed, so a test can look at the waiting screen. */
+    var gate: CompletableDeferred<Unit>? = null
     val requests = mutableListOf<List<ChatMessage>>()
     val reports = mutableListOf<Pair<String, String>>()
     override var lastModel: String? = null
 
     override suspend fun complete(messages: List<ChatMessage>, json: Boolean): AiReply {
         requests += messages
+        gate?.await()
         error?.let { throw AiException(it) }
         lastModel = model
         return AiReply(reply(messages.last().content), model)
@@ -61,6 +65,7 @@ class FakeAiClient(
 
     override fun stream(messages: List<ChatMessage>): Flow<String> = flow {
         requests += messages
+        gate?.await()
         error?.let { throw AiException(it) }
         lastModel = model
         val parts = streamParts ?: listOf(reply(messages.last().content))
@@ -72,6 +77,7 @@ class FakeAiClient(
     }
 
     override suspend fun health(): ServerHealth {
+        gate?.await()
         error?.let { throw AiException(it) }
         return health
     }

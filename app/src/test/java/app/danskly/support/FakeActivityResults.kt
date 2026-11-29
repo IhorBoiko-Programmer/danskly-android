@@ -14,11 +14,21 @@ class FakeActivityResults : ActivityResultRegistry() {
     /** When set, answers each launch from its input instead of [result]. */
     var answer: ((Any?) -> Any?)? = null
     var noApp = false
+    /** When true, launches wait for [finish] instead of being answered at once, like an app that is still open. */
+    var hold = false
     val inputs = mutableListOf<Any?>()
+    private var waiting: (() -> Unit)? = null
 
     override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
         if (noApp) throw ActivityNotFoundException()
         inputs += input
-        dispatchResult(requestCode, answer?.invoke(input) ?: result)
+        val reply = { dispatchResult(requestCode, answer?.invoke(input) ?: result) }
+        if (hold) waiting = reply else reply()
+    }
+
+    /** Answers the launch that [hold] kept waiting. */
+    fun finish() {
+        waiting?.invoke()
+        waiting = null
     }
 }

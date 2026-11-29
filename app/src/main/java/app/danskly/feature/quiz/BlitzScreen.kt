@@ -1,5 +1,6 @@
 package app.danskly.feature.quiz
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,6 +27,8 @@ import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.PrimaryButton
+import app.danskly.ui.components.beatOn
+import app.danskly.ui.components.shakeOn
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -88,8 +91,21 @@ fun BlitzScreen(graph: AppGraph) {
             }
         } else if (stage == BlitzStage.PLAYING) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("⏱ $secondsLeft с", Modifier.weight(1f).testTag("blitz-time"), color = p.ink, fontWeight = FontWeight.Bold)
-                Text("❤️".repeat(game.lives) + "🤍".repeat(BlitzState.LIVES - game.lives), Modifier.padding(end = 12.dp).testTag("blitz-lives"))
+                // The last seconds: the clock turns red and beats with every tick.
+                val hurry = secondsLeft <= HURRY_SECONDS
+                Box(Modifier.weight(1f)) {
+                    Text(
+                        "⏱ $secondsLeft с",
+                        Modifier.beatOn(secondsLeft, hurry).testTag("blitz-time"),
+                        color = if (hurry) p.bad else p.ink,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                // A life just lost shows as a broken heart while the answer is on screen, and the hearts shake.
+                Text(
+                    game.hearts,
+                    Modifier.padding(end = 12.dp).shakeOn(game.lives).testTag("blitz-lives"),
+                )
                 Text("⚡ ${game.score}", color = TileColors.quiz.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("blitz-score"))
             }
             ProgressLine(secondsLeft / BlitzState.SECONDS.toFloat(), TileColors.quiz.first, TileColors.quiz.second, Modifier.padding(top = 6.dp, bottom = 16.dp))
@@ -132,4 +148,5 @@ fun BlitzScreen(graph: AppGraph) {
 }
 
 private const val TICK_MS = 1000L
+private const val HURRY_SECONDS = 10
 private const val SHOW_ANSWER_MS = 450L

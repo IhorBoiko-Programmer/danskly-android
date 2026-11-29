@@ -49,6 +49,7 @@ import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -134,7 +135,8 @@ fun PhotoWordsScreen(graph: AppGraph) {
                 start { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             }
         }
-        status?.let { Note(it, Modifier.padding(top = 10.dp)) }
+        // While the phone or the AI is still working: the step and typing dots.
+        status?.let { if (it == READING || it == FIXING) Thinking(it.removeSuffix("…"), Modifier.padding(top = 10.dp)) else Note(it, Modifier.padding(top = 10.dp)) }
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
@@ -211,7 +213,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
                 selected = emptySet()
             }
         }
-        message?.let { Note(it, Modifier.padding(top = 10.dp)) }
+        message?.let { if (it == TRANSLATING) Thinking(it.removeSuffix("…"), Modifier.padding(top = 10.dp)) else Note(it, Modifier.padding(top = 10.dp)) }
         if (added > 0) {
             SecondaryButton("Відкрити «${LearningRepository.MY_WORDS}» ›", Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 graph.navigator.open(Route.Topic(LearningRepository.MY_WORDS))

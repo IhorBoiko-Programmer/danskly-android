@@ -85,6 +85,8 @@ import app.danskly.ui.components.Segmented
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.Thinking
+import app.danskly.ui.components.popIn
 import app.danskly.ui.components.iconBrush
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
@@ -178,8 +180,9 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
                 Text(topic.icon, fontSize = 26.sp)
             }
             if (learned) {
+                // The tick jumps onto the tile when the topic shows as passed.
                 Box(
-                    Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).size(22.dp)
+                    Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).popIn().size(22.dp)
                         .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
                         .testTag("learned:${topic.name}"),
                     contentAlignment = Alignment.Center,
@@ -246,7 +249,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             if (topic != null && graph.isAiConfigured) {
                 SecondaryButton("✨ Підібрати нові слова", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {
                     loading = true
-                    message = "Генерую слова…"
+                    message = null
                     scope.launch {
                         message = try {
                             val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.newWordsPrompt(topic, words))), json = true)
@@ -259,6 +262,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                     }
                 }
             }
+            if (loading) Thinking("Підбираю нові слова", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
         }
         items(words, key = { it.danish }) { word ->
@@ -339,7 +343,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                     }
                     SpeakButton(example.danish)
                 }
-                graph.isAiConfigured -> SecondaryButton(if (loadingExample) "Генерую…" else "Показати приклад", Modifier.fillMaxWidth(), enabled = !loadingExample) {
+                loadingExample -> Thinking("Складаю приклад")
+                graph.isAiConfigured -> SecondaryButton("Показати приклад", Modifier.fillMaxWidth()) {
                     loadingExample = true
                     exampleError = null
                     val forWord = word

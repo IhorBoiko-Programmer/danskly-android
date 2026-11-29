@@ -56,6 +56,7 @@ import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.RowDivider
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Segmented
 import app.danskly.ui.theme.LocalPalette
@@ -81,6 +82,7 @@ fun SettingsScreen(graph: AppGraph) {
     val s = progress.settings
     val chosen = VoiceSelector.choose(voices, s)
     var aiStatus by remember { mutableStateOf<String?>(null) }
+    var checking by remember { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
     val context = LocalContext.current
     var reminderNote by remember { mutableStateOf<String?>(null) }
@@ -235,8 +237,9 @@ fun SettingsScreen(graph: AppGraph) {
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("access-code"),
             )
-            SecondaryButton("Перевірити з’єднання", Modifier.fillMaxWidth().padding(top = 10.dp)) {
-                aiStatus = "Перевіряю…"
+            SecondaryButton("Перевірити з’єднання", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = !checking) {
+                aiStatus = null
+                checking = true
                 scope.launch {
                     aiStatus = try {
                         val health = graph.ai.health()
@@ -249,8 +252,10 @@ fun SettingsScreen(graph: AppGraph) {
                     } catch (e: AiException) {
                         "✗ ${e.message}"
                     }
+                    checking = false
                 }
             }
+            if (checking) Thinking("Перевіряю", Modifier.padding(top = 8.dp))
             aiStatus?.let { Text(it, color = p.ink, modifier = Modifier.padding(top = 8.dp).testTag("ai-status")) }
         }
 
