@@ -118,6 +118,12 @@ class ScreenshotTest : UiTest() {
     @Test fun grammarSection() = shoot("18_grammar_verbs", Route.GrammarSection(2))
     @Test fun grammarExam() = shoot("18b_grammar_exam", Route.GrammarSection(9))
     @Test fun pronunciation() = shoot("19_pronunciation", Route.Pronunciation)
+    @Test fun pronunciationRules() = shoot("19b_pronunciation_rules", Route.Pronunciation) {
+        compose.onNodeWithText("Літера y").performScrollTo()
+    }
+    @Test fun pronunciationRulesEnd() = shoot("19c_pronunciation_rules_end", Route.Pronunciation) {
+        compose.onNodeWithText("Злите мовлення").performScrollTo()
+    }
     @Test fun writingList() = shoot("20_writing_list", Route.WritingList)
     @Test fun writing() = shoot("21_writing", Route.Writing(3)) { click("Приклад відповіді") }
     @Test fun tutor() = shoot("22_tutor", Route.Tutor) { click("Розмова: подорожі") }
