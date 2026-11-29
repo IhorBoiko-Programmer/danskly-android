@@ -52,14 +52,12 @@ fun ReadingListScreen(graph: AppGraph) {
         // The learner's level first, then the others.
         val mine = graph.repository.level
         val byLevel = texts.withIndex().groupBy { it.value.level }
-        (listOf(mine) + Level.entries.filter { it != mine }).forEach { level ->
-            val list = byLevel[level.number].orEmpty()
-            if (list.isNotEmpty()) {
-                SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
-                GroupedList(list) { (i, t) ->
-                    val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
-                    ListRow(t.icon, t.title, t.kind + score, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Reading(i)) }
-                }
+        val levels = (listOf(mine) + Level.entries.filter { it != mine }).mapNotNull { l -> byLevel[l.number]?.let { l to it } }
+        levels.forEach { (level, list) ->
+            SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
+            GroupedList(list) { (i, t) ->
+                val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
+                ListRow(t.icon, t.title, t.kind + score, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Reading(i)) }
             }
         }
     }
