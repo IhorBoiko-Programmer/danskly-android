@@ -214,12 +214,21 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
 }
 
 @Composable
-fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, color: Color? = null, onClick: () -> Unit) {
-    AppButton(text, modifier, enabled, primary = false, textColor = color, onClick = onClick)
+fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, color: Color? = null, tint: Color? = null, onClick: () -> Unit) {
+    AppButton(text, modifier, enabled, primary = false, textColor = color ?: tint, tint = tint, onClick = onClick)
 }
 
 @Composable
-private fun AppButton(text: String, modifier: Modifier, enabled: Boolean, primary: Boolean, textColor: Color? = null, fill: Color? = null, onClick: () -> Unit) {
+private fun AppButton(
+    text: String,
+    modifier: Modifier,
+    enabled: Boolean,
+    primary: Boolean,
+    textColor: Color? = null,
+    fill: Color? = null,
+    tint: Color? = null,
+    onClick: () -> Unit,
+) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(14.dp)
     val interaction = remember { MutableInteractionSource() }
@@ -229,8 +238,9 @@ private fun AppButton(text: String, modifier: Modifier, enabled: Boolean, primar
         modifier
             .scale(scale)
             .clip(shape)
-            .background(if (primary) fill ?: p.accent else p.glass)
-            .border(1.dp, if (primary) fill ?: p.accent else p.line, shape)
+            // A tinted button is see-through like the home tiles: a light wash and an edge of its colour.
+            .background(if (primary) fill ?: p.accent else if (tint != null) tint.copy(alpha = TINT_FILL) else p.glass)
+            .border(1.dp, if (primary) fill ?: p.accent else tint?.copy(alpha = TINT_EDGE) ?: p.line, shape)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(14.dp)
             .semantics { contentDescription = text },
@@ -386,3 +396,5 @@ fun DanishLetters(onLetter: (String) -> Unit) {
 fun iconBrush(color: Color): Brush = Brush.linearGradient(listOf(lerp(color, Color.White, 0.35f), color))
 
 private const val PROGRESS_MS = 700
+private const val TINT_FILL = 0.16f
+private const val TINT_EDGE = 0.5f

@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -144,13 +144,13 @@ fun ReviewScreen(graph: AppGraph) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, color = TileColors.today.first) {
+            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) {
                 repo.grade(word, correct = false)
                 queue.add(queue.removeAt(0))
                 flipped = false
                 current = queue.first()
             }
-            PrimaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, fill = p.ok) {
+            SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) {
                 repo.grade(word, correct = true)
                 queue.removeAt(0)
                 done++
@@ -170,8 +170,11 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
     val turn by animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
     // Past the middle of the turn the back is showing; it is mirrored once more so its text reads normally.
     val backShowing = turn > HALF_TURN / 2
+    val p = LocalPalette.current
     val shape = RoundedCornerShape(24.dp)
-    val colors = if (backShowing) listOf(color, lerp(color, Color.Black, DEEPER)) else listOf(lerp(color, Color.White, LIGHTER), color)
+    // See-through like the home tiles: the card's glass with a wash of the topic colour, a little stronger on the back.
+    val wash = if (backShowing) BACK_WASH else FRONT_WASH
+    val colors = listOf(color.copy(alpha = wash / 2), p.glass, color.copy(alpha = wash))
     Box(
         Modifier
             .padding(top = 4.dp)
@@ -182,6 +185,7 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
             }
             .clip(shape)
             .background(Brush.linearGradient(colors))
+            .border(1.dp, color.copy(alpha = EDGE), shape)
             .clickable(onClickLabel = "Перевернути картку", onClick = onFlip)
             .padding(vertical = 48.dp, horizontal = 20.dp)
             .testTag("flip-card"),
@@ -189,11 +193,11 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
     ) {
         Column(Modifier.graphicsLayer { rotationY = if (backShowing) HALF_TURN else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
             if (backShowing) {
-                Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = Color.White, textAlign = TextAlign.Center)
-                Text(word.topic, color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+                Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
+                Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
             } else {
-                Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
-                Text("торкнись, щоб побачити переклад", color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+                Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
+                Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
     }
@@ -225,5 +229,6 @@ private const val MAX_DUE = 30
 private const val HALF_TURN = 180f
 private const val FLIP_MS = 420
 private const val CAMERA_DISTANCE = 14f
-private const val LIGHTER = 0.25f
-private const val DEEPER = 0.3f
+private const val FRONT_WASH = 0.22f
+private const val BACK_WASH = 0.34f
+private const val EDGE = 0.35f

@@ -364,8 +364,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 flipped = false
                 exampleError = null
             }
-            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, color = TileColors.today.first) { next(false) }
-            PrimaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, fill = p.ok) { next(true) }
+            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) { next(false) }
+            SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) { next(true) }
         }
         WordLevel(progress.boxOf(word), color)
         Subtitle("Вивчено ${pool.count { progress.isKnown(it) }} з ${pool.size}", Modifier.padding(top = 4.dp), center = true)
