@@ -101,7 +101,8 @@ fun TopicsScreen(graph: AppGraph) {
         ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
-            ListRow(icon, title, subtitle, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(row.second) }
+            val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok to LocalPalette.current.ok else TileColors.list[i % TileColors.list.size]
+            ListRow(icon, title, subtitle, color) { graph.navigator.open(row.second) }
         }
         val goal = progress.settings.goal
         if (goal != null && repo.recommendedTopics.isNotEmpty()) {
@@ -120,7 +121,7 @@ fun TopicsScreen(graph: AppGraph) {
 }
 
 private fun topicProgress(words: List<Word>, progress: Progress) =
-    "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
+    if (progress.knowsAll(words)) "✓ Тему вивчено · ${words.size} слів" else "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
 
 /** Topics as square tiles, three in a row. */
 @Composable

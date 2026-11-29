@@ -59,17 +59,26 @@ class TopicsScreenTest : UiTest() {
     @Test
     fun learnedTopicTurnsGreenUntilANewWordIsAdded() {
         val g = testGraph()
+        val body = g.repository.wordsIn("Тіло")
+        body.forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        launch(Route.Topics, g)
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(exists("✓ Вивчено"))
+
+        g.repository.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло")).fetchSemanticsNodes().isEmpty())
+        assertTrue(exists("${body.size}/${body.size + 1}"))
+    }
+
+    @Test
+    fun learnedTopTopicSaysSo() {
+        val g = testGraph()
         val trem = Word("kuffertrem", "ремінь для валізи", LearningRepository.MY_WORDS, null)
         g.repository.addCustomWord(trem)
         repeat(3) { g.repository.grade(trem, true) }
         launch(Route.Topics, g)
-        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:${LearningRepository.MY_WORDS}")).fetchSemanticsNodes().isNotEmpty())
-        assertTrue(exists("✓ Вивчено"))
-
-        g.repository.addCustomWord(Word("en paraply", "парасолька", LearningRepository.MY_WORDS, null))
-        compose.waitForIdle()
-        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:${LearningRepository.MY_WORDS}")).fetchSemanticsNodes().isEmpty())
-        assertTrue(exists("1/2"))
+        assertTrue(exists("✓ Тему вивчено · 1 слів"))
     }
 
     @Test
