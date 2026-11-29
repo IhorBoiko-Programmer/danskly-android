@@ -64,8 +64,8 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 
 const val VOICE_HELP =
-    "Найприродніше звучать покращені голоси. На Android: Налаштування → Мова → Синтез мовлення → Google → встанови данську мову " +
-        "й обери голос високої якості. Після встановлення повернись сюди."
+    "Щоб додати голос: налаштування телефону → Мова → Синтез мовлення → Google → встанови данську мову. " +
+        "Потім повернись сюди."
 
 private val RATE_PRESETS = listOf("Повільно" to 0.6f, "Нормально" to 0.95f, "Швидко" to 1.25f)
 
@@ -169,7 +169,6 @@ fun SettingsScreen(graph: AppGraph) {
             )
         }
         PrimaryButton("Перевірити голос", Modifier.fillMaxWidth().padding(top = 12.dp)) { speaker.speak(VoiceSelector.SAMPLE) }
-        Note(VOICE_HELP)
 
         SectionTitle("Навчання")
         GroupedList(listOf(0, 3, 4, 1, 2)) { row ->

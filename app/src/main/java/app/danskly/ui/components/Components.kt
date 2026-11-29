@@ -9,10 +9,10 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -165,7 +166,7 @@ fun Note(text: String, modifier: Modifier = Modifier) {
 
 /** A row in a grouped list: coloured icon, title, optional subtitle and a chevron. */
 @Composable
-fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF8E8E93), trailing: String = "›", onClick: () -> Unit) {
+fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF5E5CE6), trailing: String = "›", onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -176,8 +177,8 @@ fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(color), contentAlignment = Alignment.Center) {
-            Text(icon, fontSize = 20.sp)
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(iconBrush(color)), contentAlignment = Alignment.Center) {
+            Text(icon, fontSize = 22.sp)
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, color = p.ink)
@@ -374,3 +375,6 @@ fun DanishLetters(onLetter: (String) -> Unit) {
         listOf("æ", "ø", "å").forEach { letter -> Chip(letter, modifier = Modifier.widthIn(min = 48.dp)) { onLetter(letter) } }
     }
 }
+
+/** The gradient behind a list or topic icon: a lighter shade of [color] at the top left to [color] itself. */
+fun iconBrush(color: Color): Brush = Brush.linearGradient(listOf(lerp(color, Color.White, 0.35f), color))

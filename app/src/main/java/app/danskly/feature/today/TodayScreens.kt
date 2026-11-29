@@ -48,6 +48,7 @@ import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.theme.LocalPalette
+import app.danskly.ui.theme.TileColors
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -83,7 +84,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         }
         GroupedList(items) { item ->
             val done = item.task in log.done
-            ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else p.accent) { graph.navigator.open(item.route) }
+            ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else TileColors.today.first) { graph.navigator.open(item.route) }
         }
     }
 }

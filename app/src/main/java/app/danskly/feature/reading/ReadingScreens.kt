@@ -57,7 +57,7 @@ fun ReadingListScreen(graph: AppGraph) {
             SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
             GroupedList(list) { (i, t) ->
                 val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
-                ListRow(t.icon, t.title, t.kind + score, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Reading(i)) }
+                ListRow(t.icon, t.title, t.kind + score, TileColors.reading.first) { graph.navigator.open(Route.Reading(i)) }
             }
         }
     }

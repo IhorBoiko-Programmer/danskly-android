@@ -83,6 +83,7 @@ import app.danskly.ui.components.Segmented
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.iconBrush
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
@@ -103,7 +104,7 @@ fun TopicsScreen(graph: AppGraph) {
         ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
-            val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok else TileColors.list[i % TileColors.list.size]
+            val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok else TileColors.words.first
             ListRow(icon, title, subtitle, color) { graph.navigator.open(row.second) }
         }
         val goal = progress.settings.goal
@@ -133,7 +134,8 @@ private fun TopicGrid(topics: List<Topic>, colorOffset: Int, tile: @Composable R
             // Tiles in a row share the tallest tile's height, so large fonts never push text out.
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEachIndexed { c, topic ->
-                    val color = TileColors.list[(colorOffset * 2 + r * TOPICS_PER_ROW + c) % TileColors.list.size]
+                    // One colour per group, so the topics of a group belong together visually.
+                    val color = TileColors.list[colorOffset % TileColors.list.size]
                     tile(topic, color)
                 }
                 repeat(TOPICS_PER_ROW - row.size) { Spacer(Modifier.weight(1f)) }
@@ -165,7 +167,7 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
         verticalArrangement = Arrangement.Center,
     ) {
         Box {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(if (learned) p.ok else color), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(iconBrush(if (learned) p.ok else color)), contentAlignment = Alignment.Center) {
                 Text(topic.icon, fontSize = 26.sp)
             }
             if (learned) {

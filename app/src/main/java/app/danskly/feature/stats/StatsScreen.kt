@@ -91,7 +91,7 @@ fun StatsScreen(graph: AppGraph) {
             }
             GroupedList(hard.take(MAX_HARD_SHOWN).withIndex().toList()) { (i, w) ->
                 val misses = progress.mistakes[w.danish] ?: 0
-                ListRow("❗", w.display, "${w.ukrainian} · помилок: $misses", TileColors.list[i % TileColors.list.size]) {
+                ListRow("❗", w.display, "${w.ukrainian} · помилок: $misses", TileColors.quiz.first) {
                     graph.navigator.open(Route.WordDetails(w.danish))
                 }
             }

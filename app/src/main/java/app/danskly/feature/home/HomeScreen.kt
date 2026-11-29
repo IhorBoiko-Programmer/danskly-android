@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -137,24 +138,26 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
             }
             TileRow(
-                Tile("✏️", "Завдання", "7 типів вправ", TileColors.exercises) { open(Route.Exercises) },
-                Tile("🎧", "Читання й слухання", "${content.reading.size} текстів з питаннями", TileColors.reading) { open(Route.ReadingList) },
+                Tile("✏️", "Завдання", TileColors.exercises) { open(Route.Exercises) },
+                Tile("🎧", "Читання й слухання", TileColors.reading) { open(Route.ReadingList) },
             )
             TileRow(
-                Tile("🧩", "Граматика", "${content.ruleCount} правил", TileColors.grammar) { open(Route.Grammar) },
-                Tile("🔊", "Вимова", "Алфавіт і звуки", TileColors.pronunciation) { open(Route.Pronunciation) },
+                Tile("🧩", "Граматика", TileColors.grammar) { open(Route.Grammar) },
+                Tile("🔊", "Вимова", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
-                Tile("✍️", "Письмо", "${content.writingTasks.size} завдань з прикладами", TileColors.writing) { open(Route.WritingList) },
-                Tile("🎯", "Тест", "Перевір себе", TileColors.quiz) { open(Route.Quiz(null)) },
+                Tile("✍️", "Письмо", TileColors.writing) { open(Route.WritingList) },
+                Tile("🎯", "Тест", TileColors.quiz) { open(Route.Quiz(null)) },
             )
-            WideTile("✨", "ШІ-тренер", "Розмова, вправи, перевірка тексту", TileColors.tutor, onClick = { open(Route.Tutor) })
-            WideTile("📊", "Мій прогрес", "Серія ${progress.streak} дн. · тиждень навчання · важкі слова", TileColors.stats, onClick = { open(Route.Stats) })
+            TileRow(
+                Tile("✨", "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
+                Tile("📊", "Мій прогрес", TileColors.stats) { open(Route.Stats) },
+            )
         }
     }
 }
 
-private data class Tile(val icon: String, val title: String, val subtitle: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
+private data class Tile(val icon: String, val title: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
 
 @Composable
 private fun TileRow(left: Tile, right: Tile) {
@@ -163,10 +166,18 @@ private fun TileRow(left: Tile, right: Tile) {
         listOf(left, right).forEach { t ->
             Box(Modifier.weight(1f).fillMaxHeight()) {
                 TileCard(t.title, t.colors, wide = false, onClick = t.onClick, modifier = Modifier.fillMaxHeight()) { pressed ->
-                    Column {
+                    // Icon and title centred; every tile in a row has the same height.
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         TileIcon(t.icon, t.colors, pressed, size = 64)
-                        Text(t.title, Modifier.padding(top = 12.dp), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = LocalPalette.current.ink)
-                        Text(t.subtitle, color = LocalPalette.current.muted, fontSize = 13.sp)
+                        Text(
+                            t.title,
+                            Modifier.padding(top = 12.dp),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp,
+                            lineHeight = 21.sp,
+                            textAlign = TextAlign.Center,
+                            color = LocalPalette.current.ink,
+                        )
                     }
                 }
             }
@@ -272,7 +283,7 @@ private fun TileCard(
     Box(
         modifier
             .fillMaxWidth()
-            .heightIn(min = if (wide) 0.dp else 160.dp)
+            .heightIn(min = if (wide) 0.dp else 136.dp)
             .scale(scale)
             .clip(shape)
             .background(Brush.linearGradient(listOf(colors.second.copy(alpha = 0.10f), p.glass, colors.first.copy(alpha = 0.22f))))

@@ -56,7 +56,7 @@ fun WritingListScreen(graph: AppGraph) {
         levels.forEach { (level, list) ->
             SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
             GroupedList(list) { (i, t) ->
-                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.list[i % TileColors.list.size]) {
+                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first) {
                     graph.navigator.open(Route.Writing(i))
                 }
             }

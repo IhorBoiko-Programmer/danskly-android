@@ -540,7 +540,7 @@ view.innerHTML=`<h1 class="large">Налаштування</h1>
 <label for="vol"><span>Гучність</span><b id="vv">${Math.round(st.vol*100)}%</b></label><input type="range" id="vol" min="0" max="1" step="0.05" value="${st.vol}">
 <p>На iPhone гучність озвучення залежить і від кнопок гучності телефона.</p></div>
 <button class="btn primary wide" id="test">Перевірити голос</button>
-<div class="note">${HOWTO}</div>
+${daVoices.length?"":`<div class="note">${HOWTO}</div>`}
 <h2 class="h2">ШІ</h2><div class="card2">${API?`<p class="plain">ШІ працює через сервер Danskly${aiLast?`. Остання модель: <b>${esc(aiLast)}</b>`:""}.</p>
 <label class="fl" for="acode">Код доступу</label><input id="acode" class="inp" type="password" autocomplete="off" value="${esc(S.set.code||"")}" placeholder="Якщо адміністратор задав код">
 <button class="btn wide" id="aitest">Перевірити з’єднання</button><p id="aistat" class="plain"></p>`:`<p class="plain">ШІ працює через твій акаунт Claude.</p>`}</div>

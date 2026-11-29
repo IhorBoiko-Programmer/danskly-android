@@ -76,11 +76,11 @@ fun ExercisesScreen(graph: AppGraph) {
         LargeTitle("Завдання")
         Subtitle("Кожна сесія — ${ExerciseSession.DEFAULT_LENGTH} вправ")
         GroupedList(types.withIndex().toList()) { (i, t) ->
-            ListRow(t.icon, t.title, t.subtitle, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Exercise(t)) }
+            ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }
         }
         SectionTitle("Говоріння")
         GroupedList(listOf(0)) {
-            ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.pronunciation.first) {
+            ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.exercises.first) {
                 graph.navigator.open(Route.Speaking)
             }
         }

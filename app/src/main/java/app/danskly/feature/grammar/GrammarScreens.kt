@@ -45,7 +45,7 @@ fun GrammarScreen(graph: AppGraph) {
         LargeTitle("Граматика")
         Subtitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
-            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.GrammarSection(i)) }
+            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
         }
     }
 }
