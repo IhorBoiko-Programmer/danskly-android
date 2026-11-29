@@ -84,7 +84,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
         return try {
             val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.ocrFixPrompt(recognized))))
             text = PhotoText.acceptFix(recognized, reply.text)
-            FIXED
+            if (text != recognized) FIXED else null
         } catch (e: AiException) {
             null
         }

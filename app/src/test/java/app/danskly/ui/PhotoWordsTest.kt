@@ -147,12 +147,23 @@ class PhotoWordsTest : UiTest() {
 
     @Test
     fun aiFixesWhatTheRecognizerMisread() {
-        launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(text = "Kare beboere! Pa mandag bliver vandet lukket")))
+        val misread = FakeTextReader.SAMPLE.replace("æ", "ae").replace("å", "a")
+        launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(text = misread)))
         activityResults.result = true
         click("📷 Камера")
         assertTrue(exists(FIXED))
-        assertTrue(ai.requests.last().last().content.contains("Kare beboere! Pa mandag"))
+        assertTrue(ai.requests.last().last().content.contains("Kaere beboere!\nPa mandag"))
         assertTrue(hasTag("pick:ulejligheden"))
+        assertTrue(hasTag("pick:kære"))
+    }
+
+    @Test
+    fun anAiAnswerThatIsNoCorrectionIsIgnored() {
+        launch(Route.PhotoWords, testGraph(ai = FakeAiClient(reply = { "   " }), textReader = FakeTextReader(text = "Bornene leger")))
+        activityResults.result = true
+        click("📷 Камера")
+        assertTrue(exists("Bornene leger"))
+        assertFalse(exists(FIXED))
     }
 
     @Test
