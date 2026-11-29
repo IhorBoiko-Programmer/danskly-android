@@ -58,5 +58,15 @@ class LargeFontScreenshotTest : UiTest() {
     @Test fun pronunciationRules() = shoot("19b_pronunciation_rules", Route.Pronunciation) {
         compose.onNodeWithText("Літера y").performScrollTo()
     }
+    @Test fun speaking() = shoot("19d_speaking", Route.Speaking) {
+        activityResults.answer = { input ->
+            val said = (input as android.content.Intent).getStringExtra(android.speech.RecognizerIntent.EXTRA_PROMPT)!!
+            androidx.activity.result.ActivityResult(
+                android.app.Activity.RESULT_OK,
+                android.content.Intent().putStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS, arrayListOf(said)),
+            )
+        }
+        click("🎤 Сказати")
+    }
     @Test fun settings() = shoot("23_settings", Route.Settings)
 }

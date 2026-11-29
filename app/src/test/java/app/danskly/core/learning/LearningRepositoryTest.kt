@@ -258,4 +258,16 @@ class LearningRepositoryTest {
         listOf("hello", "{}", """{"version":1}""", """{"cards":{}}""", "[1]").forEach { assertFalse(it, repo.restore(it)) }
         assertEquals(before, repo.progress.value)
     }
+
+    @Test
+    fun textOfTheDayIsAtTheLearnersLevel() {
+        repeat(30) {
+            assertEquals(repo.level.number, repo.content.reading[repo.textOfDay()].level)
+            clock.advanceDays(1)
+        }
+        val onlyLevelTwo = TestContent.content.copy(reading = TestContent.content.reading.filter { it.level == 2 })
+        val beginner = LearningRepository(onlyLevelTwo, InMemoryProgressStore(), clock)
+        beginner.updateSettings { it.copy(level = app.danskly.core.model.Level.BEGINNER) }
+        assertTrue(beginner.textOfDay() in onlyLevelTwo.reading.indices)
+    }
 }

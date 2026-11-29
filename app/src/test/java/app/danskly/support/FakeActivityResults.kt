@@ -11,12 +11,14 @@ import androidx.core.app.ActivityOptionsCompat
  */
 class FakeActivityResults : ActivityResultRegistry() {
     var result: Any? = null
+    /** When set, answers each launch from its input instead of [result]. */
+    var answer: ((Any?) -> Any?)? = null
     var noApp = false
     val inputs = mutableListOf<Any?>()
 
     override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
         if (noApp) throw ActivityNotFoundException()
         inputs += input
-        dispatchResult(requestCode, result)
+        dispatchResult(requestCode, answer?.invoke(input) ?: result)
     }
 }

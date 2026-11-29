@@ -78,6 +78,12 @@ fun ExercisesScreen(graph: AppGraph) {
         GroupedList(types.withIndex().toList()) { (i, t) ->
             ListRow(t.icon, t.title, t.subtitle, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Exercise(t)) }
         }
+        SectionTitle("Говоріння")
+        GroupedList(listOf(0)) {
+            ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.pronunciation.first) {
+                graph.navigator.open(Route.Speaking)
+            }
+        }
     }
 }
 

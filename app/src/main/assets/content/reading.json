@@ -3,6 +3,7 @@
   "title": "Оголошення в мовній школі",
   "kind": "Оголошення",
   "icon": "📌",
+  "level": 2,
   "da": "Kære kursister\n\nNæste uge er der ingen undervisning om onsdagen, fordi lærerne skal på kursus. I stedet holder vi en ekstra lektion fredag fra kl. 13 til 15. Husk, at modulprøven er den 10. december. Hvis du ikke kan komme til prøven, skal du give besked til kontoret senest den 1. december. Du kan også skrive til os på mail.\n\nVenlig hilsen\nSprogcentret",
   "uk": "Шановні слухачі курсів!\n\nНаступного тижня в середу занять не буде, бо вчителі їдуть на курси. Натомість у п’ятницю з 13:00 до 15:00 буде додаткове заняття. Пам’ятайте, що модульний тест 10 грудня. Якщо ви не можете прийти на тест, повідомте офіс не пізніше 1 грудня. Ви також можете написати нам на пошту.\n\nЗ повагою\nМовний центр",
   "questions": [
@@ -39,6 +40,7 @@
   "title": "Лист від орендодавця",
   "kind": "Лист",
   "icon": "✉️",
+  "level": 2,
   "da": "Hej Olena\n\nTak for din besked om vandhanen i køkkenet. Jeg har talt med en VVS-mand, og han kan komme på torsdag mellem kl. 8 og 10. Kan du være hjemme på det tidspunkt? Hvis ikke, kan du lægge nøglen hos naboen i nummer 4. Reparationen er gratis for dig, fordi det er min opgave som udlejer.\n\nMed venlig hilsen\nBent Larsen",
   "uk": "Привіт, Олено!\n\nДякую за повідомлення про кран на кухні. Я поговорив із сантехніком, і він може прийти в четвер між 8 і 10 годиною. Ти можеш бути вдома в цей час? Якщо ні, можеш залишити ключ у сусіда з квартири номер 4. Ремонт для тебе безкоштовний, бо це мій обов’язок як орендодавця.\n\nЗ повагою\nБент Ларсен",
   "questions": [
@@ -75,6 +77,7 @@
   "title": "Оголошення про роботу",
   "kind": "Вакансія",
   "icon": "💼",
+  "level": 2,
   "da": "Vi søger en køkkenmedhjælper\n\nRådhusets kantine søger en flittig medarbejder til 25 timer om ugen. Du skal hjælpe med at lave frokost, gøre rent i køkkenet og tage imod varer. Arbejdstiden er mandag til fredag fra kl. 8 til 13. Det er en fordel, hvis du har erfaring fra et køkken, men det er ikke et krav. Du skal kunne tale og forstå dansk. Send en kort ansøgning til køkkenchef Lone Madsen senest den 5. januar.",
   "uk": "Шукаємо помічника на кухню\n\nЇдальня ратуші шукає старанного працівника на 25 годин на тиждень. Ти допомагатимеш готувати обід, прибирати на кухні й приймати товари. Робочий час — з понеділка до п’ятниці з 8:00 до 13:00. Досвід роботи на кухні буде перевагою, але це не обов’язково. Ти повинен уміти говорити й розуміти данською. Надішли коротку заяву шеф-кухарці Лоне Мадсен до 5 січня.",
   "questions": [
@@ -111,6 +114,7 @@
   "title": "Дзвінок до лікаря",
   "kind": "Діалог",
   "icon": "🩺",
+  "level": 2,
   "da": "Sekretær: Lægehuset, det er Mette.\nAhmad: Hej, jeg hedder Ahmad Rahimi. Jeg vil gerne bestille en tid. Min datter har haft feber i tre dage.\nSekretær: Det lyder ikke godt. Hvor gammel er hun?\nAhmad: Hun er seks år.\nSekretær: Kan I komme i dag kl. 14.30?\nAhmad: Ja, det passer fint. Skal jeg tage noget med?\nSekretær: Husk hendes sundhedskort. Og giv hende rigeligt at drikke.\nAhmad: Tak for hjælpen. Vi ses.",
   "uk": "Секретарка: Лікарня, це Метте.\nАхмад: Добрий день, мене звати Ахмад Рахімі. Я хотів би записатися на прийом. У моєї доньки вже три дні гарячка.\nСекретарка: Це звучить погано. Скільки їй років?\nАхмад: Їй шість.\nСекретарка: Можете прийти сьогодні о 14:30?\nАхмад: Так, мені підходить. Потрібно щось узяти з собою?\nСекретарка: Не забудьте її медичну картку. І давайте їй багато пити.\nАхмад: Дякую за допомогу. До зустрічі.",
   "questions": [
@@ -147,6 +151,7 @@
   "title": "Новини: зміна маршруту автобуса",
   "kind": "Новина",
   "icon": "🚌",
+  "level": 2,
   "da": "Fra mandag den 3. februar kører bus 12 ikke længere gennem centrum. Vejen ved Torvet skal repareres, og arbejdet varer cirka to måneder. Bussen kører i stedet ad Havnegade. Der kommer et midlertidigt stoppested ved biblioteket. Kommunen beder borgerne om at beregne ekstra tid til rejsen, især om morgenen.",
   "uk": "З понеділка, 3 лютого, автобус 12 більше не їздитиме через центр. Дорогу біля Торвета ремонтуватимуть, роботи триватимуть приблизно два місяці. Натомість автобус їздитиме вулицею Гавнегаде. Біля бібліотеки з’явиться тимчасова зупинка. Муніципалітет просить мешканців закладати більше часу на дорогу, особливо вранці.",
   "questions": [
@@ -183,6 +188,7 @@
   "title": "Блог Марії: моя перша зима",
   "kind": "Розповідь",
   "icon": "❄️",
+  "level": 2,
   "da": "Da jeg kom til Danmark, var det november. Det var mørkt allerede klokken fire, og det regnede næsten hver dag. Jeg savnede min familie og solen i Ukraine. Men så lærte jeg ordet hygge. Mine naboer inviterede mig på kaffe og kage, og vi tændte stearinlys. Nu glæder jeg mig faktisk til vinteren. Jeg går til dansk fire gange om ugen, og til foråret vil jeg begynde på en uddannelse som sygeplejerske.",
   "uk": "Коли я приїхала до Данії, був листопад. Темніло вже о четвертій, і дощ ішов майже щодня. Я сумувала за родиною і сонцем в Україні. Але потім я вивчила слово «hygge». Сусіди запросили мене на каву з тістечком, і ми запалили свічки. Тепер я навіть чекаю на зиму. Я ходжу на данську чотири рази на тиждень, а навесні хочу почати навчання на медсестру.",
   "questions": [
@@ -211,6 +217,635 @@
      "Begynde på en uddannelse som sygeplejerske.",
      "Flytte til en anden by.",
      "Stoppe på sprogskolen."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Привіт, я Олена",
+  "kind": "Розповідь",
+  "icon": "👋",
+  "level": 1,
+  "da": "Hej! Jeg hedder Olena, og jeg er 34 år. Jeg kommer fra Ukraine, men nu bor jeg i Odense. Jeg bor i en lille lejlighed med min søn. Han hedder Danylo og er otte år. Han går i skole og taler allerede godt dansk. Jeg går på sprogskole tre dage om ugen. Om eftermiddagen arbejder jeg i et supermarked. Jeg kan godt lide at gå ture i parken og drikke kaffe med mine venner.",
+  "uk": "Привіт! Мене звати Олена, мені 34 роки. Я з України, але тепер живу в Оденсе. Я живу в невеликій квартирі з сином. Його звати Данило, йому вісім років. Він ходить до школи й уже добре говорить данською. Я ходжу до мовної школи три дні на тиждень. Після обіду я працюю в супермаркеті. Я люблю гуляти в парку й пити каву з друзями.",
+  "questions": [
+   {
+    "question": "Hvor bor Olena nu?",
+    "hint": "Де Олена живе тепер?",
+    "options": [
+     "I Odense.",
+     "I Ukraine.",
+     "I København."
+    ]
+   },
+   {
+    "question": "Hvor gammel er hendes søn?",
+    "hint": "Скільки років її синові?",
+    "options": [
+     "Otte år.",
+     "34 år.",
+     "Tre år."
+    ]
+   },
+   {
+    "question": "Hvad laver Olena om eftermiddagen?",
+    "hint": "Що Олена робить після обіду?",
+    "options": [
+     "Hun arbejder i et supermarked.",
+     "Hun går på sprogskole.",
+     "Hun henter sin søn i skolen."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Повідомлення від друга",
+  "kind": "Повідомлення",
+  "icon": "💬",
+  "level": 1,
+  "da": "Hej Ali! Skal vi i biografen i aften? Der går en ny dansk film kl. 19.30. Billetterne koster 95 kr. Vi kan mødes foran biografen kl. 19.15. Bagefter kan vi spise pizza, hvis du har tid. Skriv til mig, om du kan komme. Hilsen Mads",
+  "uk": "Привіт, Алі! Підемо сьогодні ввечері в кіно? О 19:30 йде новий данський фільм. Квитки коштують 95 крон. Можемо зустрітися перед кінотеатром о 19:15. Потім можемо поїсти піцу, якщо в тебе буде час. Напиши мені, чи зможеш прийти. Мадс",
+  "questions": [
+   {
+    "question": "Hvornår starter filmen?",
+    "hint": "Коли починається фільм?",
+    "options": [
+     "Kl. 19.30.",
+     "Kl. 19.15.",
+     "Kl. 21.00."
+    ]
+   },
+   {
+    "question": "Hvor skal de mødes?",
+    "hint": "Де вони мають зустрітися?",
+    "options": [
+     "Foran biografen.",
+     "På pizzeriaet.",
+     "Hjemme hos Mads."
+    ]
+   },
+   {
+    "question": "Hvad koster en billet?",
+    "hint": "Скільки коштує квиток?",
+    "options": [
+     "95 kr.",
+     "19 kr.",
+     "150 kr."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Меню в кафе",
+  "kind": "Меню",
+  "icon": "☕",
+  "level": 1,
+  "da": "Café Solsikken – menu\n\nMorgenmad (kl. 8–11): rundstykke med smør og ost 35 kr., yoghurt med müsli 45 kr.\nFrokost (kl. 11–15): dagens suppe med brød 65 kr., sandwich med kylling 85 kr.\nDrikkevarer: kaffe 30 kr., te 25 kr., juice 35 kr.\n\nAlle retter kan også fås uden gluten. Spørg personalet.\nVi har lukket om mandagen.",
+  "uk": "Кафе «Соняшник» — меню\n\nСніданок (8:00–11:00): булочка з маслом і сиром 35 крон, йогурт з мюслі 45 крон.\nОбід (11:00–15:00): суп дня з хлібом 65 крон, сендвіч з куркою 85 крон.\nНапої: кава 30 крон, чай 25 крон, сік 35 крон.\n\nУсі страви можна замовити й без глютену. Запитайте персонал.\nПо понеділках ми зачинені.",
+  "questions": [
+   {
+    "question": "Hvad koster dagens suppe?",
+    "hint": "Скільки коштує суп дня?",
+    "options": [
+     "65 kr.",
+     "35 kr.",
+     "85 kr."
+    ]
+   },
+   {
+    "question": "Hvornår kan man få frokost?",
+    "hint": "Коли можна пообідати?",
+    "options": [
+     "Fra kl. 11 til 15.",
+     "Fra kl. 8 til 11.",
+     "Hele dagen."
+    ]
+   },
+   {
+    "question": "Hvornår er caféen lukket?",
+    "hint": "Коли кафе зачинене?",
+    "options": [
+     "Om mandagen.",
+     "Om søndagen.",
+     "Om aftenen kl. 19."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Бібліотека: години роботи",
+  "kind": "Розклад",
+  "icon": "📚",
+  "level": 1,
+  "da": "Velkommen til Hovedbiblioteket\n\nÅbningstider med personale:\nMandag–fredag kl. 10–18\nLørdag kl. 10–14\nSøndag lukket\n\nMed dit sundhedskort kan du komme ind fra kl. 7 til 22 alle dage.\nDu kan låne bøger, film og spil gratis. Du må låne en bog i 30 dage.\nHver tirsdag kl. 16 er der sprogcafé, hvor du kan øve dansk.",
+  "uk": "Ласкаво просимо до Центральної бібліотеки\n\nГодини роботи з персоналом:\nПонеділок–п'ятниця 10:00–18:00\nСубота 10:00–14:00\nНеділя — вихідний\n\nЗ картою медичного страхування можна заходити з 7:00 до 22:00 щодня.\nКниги, фільми й ігри можна брати безкоштовно. Книгу можна взяти на 30 днів.\nЩовівторка о 16:00 працює мовне кафе, де можна практикувати данську.",
+  "questions": [
+   {
+    "question": "Hvornår er der personale om lørdagen?",
+    "hint": "Коли в суботу працює персонал?",
+    "options": [
+     "Kl. 10–14.",
+     "Kl. 7–22.",
+     "Der er ingen personale."
+    ]
+   },
+   {
+    "question": "Hvad skal du bruge for at komme ind kl. 20?",
+    "hint": "Що потрібно, щоб зайти о 20:00?",
+    "options": [
+     "Dit sundhedskort.",
+     "En billet.",
+     "Penge."
+    ]
+   },
+   {
+    "question": "Hvornår er der sprogcafé?",
+    "hint": "Коли мовне кафе?",
+    "options": [
+     "Tirsdag kl. 16.",
+     "Søndag kl. 10.",
+     "Hver dag kl. 18."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Погода на сьогодні",
+  "kind": "Новина",
+  "icon": "🌦️",
+  "level": 1,
+  "da": "Vejret i dag: Om morgenen bliver det gråt og koldt med 4 grader. Ved middagstid kommer der regn fra vest, og det blæser meget ved kysten. Om eftermiddagen holder regnen op, og solen kommer frem. I aften bliver det klart og koldt, og der kan komme frost om natten. Husk en varm jakke og en paraply, hvis du skal ud.",
+  "uk": "Погода на сьогодні: вранці буде сіро й холодно, 4 градуси. Опівдні із заходу прийде дощ, а на узбережжі буде сильний вітер. Після обіду дощ припиниться, і з'явиться сонце. Увечері буде ясно й холодно, а вночі можливі заморозки. Не забудьте теплу куртку й парасольку, якщо збираєтеся виходити.",
+  "questions": [
+   {
+    "question": "Hvordan er vejret om morgenen?",
+    "hint": "Яка погода вранці?",
+    "options": [
+     "Gråt og koldt.",
+     "Varmt og solrigt.",
+     "Det sner meget."
+    ]
+   },
+   {
+    "question": "Hvornår holder regnen op?",
+    "hint": "Коли припиниться дощ?",
+    "options": [
+     "Om eftermiddagen.",
+     "Om morgenen.",
+     "Den holder ikke op."
+    ]
+   },
+   {
+    "question": "Hvad skal man huske?",
+    "hint": "Що треба не забути?",
+    "options": [
+     "En varm jakke og en paraply.",
+     "Solcreme.",
+     "En cykelhjelm."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Записка від сусіда",
+  "kind": "Повідомлення",
+  "icon": "📝",
+  "level": 1,
+  "da": "Kære nabo i nr. 12\n\nJeg har fødselsdag på lørdag, og jeg holder en lille fest i min lejlighed. Der kommer nogle venner fra kl. 18. Det kan godt blive lidt larmende, men vi slutter senest kl. 24. Jeg håber, det er i orden. Du er også meget velkommen til at kigge forbi og få et stykke kage!\n\nMange hilsner\nSofie, nr. 14",
+  "uk": "Дорогий сусіде з квартири № 12!\n\nУ суботу в мене день народження, і я влаштовую невелику вечірку у своїй квартирі. З 18:00 прийдуть кілька друзів. Може бути трохи гамірно, але ми закінчимо не пізніше 24:00. Сподіваюся, ти не проти. Ти теж дуже бажаний гість — заходь на шматочок торта!\n\nЗ найкращими побажаннями\nСофі, квартира № 14",
+  "questions": [
+   {
+    "question": "Hvorfor holder Sofie fest?",
+    "hint": "Чому Софі влаштовує вечірку?",
+    "options": [
+     "Hun har fødselsdag.",
+     "Hun er flyttet ind.",
+     "Hun har fået nyt job."
+    ]
+   },
+   {
+    "question": "Hvornår slutter festen senest?",
+    "hint": "Коли вечірка закінчиться найпізніше?",
+    "options": [
+     "Kl. 24.",
+     "Kl. 18.",
+     "Søndag morgen."
+    ]
+   },
+   {
+    "question": "Hvad inviterer Sofie naboen til?",
+    "hint": "На що Софі запрошує сусіда?",
+    "options": [
+     "Et stykke kage.",
+     "Middag på restaurant.",
+     "En tur i parken."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Лист з комуни",
+  "kind": "Лист",
+  "icon": "🏛️",
+  "level": 2,
+  "da": "Kære Oksana Petrenko\n\nDu skal have nyt pas og opholdskort, og derfor har du fået en tid hos Borgerservice.\n\nTid: torsdag den 14. marts kl. 10.20\nSted: Borgerservice, Rådhuspladsen 2, indgang C\n\nHusk at medbringe dit gamle pas, dit opholdskort og et billede, der ikke er ældre end seks måneder. Hvis du ikke kan komme, skal du aflyse tiden på kommunens hjemmeside senest dagen før. Hvis du ikke aflyser, kan du først få en ny tid om tre uger.\n\nMed venlig hilsen\nBorgerservice",
+  "uk": "Шановна Оксано Петренко!\n\nВам потрібні новий паспорт і посвідка на проживання, тому вам призначено час у Borgerservice (центрі обслуговування громадян).\n\nЧас: четвер, 14 березня, 10:20\nМісце: Borgerservice, Rådhuspladsen 2, вхід C\n\nНе забудьте взяти старий паспорт, посвідку на проживання й фото, зроблене не більше ніж шість місяців тому. Якщо ви не зможете прийти, скасуйте запис на сайті комуни не пізніше ніж за день. Якщо ви не скасуєте, новий час можна буде отримати лише через три тижні.\n\nЗ повагою\nBorgerservice",
+  "questions": [
+   {
+    "question": "Hvorfor har Oksana fået en tid?",
+    "hint": "Чому Оксані призначили час?",
+    "options": [
+     "Hun skal have nyt pas og opholdskort.",
+     "Hun skal flytte til en ny kommune.",
+     "Hun skal til lægen."
+    ]
+   },
+   {
+    "question": "Hvad skal hun have med?",
+    "hint": "Що вона має взяти з собою?",
+    "options": [
+     "Sit gamle pas, opholdskort og et nyt billede.",
+     "Kun sit sundhedskort.",
+     "Sin lejekontrakt."
+    ]
+   },
+   {
+    "question": "Hvad sker der, hvis hun ikke aflyser?",
+    "hint": "Що буде, якщо вона не скасує запис?",
+    "options": [
+     "Hun må vente tre uger på en ny tid.",
+     "Hun skal betale en bøde.",
+     "Der sker ingenting."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Повідомлення зі школи (Aula)",
+  "kind": "Повідомлення",
+  "icon": "🏫",
+  "level": 2,
+  "da": "Kære forældre i 3.B\n\nTorsdag i næste uge skal klassen på tur til Naturhistorisk Museum. Vi tager bussen fra skolen kl. 8.30 og er tilbage kl. 14. Børnene skal have madpakke, drikkedunk og tøj efter vejret med. Turen er gratis.\n\nVi holder også forældremøde tirsdag den 5. april kl. 17–18.30 i klasselokalet. Vi vil tale om trivsel i klassen og om den nye lektiecafé. Skriv i Aula, om I kommer, så vi ved, hvor mange der kommer.\n\nVenlig hilsen\nAnne og Jonas, klasselærere",
+  "uk": "Шановні батьки 3.B класу!\n\nУ четвер наступного тижня клас їде на екскурсію до Музею природознавства. Ми виїжджаємо автобусом від школи о 8:30 і повертаємося о 14:00. Діти мають узяти з собою обід, пляшку для води й одяг за погодою. Екскурсія безкоштовна.\n\nТакож у вівторок, 5 квітня, з 17:00 до 18:30 у класі відбудуться батьківські збори. Ми поговоримо про атмосферу в класі й про нове кафе для виконання домашніх завдань. Напишіть в Aula, чи прийдете, щоб ми знали, скільки буде людей.\n\nЗ повагою\nАнне та Йонас, класні керівники",
+  "questions": [
+   {
+    "question": "Hvor skal klassen hen på tur?",
+    "hint": "Куди клас їде на екскурсію?",
+    "options": [
+     "Til Naturhistorisk Museum.",
+     "I skoven.",
+     "Til zoologisk have."
+    ]
+   },
+   {
+    "question": "Hvad skal børnene have med?",
+    "hint": "Що діти мають узяти з собою?",
+    "options": [
+     "Madpakke, drikkedunk og tøj efter vejret.",
+     "Penge til frokost.",
+     "Deres bøger og computer."
+    ]
+   },
+   {
+    "question": "Hvad skal forældrene gøre før mødet?",
+    "hint": "Що батьки мають зробити перед зборами?",
+    "options": [
+     "Skrive i Aula, om de kommer.",
+     "Ringe til skolen.",
+     "Betale for turen."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Оголошення: квартира в оренду",
+  "kind": "Оголошення",
+  "icon": "🏠",
+  "level": 2,
+  "da": "Lejlighed til leje i Aarhus V\n\nLys 2-værelses lejlighed på 58 m² på 3. sal. Lejligheden har nyt køkken, badeværelse og altan mod syd. Der er vaskeri i kælderen og cykelkælder.\n\nHusleje: 7.200 kr. om måneden plus 650 kr. til varme og vand.\nDepositum: tre måneders husleje.\nLedig fra 1. maj. Det er ikke tilladt at have husdyr, og der må ikke ryges i lejligheden.\n\nBus 4A kører lige ved huset, og der er 10 minutter til centrum. Ring til Lars på 22 33 44 55 for fremvisning.",
+  "uk": "Квартира в оренду в Орхусі-Західному\n\nСвітла двокімнатна квартира площею 58 м² на 3-му поверсі. У квартирі нова кухня, ванна кімната й балкон на південь. У підвалі є пральня й приміщення для велосипедів.\n\nОрендна плата: 7 200 крон на місяць плюс 650 крон за опалення й воду.\nЗастава: тримісячна орендна плата.\nВільна з 1 травня. Домашні тварини заборонені, і в квартирі не можна курити.\n\nБіля будинку зупиняється автобус 4A, до центру 10 хвилин. Щоб подивитися квартиру, телефонуйте Ларсу: 22 33 44 55.",
+  "questions": [
+   {
+    "question": "Hvor meget skal man betale hver måned i alt?",
+    "hint": "Скільки всього треба платити щомісяця?",
+    "options": [
+     "7.850 kr.",
+     "7.200 kr.",
+     "650 kr."
+    ]
+   },
+   {
+    "question": "Hvad er ikke tilladt i lejligheden?",
+    "hint": "Що заборонено в квартирі?",
+    "options": [
+     "Husdyr og rygning.",
+     "Cykler.",
+     "At vaske tøj."
+    ]
+   },
+   {
+    "question": "Hvordan kan man se lejligheden?",
+    "hint": "Як можна подивитися квартиру?",
+    "options": [
+     "Ringe til Lars.",
+     "Komme forbi den 1. maj.",
+     "Skrive til kommunen."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "В аптеці",
+  "kind": "Діалог",
+  "icon": "💊",
+  "level": 2,
+  "da": "Farmaceut: Hej, hvad kan jeg hjælpe med?\nIvan: Hej. Jeg skal hente noget medicin. Min læge har sendt en recept.\nFarmaceut: Må jeg se dit sundhedskort? … Ja, her er den. Det er penicillin. Du skal tage én tablet tre gange om dagen i syv dage.\nIvan: Skal jeg tage dem sammen med mad?\nFarmaceut: Ja, gerne til et måltid. Og husk at tage alle tabletterne, også selvom du får det bedre.\nIvan: Okay. Hvad koster det?\nFarmaceut: Med tilskud fra det offentlige bliver det 86 kroner.\nIvan: Fint. Kan jeg betale med kort?\nFarmaceut: Selvfølgelig. God bedring!",
+  "uk": "Фармацевт: Привіт, чим можу допомогти?\nІван: Привіт. Мені треба забрати ліки. Мій лікар надіслав рецепт.\nФармацевт: Можна вашу карту медичного страхування? … Так, ось він. Це пеніцилін. Приймайте одну таблетку тричі на день протягом семи днів.\nІван: Їх треба пити разом з їжею?\nФармацевт: Так, бажано під час їжі. І не забудьте випити всі таблетки, навіть якщо вам стане краще.\nІван: Добре. Скільки це коштує?\nФармацевт: З державною знижкою це буде 86 крон.\nІван: Добре. Можна заплатити карткою?\nФармацевт: Звісно. Одужуйте!",
+  "questions": [
+   {
+    "question": "Hvorfor er Ivan på apoteket?",
+    "hint": "Чому Іван в аптеці?",
+    "options": [
+     "Han skal hente medicin på recept.",
+     "Han skal købe vitaminer.",
+     "Han skal tale med en læge."
+    ]
+   },
+   {
+    "question": "Hvor ofte skal han tage en tablet?",
+    "hint": "Як часто він має приймати таблетку?",
+    "options": [
+     "Tre gange om dagen.",
+     "Én gang om ugen.",
+     "Hver time."
+    ]
+   },
+   {
+    "question": "Hvad siger farmaceuten om tabletterne?",
+    "hint": "Що фармацевт каже про таблетки?",
+    "options": [
+     "Han skal tage dem alle, også hvis han får det bedre.",
+     "Han skal stoppe, når han får det bedre.",
+     "Han må ikke spise, når han tager dem."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Запрошення на співбесіду",
+  "kind": "Лист",
+  "icon": "📧",
+  "level": 2,
+  "da": "Kære Yusuf\n\nTak for din ansøgning til jobbet som lagermedarbejder hos NordLager. Vi vil gerne invitere dig til en samtale onsdag den 9. oktober kl. 13.00 på vores kontor, Industrivej 7 i Kolding.\n\nSamtalen tager ca. 45 minutter. Du skal tale med vores lagerchef, Peter Holm, og en medarbejder fra personaleafdelingen. Tag gerne dit truckcertifikat og dine anbefalinger med.\n\nVil du bekræfte tiden ved at svare på denne mail? Hvis tidspunktet ikke passer, finder vi en anden dag.\n\nVenlig hilsen\nLine Mortensen, HR",
+  "uk": "Шановний Юсуфе!\n\nДякуємо за вашу заявку на посаду працівника складу в NordLager. Запрошуємо вас на співбесіду в середу, 9 жовтня, о 13:00 у наш офіс за адресою Industrivej 7, Колдінг.\n\nСпівбесіда триватиме близько 45 хвилин. Ви поговорите з нашим керівником складу Петером Гольмом і працівником відділу кадрів. Візьміть, будь ласка, посвідчення водія навантажувача й рекомендації.\n\nПідтвердіть, будь ласка, час, відповівши на цей лист. Якщо час вам не підходить, ми знайдемо інший день.\n\nЗ повагою\nЛіне Мортенсен, відділ кадрів",
+  "questions": [
+   {
+    "question": "Hvilket job har Yusuf søgt?",
+    "hint": "На яку посаду подав заявку Юсуф?",
+    "options": [
+     "Lagermedarbejder.",
+     "Lagerchef.",
+     "Chauffør."
+    ]
+   },
+   {
+    "question": "Hvem skal han tale med?",
+    "hint": "З ким він говоритиме?",
+    "options": [
+     "Lagerchefen og en fra personaleafdelingen.",
+     "Kun med Line Mortensen.",
+     "Med alle medarbejderne."
+    ]
+   },
+   {
+    "question": "Hvad skal Yusuf gøre nu?",
+    "hint": "Що Юсуф має зробити тепер?",
+    "options": [
+     "Svare på mailen og bekræfte tiden.",
+     "Ringe til Peter Holm.",
+     "Sende en ny ansøgning."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Новина: нова велодоріжка",
+  "kind": "Новина",
+  "icon": "🚲",
+  "level": 2,
+  "da": "Ny cykelsti åbner i Roskilde\n\nI weekenden åbnede en ny cykelsti mellem Roskilde station og universitetet. Den er fire kilometer lang og har lys hele vejen. Kommunen har brugt 12 millioner kroner på stien.\n\n\"Mange studerende har savnet en sikker vej, især om vinteren, når det er mørkt,\" siger borgmesteren. Før skulle cyklisterne køre på en stor vej med mange lastbiler.\n\nKommunen håber, at flere vil tage cyklen i stedet for bilen. Næste år kommer der også en ny parkeringsplads til 300 cykler ved stationen.",
+  "uk": "Нова велодоріжка відкривається в Роскілле\n\nНа вихідних відкрили нову велодоріжку між вокзалом Роскілле й університетом. Вона завдовжки чотири кілометри й освітлена на всьому шляху. Комуна витратила на неї 12 мільйонів крон.\n\n«Багатьом студентам бракувало безпечної дороги, особливо взимку, коли темно», — каже мер. Раніше велосипедистам доводилося їхати великою дорогою з великою кількістю вантажівок.\n\nКомуна сподівається, що більше людей пересяде з автомобіля на велосипед. Наступного року біля вокзалу також з'явиться нова парковка на 300 велосипедів.",
+  "questions": [
+   {
+    "question": "Hvor går den nye cykelsti?",
+    "hint": "Звідки й куди веде нова велодоріжка?",
+    "options": [
+     "Mellem stationen og universitetet.",
+     "Fra Roskilde til København.",
+     "Rundt om søen."
+    ]
+   },
+   {
+    "question": "Hvorfor var den gamle vej farlig?",
+    "hint": "Чому стара дорога була небезпечною?",
+    "options": [
+     "Der kørte mange lastbiler.",
+     "Der var ingen lys.",
+     "Den var meget smal og glat."
+    ]
+   },
+   {
+    "question": "Hvad kommer der næste år?",
+    "hint": "Що з'явиться наступного року?",
+    "options": [
+     "En parkeringsplads til 300 cykler.",
+     "En ny busrute.",
+     "En cykelsti til lufthavnen."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Данська культура праці",
+  "kind": "Стаття",
+  "icon": "💼",
+  "level": 3,
+  "da": "Når udlændinge begynder at arbejde i Danmark, bliver mange overraskede over, hvor uformelt det er. Man siger du til chefen, og man kalder hende ofte ved fornavn. Hierarkiet er fladt, og medarbejderne forventes at komme med egne idéer og tage ansvar uden at blive bedt om det.\n\nDet betyder dog ikke, at alt er afslappet. Danskerne lægger stor vægt på at overholde aftaler og møde til tiden. Til gengæld er det helt normalt at gå hjem klokken fire for at hente børn, og overarbejde ses ikke nødvendigvis som et tegn på flid, men snarere på dårlig planlægning.\n\nMange nye medarbejdere synes, det kan være svært at forstå de uskrevne regler, for eksempel hvornår man kan sige sin mening direkte. Et godt råd er at spørge en kollega og deltage i de sociale arrangementer, som fredagsbar og fælles frokost, hvor man lærer kulturen at kende.",
+  "uk": "Коли іноземці починають працювати в Данії, багатьох дивує, наскільки все неформально. До начальниці звертаються на «ти» і часто називають її на ім'я. Ієрархія пласка, і від працівників очікують, що вони пропонуватимуть власні ідеї й братимуть на себе відповідальність без нагадувань.\n\nПроте це не означає, що все розслаблено. Данці дуже цінують дотримання домовленостей і пунктуальність. Натомість цілком нормально піти додому о четвертій, щоб забрати дітей, а понаднормова робота не обов'язково вважається ознакою старанності — радше поганого планування.\n\nБагатьом новим працівникам важко зрозуміти неписані правила, наприклад коли можна прямо висловлювати свою думку. Добра порада — запитати колегу й брати участь у спільних заходах, як-от п'ятничний бар і спільний обід, де можна познайомитися з культурою.",
+  "questions": [
+   {
+    "question": "Hvad overrasker mange udlændinge?",
+    "hint": "Що дивує багатьох іноземців?",
+    "options": [
+     "At arbejdspladsen er meget uformel.",
+     "At man arbejder meget sent.",
+     "At chefen bestemmer alt."
+    ]
+   },
+   {
+    "question": "Hvordan ses overarbejde ifølge teksten?",
+    "hint": "Як, за текстом, сприймають понаднормову роботу?",
+    "options": [
+     "Ofte som tegn på dårlig planlægning.",
+     "Som det vigtigste tegn på flid.",
+     "Som noget, chefen altid forventer."
+    ]
+   },
+   {
+    "question": "Hvad er tekstens råd til nye medarbejdere?",
+    "hint": "Яку пораду текст дає новим працівникам?",
+    "options": [
+     "At spørge kolleger og deltage i sociale arrangementer.",
+     "At holde sig for sig selv det første år.",
+     "At arbejde længere end de andre."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Нові правила сортування сміття",
+  "kind": "Новина",
+  "icon": "♻️",
+  "level": 3,
+  "da": "Fra 1. januar skal alle husstande i kommunen sortere deres affald i ti forskellige typer, blandt andet madaffald, plast, metal, glas, pap og farligt affald. Formålet er at genanvende mere og brænde mindre.\n\nHver husstand får udleveret nye spande og poser til madaffald. I etageejendomme bliver der opstillet fælles containere i gården. Kommunen understreger, at madaffaldet skal i de grønne poser, fordi det bliver lavet til biogas og gødning.\n\nKritikere påpeger, at ordningen kræver meget plads, især i små lejligheder, og at det kan være svært for ældre at finde ud af reglerne. Kommunen tilbyder derfor gratis vejledning og en app, hvor man kan søge på, hvor en bestemt ting skal sorteres hen. Overtræder man reglerne gentagne gange, kan man risikere et gebyr.",
+  "uk": "З 1 січня всі домогосподарства комуни мають сортувати сміття на десять видів, зокрема харчові відходи, пластик, метал, скло, картон і небезпечні відходи. Мета — більше переробляти й менше спалювати.\n\nКожне домогосподарство отримає нові відра й пакети для харчових відходів. У багатоквартирних будинках у дворах встановлять спільні контейнери. Комуна наголошує, що харчові відходи треба класти в зелені пакети, бо з них виробляють біогаз і добриво.\n\nКритики зазначають, що така система потребує багато місця, особливо в маленьких квартирах, і що літнім людям може бути важко розібратися в правилах. Тому комуна пропонує безкоштовні консультації й застосунок, у якому можна знайти, куди сортувати певну річ. Якщо порушувати правила неодноразово, можна отримати штраф.",
+  "questions": [
+   {
+    "question": "Hvad er formålet med de nye regler?",
+    "hint": "Яка мета нових правил?",
+    "options": [
+     "At genanvende mere og brænde mindre.",
+     "At spare penge på skraldespande.",
+     "At gøre gårdene pænere."
+    ]
+   },
+   {
+    "question": "Hvorfor skal madaffald i de grønne poser?",
+    "hint": "Чому харчові відходи треба класти в зелені пакети?",
+    "options": [
+     "Det bliver til biogas og gødning.",
+     "Det skal brændes.",
+     "Det skal sendes til udlandet."
+    ]
+   },
+   {
+    "question": "Hvad kritiserer nogle ved ordningen?",
+    "hint": "Що дехто критикує в цій системі?",
+    "options": [
+     "Den kræver meget plads og kan være svær for ældre.",
+     "Den er for dyr for kommunen.",
+     "Der er for få typer affald."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Інтерв'ю з волонтеркою",
+  "kind": "Інтерв'ю",
+  "icon": "🤝",
+  "level": 3,
+  "da": "Journalist: Du har været frivillig i Røde Kors i fem år. Hvordan begyndte det?\nHanne: Da jeg gik på pension, savnede jeg at være en del af et fællesskab. En veninde fortalte mig om lektiehjælpen for flygtningebørn, og jeg tænkte, at det kunne jeg godt.\nJournalist: Hvad går arbejdet ud på?\nHanne: To eftermiddage om ugen hjælper jeg børn med dansk og matematik. Men ofte handler det lige så meget om at lytte. Nogle af børnene har oplevet ting, som ingen børn burde opleve.\nJournalist: Hvad har du selv fået ud af det?\nHanne: Utroligt meget. Jeg har lært om andre kulturer, og flere af familierne er blevet mine venner. Det har også fået mig til at se mit eget land med nye øjne. Jeg vil anbefale alle at prøve det, uanset alder.",
+  "uk": "Журналіст: Ви вже п'ять років волонтерка Червоного Хреста. Як це почалося?\nГанне: Коли я вийшла на пенсію, мені бракувало відчуття, що я частина спільноти. Подруга розповіла мені про допомогу з домашніми завданнями для дітей-біженців, і я подумала, що зможу.\nЖурналіст: У чому полягає робота?\nГанне: Два дні на тиждень після обіду я допомагаю дітям з данською й математикою. Але часто йдеться не менше й про те, щоб вислухати. Деякі з дітей пережили те, чого не мала б пережити жодна дитина.\nЖурналіст: Що це дало вам самій?\nГанне: Неймовірно багато. Я дізналася про інші культури, а кілька родин стали моїми друзями. Це також змусило мене подивитися на свою країну по-новому. Я раджу всім спробувати, незалежно від віку.",
+  "questions": [
+   {
+    "question": "Hvorfor begyndte Hanne som frivillig?",
+    "hint": "Чому Ганне стала волонтеркою?",
+    "options": [
+     "Hun savnede et fællesskab, da hun gik på pension.",
+     "Hun skulle bruge penge.",
+     "Hendes arbejde krævede det."
+    ]
+   },
+   {
+    "question": "Hvad laver hun som frivillig?",
+    "hint": "Що вона робить як волонтерка?",
+    "options": [
+     "Hun hjælper børn med lektier og lytter til dem.",
+     "Hun underviser voksne i engelsk.",
+     "Hun kører mad ud til ældre."
+    ]
+   },
+   {
+    "question": "Hvad mener Hanne om at være frivillig?",
+    "hint": "Що Ганне думає про волонтерство?",
+    "options": [
+     "Hun har fået meget ud af det og anbefaler det.",
+     "Det er for hårdt for ældre mennesker.",
+     "Det er kun for unge."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Думка: робота з дому",
+  "kind": "Думка",
+  "icon": "🏡",
+  "level": 3,
+  "da": "Efter pandemien arbejder mange danskere hjemme en eller to dage om ugen. Jeg synes, det er en god udvikling, men den har også sine skyggesider.\n\nFordelene er tydelige. Man sparer tid på transport, man kan koncentrere sig uden afbrydelser, og det er lettere at få hverdagen til at hænge sammen med børn. Samtidig sparer samfundet CO2, når færre sidder i kø på motorvejen.\n\nMen når vi arbejder hjemme, mister vi også noget. De spontane samtaler ved kaffemaskinen, hvor idéer opstår, og hvor nye kolleger lærer kulturen at kende, forsvinder. Desuden har mange svært ved at holde fri, når computeren står på køkkenbordet.\n\nDerfor mener jeg, at løsningen er en balance: to dage hjemme og tre på kontoret. Det kræver dog, at lederne stoler på deres medarbejdere og måler dem på resultater i stedet for på, hvor mange timer de sidder ved skrivebordet.",
+  "uk": "Після пандемії багато данців працюють з дому один-два дні на тиждень. Я вважаю, що це добра зміна, але вона має й свої темні сторони.\n\nПереваги очевидні. Економиш час на дорогу, можна зосередитися без відволікань, і легше поєднувати буденне життя з дітьми. Водночас суспільство заощаджує CO2, коли менше людей стоїть у заторах на автостраді.\n\nАле працюючи з дому, ми також дещо втрачаємо. Зникають спонтанні розмови біля кавоварки, де народжуються ідеї і де нові колеги знайомляться з культурою. Крім того, багатьом важко відпочивати, коли комп'ютер стоїть на кухонному столі.\n\nТому я вважаю, що рішення — баланс: два дні вдома й три в офісі. Проте для цього керівники мають довіряти працівникам і оцінювати їх за результатами, а не за тим, скільки годин вони сидять за столом.",
+  "questions": [
+   {
+    "question": "Hvad er skribentens holdning til hjemmearbejde?",
+    "hint": "Яке ставлення автора до роботи з дому?",
+    "options": [
+     "Den er god, men har også ulemper.",
+     "Den bør forbydes.",
+     "Alle bør arbejde hjemme hver dag."
+    ]
+   },
+   {
+    "question": "Hvad mister man ifølge skribenten?",
+    "hint": "Що, на думку автора, ми втрачаємо?",
+    "options": [
+     "De spontane samtaler med kolleger.",
+     "Muligheden for at hente børn.",
+     "Tid på transport."
+    ]
+   },
+   {
+    "question": "Hvad kræver skribentens løsning af lederne?",
+    "hint": "Чого вимагає рішення автора від керівників?",
+    "options": [
+     "At de stoler på medarbejderne og måler resultater.",
+     "At de kontrollerer arbejdstiden nøje.",
+     "At de selv arbejder hjemme."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Як працює данська демократія",
+  "kind": "Стаття",
+  "icon": "🗳️",
+  "level": 3,
+  "da": "Danmark er et konstitutionelt monarki, men det er Folketinget, der har den lovgivende magt. Folketinget har 179 medlemmer, som vælges mindst hvert fjerde år. Fordi ingen partier normalt får flertal alene, bliver regeringen ofte dannet af flere partier, som må indgå kompromiser.\n\nValgdeltagelsen i Danmark er høj, ofte over 80 procent ved folketingsvalg. Mange forklarer det med en stærk tillid til både politikerne og hinanden. Ved kommunal- og regionsrådsvalg må udenlandske borgere stemme, hvis de har boet lovligt i landet i en vis periode, mens kun danske statsborgere kan stemme ved folketingsvalg.\n\nDemokrati handler dog ikke kun om valg. Foreninger, fagforeninger og borgermøder spiller en stor rolle, og mange danskere er aktive i mindst én forening. Her lærer man at diskutere, lytte til andre og træffe fælles beslutninger.",
+  "uk": "Данія — конституційна монархія, але законодавча влада належить Фолькетингу. У Фолькетингу 179 членів, яких обирають щонайменше раз на чотири роки. Оскільки зазвичай жодна партія не отримує більшості сама, уряд часто формують кілька партій, яким доводиться йти на компроміси.\n\nЯвка на виборах у Данії висока, на парламентських виборах часто понад 80 відсотків. Багато хто пояснює це великою довірою і до політиків, і одне до одного. На виборах до комунальних і регіональних рад можуть голосувати іноземці, якщо вони законно прожили в країні певний час, а на парламентських виборах голосувати можуть лише громадяни Данії.\n\nПроте демократія — це не лише вибори. Велику роль відіграють об'єднання, профспілки й громадські збори, і багато данців беруть участь щонайменше в одному об'єднанні. Там вчаться дискутувати, слухати інших і ухвалювати спільні рішення.",
+  "questions": [
+   {
+    "question": "Hvem har den lovgivende magt i Danmark?",
+    "hint": "Кому в Данії належить законодавча влада?",
+    "options": [
+     "Folketinget.",
+     "Dronningen eller kongen.",
+     "Kommunerne."
+    ]
+   },
+   {
+    "question": "Hvem må stemme ved kommunalvalg?",
+    "hint": "Хто може голосувати на комунальних виборах?",
+    "options": [
+     "Også udenlandske borgere, der har boet her lovligt i en periode.",
+     "Kun danske statsborgere.",
+     "Kun medlemmer af et parti."
+    ]
+   },
+   {
+    "question": "Hvad lærer man ifølge teksten i foreninger?",
+    "hint": "Чого, за текстом, вчаться в об'єднаннях?",
+    "options": [
+     "At diskutere, lytte og træffe fælles beslutninger.",
+     "At stemme ved folketingsvalg.",
+     "At blive politiker."
     ]
    }
   ]

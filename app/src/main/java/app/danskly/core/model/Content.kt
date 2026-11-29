@@ -54,6 +54,8 @@ data class ReadingText(
     val danish: String,
     val ukrainian: String,
     val questions: List<ReadingQuestion>,
+    /** 1 = A1–A2, 2 = A2–B1, 3 = B2+ (see [Level]). */
+    val level: Int = Level.DEFAULT.number,
 )
 
 /** Verified forms of a verb. `auxiliary` is "har", "er" or "har/er". */

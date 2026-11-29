@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
 import app.danskly.core.text.TextTools
 import app.danskly.feature.exercises.OptionButton
@@ -48,9 +49,18 @@ fun ReadingListScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Читання й слухання")
         Subtitle("Короткі тексти з життя в Данії: читай або слухай і відповідай на питання")
-        GroupedList(texts.withIndex().toList()) { (i, t) ->
-            val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
-            ListRow(t.icon, t.title, t.kind + score, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Reading(i)) }
+        // The learner's level first, then the others.
+        val mine = graph.repository.level
+        val byLevel = texts.withIndex().groupBy { it.value.level }
+        (listOf(mine) + Level.entries.filter { it != mine }).forEach { level ->
+            val list = byLevel[level.number].orEmpty()
+            if (list.isNotEmpty()) {
+                SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
+                GroupedList(list) { (i, t) ->
+                    val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
+                    ListRow(t.icon, t.title, t.kind + score, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Reading(i)) }
+                }
+            }
         }
     }
 }

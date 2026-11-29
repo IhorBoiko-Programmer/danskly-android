@@ -81,6 +81,7 @@ object ContentParser {
     )
 
     private fun JsonValue.Obj.toReading() = ReadingText(
+        level = int("level", Level.DEFAULT.number),
         title = str("title"),
         kind = str("kind"),
         icon = str("icon"),

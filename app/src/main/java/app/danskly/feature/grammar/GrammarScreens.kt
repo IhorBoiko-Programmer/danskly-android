@@ -32,6 +32,7 @@ import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
+import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -84,6 +85,9 @@ fun PronunciationScreen(graph: AppGraph) {
                 else -> "Голос: ${voice.name}. Кнопка 🐢 вимовляє повільніше."
             },
         )
+        PrimaryButton("🎤 Говоримо вголос: перевір свою вимову", Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            graph.navigator.open(Route.Speaking)
+        }
         SectionTitle("Алфавіт")
         content.alphabet.chunked(LETTERS_PER_ROW).forEach { row ->
             Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

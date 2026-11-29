@@ -161,7 +161,11 @@ class LearningRepository(
         return all[Math.floorMod(clock.today().toEpochDay(), all.size.toLong()).toInt()]
     }
 
-    fun textOfDay(): Int = Math.floorMod(clock.today().toEpochDay(), content.reading.size.toLong()).toInt()
+    /** Today's text: one at the learner's level, a different one each day (any level if none fits). */
+    fun textOfDay(): Int {
+        val mine = content.reading.indices.filter { content.reading[it].level == level.number }.ifEmpty { content.reading.indices.toList() }
+        return mine[Math.floorMod(clock.today().toEpochDay(), mine.size.toLong()).toInt()]
+    }
 
     // ---------- settings & caches ----------
 

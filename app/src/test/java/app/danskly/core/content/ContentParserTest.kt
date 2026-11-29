@@ -19,7 +19,9 @@ class ContentParserTest {
         assertTrue(content.ruleCount >= 110)
         assertEquals(6, content.writingTasks.size)
         assertEquals(6, content.writingPhrases.size)
-        assertEquals(6, content.reading.size)
+        assertEquals(23, content.reading.size)
+        assertEquals(setOf(1, 2, 3), content.reading.map { it.level }.toSet())
+        content.reading.forEach { t -> assertTrue(t.title, t.questions.size == 3 && t.questions.all { it.options.size == 3 }) }
         assertTrue(content.verbs.size >= 130)
         assertTrue(content.nouns.isNotEmpty())
         assertTrue(content.adjectives.isNotEmpty())

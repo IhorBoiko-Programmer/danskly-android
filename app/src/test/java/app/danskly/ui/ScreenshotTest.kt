@@ -127,6 +127,16 @@ class ScreenshotTest : UiTest() {
     @Test fun writingList() = shoot("20_writing_list", Route.WritingList)
     @Test fun writing() = shoot("21_writing", Route.Writing(3)) { click("Приклад відповіді") }
     @Test fun tutor() = shoot("22_tutor", Route.Tutor) { click("Розмова: подорожі") }
+    @Test fun speaking() = shoot("19d_speaking", Route.Speaking) {
+        activityResults.answer = { input ->
+            val said = (input as android.content.Intent).getStringExtra(android.speech.RecognizerIntent.EXTRA_PROMPT)!!
+            androidx.activity.result.ActivityResult(
+                android.app.Activity.RESULT_OK,
+                android.content.Intent().putStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS, arrayListOf(said)),
+            )
+        }
+        click("🎤 Сказати")
+    }
     @Test fun settings() = shoot("23_settings", Route.Settings)
     @Test fun settingsVoices() = shoot("23b_settings_voices", Route.Settings) { click("Magnus (Enhanced)") }
     @Test fun settingsDark() = shoot("23_settings", Route.Settings, dark = true)
