@@ -239,4 +239,23 @@ class LearningRepositoryTest {
         repeat(3) { repo.grade(words[1], true) }
         assertTrue(repo.progress.value.knowsAll(words))
     }
+
+    @Test
+    fun backupMovesAllProgressToAnotherPhone() {
+        repeat(3) { repo.grade(bog, true) }
+        repo.updateSettings { it.copy(reminderMinutes = 420, level = app.danskly.core.model.Level.ADVANCED) }
+        val other = LearningRepository(TestContent.content, InMemoryProgressStore(), clock)
+        assertTrue(other.restore(repo.backup()))
+        assertTrue(other.progress.value.isKnown(bog))
+        assertEquals(420, other.progress.value.settings.reminderMinutes)
+        assertTrue(other.progress.value.settings.onboarded)
+    }
+
+    @Test
+    fun somethingElseIsNotRestored() {
+        repo.grade(bog, true)
+        val before = repo.progress.value
+        listOf("hello", "{}", """{"version":1}""", """{"cards":{}}""", "[1]").forEach { assertFalse(it, repo.restore(it)) }
+        assertEquals(before, repo.progress.value)
+    }
 }

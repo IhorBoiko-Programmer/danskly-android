@@ -174,6 +174,16 @@ class LearningRepository(
     fun clearAiCache() = update { it.copy(wordDetails = emptyMap(), exampleSentences = emptyMap()) }
 
     /** Forgets learning progress but keeps settings, the learner's own words and AI caches. */
+    /** All progress as text, for a backup file (to move to another phone or keep safe). */
+    fun backup(): String = ProgressCodec.encode(current)
+
+    /** Replaces progress with a backup made by [backup]; false (and nothing changed) if [text] is not one. */
+    fun restore(text: String): Boolean {
+        val saved = ProgressCodec.decodeBackup(text) ?: return false
+        update { saved.copy(settings = saved.settings.copy(onboarded = true)) }
+        return true
+    }
+
     fun resetProgress() = update {
         Progress(customWords = it.customWords, wordDetails = it.wordDetails, exampleSentences = it.exampleSentences, settings = it.settings)
     }

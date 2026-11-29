@@ -74,6 +74,14 @@ object ProgressCodec {
         }
     }
 
+    /** Reads a backup file; null when the text is not a Danskly backup (so nothing is overwritten by mistake). */
+    fun decodeBackup(text: String): Progress? = try {
+        val o = Json.parse(text).obj()
+        if (o.child("cards") == null || o.int("version") == 0) null else decodeObject(o)
+    } catch (e: JsonException) {
+        null
+    }
+
     private fun decodeObject(o: JsonValue.Obj): Progress {
         return Progress(
             cards = o.child("cards")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { CardState(it.int("box"), it.long("due")) } },

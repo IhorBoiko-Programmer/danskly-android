@@ -163,4 +163,78 @@ class SettingsScreenTest : UiTest() {
         assertTrue(activityResults.inputs.isEmpty())
         assertEquals(listOf<Int?>(20 * 60), reminders.scheduled)
     }
+
+    private val resolver get() = org.robolectric.Shadows.shadowOf(
+        androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>().contentResolver,
+    )
+    private val file = android.net.Uri.parse("content://app.danskly.test/backup.json")
+
+    @Test
+    fun progressIsSavedToAFile() {
+        val out = java.io.ByteArrayOutputStream()
+        resolver.registerOutputStream(file, out)
+        launch(Route.Settings)
+        graph.repository.grade(graph.repository.findWord("bog")!!, true)
+        activityResults.result = file
+        clickTag("row:Зберегти прогрес у файл")
+        assertTrue(out.toString(Charsets.UTF_8).contains("\"bog\""))
+        assertTrue((activityResults.inputs.single() as String).matches(Regex("danskly-\\d{4}-\\d{2}-\\d{2}\\.json")))
+        assertTrue(exists(app.danskly.feature.settings.BACKUP_SAVED))
+    }
+
+    @Test
+    fun progressIsRestoredFromAFile() {
+        val saved = testGraph().repository.apply {
+            grade(findWord("bog")!!, true)
+            updateSettings { it.copy(reminderMinutes = 7 * 60) }
+        }.backup()
+        resolver.registerInputStream(file, java.io.ByteArrayInputStream(saved.toByteArray()))
+        launch(Route.Settings)
+        activityResults.result = file
+        clickTag("row:Відновити прогрес з файлу")
+        assertTrue(exists(app.danskly.feature.settings.BACKUP_RESTORED))
+        assertEquals(7 * 60, graph.repository.progress.value.settings.reminderMinutes)
+        assertEquals(listOf<Int?>(7 * 60), reminders.scheduled)
+        assertTrue(graph.repository.progress.value.cards.containsKey("bog"))
+    }
+
+    @Test
+    fun aFileThatIsNotABackupChangesNothing() {
+        resolver.registerInputStream(file, java.io.ByteArrayInputStream("hello".toByteArray()))
+        launch(Route.Settings)
+        activityResults.result = file
+        clickTag("row:Відновити прогрес з файлу")
+        assertTrue(exists(app.danskly.feature.settings.NOT_A_BACKUP))
+    }
+
+    @Test
+    fun brokenFilesAreReported() {
+        val broken = object : java.io.InputStream() {
+            override fun read(): Int = throw java.io.IOException("broken")
+        }
+        resolver.registerInputStream(file, broken)
+        launch(Route.Settings)
+        activityResults.result = file
+        clickTag("row:Відновити прогрес з файлу")
+        assertTrue(exists(app.danskly.feature.settings.BACKUP_FAILED))
+
+        val full = object : java.io.OutputStream() {
+            override fun write(b: Int) = throw java.io.IOException("disk full")
+        }
+        resolver.registerOutputStream(file, full)
+        clickTag("row:Зберегти прогрес у файл")
+        assertTrue(exists(app.danskly.feature.settings.BACKUP_FAILED))
+    }
+
+    @Test
+    fun cancellingTheFilePickerChangesNothing() {
+        launch(Route.Settings)
+        activityResults.result = null
+        clickTag("row:Зберегти прогрес у файл")
+        clickTag("row:Відновити прогрес з файлу")
+        assertFalse(hasTagged("backup-note"))
+    }
+
+    private fun hasTagged(tag: String) =
+        compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 }

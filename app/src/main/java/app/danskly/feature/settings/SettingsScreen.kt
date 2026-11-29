@@ -59,6 +59,7 @@ import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Segmented
 import app.danskly.ui.theme.LocalPalette
+import java.io.IOException
 import java.util.Locale
 import kotlinx.coroutines.launch
 
@@ -86,6 +87,33 @@ fun SettingsScreen(graph: AppGraph) {
     fun setReminder(minutes: Int?) {
         repo.updateSettings { it.copy(reminderMinutes = minutes) }
         graph.reminders.schedule(minutes)
+    }
+    var backupNote by remember { mutableStateOf<String?>(null) }
+    val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            backupNote = try {
+                val out = context.contentResolver.openOutputStream(uri) ?: throw IOException("No file")
+                out.use { it.write(repo.backup().toByteArray()) }
+                BACKUP_SAVED
+            } catch (e: IOException) {
+                BACKUP_FAILED
+            }
+        }
+    }
+    val openBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            backupNote = try {
+                val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }.orEmpty()
+                if (repo.restore(text)) {
+                    graph.reminders.schedule(repo.progress.value.settings.reminderMinutes)
+                    BACKUP_RESTORED
+                } else {
+                    NOT_A_BACKUP
+                }
+            } catch (e: IOException) {
+                BACKUP_FAILED
+            }
+        }
     }
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         setReminder(Reminders.DEFAULT_TIME)
@@ -182,8 +210,14 @@ fun SettingsScreen(graph: AppGraph) {
         }
 
         SectionTitle("Навчання")
-        GroupedList(listOf(0, 1, 2)) { row ->
+        GroupedList(listOf(0, 3, 4, 1, 2)) { row ->
             when (row) {
+                3 -> ListRow("💾", "Зберегти прогрес у файл", "Щоб перенести на інший телефон чи зберегти про запас", trailing = "") {
+                    saveBackup.launch("danskly-${repo.todayLog().date}.json")
+                }
+                4 -> ListRow("📂", "Відновити прогрес з файлу", "Замінить поточний прогрес збереженим", trailing = "") {
+                    openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                }
                 0 -> ListRow("🔁", "Автоозвучення в картках", if (s.autoSpeak) "Увімкнено" else "Вимкнено", trailing = if (s.autoSpeak) "✓" else "") {
                     repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                 }
@@ -218,6 +252,7 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
         Note(reminderNote ?: REMINDER_HELP, Modifier.padding(top = 10.dp))
+        backupNote?.let { Note(it, Modifier.padding(top = 10.dp).testTag("backup-note")) }
 
         SectionTitle("Про застосунок")
         Glass(padding = 16.dp) {
@@ -301,3 +336,7 @@ private fun hasPermission(context: Context, permission: String): Boolean =
 
 const val REMINDER_HELP = "Нагадування не приходить, якщо мету дня вже виконано."
 const val NO_NOTIFICATIONS = "Сповіщення вимкнені. Дозволь їх для Danskly в налаштуваннях телефону, інакше нагадування не з’являться."
+const val BACKUP_SAVED = "✓ Прогрес збережено у файл. Відкрий його на новому телефоні через «Відновити прогрес з файлу»."
+const val BACKUP_RESTORED = "✓ Прогрес відновлено з файлу."
+const val NOT_A_BACKUP = "Це не файл прогресу Danskly. Нічого не змінено."
+const val BACKUP_FAILED = "Не вдалося прочитати або записати файл. Спробуй ще раз."
