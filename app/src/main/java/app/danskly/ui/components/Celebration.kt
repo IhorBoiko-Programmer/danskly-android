@@ -39,14 +39,20 @@ private val COLORS = listOf(
     Color(0xFF0A84FF), Color(0xFFBF5AF2), Color(0xFF64D2FF),
 )
 
+/** False when the learner turned animations off on the phone (Developer options or accessibility). */
+@Composable
+fun animationsOn(): Boolean {
+    val context = LocalContext.current
+    return remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f }
+}
+
 /**
  * Confetti falling over the screen with [message] in the middle, for about three seconds.
  * Tapping it closes it early. With animations turned off on the phone only the message shows.
  */
 @Composable
 fun Celebration(message: String, onDone: () -> Unit) {
-    val context = LocalContext.current
-    val moving = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f }
+    val moving = animationsOn()
     val time = remember(message) { Animatable(0f) }
     val pieces = remember(message) {
         val random = Random(message.hashCode())

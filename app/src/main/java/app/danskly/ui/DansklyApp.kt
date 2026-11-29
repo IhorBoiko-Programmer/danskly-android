@@ -1,8 +1,16 @@
 package app.danskly.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -18,7 +26,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -60,6 +67,7 @@ import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.Celebration
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.TopBar
+import app.danskly.ui.components.animationsOn
 import app.danskly.ui.theme.DansklyTheme
 
 /** The whole app: welcome screen, theme, top bar, back handling and the current screen. */
@@ -119,13 +127,42 @@ private fun MainScreen(graph: AppGraph) {
                     onSettings = { graph.navigator.open(Route.Settings) },
                 )
                 Box(Modifier.weight(1f).fillMaxWidth()) {
-                    key(stack.size, route) { RouteScreen(route, graph) }
+                    ScreenTransition(stack.size, route) { RouteScreen(it, graph) }
                 }
             }
             party?.let { Celebration(it) { party = null } }
         }
     }
 }
+
+/** A screen on the back stack: its depth tells whether the learner went in or came back. */
+private data class Shown(val depth: Int, val route: Route)
+
+/**
+ * Going into a section, the new screen glides in from the right as it fades in; going back, the
+ * movement is mirrored. With animations turned off on the phone the screens just switch.
+ */
+@Composable
+private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Route) -> Unit) {
+    val moving = animationsOn()
+    AnimatedContent(
+        targetState = Shown(depth, route),
+        transitionSpec = {
+            val side = if (targetState.depth >= initialState.depth) 1 else -1
+            if (moving) {
+                (slideInHorizontally(tween(SCREEN_MS)) { side * it / SLIDE_IN } + fadeIn(tween(SCREEN_MS))) togetherWith
+                    (slideOutHorizontally(tween(SCREEN_MS)) { -side * it / SLIDE_OUT } + fadeOut(tween(SCREEN_MS / 2)))
+            } else {
+                EnterTransition.None togetherWith ExitTransition.None
+            }
+        },
+        label = "screen",
+    ) { shown -> content(shown.route) }
+}
+
+private const val SCREEN_MS = 280
+private const val SLIDE_IN = 4
+private const val SLIDE_OUT = 8
 
 @Composable
 private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {

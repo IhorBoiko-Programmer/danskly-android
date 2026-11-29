@@ -56,6 +56,10 @@ class HomeScreenTest : UiTest() {
         g.repository.passTopic("Тіло")
         compose.mainClock.advanceTimeBy(500)
         assertTrue(exists("🏆 Тему «Тіло» пройдено!"))
+        // Screens switch without sliding too.
+        graph.navigator.open(Route.Topics)
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue(exists("Пошук слова"))
     }
 
 
