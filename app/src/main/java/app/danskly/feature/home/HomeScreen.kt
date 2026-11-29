@@ -128,16 +128,16 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
             WideTile("☀️", "Сьогодні", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
                 ProgressLine(log.actions / LearningRepository.DAILY_GOAL.toFloat(), TileColors.today.first, TileColors.today.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (log.actions >= LearningRepository.DAILY_GOAL) {
-                        Text("🎉 Мету дня виконано!", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                    } else {
-                        Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
-                    }
-                    if (progress.streak > 0) {
-                        Text("  ·  ", color = p.muted, fontSize = 13.sp)
+                if (log.actions >= LearningRepository.DAILY_GOAL) {
+                    Text("🎉 Мету дня виконано!", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                } else {
+                    Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
+                }
+                // The streak on its own line, so it never squeezes into a narrow corner of the tile.
+                if (progress.streak > 0) {
+                    Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                         Flame(progress.streak, 14.sp)
-                        Text(" серія ${progress.streak} дн.", color = p.muted, fontSize = 13.sp)
+                        Text(" серія ${progress.streak} дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
                     }
                 }
             }
