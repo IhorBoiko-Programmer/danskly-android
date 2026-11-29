@@ -96,6 +96,7 @@ fun TopicsScreen(graph: AppGraph) {
         Subtitle("${repo.words.size} слів у ${repo.topics.size} темах · ${repo.level.label}")
         val rows = listOf(
             Triple("➕", "Додати своє слово", "Слова з уроків чи з життя") to Route.AddWord(null),
+            Triple("📷", "Слова з фото", "Сфотографуй текст і вибери нові слова") to Route.PhotoWords,
             Triple("🗂️", "Усі слова", "${repo.words.size} слів") to Route.Topic(null),
         ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
         GroupedList(rows.withIndex().toList()) { (i, row) ->

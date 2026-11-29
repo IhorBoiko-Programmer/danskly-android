@@ -64,7 +64,6 @@ object TileColors {
     val writing = Color(0xFF28CD41) to Color(0xFFA3F0A0)
     val quiz = Color(0xFFFF3B30) to Color(0xFFFF9F0A)
     val tutor = Color(0xFFAF52DE) to Color(0xFF5E5CE6)
-    val photo = Color(0xFFFF6B81) to Color(0xFFFFB199)
 
     /** Rotating colours for list icons. */
     val list = listOf(

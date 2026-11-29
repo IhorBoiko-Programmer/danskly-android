@@ -127,7 +127,6 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
             }
-            WideTile("📷", "Слова з фото", "Сфотографуй текст і додай нові слова в словник", TileColors.photo, onClick = { open(Route.PhotoWords) })
             TileRow(
                 Tile("✏️", "Завдання", "7 типів вправ", TileColors.exercises) { open(Route.Exercises) },
                 Tile("🎧", "Читання й слухання", "${content.reading.size} текстів з питаннями", TileColors.reading) { open(Route.ReadingList) },

@@ -29,9 +29,9 @@ class PhotoWordsTest : UiTest() {
     private fun hasTag(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 
     @Test
-    fun homeTileOpensTheScreen() {
-        launch()
-        clickTag("tile:Слова з фото")
+    fun wordsSectionOpensTheScreen() {
+        launch(Route.Topics)
+        click("Слова з фото")
         assertEquals(Route.PhotoWords, graph.navigator.current)
         assertTrue(exists("Сфотографуй лист", substring = true))
     }
