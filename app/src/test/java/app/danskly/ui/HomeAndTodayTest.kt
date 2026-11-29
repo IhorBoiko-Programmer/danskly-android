@@ -180,12 +180,20 @@ class TodayScreenTest : UiTest() {
     }
 
     @Test
+    fun noStreakYetShowsNoStreakLine() {
+        launch(Route.Today)
+        assertTrue(exists("дій до денної мети"))
+        assertFalse(exists("серія", substring = true))
+    }
+
+    @Test
     fun showsGoalReachedAndEmptyRevision() {
         val g = testGraph()
         repeat(20) { g.repository.recordAction() }
         g.repository.newWordsToday().forEach { g.repository.grade(it, true) }
         launch(Route.Today, g)
         assertTrue(exists("Денну мету виконано!", substring = true))
+        assertTrue(exists(" серія 1 дн."))
         assertTrue(exists("На сьогодні все повторено"))
     }
 }

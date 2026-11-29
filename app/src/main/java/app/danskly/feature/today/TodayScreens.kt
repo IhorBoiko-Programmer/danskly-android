@@ -47,6 +47,7 @@ import app.danskly.feature.words.topicColor
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
+import app.danskly.ui.components.Flame
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
@@ -89,7 +90,14 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
             GoalRing(log.actions / goal.toFloat())
             Column(Modifier.padding(start = 16.dp)) {
                 Text("${log.actions} з $goal", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = p.ink)
-                Text((if (log.actions >= goal) "Денну мету виконано!" else "дій до денної мети") + " · серія ${progress.streak} дн.", color = p.muted)
+                Text(if (log.actions >= goal) "Денну мету виконано!" else "дій до денної мети", color = p.muted)
+                // The streak only once there is one, on its own line with the flame.
+                if (progress.streak > 0) {
+                    Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Flame(progress.streak, 15.sp)
+                        Text(" серія ${progress.streak} дн.", color = p.muted, maxLines = 1)
+                    }
+                }
             }
         }
         GroupedList(items) { item ->
