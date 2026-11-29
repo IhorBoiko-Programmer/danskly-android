@@ -74,7 +74,7 @@ object ContentParser {
     private fun JsonValue.Obj.toWord() =
         Word(danish = str("da"), ukrainian = str("uk"), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
 
-    private fun JsonValue.Obj.examples() = list("examples").map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } }
+    private fun JsonValue.Obj.examples() = list("examples").map { it.obj().let { o -> Example(o.str("da"), o.str("uk"), o.strings("wrong")) } }
 
     private fun JsonValue.Obj.toSection() = GrammarSection(
         title = str("title"),

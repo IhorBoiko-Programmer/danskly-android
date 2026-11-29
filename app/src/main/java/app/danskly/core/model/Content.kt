@@ -36,7 +36,8 @@ data class Topic(val name: String, val icon: String, val group: String = "")
 data class TopicGroup(val name: String, val topics: List<Topic>)
 
 /** A Danish sentence with its translation. `danish` may mark highlighted parts with *asterisks*. */
-data class Example(val danish: String, val ukrainian: String)
+/** A Danish sentence with its translation. In grammar, [wrong] holds hand-picked wrong words for the gap exercise. */
+data class Example(val danish: String, val ukrainian: String, val wrong: List<String> = emptyList())
 
 data class GrammarRule(val title: String, val body: String, val examples: List<Example>)
 

@@ -17,7 +17,12 @@
      },
      {
       "da": "*en* kvinde, *et* barn",
-      "uk": "жінка, дитина"
+      "uk": "жінка, дитина",
+      "wrong": [
+       "et",
+       "den",
+       "de"
+      ]
      }
     ]
    },
@@ -81,23 +86,48 @@
     "examples": [
      {
       "da": "et barn → *børn*",
-      "uk": "дитина → діти"
+      "uk": "дитина → діти",
+      "wrong": [
+       "barner",
+       "barne",
+       "børner"
+      ]
      },
      {
       "da": "en mand → *mænd*",
-      "uk": "чоловік → чоловіки"
+      "uk": "чоловік → чоловіки",
+      "wrong": [
+       "manden",
+       "manner",
+       "mænder"
+      ]
      },
      {
       "da": "en fod → *fødder*",
-      "uk": "стопа → стопи"
+      "uk": "стопа → стопи",
+      "wrong": [
+       "foder",
+       "føder",
+       "fodene"
+      ]
      },
      {
       "da": "et øje → *øjne*",
-      "uk": "око → очі"
+      "uk": "око → очі",
+      "wrong": [
+       "øjer",
+       "øjen",
+       "øjet"
+      ]
      },
      {
       "da": "en sko → *sko*",
-      "uk": "черевик → черевики"
+      "uk": "черевик → черевики",
+      "wrong": [
+       "skoer",
+       "skoen",
+       "skøer"
+      ]
      }
     ]
    },
@@ -107,15 +137,30 @@
     "examples": [
      {
       "da": "et køkken + et bord → et *køkkenbord*",
-      "uk": "кухонний стіл"
+      "uk": "кухонний стіл",
+      "wrong": [
+       "køkkensbord",
+       "bordkøkken",
+       "køkken bord"
+      ]
      },
      {
       "da": "et arbejde + en tid → en *arbejdstid*",
-      "uk": "робочий час"
+      "uk": "робочий час",
+      "wrong": [
+       "arbejdetid",
+       "tidarbejde",
+       "arbejde tid"
+      ]
      },
      {
       "da": "en skole + en lærer → en *skolelærer*",
-      "uk": "шкільний учитель"
+      "uk": "шкільний учитель",
+      "wrong": [
+       "skolenlærer",
+       "lærerskole",
+       "skoles lærer"
+      ]
      }
     ]
    },
@@ -125,15 +170,30 @@
     "examples": [
      {
       "da": "Jeg drikker *vand*.",
-      "uk": "Я п’ю воду."
+      "uk": "Я п’ю воду.",
+      "wrong": [
+       "vande",
+       "vander",
+       "vandet at"
+      ]
      },
      {
       "da": "Kan jeg få *noget* mælk?",
-      "uk": "Можна трохи молока?"
+      "uk": "Можна трохи молока?",
+      "wrong": [
+       "et",
+       "mange",
+       "nogle"
+      ]
      },
      {
       "da": "Har du *mange penge*?",
-      "uk": "У тебе багато грошей?"
+      "uk": "У тебе багато грошей?",
+      "wrong": [
+       "meget penge",
+       "mange pengene",
+       "en penge"
+      ]
      }
     ]
    },
@@ -161,15 +221,30 @@
     "examples": [
      {
       "da": "*den* store bog",
-      "uk": "ця велика книга"
+      "uk": "ця велика книга",
+      "wrong": [
+       "det",
+       "de",
+       "en"
+      ]
      },
      {
       "da": "*det* nye hus",
-      "uk": "цей новий будинок"
+      "uk": "цей новий будинок",
+      "wrong": [
+       "den",
+       "de",
+       "et"
+      ]
      },
      {
       "da": "*de* gamle biler",
-      "uk": "ці старі машини"
+      "uk": "ці старі машини",
+      "wrong": [
+       "den",
+       "det",
+       "en"
+      ]
      }
     ]
    },
@@ -207,15 +282,30 @@
     "examples": [
      {
       "da": "*Jeg* kender *dig*.",
-      "uk": "Я знаю тебе."
+      "uk": "Я знаю тебе.",
+      "wrong": [
+       "Mig",
+       "Min",
+       "Os"
+      ]
      },
      {
       "da": "*Hun* hjælper *mig*.",
-      "uk": "Вона допомагає мені."
+      "uk": "Вона допомагає мені.",
+      "wrong": [
+       "Hende",
+       "Hendes",
+       "Sin"
+      ]
      },
      {
       "da": "*Vi* ser *dem* i morgen.",
-      "uk": "Ми побачимо їх завтра."
+      "uk": "Ми побачимо їх завтра.",
+      "wrong": [
+       "Os",
+       "Vores",
+       "Dem"
+      ]
      }
     ]
    },
@@ -225,7 +315,12 @@
     "examples": [
      {
       "da": "*min* bil, *mit* hus, *mine* børn",
-      "uk": "моя машина, мій дім, мої діти"
+      "uk": "моя машина, мій дім, мої діти",
+      "wrong": [
+       "mit",
+       "mine",
+       "jeg"
+      ]
      },
      {
       "da": "*hendes* bror",
@@ -243,11 +338,21 @@
     "examples": [
      {
       "da": "Han elsker *sin* kone.",
-      "uk": "Він кохає свою дружину."
+      "uk": "Він кохає свою дружину.",
+      "wrong": [
+       "sit",
+       "sine",
+       "ham"
+      ]
      },
      {
       "da": "Han ser *hans* bror.",
-      "uk": "Він бачить його (чужого) брата."
+      "uk": "Він бачить його (чужого) брата.",
+      "wrong": [
+       "sit",
+       "sine",
+       "ham"
+      ]
      }
     ]
    },
@@ -257,11 +362,21 @@
     "examples": [
      {
       "da": "*Hvem* er det?",
-      "uk": "Хто це?"
+      "uk": "Хто це?",
+      "wrong": [
+       "Hvad",
+       "Hvilken",
+       "Hvor"
+      ]
      },
      {
       "da": "*Hvilket* hus bor du i?",
-      "uk": "У якому будинку ти живеш?"
+      "uk": "У якому будинку ти живеш?",
+      "wrong": [
+       "Hvilken",
+       "Hvilke",
+       "Hvem"
+      ]
      }
     ]
    },
@@ -271,11 +386,21 @@
     "examples": [
      {
       "da": "Han vasker *sig*.",
-      "uk": "Він миється."
+      "uk": "Він миється.",
+      "wrong": [
+       "ham",
+       "hans",
+       "sin"
+      ]
      },
      {
       "da": "Jeg glæder *mig*.",
-      "uk": "Я з нетерпінням чекаю."
+      "uk": "Я з нетерпінням чекаю.",
+      "wrong": [
+       "sig",
+       "jeg",
+       "min"
+      ]
      }
     ]
    },
@@ -285,11 +410,21 @@
     "examples": [
      {
       "da": "Manden, *som* bor her, er læge.",
-      "uk": "Чоловік, який тут живе, — лікар."
+      "uk": "Чоловік, який тут живе, — лікар.",
+      "wrong": [
+       "hvem",
+       "hvad",
+       "hvor"
+      ]
      },
      {
       "da": "Kvinden, *der* ringede, hedder Anne.",
-      "uk": "Жінку, яка телефонувала, звати Анна."
+      "uk": "Жінку, яка телефонувала, звати Анна.",
+      "wrong": [
+       "hun",
+       "hvem",
+       "hvad"
+      ]
      },
      {
       "da": "Bogen, (som) jeg læser, er god.",
@@ -303,23 +438,48 @@
     "examples": [
      {
       "da": "Er der *nogen* hjemme?",
-      "uk": "Є хтось удома?"
+      "uk": "Є хтось удома?",
+      "wrong": [
+       "noget",
+       "nogle",
+       "ingen"
+      ]
      },
      {
       "da": "Jeg har *noget* at sige.",
-      "uk": "Мені є що сказати."
+      "uk": "Мені є що сказати.",
+      "wrong": [
+       "nogen",
+       "nogle",
+       "ingen"
+      ]
      },
      {
       "da": "*Nogle* venner kommer i aften.",
-      "uk": "Увечері прийдуть кілька друзів."
+      "uk": "Увечері прийдуть кілька друзів.",
+      "wrong": [
+       "Noget",
+       "Nogen",
+       "Hver"
+      ]
      },
      {
       "da": "Der er *ingen* mælk.",
-      "uk": "Молока немає."
+      "uk": "Молока немає.",
+      "wrong": [
+       "intet",
+       "ikke ingen",
+       "ingenting"
+      ]
      },
      {
       "da": "*Hver* dag lærer jeg ti ord.",
-      "uk": "Щодня я вчу десять слів."
+      "uk": "Щодня я вчу десять слів.",
+      "wrong": [
+       "Hvert",
+       "Alle",
+       "Hele"
+      ]
      }
     ]
    },
@@ -329,11 +489,21 @@
     "examples": [
      {
       "da": "*Man* må ikke ryge her.",
-      "uk": "Тут не можна палити."
+      "uk": "Тут не можна палити.",
+      "wrong": [
+       "Mand",
+       "Manden",
+       "Mands"
+      ]
      },
      {
       "da": "Hvordan siger *man* det på dansk?",
-      "uk": "Як це кажуть данською?"
+      "uk": "Як це кажуть данською?",
+      "wrong": [
+       "mand",
+       "manden",
+       "mands"
+      ]
      }
     ]
    },
@@ -347,15 +517,30 @@
      },
      {
       "da": "*Det* er svært at lære dansk.",
-      "uk": "Вивчати данську важко."
+      "uk": "Вивчати данську важко.",
+      "wrong": [
+       "Der",
+       "Den",
+       "Han"
+      ]
      },
      {
       "da": "*Der er* en bank på hjørnet.",
-      "uk": "На розі є банк."
+      "uk": "На розі є банк.",
+      "wrong": [
+       "Det er",
+       "Den er",
+       "Der har"
+      ]
      },
      {
       "da": "*Der er* mange mennesker i dag.",
-      "uk": "Сьогодні багато людей."
+      "uk": "Сьогодні багато людей.",
+      "wrong": [
+       "Det er",
+       "De er",
+       "Der har"
+      ]
      }
     ]
    },
@@ -365,11 +550,21 @@
     "examples": [
      {
       "da": "De kender *hinanden*.",
-      "uk": "Вони знають одне одного."
+      "uk": "Вони знають одне одного.",
+      "wrong": [
+       "sig",
+       "selv",
+       "hver"
+      ]
      },
      {
       "da": "Vi hjælper *hinanden*.",
-      "uk": "Ми допомагаємо одне одному."
+      "uk": "Ми допомагаємо одне одному.",
+      "wrong": [
+       "sig",
+       "os selv",
+       "hver"
+      ]
      }
     ]
    },
@@ -379,11 +574,21 @@
     "examples": [
      {
       "da": "Jeg har *selv* lavet kagen.",
-      "uk": "Я сам спік торт."
+      "uk": "Я сам спік торт.",
+      "wrong": [
+       "sig",
+       "hver",
+       "egen"
+      ]
      },
      {
       "da": "*Selv* børn kan forstå det.",
-      "uk": "Навіть діти можуть це зрозуміти."
+      "uk": "Навіть діти можуть це зрозуміти.",
+      "wrong": [
+       "Sig",
+       "Hver",
+       "Egen"
+      ]
      }
     ]
    },
@@ -393,15 +598,30 @@
     "examples": [
      {
       "da": "*Begge* mine børn går i skole.",
-      "uk": "Обоє моїх дітей ходять до школи."
+      "uk": "Обоє моїх дітей ходять до школи.",
+      "wrong": [
+       "Hver",
+       "Hele",
+       "Begge to"
+      ]
      },
      {
       "da": "*Hver* dag cykler jeg på arbejde.",
-      "uk": "Щодня я їжджу на роботу велосипедом."
+      "uk": "Щодня я їжджу на роботу велосипедом.",
+      "wrong": [
+       "Hvert",
+       "Begge",
+       "Hele"
+      ]
      },
      {
       "da": "Jeg har ventet *hele* dagen.",
-      "uk": "Я чекав увесь день."
+      "uk": "Я чекав увесь день.",
+      "wrong": [
+       "hver",
+       "begge",
+       "helt"
+      ]
      }
     ]
    }
@@ -431,7 +651,7 @@
    },
    {
     "title": "Минулий час",
-    "body": "Правильні дієслова: -ede або -te. Неправильні треба вчити напам’ять.",
+    "body": "Правильні дієслова: -ede або -te. Неправильні треба вчити напам’ять. Якщо названо точний час у минулому (i går, sidste år, i 2020), вживай минулий час, а не перфект: Jeg så filmen i går.",
     "examples": [
      {
       "da": "Jeg bo*ede* i Odense.",
@@ -443,7 +663,12 @@
      },
      {
       "da": "Vi *var* i Aarhus.",
-      "uk": "Ми були в Орхусі."
+      "uk": "Ми були в Орхусі.",
+      "wrong": [
+       "er",
+       "være",
+       "været"
+      ]
      }
     ]
    },
@@ -453,15 +678,30 @@
     "examples": [
      {
       "da": "Jeg *har boet* her i to år.",
-      "uk": "Я живу тут уже два роки."
+      "uk": "Я живу тут уже два роки.",
+      "wrong": [
+       "er boet",
+       "har bo",
+       "har boede"
+      ]
      },
      {
       "da": "Han *er kommet* hjem.",
-      "uk": "Він прийшов додому."
+      "uk": "Він прийшов додому.",
+      "wrong": [
+       "har kom",
+       "er komme",
+       "har kommede"
+      ]
      },
      {
       "da": "Har du *spist*?",
-      "uk": "Ти вже поїв?"
+      "uk": "Ти вже поїв?",
+      "wrong": [
+       "spiste",
+       "spise",
+       "spiser"
+      ]
      }
     ]
    },
@@ -517,19 +757,39 @@
     "examples": [
      {
       "da": "Jeg *kan* tale dansk.",
-      "uk": "Я вмію говорити данською."
+      "uk": "Я вмію говорити данською.",
+      "wrong": [
+       "kan at",
+       "kunne at",
+       "kender"
+      ]
      },
      {
       "da": "Du *skal* komme kl. 8.",
-      "uk": "Ти маєш прийти о 8."
+      "uk": "Ти маєш прийти о 8.",
+      "wrong": [
+       "skal at",
+       "skulle at",
+       "skaller"
+      ]
      },
      {
       "da": "Vi *vil* gerne bestille bord.",
-      "uk": "Ми хочемо замовити столик."
+      "uk": "Ми хочемо замовити столик.",
+      "wrong": [
+       "vil at",
+       "villet",
+       "ved"
+      ]
      },
      {
       "da": "Man *må* ikke ryge her.",
-      "uk": "Тут не можна палити."
+      "uk": "Тут не можна палити.",
+      "wrong": [
+       "må at",
+       "måtte at",
+       "mår"
+      ]
      }
     ]
    },
@@ -539,15 +799,30 @@
     "examples": [
      {
       "da": "Jeg *rejser* i morgen.",
-      "uk": "Я їду завтра."
+      "uk": "Я їду завтра.",
+      "wrong": [
+       "rejse",
+       "rejst",
+       "rejsede"
+      ]
      },
      {
       "da": "Det *kommer til at* regne.",
-      "uk": "Піде дощ."
+      "uk": "Піде дощ.",
+      "wrong": [
+       "kommer at",
+       "kommer til",
+       "komme til at"
+      ]
      },
      {
       "da": "Hun *vil* blive læge.",
-      "uk": "Вона стане лікаркою."
+      "uk": "Вона стане лікаркою.",
+      "wrong": [
+       "vil at",
+       "ville at",
+       "skal at"
+      ]
      }
     ]
    },
@@ -561,11 +836,21 @@
      },
      {
       "da": "*Vent* et øjeblik, tak.",
-      "uk": "Зачекайте хвилинку, будь ласка."
+      "uk": "Зачекайте хвилинку, будь ласка.",
+      "wrong": [
+       "Venter",
+       "Ventet",
+       "At vente"
+      ]
      },
      {
       "da": "*Skriv* til mig.",
-      "uk": "Напиши мені."
+      "uk": "Напиши мені.",
+      "wrong": [
+       "Skriver",
+       "Skrevet",
+       "At skrive"
+      ]
      }
     ]
    },
@@ -575,11 +860,21 @@
     "examples": [
      {
       "da": "Bogen *læses* af mange.",
-      "uk": "Книгу читають багато людей."
+      "uk": "Книгу читають багато людей.",
+      "wrong": [
+       "læser",
+       "læst",
+       "læse"
+      ]
      },
      {
       "da": "Huset *blev bygget* i 1990.",
-      "uk": "Будинок збудували в 1990 році."
+      "uk": "Будинок збудували в 1990 році.",
+      "wrong": [
+       "byggede",
+       "har bygget",
+       "bygges"
+      ]
      }
     ]
    },
@@ -589,11 +884,21 @@
     "examples": [
      {
       "da": "Jeg *havde* allerede *spist*, da han kom.",
-      "uk": "Я вже поїв, коли він прийшов."
+      "uk": "Я вже поїв, коли він прийшов.",
+      "wrong": [
+       "har",
+       "var",
+       "er"
+      ]
      },
      {
       "da": "Toget *var kørt*, da vi kom.",
-      "uk": "Потяг уже поїхав, коли ми прийшли."
+      "uk": "Потяг уже поїхав, коли ми прийшли.",
+      "wrong": [
+       "har kørt",
+       "er køre",
+       "var køre"
+      ]
      }
     ]
    },
@@ -603,15 +908,30 @@
     "examples": [
      {
       "da": "Jeg *synes*, det er en god idé.",
-      "uk": "Я вважаю, що це гарна ідея."
+      "uk": "Я вважаю, що це гарна ідея.",
+      "wrong": [
+       "syner",
+       "synes at",
+       "ser"
+      ]
      },
      {
       "da": "Vi *ses* i morgen!",
-      "uk": "Побачимось завтра!"
+      "uk": "Побачимось завтра!",
+      "wrong": [
+       "ser",
+       "ses at",
+       "sees"
+      ]
      },
      {
       "da": "Der *findes* mange muligheder.",
-      "uk": "Існує багато можливостей."
+      "uk": "Існує багато можливостей.",
+      "wrong": [
+       "finder",
+       "fandtes at",
+       "findes at"
+      ]
      }
     ]
    },
@@ -621,19 +941,39 @@
     "examples": [
      {
       "da": "Jeg *glæder mig* til ferien.",
-      "uk": "Я з нетерпінням чекаю відпустки."
+      "uk": "Я з нетерпінням чекаю відпустки.",
+      "wrong": [
+       "glæder",
+       "glæder sig",
+       "glad mig"
+      ]
      },
      {
       "da": "Vi *skynder os*.",
-      "uk": "Ми поспішаємо."
+      "uk": "Ми поспішаємо.",
+      "wrong": [
+       "skynder",
+       "skynder sig",
+       "skynd os"
+      ]
      },
      {
       "da": "Hun *føler sig* træt.",
-      "uk": "Вона почувається втомленою."
+      "uk": "Вона почувається втомленою.",
+      "wrong": [
+       "føler",
+       "føler hende",
+       "følte sig at"
+      ]
      },
      {
       "da": "*Sæt dig* ned!",
-      "uk": "Сідай!"
+      "uk": "Сідай!",
+      "wrong": [
+       "Sætter dig",
+       "Sidder dig",
+       "Sæt sig"
+      ]
      }
     ]
    },
@@ -643,19 +983,39 @@
     "examples": [
      {
       "da": "Jeg *står op* kl. 7.",
-      "uk": "Я встаю о 7."
+      "uk": "Я встаю о 7.",
+      "wrong": [
+       "op står",
+       "stå op",
+       "står opp"
+      ]
      },
      {
       "da": "Hun *tager* jakken *på*.",
-      "uk": "Вона вдягає куртку."
+      "uk": "Вона вдягає куртку.",
+      "wrong": [
+       "tage",
+       "tager på",
+       "tagen"
+      ]
      },
      {
       "da": "Jeg kan ikke *finde ud af* det.",
-      "uk": "Я не можу в цьому розібратися."
+      "uk": "Я не можу в цьому розібратися.",
+      "wrong": [
+       "finde af ud",
+       "finder ud af",
+       "finde ud"
+      ]
      },
      {
       "da": "*Hold op* med det!",
-      "uk": "Припини це!"
+      "uk": "Припини це!",
+      "wrong": [
+       "Holder op",
+       "Op hold",
+       "Hold på"
+      ]
      }
     ]
    },
@@ -665,15 +1025,30 @@
     "examples": [
      {
       "da": "Jeg *er ved at* lave mad.",
-      "uk": "Я саме готую їжу."
+      "uk": "Я саме готую їжу.",
+      "wrong": [
+       "er ved",
+       "er at",
+       "er ved og"
+      ]
      },
      {
       "da": "Hun *sidder og* læser.",
-      "uk": "Вона сидить і читає."
+      "uk": "Вона сидить і читає.",
+      "wrong": [
+       "sidder at",
+       "sidde og",
+       "sidder til"
+      ]
      },
      {
       "da": "De *står og* venter på bussen.",
-      "uk": "Вони стоять і чекають автобус."
+      "uk": "Вони стоять і чекають автобус.",
+      "wrong": [
+       "står at",
+       "stå og",
+       "står til"
+      ]
      }
     ]
    },
@@ -683,15 +1058,30 @@
     "examples": [
      {
       "da": "Jeg *plejer at* cykle på arbejde.",
-      "uk": "Я зазвичай їжджу на роботу велосипедом."
+      "uk": "Я зазвичай їжджу на роботу велосипедом.",
+      "wrong": [
+       "plejer",
+       "plejer og",
+       "pleje at"
+      ]
      },
      {
       "da": "Jeg *har lige* spist.",
-      "uk": "Я щойно поїв."
+      "uk": "Я щойно поїв.",
+      "wrong": [
+       "lige har",
+       "har lige at",
+       "er lige"
+      ]
      },
      {
       "da": "Vi *skal til at* gå.",
-      "uk": "Ми якраз збираємося йти."
+      "uk": "Ми якраз збираємося йти.",
+      "wrong": [
+       "skal at",
+       "skal til",
+       "skal til og"
+      ]
      }
     ]
    },
@@ -701,15 +1091,30 @@
     "examples": [
      {
       "da": "Jeg *ville* gerne have en kaffe.",
-      "uk": "Я б хотів каву."
+      "uk": "Я б хотів каву.",
+      "wrong": [
+       "villede",
+       "vilde",
+       "ville at"
+      ]
      },
      {
       "da": "*Hvis* jeg *havde* tid, *ville* jeg rejse.",
-      "uk": "Якби я мав час, я б подорожував."
+      "uk": "Якби я мав час, я б подорожував.",
+      "wrong": [
+       "At",
+       "Hvad",
+       "Så"
+      ]
      },
      {
       "da": "*Hvis* jeg *havde vidst* det, *ville* jeg *være kommet*.",
-      "uk": "Якби я знав, я б прийшов."
+      "uk": "Якби я знав, я б прийшов.",
+      "wrong": [
+       "At",
+       "Hvad",
+       "Så"
+      ]
      }
     ]
    },
@@ -719,15 +1124,30 @@
     "examples": [
      {
       "da": "Jeg *kunne* ikke komme.",
-      "uk": "Я не міг прийти."
+      "uk": "Я не міг прийти.",
+      "wrong": [
+       "kunnede",
+       "kan at",
+       "kendte"
+      ]
      },
      {
       "da": "Du *burde* ringe til lægen.",
-      "uk": "Тобі варто зателефонувати лікареві."
+      "uk": "Тобі варто зателефонувати лікареві.",
+      "wrong": [
+       "burde at",
+       "bør at",
+       "burder"
+      ]
      },
      {
       "da": "Vi *skulle* mødes kl. 10.",
-      "uk": "Ми мали зустрітися о 10."
+      "uk": "Ми мали зустрітися о 10.",
+      "wrong": [
+       "skulle at",
+       "skal at",
+       "skullede"
+      ]
      }
     ]
    },
@@ -737,15 +1157,30 @@
     "examples": [
      {
       "da": "Jeg *kan* svømme.",
-      "uk": "Я вмію плавати."
+      "uk": "Я вмію плавати.",
+      "wrong": [
+       "kan at",
+       "kunne at",
+       "kender"
+      ]
      },
      {
       "da": "Jeg *prøver at* lære dansk.",
-      "uk": "Я намагаюся вивчити данську."
+      "uk": "Я намагаюся вивчити данську.",
+      "wrong": [
+       "prøver",
+       "prøver og",
+       "prøve at"
+      ]
      },
      {
       "da": "Det er sjovt *at* rejse.",
-      "uk": "Подорожувати весело."
+      "uk": "Подорожувати весело.",
+      "wrong": [
+       "og",
+       "til",
+       "for"
+      ]
      }
     ]
    },
@@ -755,11 +1190,21 @@
     "examples": [
      {
       "da": "Han siger, at han *er* træt.",
-      "uk": "Він каже, що втомлений."
+      "uk": "Він каже, що втомлений.",
+      "wrong": [
+       "være",
+       "været",
+       "var at"
+      ]
      },
      {
       "da": "Han sagde, at han *var* træt.",
-      "uk": "Він сказав, що втомлений."
+      "uk": "Він сказав, що втомлений.",
+      "wrong": [
+       "været",
+       "være",
+       "er at"
+      ]
      }
     ]
    },
@@ -769,11 +1214,21 @@
     "examples": [
      {
       "da": "et *smilende* barn",
-      "uk": "усміхнена дитина"
+      "uk": "усміхнена дитина",
+      "wrong": [
+       "smilet",
+       "smilede at",
+       "smiler"
+      ]
      },
      {
       "da": "Han kom *løbende*.",
-      "uk": "Він прибіг."
+      "uk": "Він прибіг.",
+      "wrong": [
+       "løbet",
+       "løber at",
+       "løbe"
+      ]
      }
     ]
    },
@@ -783,15 +1238,30 @@
     "examples": [
      {
       "da": "Hvordan *har du det*?",
-      "uk": "Як ти?"
+      "uk": "Як ти?",
+      "wrong": [
+       "er du det",
+       "har du",
+       "går du det"
+      ]
      },
      {
       "da": "Jeg *har det* godt.",
-      "uk": "У мене все добре."
+      "uk": "У мене все добре.",
+      "wrong": [
+       "er det",
+       "har",
+       "går det"
+      ]
      },
      {
       "da": "Hun *har det* ikke så godt.",
-      "uk": "Їй не дуже добре."
+      "uk": "Їй не дуже добре.",
+      "wrong": [
+       "er det",
+       "har",
+       "går"
+      ]
      }
     ]
    },
@@ -855,15 +1325,30 @@
     "examples": [
      {
       "da": "Jeg *er flyttet* til Aarhus.",
-      "uk": "Я переїхав до Орхуса."
+      "uk": "Я переїхав до Орхуса.",
+      "wrong": [
+       "har flytte",
+       "er flytte",
+       "har flyttede"
+      ]
      },
      {
       "da": "Han *er blevet* syg.",
-      "uk": "Він захворів."
+      "uk": "Він захворів.",
+      "wrong": [
+       "har blevet",
+       "er bliver",
+       "blev at"
+      ]
      },
      {
       "da": "Toget *er kørt*.",
-      "uk": "Потяг уже поїхав."
+      "uk": "Потяг уже поїхав.",
+      "wrong": [
+       "har kørte",
+       "er køre",
+       "er kørte"
+      ]
      }
     ]
    },
@@ -873,15 +1358,30 @@
     "examples": [
      {
       "da": "Huset *blev bygget* i 1920.",
-      "uk": "Будинок збудували в 1920 році."
+      "uk": "Будинок збудували в 1920 році.",
+      "wrong": [
+       "blev bygge",
+       "bliver bygget",
+       "er bygge"
+      ]
      },
      {
       "da": "Han *bliver opereret* i morgen.",
-      "uk": "Його завтра оперуватимуть."
+      "uk": "Його завтра оперуватимуть.",
+      "wrong": [
+       "blev opereret",
+       "bliver operere",
+       "er operere"
+      ]
      },
      {
       "da": "Butikken *lukkes* kl. 18.",
-      "uk": "Магазин зачиняється о 18:00."
+      "uk": "Магазин зачиняється о 18:00.",
+      "wrong": [
+       "lukket",
+       "lukke",
+       "lukkende"
+      ]
      }
     ]
    },
@@ -891,19 +1391,39 @@
     "examples": [
      {
       "da": "Bogen *ligger* på bordet.",
-      "uk": "Книга лежить на столі."
+      "uk": "Книга лежить на столі.",
+      "wrong": [
+       "lægger",
+       "lagde",
+       "ligge"
+      ]
      },
      {
       "da": "Jeg *lægger* bogen på bordet.",
-      "uk": "Я кладу книгу на стіл."
+      "uk": "Я кладу книгу на стіл.",
+      "wrong": [
+       "ligger",
+       "ligge",
+       "lå"
+      ]
      },
      {
       "da": "Hun *sidder* på stolen. Han *sætter* sig.",
-      "uk": "Вона сидить на стільці. Він сідає."
+      "uk": "Вона сидить на стільці. Він сідає.",
+      "wrong": [
+       "sætter",
+       "sidde",
+       "sad sig"
+      ]
      },
      {
       "da": "Lampen *står* i hjørnet. Jeg *stiller* den der.",
-      "uk": "Лампа стоїть у кутку. Я ставлю її туди."
+      "uk": "Лампа стоїть у кутку. Я ставлю її туди.",
+      "wrong": [
+       "stiller",
+       "stå",
+       "stillede"
+      ]
      }
     ]
    },
@@ -913,15 +1433,30 @@
     "examples": [
      {
       "da": "Jeg *kan godt lide* kaffe.",
-      "uk": "Я люблю каву."
+      "uk": "Я люблю каву.",
+      "wrong": [
+       "har godt lyst",
+       "kan godt lide at",
+       "kan lide på"
+      ]
      },
      {
       "da": "Jeg *har lyst til* en is.",
-      "uk": "Мені хочеться морозива."
+      "uk": "Мені хочеться морозива.",
+      "wrong": [
+       "har lyst",
+       "har lyst på",
+       "er lyst til"
+      ]
      },
      {
       "da": "Jeg *har brug for* hjælp.",
-      "uk": "Мені потрібна допомога."
+      "uk": "Мені потрібна допомога.",
+      "wrong": [
+       "har brug",
+       "har brug til",
+       "er brug for"
+      ]
      }
     ]
    },
@@ -931,15 +1466,30 @@
     "examples": [
      {
       "da": "Jeg *skal* på arbejde i morgen.",
-      "uk": "Завтра мені на роботу."
+      "uk": "Завтра мені на роботу.",
+      "wrong": [
+       "skal at",
+       "skulle at",
+       "skaller"
+      ]
      },
      {
       "da": "Du *skal* tage medicinen tre gange om dagen.",
-      "uk": "Ти маєш приймати ліки тричі на день."
+      "uk": "Ти маєш приймати ліки тричі на день.",
+      "wrong": [
+       "skal at",
+       "skulle at",
+       "skaller"
+      ]
      },
      {
       "da": "Vi *skal* til Spanien i sommerferien.",
-      "uk": "Влітку ми їдемо до Іспанії."
+      "uk": "Влітку ми їдемо до Іспанії.",
+      "wrong": [
+       "skal at",
+       "skulle at",
+       "skaller"
+      ]
      }
     ]
    },
@@ -949,15 +1499,30 @@
     "examples": [
      {
       "da": "en *brækket* arm",
-      "uk": "зламана рука"
+      "uk": "зламана рука",
+      "wrong": [
+       "brække",
+       "brækkende",
+       "brækker"
+      ]
      },
      {
       "da": "et *stjålet* kort",
-      "uk": "вкрадена картка"
+      "uk": "вкрадена картка",
+      "wrong": [
+       "stjæle",
+       "stjålne",
+       "stjæler"
+      ]
      },
      {
       "da": "de *købte* varer",
-      "uk": "куплені товари"
+      "uk": "куплені товари",
+      "wrong": [
+       "købe",
+       "købende",
+       "købt"
+      ]
      }
     ]
    }
@@ -973,11 +1538,21 @@
     "examples": [
      {
       "da": "en *stor* by",
-      "uk": "велике місто"
+      "uk": "велике місто",
+      "wrong": [
+       "stort",
+       "store",
+       "større"
+      ]
      },
      {
       "da": "et *stort* hus",
-      "uk": "великий будинок"
+      "uk": "великий будинок",
+      "wrong": [
+       "stor",
+       "store",
+       "storer"
+      ]
      },
      {
       "da": "*store* byer",
@@ -991,15 +1566,30 @@
     "examples": [
      {
       "da": "den *store* by",
-      "uk": "це велике місто"
+      "uk": "це велике місто",
+      "wrong": [
+       "stor",
+       "stort",
+       "storer"
+      ]
      },
      {
       "da": "det *nye* job",
-      "uk": "нова робота"
+      "uk": "нова робота",
+      "wrong": [
+       "ny",
+       "nyt",
+       "nyere"
+      ]
      },
      {
       "da": "de *gamle* huse",
-      "uk": "старі будинки"
+      "uk": "старі будинки",
+      "wrong": [
+       "gammel",
+       "gammelt",
+       "gamlere"
+      ]
      }
     ]
    },
@@ -1031,7 +1621,12 @@
     "examples": [
      {
       "da": "et *moderne* hus",
-      "uk": "сучасний будинок"
+      "uk": "сучасний будинок",
+      "wrong": [
+       "modernt",
+       "modernte",
+       "moderns"
+      ]
      },
      {
       "da": "*stille* gader",
@@ -1039,11 +1634,21 @@
      },
      {
       "da": "et *dansk* firma",
-      "uk": "данська фірма"
+      "uk": "данська фірма",
+      "wrong": [
+       "danskt",
+       "danske",
+       "danskte"
+      ]
      },
      {
       "da": "et *let* job",
-      "uk": "легка робота"
+      "uk": "легка робота",
+      "wrong": [
+       "lette",
+       "lett",
+       "lets"
+      ]
      }
     ]
    },
@@ -1053,7 +1658,12 @@
     "examples": [
      {
       "da": "en *lille* by, et *lille* hus",
-      "uk": "маленьке місто, маленький будинок"
+      "uk": "маленьке місто, маленький будинок",
+      "wrong": [
+       "små",
+       "lilt",
+       "lille e"
+      ]
      },
      {
       "da": "*små* byer",
@@ -1061,7 +1671,12 @@
      },
      {
       "da": "den *lille* pige",
-      "uk": "ця маленька дівчинка"
+      "uk": "ця маленька дівчинка",
+      "wrong": [
+       "små",
+       "lilte",
+       "lilt"
+      ]
      }
     ]
    },
@@ -1071,15 +1686,30 @@
     "examples": [
      {
       "da": "min *egen* bil",
-      "uk": "моя власна машина"
+      "uk": "моя власна машина",
+      "wrong": [
+       "eget",
+       "egne",
+       "ejen"
+      ]
      },
      {
       "da": "mit *eget* værelse",
-      "uk": "моя власна кімната"
+      "uk": "моя власна кімната",
+      "wrong": [
+       "egen",
+       "egne",
+       "ejet"
+      ]
      },
      {
       "da": "mine *egne* børn",
-      "uk": "мої власні діти"
+      "uk": "мої власні діти",
+      "wrong": [
+       "egen",
+       "eget",
+       "ejne"
+      ]
      }
     ]
    },
@@ -1089,11 +1719,21 @@
     "examples": [
      {
       "da": "Hun taler *godt* dansk.",
-      "uk": "Вона добре говорить данською."
+      "uk": "Вона добре говорить данською.",
+      "wrong": [
+       "god",
+       "gode",
+       "godte"
+      ]
      },
      {
       "da": "Han kører *hurtigt*.",
-      "uk": "Він швидко їздить."
+      "uk": "Він швидко їздить.",
+      "wrong": [
+       "hurtig",
+       "hurtige",
+       "hurtigst at"
+      ]
      }
     ]
    },
@@ -1103,15 +1743,30 @@
     "examples": [
      {
       "da": "Peter er *højere end* Jens.",
-      "uk": "Петер вищий за Єнса."
+      "uk": "Петер вищий за Єнса.",
+      "wrong": [
+       "høj end",
+       "højere som",
+       "mere høj end"
+      ]
      },
      {
       "da": "Hun er *lige så* gammel *som* jeg.",
-      "uk": "Вона такого ж віку, як я."
+      "uk": "Вона такого ж віку, як я.",
+      "wrong": [
+       "lige som",
+       "så lige",
+       "mere"
+      ]
      },
      {
       "da": "Det er den *mest* populære app.",
-      "uk": "Це найпопулярніший застосунок."
+      "uk": "Це найпопулярніший застосунок.",
+      "wrong": [
+       "meste",
+       "mest af",
+       "mer"
+      ]
      }
     ]
    },
@@ -1139,15 +1794,30 @@
     "examples": [
      {
       "da": "*mange* bøger, *få* venner",
-      "uk": "багато книжок, мало друзів"
+      "uk": "багато книжок, мало друзів",
+      "wrong": [
+       "meget",
+       "megen",
+       "mangle"
+      ]
      },
      {
       "da": "*meget* vand, *lidt* tid",
-      "uk": "багато води, мало часу"
+      "uk": "багато води, мало часу",
+      "wrong": [
+       "mange",
+       "mangt",
+       "megen"
+      ]
      },
      {
       "da": "Hvor *mange* penge?",
-      "uk": "Скільки грошей?"
+      "uk": "Скільки грошей?",
+      "wrong": [
+       "meget",
+       "megen",
+       "mangt"
+      ]
      }
     ]
    }
@@ -1163,11 +1833,21 @@
     "examples": [
      {
       "da": "Jeg går *hjem*.",
-      "uk": "Я йду додому."
+      "uk": "Я йду додому.",
+      "wrong": [
+       "hjemme",
+       "hjemmet",
+       "hjemad i"
+      ]
      },
      {
       "da": "Jeg er *hjemme*.",
-      "uk": "Я вдома."
+      "uk": "Я вдома.",
+      "wrong": [
+       "hjem",
+       "hjemmet",
+       "hjemad"
+      ]
      },
      {
       "da": "Kom *ind*!",
@@ -1175,7 +1855,12 @@
      },
      {
       "da": "Børnene leger *ude*.",
-      "uk": "Діти граються надворі."
+      "uk": "Діти граються надворі.",
+      "wrong": [
+       "ud",
+       "uden",
+       "ude i"
+      ]
      }
     ]
    },
@@ -1185,15 +1870,30 @@
     "examples": [
      {
       "da": "Jeg drikker *altid* kaffe.",
-      "uk": "Я завжди п’ю каву."
+      "uk": "Я завжди п’ю каву.",
+      "wrong": [
+       "alle",
+       "altid ikke",
+       "aldrig ikke"
+      ]
      },
      {
       "da": "Jeg ved, at han *altid* drikker kaffe.",
-      "uk": "Я знаю, що він завжди п’є каву."
+      "uk": "Я знаю, що він завжди п’є каву.",
+      "wrong": [
+       "alle",
+       "altid ikke",
+       "aldrig ikke"
+      ]
      },
      {
       "da": "Har du *også* en bil?",
-      "uk": "У тебе теж є машина?"
+      "uk": "У тебе теж є машина?",
+      "wrong": [
+       "heller ikke",
+       "heller",
+       "til"
+      ]
      }
     ]
    },
@@ -1203,11 +1903,21 @@
     "examples": [
      {
       "da": "Jeg vil *gerne* have en kop te.",
-      "uk": "Я хотів би чашку чаю."
+      "uk": "Я хотів би чашку чаю.",
+      "wrong": [
+       "godt",
+       "gern",
+       "gerner"
+      ]
      },
      {
       "da": "Jeg spiller *gerne* fodbold.",
-      "uk": "Я охоче граю у футбол."
+      "uk": "Я охоче граю у футбол.",
+      "wrong": [
+       "god",
+       "gern",
+       "gerner"
+      ]
      }
     ]
    },
@@ -1217,15 +1927,30 @@
     "examples": [
      {
       "da": "Det er *jo* rigtigt.",
-      "uk": "Це ж правда."
+      "uk": "Це ж правда.",
+      "wrong": [
+       "ja",
+       "nej",
+       "jo ikke"
+      ]
      },
      {
       "da": "Han kommer *nok* i morgen.",
-      "uk": "Він, мабуть, прийде завтра."
+      "uk": "Він, мабуть, прийде завтра.",
+      "wrong": [
+       "nogen",
+       "noget",
+       "nogle"
+      ]
      },
      {
       "da": "Du er *vel* ikke syg?",
-      "uk": "Ти ж не хворий?"
+      "uk": "Ти ж не хворий?",
+      "wrong": [
+       "vil",
+       "velkommen",
+       "vild"
+      ]
      }
     ]
    },
@@ -1235,15 +1960,30 @@
     "examples": [
      {
       "da": "Jeg er *ikke* færdig *endnu*.",
-      "uk": "Я ще не закінчив."
+      "uk": "Я ще не закінчив.",
+      "wrong": [
+       "allerede",
+       "stadig",
+       "også"
+      ]
      },
      {
       "da": "Hun er *allerede* gået.",
-      "uk": "Вона вже пішла."
+      "uk": "Вона вже пішла.",
+      "wrong": [
+       "endnu",
+       "ikke endnu",
+       "stadigt"
+      ]
      },
      {
       "da": "Han bor *stadig* i Aarhus.",
-      "uk": "Він досі живе в Орхусі."
+      "uk": "Він досі живе в Орхусі.",
+      "wrong": [
+       "stadigt",
+       "altid ikke",
+       "endnu ikke at"
+      ]
      }
     ]
    },
@@ -1253,15 +1993,30 @@
     "examples": [
      {
       "da": "Jeg drikker *altid* kaffe om morgenen.",
-      "uk": "Я завжди п’ю каву вранці."
+      "uk": "Я завжди п’ю каву вранці.",
+      "wrong": [
+       "alle",
+       "altid ikke",
+       "aldrig ikke"
+      ]
      },
      {
       "da": "Han kommer *aldrig* for sent.",
-      "uk": "Він ніколи не запізнюється."
+      "uk": "Він ніколи не запізнюється.",
+      "wrong": [
+       "ikke aldrig",
+       "altid ikke",
+       "ingen"
+      ]
      },
      {
       "da": "…, fordi jeg *sjældent* har tid.",
-      "uk": "…, бо в мене рідко є час."
+      "uk": "…, бо в мене рідко є час.",
+      "wrong": [
+       "sjælden",
+       "sjældne",
+       "sjæl"
+      ]
      }
     ]
    },
@@ -1271,15 +2026,30 @@
     "examples": [
      {
       "da": "Jeg kan *også* lide det.",
-      "uk": "Мені це теж подобається."
+      "uk": "Мені це теж подобається.",
+      "wrong": [
+       "heller ikke",
+       "ikke også",
+       "også ikke"
+      ]
      },
      {
       "da": "Jeg kan *heller ikke* lide det.",
-      "uk": "Мені це теж не подобається."
+      "uk": "Мені це теж не подобається.",
+      "wrong": [
+       "også ikke",
+       "ikke heller",
+       "også"
+      ]
      },
      {
       "da": "Han kommer ikke, og det gør jeg *heller ikke*.",
-      "uk": "Він не прийде, і я теж."
+      "uk": "Він не прийде, і я теж.",
+      "wrong": [
+       "også",
+       "også ikke",
+       "ikke heller"
+      ]
      }
     ]
    }
@@ -1295,19 +2065,39 @@
     "examples": [
      {
       "da": "Jeg bor *i* København.",
-      "uk": "Я живу в Копенгагені."
+      "uk": "Я живу в Копенгагені.",
+      "wrong": [
+       "på",
+       "til",
+       "hos"
+      ]
      },
      {
       "da": "Hun er *på* arbejde.",
-      "uk": "Вона на роботі."
+      "uk": "Вона на роботі.",
+      "wrong": [
+       "i",
+       "til",
+       "ved"
+      ]
      },
      {
       "da": "Vi er *hos* Anne.",
-      "uk": "Ми в Анни."
+      "uk": "Ми в Анни.",
+      "wrong": [
+       "til",
+       "fra",
+       "i"
+      ]
      },
      {
       "da": "Bordet står *ved* vinduet.",
-      "uk": "Стіл стоїть біля вікна."
+      "uk": "Стіл стоїть біля вікна.",
+      "wrong": [
+       "til",
+       "om",
+       "af"
+      ]
      }
     ]
    },
@@ -1317,15 +2107,30 @@
     "examples": [
      {
       "da": "Jeg rejser *til* Danmark.",
-      "uk": "Я їду до Данії."
+      "uk": "Я їду до Данії.",
+      "wrong": [
+       "på",
+       "hos",
+       "ad"
+      ]
      },
      {
       "da": "Han kommer *fra* Ukraine.",
-      "uk": "Він родом з України."
+      "uk": "Він родом з України.",
+      "wrong": [
+       "af",
+       "på",
+       "hos"
+      ]
      },
      {
       "da": "Vi går *hjem*.",
-      "uk": "Ми йдемо додому."
+      "uk": "Ми йдемо додому.",
+      "wrong": [
+       "hjemme",
+       "hjemmet",
+       "i hjem"
+      ]
      }
     ]
    },
@@ -1335,19 +2140,39 @@
     "examples": [
      {
       "da": "Mødet er *kl.* 14.",
-      "uk": "Зустріч о 14:00."
+      "uk": "Зустріч о 14:00.",
+      "wrong": [
+       "i",
+       "om",
+       "på"
+      ]
      },
      {
       "da": "Jeg kommer *om* en time.",
-      "uk": "Я прийду за годину."
+      "uk": "Я прийду за годину.",
+      "wrong": [
+       "til",
+       "af",
+       "hos"
+      ]
      },
      {
       "da": "Jeg har boet her *i* to år.",
-      "uk": "Я живу тут два роки."
+      "uk": "Я живу тут два роки.",
+      "wrong": [
+       "på",
+       "om",
+       "for"
+      ]
      },
      {
       "da": "Vi ses *på* mandag.",
-      "uk": "Побачимось у понеділок."
+      "uk": "Побачимось у понеділок.",
+      "wrong": [
+       "i",
+       "om",
+       "ved"
+      ]
      }
     ]
    },
@@ -1357,19 +2182,39 @@
     "examples": [
      {
       "da": "Jeg taler *med* min chef.",
-      "uk": "Я розмовляю з керівником."
+      "uk": "Я розмовляю з керівником.",
+      "wrong": [
+       "af",
+       "hos",
+       "fra"
+      ]
      },
      {
       "da": "kaffe *uden* sukker",
-      "uk": "кава без цукру"
+      "uk": "кава без цукру",
+      "wrong": [
+       "med ikke",
+       "ude",
+       "ikke"
+      ]
      },
      {
       "da": "Vi taler *om* arbejde.",
-      "uk": "Ми говоримо про роботу."
+      "uk": "Ми говоримо про роботу.",
+      "wrong": [
+       "på",
+       "til",
+       "af"
+      ]
      },
      {
       "da": "Det er godt *for* dig.",
-      "uk": "Це добре для тебе."
+      "uk": "Це добре для тебе.",
+      "wrong": [
+       "til",
+       "på",
+       "hos"
+      ]
      }
     ]
    },
@@ -1379,15 +2224,30 @@
     "examples": [
      {
       "da": "Jeg kom til Danmark *for* to år *siden*.",
-      "uk": "Я приїхав до Данії два роки тому."
+      "uk": "Я приїхав до Данії два роки тому.",
+      "wrong": [
+       "i",
+       "på",
+       "om"
+      ]
      },
      {
       "da": "Jeg lærte det *på* en uge.",
-      "uk": "Я вивчив це за тиждень."
+      "uk": "Я вивчив це за тиждень.",
+      "wrong": [
+       "om",
+       "til",
+       "for"
+      ]
      },
      {
       "da": "Jeg boede der *i* fem år.",
-      "uk": "Я жив там п’ять років."
+      "uk": "Я жив там п’ять років.",
+      "wrong": [
+       "på",
+       "om",
+       "til"
+      ]
      }
     ]
    },
@@ -1397,23 +2257,48 @@
     "examples": [
      {
       "da": "Jeg *tænker på* dig.",
-      "uk": "Я думаю про тебе."
+      "uk": "Я думаю про тебе.",
+      "wrong": [
+       "tænker om",
+       "tænker til",
+       "tænker af"
+      ]
      },
      {
       "da": "Vi *venter på* bussen.",
-      "uk": "Ми чекаємо автобус."
+      "uk": "Ми чекаємо автобус.",
+      "wrong": [
+       "venter til",
+       "venter for",
+       "venter om"
+      ]
      },
      {
       "da": "Jeg *glæder mig til* weekenden.",
-      "uk": "Я чекаю вихідних."
+      "uk": "Я чекаю вихідних.",
+      "wrong": [
+       "glæder mig på",
+       "glæder mig for",
+       "glæder til"
+      ]
      },
      {
       "da": "Hun er *bange for* hunde.",
-      "uk": "Вона боїться собак."
+      "uk": "Вона боїться собак.",
+      "wrong": [
+       "bange på",
+       "bange til",
+       "bange om"
+      ]
      },
      {
       "da": "Jeg er *interesseret i* jobbet.",
-      "uk": "Мене цікавить ця робота."
+      "uk": "Мене цікавить ця робота.",
+      "wrong": [
+       "interesseret på",
+       "interesseret for",
+       "interesseret til"
+      ]
      }
     ]
    },
@@ -1423,19 +2308,39 @@
     "examples": [
      {
       "da": "Jeg tager *med* bussen.",
-      "uk": "Я їду автобусом."
+      "uk": "Я їду автобусом.",
+      "wrong": [
+       "på",
+       "i",
+       "af"
+      ]
      },
      {
       "da": "Vi går *til* fods.",
-      "uk": "Ми йдемо пішки."
+      "uk": "Ми йдемо пішки.",
+      "wrong": [
+       "på",
+       "med",
+       "i"
+      ]
      },
      {
       "da": "Jeg er *på* arbejde.",
-      "uk": "Я на роботі."
+      "uk": "Я на роботі.",
+      "wrong": [
+       "i",
+       "til",
+       "hos"
+      ]
      },
      {
       "da": "Børnene er *i* skole.",
-      "uk": "Діти в школі."
+      "uk": "Діти в школі.",
+      "wrong": [
+       "på",
+       "til",
+       "hos"
+      ]
      }
     ]
    },
@@ -1445,15 +2350,30 @@
     "examples": [
      {
       "da": "Jeg skal *til* lægen.",
-      "uk": "Мені треба до лікаря."
+      "uk": "Мені треба до лікаря.",
+      "wrong": [
+       "hos",
+       "på",
+       "for"
+      ]
      },
      {
       "da": "Jeg bor *hos* min søster.",
-      "uk": "Я живу в сестри."
+      "uk": "Я живу в сестри.",
+      "wrong": [
+       "til",
+       "på",
+       "for"
+      ]
      },
      {
       "da": "Tak *for* hjælpen.",
-      "uk": "Дякую за допомогу."
+      "uk": "Дякую за допомогу.",
+      "wrong": [
+       "til",
+       "på",
+       "med"
+      ]
      }
     ]
    }
@@ -1469,11 +2389,21 @@
     "examples": [
      {
       "da": "Jeg er træt, *men* jeg arbejder.",
-      "uk": "Я втомлений, але працюю."
+      "uk": "Я втомлений, але працюю.",
+      "wrong": [
+       "eller",
+       "at",
+       "om"
+      ]
      },
      {
       "da": "Vil du have te *eller* kaffe?",
-      "uk": "Хочеш чай чи каву?"
+      "uk": "Хочеш чай чи каву?",
+      "wrong": [
+       "men",
+       "så",
+       "fordi"
+      ]
      }
     ]
    },
@@ -1483,19 +2413,39 @@
     "examples": [
      {
       "da": "Jeg tror, *at* han *ikke* kommer.",
-      "uk": "Думаю, що він не прийде."
+      "uk": "Думаю, що він не прийде.",
+      "wrong": [
+       "om",
+       "hvis",
+       "fordi"
+      ]
      },
      {
       "da": "Jeg bliver hjemme, *fordi* jeg er syg.",
-      "uk": "Я лишаюся вдома, бо хворий."
+      "uk": "Я лишаюся вдома, бо хворий.",
+      "wrong": [
+       "at",
+       "om",
+       "for at"
+      ]
      },
      {
       "da": "*Hvis* det regner, bliver vi hjemme.",
-      "uk": "Якщо піде дощ, залишимося вдома."
+      "uk": "Якщо піде дощ, залишимося вдома.",
+      "wrong": [
+       "Om",
+       "At",
+       "Så"
+      ]
      },
      {
       "da": "*Selvom* jeg er træt, arbejder jeg.",
-      "uk": "Хоч я втомлений, я працюю."
+      "uk": "Хоч я втомлений, я працюю.",
+      "wrong": [
+       "At",
+       "Om",
+       "Så"
+      ]
      }
     ]
    },
@@ -1505,19 +2455,39 @@
     "examples": [
      {
       "da": "*For det første* sparer man tid.",
-      "uk": "По-перше, економиться час."
+      "uk": "По-перше, економиться час.",
+      "wrong": [
+       "For det første at",
+       "Først det",
+       "For første"
+      ]
      },
      {
       "da": "*Desuden* er det billigere.",
-      "uk": "До того ж це дешевше."
+      "uk": "До того ж це дешевше.",
+      "wrong": [
+       "Derudover at",
+       "Desuden at",
+       "Til sidst at"
+      ]
      },
      {
       "da": "*Til gengæld* er det ensomt.",
-      "uk": "Натомість це самотньо."
+      "uk": "Натомість це самотньо.",
+      "wrong": [
+       "Til gengæld at",
+       "På gengæld",
+       "Til igen"
+      ]
      },
      {
       "da": "*Derfor* mener jeg, at …",
-      "uk": "Тому я вважаю, що …"
+      "uk": "Тому я вважаю, що …",
+      "wrong": [
+       "Derfor at",
+       "Fordi",
+       "Selvom"
+      ]
      }
     ]
    },
@@ -1527,11 +2497,21 @@
     "examples": [
      {
       "da": "*Da* jeg var barn, boede jeg i Kyiv.",
-      "uk": "Коли я був дитиною, я жив у Києві."
+      "uk": "Коли я був дитиною, я жив у Києві.",
+      "wrong": [
+       "Når",
+       "Hvis",
+       "Om"
+      ]
      },
      {
       "da": "*Når* det regner, tager jeg bussen.",
-      "uk": "Коли йде дощ, я їду автобусом."
+      "uk": "Коли йде дощ, я їду автобусом.",
+      "wrong": [
+       "Da",
+       "Om",
+       "At"
+      ]
      }
     ]
    },
@@ -1541,11 +2521,21 @@
     "examples": [
      {
       "da": "*Hvis* du har tid, kan vi mødes.",
-      "uk": "Якщо маєш час, можемо зустрітися."
+      "uk": "Якщо маєш час, можемо зустрітися.",
+      "wrong": [
+       "Om",
+       "Da",
+       "At"
+      ]
      },
      {
       "da": "Jeg ved ikke, *om* han kommer.",
-      "uk": "Я не знаю, чи він прийде."
+      "uk": "Я не знаю, чи він прийде.",
+      "wrong": [
+       "hvis",
+       "at",
+       "fordi"
+      ]
      }
     ]
    },
@@ -1555,11 +2545,21 @@
     "examples": [
      {
       "da": "Jeg bliver hjemme, *fordi* jeg *ikke har* tid.",
-      "uk": "Я лишаюся вдома, бо не маю часу."
+      "uk": "Я лишаюся вдома, бо не маю часу.",
+      "wrong": [
+       "for",
+       "at",
+       "om"
+      ]
      },
      {
       "da": "Jeg bliver hjemme, *for* jeg *har ikke* tid.",
-      "uk": "Я лишаюся вдома, бо не маю часу."
+      "uk": "Я лишаюся вдома, бо не маю часу.",
+      "wrong": [
+       "fordi",
+       "selvom",
+       "hvis"
+      ]
      }
     ]
    },
@@ -1569,15 +2569,30 @@
     "examples": [
      {
       "da": "Hun taler *både* dansk *og* engelsk.",
-      "uk": "Вона говорить і данською, і англійською."
+      "uk": "Вона говорить і данською, і англійською.",
+      "wrong": [
+       "enten",
+       "hverken",
+       "begge"
+      ]
      },
      {
       "da": "Vi kan *enten* tage toget *eller* bussen.",
-      "uk": "Ми можемо поїхати або потягом, або автобусом."
+      "uk": "Ми можемо поїхати або потягом, або автобусом.",
+      "wrong": [
+       "både",
+       "hverken",
+       "begge"
+      ]
      },
      {
       "da": "Jeg drikker *hverken* kaffe *eller* te.",
-      "uk": "Я не п’ю ні кави, ні чаю."
+      "uk": "Я не п’ю ні кави, ні чаю.",
+      "wrong": [
+       "både",
+       "enten ikke",
+       "ikke"
+      ]
      }
     ]
    },
@@ -1587,7 +2602,12 @@
     "examples": [
      {
       "da": "Jeg lærer dansk *for at* få et job.",
-      "uk": "Я вчу данську, щоб отримати роботу."
+      "uk": "Я вчу данську, щоб отримати роботу.",
+      "wrong": [
+       "for",
+       "at",
+       "til at"
+      ]
      }
     ]
    },
@@ -1597,19 +2617,39 @@
     "examples": [
      {
       "da": "Vi spiser, *før* vi går.",
-      "uk": "Ми поїмо, перш ніж піти."
+      "uk": "Ми поїмо, перш ніж піти.",
+      "wrong": [
+       "før at",
+       "efter end",
+       "forend"
+      ]
      },
      {
       "da": "*Efter at* jeg var kommet hjem, lavede jeg mad.",
-      "uk": "Після того як я прийшов додому, я приготував їжу."
+      "uk": "Після того як я прийшов додому, я приготував їжу.",
+      "wrong": [
+       "Efter end",
+       "Før at",
+       "Mens at"
+      ]
      },
      {
       "da": "*Mens* hun læste, sov børnene.",
-      "uk": "Поки вона читала, діти спали."
+      "uk": "Поки вона читала, діти спали.",
+      "wrong": [
+       "Mens at",
+       "Under at",
+       "Medens at"
+      ]
      },
      {
       "da": "*Siden* jeg flyttede til Danmark, har jeg lært meget.",
-      "uk": "Відколи я переїхав до Данії, я багато чого навчився."
+      "uk": "Відколи я переїхав до Данії, я багато чого навчився.",
+      "wrong": [
+       "Siden at",
+       "Efter end",
+       "Mens at"
+      ]
      }
     ]
    },
@@ -1619,15 +2659,30 @@
     "examples": [
      {
       "da": "Jeg er træt, *så* jeg går i seng.",
-      "uk": "Я втомився, тому йду спати."
+      "uk": "Я втомився, тому йду спати.",
+      "wrong": [
+       "derfor",
+       "at",
+       "om"
+      ]
      },
      {
       "da": "Jeg er træt. *Derfor går* jeg i seng.",
-      "uk": "Я втомився. Тому я йду спати."
+      "uk": "Я втомився. Тому я йду спати.",
+      "wrong": [
+       "Derfor jeg går",
+       "Derfor at gå",
+       "Så derfor"
+      ]
      },
      {
       "da": "*Selvom* det regner, går vi en tur.",
-      "uk": "Хоча йде дощ, ми підемо гуляти."
+      "uk": "Хоча йде дощ, ми підемо гуляти.",
+      "wrong": [
+       "Om",
+       "At",
+       "Så"
+      ]
      }
     ]
    }
@@ -1643,11 +2698,21 @@
     "examples": [
      {
       "da": "Jeg *bor* i København.",
-      "uk": "Я живу в Копенгагені."
+      "uk": "Я живу в Копенгагені.",
+      "wrong": [
+       "bo",
+       "boet",
+       "at bo"
+      ]
      },
      {
       "da": "I dag *bor* jeg i Odense.",
-      "uk": "Сьогодні я живу в Оденсе."
+      "uk": "Нині я живу в Оденсе.",
+      "wrong": [
+       "jeg bor",
+       "bo",
+       "boet"
+      ]
      }
     ]
    },
@@ -1657,11 +2722,21 @@
     "examples": [
      {
       "da": "*Bor* du her?",
-      "uk": "Ти тут живеш?"
+      "uk": "Ти тут живеш?",
+      "wrong": [
+       "Boer",
+       "At bo",
+       "Boet"
+      ]
      },
      {
       "da": "*Hvornår* åbner banken?",
-      "uk": "Коли відкривається банк?"
+      "uk": "Коли відкривається банк?",
+      "wrong": [
+       "Hvorfra",
+       "Hvordan at",
+       "Når"
+      ]
      }
     ]
    },
@@ -1671,15 +2746,30 @@
     "examples": [
      {
       "da": "Jeg bor *ikke* her.",
-      "uk": "Я тут не живу."
+      "uk": "Я тут не живу.",
+      "wrong": [
+       "nej",
+       "ingen",
+       "ikke ikke"
+      ]
      },
      {
       "da": "Jeg ved, at han *ikke* bor her.",
-      "uk": "Я знаю, що він тут не живе."
+      "uk": "Я знаю, що він тут не живе.",
+      "wrong": [
+       "nej",
+       "ingen",
+       "ikke ikke"
+      ]
      },
      {
       "da": "Hun kommer *aldrig* for sent.",
-      "uk": "Вона ніколи не запізнюється."
+      "uk": "Вона ніколи не запізнюється.",
+      "wrong": [
+       "altid ikke",
+       "ikke aldrig",
+       "nogensinde"
+      ]
      }
     ]
    },
@@ -1689,11 +2779,21 @@
     "examples": [
      {
       "da": "Ved du, hvor *han bor*?",
-      "uk": "Знаєш, де він живе?"
+      "uk": "Знаєш, де він живе?",
+      "wrong": [
+       "bor han",
+       "han bor ikke at",
+       "bor"
+      ]
      },
      {
       "da": "Jeg spørger, om *hun kommer*.",
-      "uk": "Я питаю, чи вона прийде."
+      "uk": "Я питаю, чи вона прийде.",
+      "wrong": [
+       "kommer hun",
+       "hun at komme",
+       "kommer"
+      ]
      }
     ]
    },
@@ -1703,11 +2803,21 @@
     "examples": [
      {
       "da": "Når jeg kommer hjem, *spiser jeg*.",
-      "uk": "Коли я приходжу додому, я їм."
+      "uk": "Коли я приходжу додому, я їм.",
+      "wrong": [
+       "jeg spiser",
+       "spiser",
+       "at spise"
+      ]
      },
      {
       "da": "Hvis det regner, *bliver vi* hjemme.",
-      "uk": "Якщо піде дощ, ми лишимося вдома."
+      "uk": "Якщо піде дощ, ми лишимося вдома.",
+      "wrong": [
+       "vi bliver",
+       "bliver",
+       "at blive"
+      ]
      }
     ]
    },
@@ -1717,11 +2827,21 @@
     "examples": [
      {
       "da": "Jeg kender *ham ikke*.",
-      "uk": "Я його не знаю."
+      "uk": "Я його не знаю.",
+      "wrong": [
+       "ikke ham",
+       "han ikke",
+       "ikke han"
+      ]
      },
      {
       "da": "Jeg kender *ikke* manden.",
-      "uk": "Я не знаю цього чоловіка."
+      "uk": "Я не знаю цього чоловіка.",
+      "wrong": [
+       "nej",
+       "ingen",
+       "ikke ikke"
+      ]
      }
     ]
    },
@@ -1731,11 +2851,21 @@
     "examples": [
      {
       "da": "*Det er* Anne, *der* har ringet.",
-      "uk": "Це Анна телефонувала."
+      "uk": "Це Анна телефонувала.",
+      "wrong": [
+       "Der er",
+       "Den er",
+       "De er"
+      ]
      },
      {
       "da": "*Det er* i morgen, *at* vi rejser.",
-      "uk": "Ми їдемо саме завтра."
+      "uk": "Ми їдемо саме завтра.",
+      "wrong": [
+       "Der er",
+       "Den er",
+       "De er"
+      ]
      }
     ]
    },
@@ -1744,12 +2874,22 @@
     "body": "Перше місце – дієслово – підмет (якщо не на першому місці) – ikke чи прислівник – друге дієслово – додаток – місце – час.",
     "examples": [
      {
-      "da": "Jeg *har ikke* set filmen i biografen i går.",
-      "uk": "Я не бачив цей фільм у кіно вчора."
+      "da": "Jeg *har ikke* set filmen i biografen i år.",
+      "uk": "Цього року я не бачив цей фільм у кіно.",
+      "wrong": [
+       "ikke har",
+       "har ikke at",
+       "ikke"
+      ]
      },
      {
-      "da": "I går *har* jeg *ikke* set filmen.",
-      "uk": "Учора я не бачив цей фільм."
+      "da": "I år *har* jeg *ikke* set filmen.",
+      "uk": "Цього року я не бачив цей фільм.",
+      "wrong": [
+       "jeg har",
+       "har at",
+       "er"
+      ]
      }
     ]
    },
@@ -1767,7 +2907,12 @@
      },
      {
       "da": "*Desværre kan jeg* ikke komme.",
-      "uk": "На жаль, я не можу прийти."
+      "uk": "На жаль, я не можу прийти.",
+      "wrong": [
+       "Desværre jeg kan",
+       "Jeg desværre kan",
+       "Desværre kan"
+      ]
      }
     ]
    },
@@ -1777,15 +2922,30 @@
     "examples": [
      {
       "da": "Jeg ved, at han *ikke kommer*.",
-      "uk": "Я знаю, що він не прийде."
+      "uk": "Я знаю, що він не прийде.",
+      "wrong": [
+       "kommer ikke",
+       "ikke at komme",
+       "kommer"
+      ]
      },
      {
       "da": "Jeg bliver hjemme, fordi jeg *ikke har* det godt.",
-      "uk": "Я лишаюся вдома, бо почуваюся погано."
+      "uk": "Я лишаюся вдома, бо почуваюся погано.",
+      "wrong": [
+       "har ikke",
+       "ikke at have",
+       "har"
+      ]
      },
      {
       "da": "Hvis du *ikke kan* komme, så ring.",
-      "uk": "Якщо не зможеш прийти, подзвони."
+      "uk": "Якщо не зможеш прийти, подзвони.",
+      "wrong": [
+       "kan ikke",
+       "ikke at kunne",
+       "kan"
+      ]
      }
     ]
    },
@@ -1795,15 +2955,30 @@
     "examples": [
      {
       "da": "Jeg *kan* ikke *komme* i morgen.",
-      "uk": "Я не можу прийти завтра."
+      "uk": "Я не можу прийти завтра.",
+      "wrong": [
+       "kan at",
+       "kunne at",
+       "kender"
+      ]
      },
      {
       "da": "*Kan* du *hjælpe* mig?",
-      "uk": "Можеш мені допомогти?"
+      "uk": "Можеш мені допомогти?",
+      "wrong": [
+       "Kan at",
+       "Kender",
+       "Ved"
+      ]
      },
      {
       "da": "*Vil* du *have* en kop kaffe?",
-      "uk": "Хочеш чашку кави?"
+      "uk": "Хочеш чашку кави?",
+      "wrong": [
+       "Vil at",
+       "Ved",
+       "Villet"
+      ]
      }
     ]
    }
@@ -1841,15 +3016,30 @@
     "examples": [
      {
       "da": "Klokken er *halv tre*.",
-      "uk": "Зараз 2:30."
+      "uk": "Зараз 2:30.",
+      "wrong": [
+       "halv to",
+       "halvt tre",
+       "tre halv"
+      ]
      },
      {
       "da": "*Kvart over* otte",
-      "uk": "8:15"
+      "uk": "8:15",
+      "wrong": [
+       "Kvart i",
+       "Halv",
+       "Kvart"
+      ]
      },
      {
       "da": "*Kvart i* ni",
-      "uk": "8:45"
+      "uk": "8:45",
+      "wrong": [
+       "Kvart over",
+       "Halv",
+       "Kvart"
+      ]
      }
     ]
    },
@@ -1859,11 +3049,21 @@
     "examples": [
      {
       "da": "Min fødselsdag er *den 12. december*.",
-      "uk": "Мій день народження 12 грудня."
+      "uk": "Мій день народження 12 грудня.",
+      "wrong": [
+       "december den 12.",
+       "den tolv december",
+       "12 december den"
+      ]
      },
      {
       "da": "Det er *første* gang.",
-      "uk": "Це перший раз."
+      "uk": "Це перший раз.",
+      "wrong": [
+       "førsten",
+       "først",
+       "ene"
+      ]
      }
     ]
    },
@@ -1873,15 +3073,30 @@
     "examples": [
      {
       "da": "21 = *enogtyve*",
-      "uk": "двадцять один"
+      "uk": "двадцять один",
+      "wrong": [
+       "tyveen",
+       "toogtyve",
+       "tyve og en"
+      ]
      },
      {
       "da": "47 = *syvogfyrre*",
-      "uk": "сорок сім"
+      "uk": "сорок сім",
+      "wrong": [
+       "fyrresyv",
+       "syvogfyrretyve",
+       "syvogtyve"
+      ]
      },
      {
       "da": "85 = *femogfirs*",
-      "uk": "вісімдесят п’ять"
+      "uk": "вісімдесят п’ять",
+      "wrong": [
+       "femogfirsindstyve",
+       "firsfem",
+       "femoghalvfjerds"
+      ]
      }
     ]
    },
@@ -1891,15 +3106,30 @@
     "examples": [
      {
       "da": "1995 = *nitten femoghalvfems*",
-      "uk": "1995"
+      "uk": "1995",
+      "wrong": [
+       "tusind ni hundrede femoghalvfems",
+       "nitten femoghalvfjerds",
+       "nittenhundrede femoghalvtreds"
+      ]
      },
      {
       "da": "2026 = *to tusind seksogtyve*",
-      "uk": "2026"
+      "uk": "2026",
+      "wrong": [
+       "tyve seksogtyve",
+       "to tusind tresindstyve",
+       "to tusind seksoghalvtreds"
+      ]
      },
      {
       "da": "49,95 kr. = *niogfyrre femoghalvfems*",
-      "uk": "49,95 крони"
+      "uk": "49,95 крони",
+      "wrong": [
+       "niogfyrre femoghalvtreds",
+       "fyrreni femoghalvfems",
+       "niogfyrre femogfirs"
+      ]
      }
     ]
    }
@@ -1915,15 +3145,30 @@
     "examples": [
      {
       "da": "Jeg *synes*, at det er en god idé.",
-      "uk": "Я вважаю, що це гарна ідея."
+      "uk": "Я вважаю, що це гарна ідея.",
+      "wrong": [
+       "syner",
+       "tror at",
+       "ser"
+      ]
      },
      {
       "da": "*Efter min mening* er det for dyrt.",
-      "uk": "На мою думку, це надто дорого."
+      "uk": "На мою думку, це надто дорого.",
+      "wrong": [
+       "I min mening",
+       "Efter mig mening",
+       "På min mening"
+      ]
      },
      {
       "da": "Jeg *tror ikke*, at han kommer.",
-      "uk": "Я не думаю, що він прийде."
+      "uk": "Я не думаю, що він прийде.",
+      "wrong": [
+       "ikke tror",
+       "tror ikke at",
+       "synes ikke at"
+      ]
      }
     ]
    },
@@ -1933,19 +3178,39 @@
     "examples": [
      {
       "da": "Det er jeg *enig* i.",
-      "uk": "З цим я згоден."
+      "uk": "З цим я згоден.",
+      "wrong": [
+       "enige",
+       "enig med",
+       "ikke"
+      ]
      },
      {
       "da": "Det er jeg *ikke enig* i.",
-      "uk": "З цим я не згоден."
+      "uk": "З цим я не згоден.",
+      "wrong": [
+       "enig ikke",
+       "uenige ikke",
+       "ikke enige"
+      ]
      },
      {
       "da": "Jeg er *delvist enig*, men…",
-      "uk": "Я частково згоден, але…"
+      "uk": "Я частково згоден, але…",
+      "wrong": [
+       "delvis enige",
+       "enig delvist ikke",
+       "delt enig"
+      ]
      },
      {
       "da": "Du har *ret*.",
-      "uk": "Ти маєш рацію."
+      "uk": "Ти маєш рацію.",
+      "wrong": [
+       "rigtig",
+       "retten",
+       "rigtigt"
+      ]
      }
     ]
    },
@@ -1955,15 +3220,30 @@
     "examples": [
      {
       "da": "*For eksempel* cykler mange danskere på arbejde.",
-      "uk": "Наприклад, багато данців їздять на роботу велосипедом."
+      "uk": "Наприклад, багато данців їздять на роботу велосипедом.",
+      "wrong": [
+       "Til eksempel",
+       "For eksempler",
+       "Eksempelvis at"
+      ]
      },
      {
       "da": "I Ukraine spiser vi varm mad til frokost, *men i Danmark* spiser man ofte smørrebrød.",
-      "uk": "В Україні ми їмо гаряче на обід, а в Данії часто їдять бутерброди."
+      "uk": "В Україні ми їмо гаряче на обід, а в Данії часто їдять бутерброди.",
+      "wrong": [
+       "men Danmark",
+       "og i Danmark at",
+       "i Danmark men"
+      ]
      },
      {
       "da": "*Til sammenligning* er det billigere i Ukraine.",
-      "uk": "Для порівняння, в Україні це дешевше."
+      "uk": "Для порівняння, в Україні це дешевше.",
+      "wrong": [
+       "Til sammenligne",
+       "For sammenligning",
+       "Til sammenligningen"
+      ]
      }
     ]
    },
@@ -1973,15 +3253,30 @@
     "examples": [
      {
       "da": "*Kunne* du hjælpe mig?",
-      "uk": "Чи не могли б ви мені допомогти?"
+      "uk": "Чи не могли б ви мені допомогти?",
+      "wrong": [
+       "Kan at",
+       "Kunne at",
+       "Kender"
+      ]
      },
      {
       "da": "*Må jeg* låne din pen?",
-      "uk": "Можна позичити твою ручку?"
+      "uk": "Можна позичити твою ручку?",
+      "wrong": [
+       "Jeg må",
+       "Må at",
+       "Måtte jeg at"
+      ]
      },
      {
       "da": "Jeg *vil gerne* bestille en tid.",
-      "uk": "Я хотів би записатися на прийом."
+      "uk": "Я хотів би записатися на прийом.",
+      "wrong": [
+       "vil gerne at",
+       "gerne vil at",
+       "ville gerne at"
+      ]
      },
      {
       "da": "*Vil du være sød at* lukke døren?",
@@ -1995,11 +3290,21 @@
     "examples": [
      {
       "da": "*Da* jeg kom til Danmark, kunne jeg ikke tale dansk.",
-      "uk": "Коли я приїхав до Данії, я не розмовляв данською."
+      "uk": "Коли я приїхав до Данії, я не розмовляв данською.",
+      "wrong": [
+       "Når",
+       "Hvis",
+       "Om"
+      ]
      },
      {
       "da": "*Før* arbejdede jeg som sygeplejerske i Kyiv.",
-      "uk": "Раніше я працювала медсестрою в Києві."
+      "uk": "Раніше я працювала медсестрою в Києві.",
+      "wrong": [
+       "Før at",
+       "Efter",
+       "Forinden at"
+      ]
      },
      {
       "da": "*Nu har jeg boet* her i tre år.",
@@ -2019,15 +3324,30 @@
     "examples": [
      {
       "da": "Jeg *ved*, hvor han bor.",
-      "uk": "Я знаю, де він живе."
+      "uk": "Я знаю, де він живе.",
+      "wrong": [
+       "kender",
+       "kan",
+       "véd at"
+      ]
      },
      {
       "da": "Jeg *kender* hans søster.",
-      "uk": "Я знаю його сестру."
+      "uk": "Я знаю його сестру.",
+      "wrong": [
+       "ved",
+       "kan",
+       "véd"
+      ]
      },
      {
       "da": "Hun *kan* tre sprog.",
-      "uk": "Вона знає три мови."
+      "uk": "Вона знає (вміє говорити) три мови.",
+      "wrong": [
+       "ved",
+       "kender",
+       "véd"
+      ]
      }
     ]
    },
@@ -2037,19 +3357,39 @@
     "examples": [
      {
       "da": "Jeg *spørger* om vej.",
-      "uk": "Я питаю дорогу."
+      "uk": "Я питаю дорогу.",
+      "wrong": [
+       "beder om",
+       "spørg",
+       "spurgt"
+      ]
      },
      {
       "da": "Hun *spørger*, om jeg vil med.",
-      "uk": "Вона питає, чи я піду з нею."
+      "uk": "Вона питає, чи я піду з нею.",
+      "wrong": [
+       "beder om",
+       "spørg",
+       "spurgt"
+      ]
      },
      {
       "da": "Jeg *beder om* hjælp.",
-      "uk": "Я прошу допомоги."
+      "uk": "Я прошу допомоги.",
+      "wrong": [
+       "spørger",
+       "beder på",
+       "beder for"
+      ]
      },
      {
       "da": "Må jeg *bede om* regningen?",
-      "uk": "Можна рахунок?"
+      "uk": "Можна рахунок?",
+      "wrong": [
+       "spørge",
+       "bede på",
+       "bede for"
+      ]
      }
     ]
    },
@@ -2059,15 +3399,30 @@
     "examples": [
      {
       "da": "Jeg *lærer* dansk på sprogskolen.",
-      "uk": "Я вчу данську на мовних курсах."
+      "uk": "Я вчу данську на мовних курсах.",
+      "wrong": [
+       "underviser",
+       "lærer mig",
+       "læser at"
+      ]
      },
      {
       "da": "Hun *underviser* i matematik.",
-      "uk": "Вона викладає математику."
+      "uk": "Вона викладає математику.",
+      "wrong": [
+       "lærer",
+       "studerer",
+       "lærer sig"
+      ]
      },
      {
       "da": "Han *studerer* medicin.",
-      "uk": "Він вивчає медицину."
+      "uk": "Він вивчає медицину.",
+      "wrong": [
+       "lærer",
+       "underviser",
+       "lærer sig"
+      ]
      }
     ]
    },
@@ -2077,15 +3432,30 @@
     "examples": [
      {
       "da": "Jeg har ikke *tid*.",
-      "uk": "У мене немає часу."
+      "uk": "У мене немає часу.",
+      "wrong": [
+       "gang",
+       "time",
+       "tider"
+      ]
      },
      {
       "da": "Det er tredje *gang*, jeg ringer.",
-      "uk": "Я дзвоню вже втретє."
+      "uk": "Я дзвоню вже втретє.",
+      "wrong": [
+       "tid",
+       "time",
+       "gange"
+      ]
      },
      {
       "da": "Turen tager en *time*.",
-      "uk": "Поїздка триває годину."
+      "uk": "Поїздка триває годину.",
+      "wrong": [
+       "tid",
+       "gang",
+       "timer"
+      ]
      }
     ]
    },
@@ -2095,11 +3465,21 @@
     "examples": [
      {
       "da": "Kommer du *ikke* i morgen?",
-      "uk": "Ти не прийдеш завтра?"
+      "uk": "Ти не прийдеш завтра?",
+      "wrong": [
+       "nej",
+       "ingen",
+       "ikke ikke"
+      ]
      },
      {
       "da": "Hvorfor kommer du *ikke*?",
-      "uk": "Чому ти не приходиш?"
+      "uk": "Чому ти не приходиш?",
+      "wrong": [
+       "nej",
+       "ingen",
+       "ikke ikke"
+      ]
      }
     ]
    }
@@ -2115,19 +3495,39 @@
     "examples": [
      {
       "da": "på *mandag* i *januar*",
-      "uk": "у понеділок у січні"
+      "uk": "у понеділок у січні",
+      "wrong": [
+       "Mandag",
+       "MANDAG",
+       "mandagen den"
+      ]
      },
      {
       "da": "Hun taler *dansk*.",
-      "uk": "Вона говорить данською."
+      "uk": "Вона говорить данською.",
+      "wrong": [
+       "Dansk",
+       "DANSK",
+       "danske"
+      ]
      },
      {
       "da": "Han er *dansker*.",
-      "uk": "Він данець."
+      "uk": "Він данець.",
+      "wrong": [
+       "Dansker",
+       "danske",
+       "Danske"
+      ]
      },
      {
       "da": "Kommer *I* i morgen?",
-      "uk": "Ви прийдете завтра?"
+      "uk": "Ви прийдете завтра?",
+      "wrong": [
+       "i",
+       "Jer",
+       "jer"
+      ]
      }
     ]
    },

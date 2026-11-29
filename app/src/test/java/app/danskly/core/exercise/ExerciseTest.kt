@@ -49,6 +49,35 @@ class ExerciseGeneratorTest {
     }
 
     @Test
+    fun gapOptionsAreTheAnswerAndItsHandPickedWrongWords() {
+        val examples = TestContent.content.grammar.flatMap { it.rules }.flatMap { r -> r.examples.map { it to r } }
+        val g = generator()
+        repeat(300) {
+            val q = g.next(ExerciseType.GAP) as ChoiceQuestion
+            // The same sentence can serve two rules (Man må ikke ryge her.), so any of them may be the source.
+            val sources = examples.filter { it.first.danish.replace("*", "") == q.speak }
+            assertTrue(
+                q.toString(),
+                sources.any { (ex, rule) ->
+                    (ex.wrong + q.answer).toSet() == q.options.toSet() && q.explanation!!.endsWith("Правило «${rule.title}»: ${rule.body}")
+                },
+            )
+        }
+    }
+
+    @Test
+    fun everyGapSentenceHasThreeWrongWordsThatDifferFromTheAnswer() {
+        val marked = Regex("\\*([^*]+)\\*")
+        val withWrong = TestContent.content.grammar.flatMap { it.rules }.flatMap { it.examples }.filter { it.wrong.isNotEmpty() }
+        assertTrue(withWrong.size >= 250)
+        for (ex in withWrong) {
+            val answer = marked.find(ex.danish)!!.groupValues[1]
+            assertEquals(ex.danish, 3, ex.wrong.toSet().size)
+            assertFalse(ex.danish, answer in ex.wrong)
+        }
+    }
+
+    @Test
     fun gapQuestionsHaveABlankAndTranslation() {
         val q = generator().next(ExerciseType.GAP) as ChoiceQuestion
         assertTrue(q.prompt.contains(ExerciseGenerator.GAP))

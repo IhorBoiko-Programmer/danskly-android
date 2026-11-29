@@ -2,6 +2,7 @@ package app.danskly.core.exercise
 
 import app.danskly.core.learning.WordFormsBuilder
 import app.danskly.core.model.Content
+import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.Word
 import app.danskly.core.text.TextTools
 import kotlin.random.Random
@@ -17,7 +18,7 @@ class ExerciseGenerator(
     private val random: Random = Random.Default,
     private val speechAvailable: Boolean = true,
 ) {
-    private data class GapItem(val sentence: String, val answer: String, val translation: String, val section: String, val full: String)
+    private data class GapItem(val sentence: String, val answer: String, val translation: String, val wrong: List<String>, val rule: GrammarRule, val full: String)
     private data class Sentence(val danish: String, val ukrainian: String)
 
     private val forms = WordFormsBuilder(content)
@@ -38,10 +39,11 @@ class ExerciseGenerator(
             if (wordCount in 3..10 && sentenceEnd.containsMatchIn(plain)) s += Sentence(plain, ex.ukrainian)
             val m = marked.find(ex.danish) ?: continue
             val answer = m.groupValues[2]
-            if (wordCount < 3 || answer.split(" ").size > 3) continue
+            // Only sentences with hand-picked wrong words: words that would also fit must never be offered.
+            if (wordCount < 3 || answer.split(" ").size > 3 || ex.wrong.size < WRONG_OPTIONS) continue
             val start = m.range.first + m.groupValues[1].length
             val withGap = ex.danish.substring(0, start) + GAP + ex.danish.substring(start + answer.length + 2)
-            g += GapItem(withGap.replace("*", ""), answer, ex.ukrainian, section.title, plain)
+            g += GapItem(withGap.replace("*", ""), answer, ex.ukrainian, ex.wrong, rule, plain)
         }
         gaps = g
         sentences = s
@@ -64,18 +66,15 @@ class ExerciseGenerator(
 
     private fun gap(): ChoiceQuestion {
         val item = gaps.random(random)
-        val lower = item.answer.lowercase()
-        val sameSection = gaps.filter { it.section == item.section }.shuffled(random).map { it.answer }
-        val others = gaps.shuffled(random).map { it.answer }
-        val distractors = (sameSection + others).distinctBy { it.lowercase() }.filter { it.lowercase() != lower }.take(3)
         return ChoiceQuestion(
             tag = ExerciseType.GAP.title,
             prompt = item.sentence,
             hint = item.translation,
-            options = (distractors + item.answer).shuffled(random),
+            options = (item.wrong.take(WRONG_OPTIONS) + item.answer).shuffled(random),
             answer = item.answer,
             speak = item.full,
-            explanation = item.translation,
+            // After the answer, the rule the sentence practises, so a mistake explains itself.
+            explanation = "${item.translation}\n\nПравило «${item.rule.title}»: ${item.rule.body}",
         )
     }
 
@@ -210,6 +209,7 @@ class ExerciseGenerator(
 
     companion object {
         const val GAP = "_____"
+        private const val WRONG_OPTIONS = 3
         private const val MIN_STUDIED = 8
     }
 }
