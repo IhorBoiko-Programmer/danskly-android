@@ -241,7 +241,7 @@ class TitlesTest : UiTest() {
             Route.Home to "", Route.Today to "Сьогодні", Route.Review to "Повторення", Route.Topics to "Слова",
             Route.Topic("Подорожі") to "Подорожі", Route.Topic(null) to "Усі слова", Route.Cards("Подорожі") to "Подорожі",
             Route.Cards(null) to "Усі слова", Route.WordDetails("bog") to "en bog", Route.WordDetails("xyz") to "xyz",
-            Route.AddWord(null) to "Нове слово", Route.Quiz(null) to "Тест", Route.Exercises to "Завдання",
+            Route.AddWord(null) to "Нове слово", Route.Quiz(null) to "Бліц", Route.Exercises to "Завдання",
             Route.Exercise(ExerciseType.GAP) to "Встав слово", Route.ReadingList to "Читання й слухання", Route.Reading(0) to "Оголошення",
             Route.Grammar to "Граматика", Route.GrammarSection(0) to "Іменники", Route.Rule(0, 0) to "Правило",
             Route.Pronunciation to "Вимова", Route.WritingList to "Письмо", Route.Writing(3) to "Скарга",

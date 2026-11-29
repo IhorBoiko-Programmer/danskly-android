@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.exercise.PASS_PERCENT
 import app.danskly.core.exercise.QuizGenerator
 import app.danskly.core.exercise.QuizMode
 import app.danskly.core.exercise.QuizRound
@@ -44,9 +45,12 @@ import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 
-/** Vocabulary test: choose the mode and the length (10, 20 or 50 questions), answer, see the result. */
+/**
+ * The test of a topic: one question per word, in the mode the learner picks. With [PASS_PERCENT] or more
+ * right the topic is done (its tile turns green) until a new word is added to it.
+ */
 @Composable
-fun QuizScreen(graph: AppGraph, topic: String?) {
+fun QuizScreen(graph: AppGraph, topic: String) {
     val repo = graph.repository
     if (repo.wordsIn(topic).size < 2) {
         ScreenColumn { Note("Для тесту потрібно щонайменше два слова в темі.") }
@@ -56,12 +60,15 @@ fun QuizScreen(graph: AppGraph, topic: String?) {
     val generator = remember { QuizGenerator(words, graph.random) }
     var mode by remember { mutableStateOf(QuizMode.TRANSLATE) }
     var round by remember { mutableStateOf<QuizRound?>(null) }
-    val start = { length: Int -> round = generator.round(mode, length) }
+    val start = { round = generator.round(mode, words.size) }
 
     val current = round
     when {
-        current == null -> QuizSetup(topic ?: "Усі слова", words.size, repo.level.label, generator.modes(), mode, onMode = { mode = it }, onStart = start)
-        current.isFinished -> QuizResult(current, onAgain = { start(current.size) }, onNew = { round = null })
+        current == null -> QuizSetup(topic, words.size, generator.modes(), mode, onMode = { mode = it }, onStart = start)
+        current.isFinished -> {
+            LaunchedEffect(current) { if (current.passed) repo.passTopic(topic) }
+            QuizResult(current, onAgain = start, onNew = { round = null })
+        }
         else -> QuizQuestionView(
             current,
             onAnswer = { option ->
@@ -79,27 +86,23 @@ fun QuizScreen(graph: AppGraph, topic: String?) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuizSetup(
-    title: String,
-    wordCount: Int,
-    level: String,
+    topic: String,
+    questions: Int,
     modes: List<QuizMode>,
     mode: QuizMode,
     onMode: (QuizMode) -> Unit,
-    onStart: (Int) -> Unit,
+    onStart: () -> Unit,
 ) {
+    val p = LocalPalette.current
     ScreenColumn {
-        LargeTitle("Тест")
-        Subtitle("$title · $wordCount слів · $level")
-        SectionTitle("Що перевіряємо")
+        LargeTitle("Тест теми")
+        Subtitle("$topic · $questions питань, по одному на кожне слово")
+        Text("Склади тест на $PASS_PERCENT% — і тему буде пройдено ✓", color = p.ok, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+        SectionTitle("Як питати")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             modes.forEach { m -> Chip(m.label, selected = m == mode) { onMode(m) } }
         }
-        SectionTitle("Скільки питань")
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            QuizGenerator.LENGTHS.forEach { n ->
-                PrimaryButton("Тест: $n питань", Modifier.fillMaxWidth().testTag("length:$n")) { onStart(n) }
-            }
-        }
+        PrimaryButton("Почати тест", Modifier.fillMaxWidth().padding(top = 20.dp).testTag("start-test"), onClick = onStart)
     }
 }
 
@@ -168,6 +171,14 @@ private fun QuizResult(round: QuizRound, onAgain: () -> Unit, onNew: () -> Unit)
             modifier = Modifier.fillMaxWidth().testTag("quiz-score"),
         )
         Subtitle("Правильно ${round.percent}%", center = true)
+        Text(
+            if (round.passed) "✓ Тему пройдено!" else "Для проходження потрібно $PASS_PERCENT%. Повтори слова й спробуй ще раз.",
+            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("topic-result"),
+            color = if (round.passed) p.ok else p.muted,
+            fontWeight = if (round.passed) FontWeight.Bold else FontWeight.Normal,
+            fontSize = if (round.passed) 20.sp else 15.sp,
+            textAlign = TextAlign.Center,
+        )
         if (round.mistakes.isNotEmpty()) {
             SectionTitle("Повтори ці слова")
             Glass {
@@ -184,7 +195,7 @@ private fun QuizResult(round: QuizRound, onAgain: () -> Unit, onNew: () -> Unit)
             }
         }
         Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("Інший тест", Modifier.weight(1f), onClick = onNew)
+            SecondaryButton("Змінити режим", Modifier.weight(1f), onClick = onNew)
             PrimaryButton("Ще раз", Modifier.weight(1f), onClick = onAgain)
         }
     }

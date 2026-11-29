@@ -65,11 +65,12 @@ class ScreenshotTest : UiTest() {
     @Test fun topics() = shoot("04_topics", Route.Topics)
     @Test fun topicsDark() = shoot("04_topics", Route.Topics, dark = true)
     @Test fun topicsVerbs() = shoot("04b_topics_verbs", Route.Topics) { scrollTo("Прикметники") }
-    @Test fun quizResult() = shoot("09c_quiz_result", Route.Quiz("Подорожі")) {
-        clickTag("length:10")
-        repeat(10) { i ->
+    @Test fun quizResult() = shoot("09c_quiz_result", Route.Quiz("Тіло")) {
+        clickTag("start-test")
+        val n = graph.repository.wordsIn("Тіло").size
+        repeat(n) { i ->
             compose.onAllNodes(tagStartsWith("option:"))[0].performClick()
-            click(if (i == 9) "Результат" else "Далі")
+            click(if (i == n - 1) "Результат" else "Далі")
         }
     }
     @Test fun topic() = shoot("05_topic", Route.Topic("Подорожі"))
@@ -87,7 +88,7 @@ class ScreenshotTest : UiTest() {
     /** A learned topic: green with a tick. */
     @Test fun learnedTopic() {
         val g = testGraph()
-        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        g.repository.passTopic("Тіло")
         launch(Route.Topics, g)
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("screenshots/light/04b_topics_learned.png")
@@ -105,8 +106,14 @@ class ScreenshotTest : UiTest() {
         clickTag("pick:beboere")
         click("✨ Перекласти вибрані (1)")
     }
-    @Test fun quiz() = shoot("09_quiz", Route.Quiz(null))
-    @Test fun quizQuestion() = shoot("09b_quiz_question", Route.Quiz("Подорожі")) { clickTag("length:20") }
+    @Test fun quiz() = shoot("09_quiz", Route.Quiz("Подорожі"))
+    @Test fun quizQuestion() = shoot("09b_quiz_question", Route.Quiz("Подорожі")) { clickTag("start-test") }
+    @Test fun blitz() = shoot("09d_blitz", Route.Quiz(null))
+    @Test fun blitzPlaying() = shoot("09e_blitz_playing", Route.Quiz(null)) {
+        compose.mainClock.autoAdvance = false
+        click("Старт")
+        compose.mainClock.advanceTimeBy(3_200)
+    }
     @Test fun exercises() = shoot("10_exercises", Route.Exercises)
     @Test fun gap() = shoot("11_ex_gap", Route.Exercise(ExerciseType.GAP))
     @Test fun build() = shoot("12_ex_build", Route.Exercise(ExerciseType.BUILD)) { clickTag("bank:0") }

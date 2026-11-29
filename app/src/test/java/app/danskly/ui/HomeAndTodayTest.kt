@@ -38,7 +38,7 @@ class HomeScreenTest : UiTest() {
     fun confettiForALearnedTopicGoesAwayByItself() {
         val g = testGraph()
         launch(g = g)
-        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        g.repository.passTopic("Тіло")
         compose.waitForIdle()
         assertFalse(celebrating())
     }
@@ -53,9 +53,9 @@ class HomeScreenTest : UiTest() {
         val g = testGraph()
         launch(g = g)
         compose.mainClock.autoAdvance = false
-        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        g.repository.passTopic("Тіло")
         compose.mainClock.advanceTimeBy(500)
-        assertTrue(exists("🏆 Тему «Тіло» вивчено!"))
+        assertTrue(exists("🏆 Тему «Тіло» пройдено!"))
     }
 
 
@@ -90,7 +90,7 @@ class HomeScreenTest : UiTest() {
         val expected = listOf(
             "Сьогодні" to Route.Today, "Слова" to Route.Topics, "Завдання" to Route.Exercises,
             "Читання й слухання" to Route.ReadingList, "Граматика" to Route.Grammar, "Вимова" to Route.Pronunciation,
-            "Письмо" to Route.WritingList, "Тест" to Route.Quiz(null), "ШІ-тренер" to Route.Tutor,
+            "Письмо" to Route.WritingList, "Бліц" to Route.Quiz(null), "ШІ-тренер" to Route.Tutor,
         )
         for ((title, route) in expected) {
             clickTag("tile:$title")

@@ -147,7 +147,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             )
             TileRow(
                 Tile("✍️", "Письмо", TileColors.writing) { open(Route.WritingList) },
-                Tile("🎯", "Тест", TileColors.quiz) { open(Route.Quiz(null)) },
+                Tile("⚡", "Бліц", TileColors.quiz) { open(Route.Quiz(null)) },
             )
             TileRow(
                 Tile("✨", "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
@@ -215,7 +215,7 @@ private fun GettingStarted(onClose: () -> Unit) {
         Text("👋 З чого почати", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         listOf(
             "☀️" to "«Сьогодні» — щоденний план: нові слова й повторення. Мета — 20 дій на день.",
-            "📚" to "«Слова» — теми твого рівня. Вивчена тема стає зеленою.",
+            "📚" to "«Слова» — теми твого рівня. Склади тест теми — і вона стане зеленою.",
             "✏️" to "Завдання, тексти, письмо й вимова — практика того, що вивчив.",
             "✨" to "ШІ-тренер пояснить правило, поговорить з тобою данською й перевірить твій текст.",
         ).forEach { (icon, text) ->

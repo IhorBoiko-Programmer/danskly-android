@@ -49,10 +49,8 @@ class QuizGenerator(private val words: List<Word>, private val random: Random = 
         }
     }
 
-    companion object {
-        /** The test lengths a learner can choose from. */
-        val LENGTHS = listOf(10, 20, 50)
-    }
+    /** One question for Бліц: a random word, translated one way or the other. */
+    fun blitzQuestion(): QuizQuestion = round(if (random.nextBoolean()) QuizMode.TRANSLATE else QuizMode.REVERSE, 1).questions.single()
 }
 
 /**
@@ -72,6 +70,9 @@ data class QuizRound(
     val isLast: Boolean get() = index == size - 1
     val percent: Int get() = correct * 100 / size
 
+    /** A topic test counts as passed from [PASS_PERCENT] right answers. */
+    val passed: Boolean get() = percent >= PASS_PERCENT
+
     /** The first answer counts; later taps on the same question are ignored. */
     fun answer(option: String): QuizRound {
         if (chosen != null) return this
@@ -80,4 +81,28 @@ data class QuizRound(
     }
 
     fun next(): QuizRound = copy(index = index + 1, chosen = null)
+}
+
+const val PASS_PERCENT = 80
+
+/**
+ * Бліц: answer as many words as possible in [SECONDS] seconds; every wrong answer costs one of
+ * [LIVES] lives. Immutable, like [QuizRound]; the screen keeps the clock.
+ */
+data class BlitzState(val question: QuizQuestion, val score: Int = 0, val lives: Int = LIVES, val chosen: String? = null) {
+    val isOver: Boolean get() = lives == 0
+
+    fun answer(option: String): BlitzState {
+        if (chosen != null) return this
+        val right = option == question.answer
+        return copy(chosen = option, score = score + if (right) 1 else 0, lives = lives - if (right) 0 else 1)
+    }
+
+    /** The next question, keeping the score and the lives. */
+    fun next(question: QuizQuestion): BlitzState = copy(question = question, chosen = null)
+
+    companion object {
+        const val LIVES = 3
+        const val SECONDS = 60
+    }
 }

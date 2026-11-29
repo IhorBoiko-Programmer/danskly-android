@@ -209,8 +209,8 @@ fun <T> GroupedList(items: List<T>, row: @Composable (T) -> Unit) {
 }
 
 @Composable
-fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    AppButton(text, modifier, enabled, primary = true, onClick = onClick)
+fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, fill: Color? = null, onClick: () -> Unit) {
+    AppButton(text, modifier, enabled, primary = true, fill = fill, onClick = onClick)
 }
 
 @Composable
@@ -219,7 +219,7 @@ fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolea
 }
 
 @Composable
-private fun AppButton(text: String, modifier: Modifier, enabled: Boolean, primary: Boolean, textColor: Color? = null, onClick: () -> Unit) {
+private fun AppButton(text: String, modifier: Modifier, enabled: Boolean, primary: Boolean, textColor: Color? = null, fill: Color? = null, onClick: () -> Unit) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(14.dp)
     val interaction = remember { MutableInteractionSource() }
@@ -229,8 +229,8 @@ private fun AppButton(text: String, modifier: Modifier, enabled: Boolean, primar
         modifier
             .scale(scale)
             .clip(shape)
-            .background(if (primary) p.accent else p.glass)
-            .border(1.dp, if (primary) p.accent else p.line, shape)
+            .background(if (primary) fill ?: p.accent else p.glass)
+            .border(1.dp, if (primary) fill ?: p.accent else p.line, shape)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(14.dp)
             .semantics { contentDescription = text },

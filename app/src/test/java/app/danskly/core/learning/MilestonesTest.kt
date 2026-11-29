@@ -26,10 +26,10 @@ class MilestonesTest {
     @Test
     fun aNewlyLearnedTopicComesFirst() {
         val start = Milestones.of(repo)
-        repo.wordsIn("Тіло").forEach { w -> repeat(3) { repo.grade(w, true) } }
+        repo.passTopic("Тіло")
         val now = Milestones.of(repo)
-        assertTrue(now.goalReached)
+        assertFalse(now.goalReached)
         assertTrue("Тіло" in now.learnedTopics)
-        assertEquals("🏆 Тему «Тіло» вивчено!", Milestones.celebrate(start, now))
+        assertEquals("🏆 Тему «Тіло» пройдено!", Milestones.celebrate(start, now))
     }
 }

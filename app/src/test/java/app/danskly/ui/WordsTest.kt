@@ -60,10 +60,10 @@ class TopicsScreenTest : UiTest() {
     fun learnedTopicTurnsGreenUntilANewWordIsAdded() {
         val g = testGraph()
         val body = g.repository.wordsIn("Тіло")
-        body.forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        g.repository.passTopic("Тіло")
         launch(Route.Topics, g)
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        assertTrue(exists("✓ Вивчено"))
+        assertTrue(exists("✓ Пройдено"))
 
         g.repository.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
         compose.waitForIdle()
@@ -76,9 +76,19 @@ class TopicsScreenTest : UiTest() {
         val g = testGraph()
         val trem = Word("kuffertrem", "ремінь для валізи", LearningRepository.MY_WORDS, null)
         g.repository.addCustomWord(trem)
-        repeat(3) { g.repository.grade(trem, true) }
+        g.repository.passTopic(LearningRepository.MY_WORDS)
         launch(Route.Topics, g)
-        assertTrue(exists("✓ Тему вивчено · 1 слів"))
+        assertTrue(exists("✓ Тему пройдено · 1 слів"))
+    }
+
+    @Test
+    fun topicScreenSaysWhetherTheTestIsPassed() {
+        val g = testGraph()
+        launch(Route.Topic("Тіло"), g)
+        assertTrue(exists("Склади тест теми на 80% — і тема стане зеленою ✓"))
+        g.repository.passTopic("Тіло")
+        compose.waitForIdle()
+        assertTrue(exists("✓ Тему пройдено: тест складено"))
     }
 
     @Test
@@ -160,16 +170,16 @@ class CardsScreenTest : UiTest() {
     fun flipGradeSpeakAndExample() {
         launch(Route.Cards("Подорожі"))
         assertTrue(exists("торкнись, щоб побачити переклад"))
-        assertTrue(exists("Рівень слова: 0/4", substring = true))
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
         clickTag("flip-card")
         click("Показати приклад")
         assertTrue(exists("Jeg læser en bog."))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: Jeg læser en bog.")).performClick()
         assertEquals("Jeg læser en bog.", speaker.last)
-        click("Знаю")
+        click("✓ Знаю")
         assertEquals(1, graph.repository.progress.value.cards.size)
         clickTag("flip-card")
-        click("Ще раз")
+        click("🔁 Ще раз")
         assertEquals(2, graph.repository.todayLog().actions)
     }
 

@@ -30,14 +30,14 @@ import org.junit.Test
 class QuizScreenTest : UiTest() {
 
     /** The same questions the screen will ask: same words, same seed as [testGraph]'s random. */
-    private fun mirror(topic: String?, mode: QuizMode, length: Int) =
-        QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, length)
+    private fun mirror(topic: String, mode: QuizMode) =
+        QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, graph.repository.wordsIn(topic).size)
 
-    private fun start(topic: String?, mode: QuizMode = QuizMode.TRANSLATE, length: Int = 10): QuizRound {
+    private fun start(topic: String, mode: QuizMode = QuizMode.TRANSLATE): QuizRound {
         launch(Route.Quiz(topic))
-        val round = mirror(topic, mode, length)
+        val round = mirror(topic, mode)
         if (mode != QuizMode.TRANSLATE) click(mode.label)
-        clickTag("length:$length")
+        clickTag("start-test")
         return round
     }
 
@@ -51,61 +51,65 @@ class QuizScreenTest : UiTest() {
     }
 
     @Test
-    fun setupOffersModesAndThreeLengths() {
-        launch(Route.Quiz("Подорожі"))
-        assertTrue(exists("Подорожі · ${graph.repository.wordsIn("Подорожі").size} слів", substring = true))
+    fun setupExplainsHowToPass() {
+        launch(Route.Quiz("Тіло"))
+        val n = graph.repository.wordsIn("Тіло").size
+        assertTrue(exists("Тіло · $n питань, по одному на кожне слово"))
+        assertTrue(exists("Склади тест на 80% — і тему буде пройдено ✓"))
         QuizMode.entries.forEach { assertTrue(it.label, exists(it.label)) }
-        listOf(10, 20, 50).forEach { assertTrue(exists("Тест: $it питань")) }
     }
 
     @Test
-    fun aTestHasAFixedNumberOfQuestions() {
-        val round = start(null, length = 20)
-        tag("quiz-counter").assertTextEquals("Питання 1 з 20")
+    fun everyWordOfTheTopicIsAsked() {
+        val round = start("Тіло")
+        tag("quiz-counter").assertTextEquals("Питання 1 з ${round.size}")
         text("Далі").assertIsNotEnabled()
         clickTag("option:${round.current.answer}")
         assertTrue(exists("✓ 1"))
         assertTrue(speaker.spoken.isNotEmpty())
         click("Далі")
-        tag("quiz-counter").assertTextEquals("Питання 2 з 20")
+        tag("quiz-counter").assertTextEquals("Питання 2 з ${round.size}")
         assertEquals(1, graph.repository.progress.value.quizTotal)
+        assertEquals(graph.repository.wordsIn("Тіло").toSet(), round.questions.map { it.word }.toSet())
     }
 
     @Test
-    fun resultListsMistakesAndCanRestart() {
-        val round = start("Подорожі")
-        play(round, right = 7)
-        tag("quiz-score").assertTextEquals("7 з 10")
-        assertTrue(exists("Правильно 70%"))
-        assertTrue(exists("🎉"))
+    fun passingMarksTheTopicDone() {
+        val round = start("Тіло")
+        play(round, right = round.size)
+        assertTrue(exists("🏆"))
+        assertTrue(exists("✓ Тему пройдено!"))
+        assertFalse(exists("Повтори ці слова"))
+        assertTrue(graph.repository.isTopicDone("Тіло"))
+        click("Змінити режим")
+        assertTrue(exists("Почати тест"))
+    }
+
+    @Test
+    fun belowEightyPercentTheTopicStaysOpen() {
+        val round = start("Тіло")
+        play(round, right = round.size * 7 / 10)
+        assertTrue(exists("Для проходження потрібно 80%", substring = true))
         assertTrue(exists("Повтори ці слова"))
         assertTrue(exists(round.questions.last().word.display))
-        assertEquals(7, graph.repository.progress.value.quizCorrect)
-        assertEquals(10, graph.repository.progress.value.quizTotal)
+        assertFalse(graph.repository.isTopicDone("Тіло"))
         click("Ще раз")
-        tag("quiz-counter").assertTextEquals("Питання 1 з 10")
+        tag("quiz-counter").assertTextEquals("Питання 1 з ${round.size}")
     }
 
     @Test
-    fun perfectScoreHasNoMistakeList() {
-        play(start("Подорожі"), right = 10)
-        assertTrue(exists("🏆"))
-        assertFalse(exists("Повтори ці слова"))
-        click("Інший тест")
-        assertTrue(exists("Тест: 50 питань"))
-    }
-
-    @Test
-    fun halfScore() {
-        play(start("Подорожі"), right = 5)
+    fun scoresHaveTheirOwnEmoji() {
+        val round = start("Тіло")
+        play(round, right = round.size * 6 / 10)
         assertTrue(exists("👍"))
     }
 
     @Test
     fun zeroScore() {
-        play(start("Подорожі"), right = 0)
+        val round = start("Тіло")
+        play(round, right = 0)
         assertTrue(exists("💪"))
-        tag("quiz-score").assertTextEquals("0 з 10")
+        tag("quiz-score").assertTextEquals("0 з ${round.size}")
     }
 
     @Test
@@ -137,6 +141,62 @@ class QuizScreenTest : UiTest() {
         g.repository.addCustomWord(Word("ord-1", "слово", LearningRepository.MY_WORDS))
         launch(Route.Quiz(LearningRepository.MY_WORDS), g)
         assertTrue(exists("Для тесту потрібно щонайменше два слова в темі."))
+    }
+}
+
+class BlitzScreenTest : UiTest() {
+
+    private fun texts(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
+        .flatMap { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() } }.map { it.text }
+
+    /** The options on screen, read from their tags. */
+    private fun options(): List<String> = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("option:", substring = true)).fetchSemanticsNodes()
+        .map { it.config[androidx.compose.ui.semantics.SemanticsProperties.TestTag].removePrefix("option:") }
+
+    private fun answer(right: Boolean) {
+        val prompt = texts("blitz-prompt").single()
+        val words = graph.repository.words
+        val correct = options().first { o -> words.any { (it.display == prompt && it.ukrainian == o) || (it.ukrainian == prompt && it.display == o) } }
+        clickTag("option:" + if (right) correct else options().first { it != correct })
+        compose.mainClock.advanceTimeBy(600)
+    }
+
+    @Test
+    fun homeTileOpensBlitz() {
+        launch()
+        clickTag("tile:Бліц")
+        assertEquals(Route.Quiz(null), graph.navigator.current)
+        assertTrue(exists("Рекорду ще немає — постав перший!"))
+    }
+
+    @Test
+    fun threeMistakesEndTheGameAndSetARecord() {
+        launch(Route.Quiz(null))
+        compose.mainClock.autoAdvance = false
+        click("Старт")
+        compose.mainClock.advanceTimeBy(100)
+        answer(right = true)
+        assertEquals(listOf("⚡ 1"), texts("blitz-score"))
+        repeat(3) { answer(right = false) }
+        assertTrue(exists("Життя закінчились"))
+        assertEquals(listOf("1"), texts("blitz-result"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        assertEquals(1, graph.repository.progress.value.blitzBest)
+        click("Ще раз")
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue(exists("🏆 Твій рекорд: 1"))
+    }
+
+    @Test
+    fun theClockEndsTheGame() {
+        launch(Route.Quiz(null))
+        compose.mainClock.autoAdvance = false
+        click("Старт")
+        compose.mainClock.advanceTimeBy(100)
+        assertEquals(listOf("⏱ 60 с"), texts("blitz-time"))
+        compose.mainClock.advanceTimeBy(61_000)
+        assertTrue(exists("Час вийшов!"))
+        assertTrue(exists("Рекорд: 0"))
     }
 }
 

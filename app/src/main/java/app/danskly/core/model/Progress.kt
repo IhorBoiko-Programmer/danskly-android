@@ -63,12 +63,16 @@ data class Progress(
     val history: Map<String, Int> = emptyMap(),
     /** How often each word was answered wrong (by its Danish form). */
     val mistakes: Map<String, Int> = emptyMap(),
+    /** Topics whose test was passed, with the number of words the topic had then. */
+    val passedTopics: Map<String, Int> = emptyMap(),
+    /** The best Бліц score. */
+    val blitzBest: Int = 0,
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX
 
-    /** A topic is learned when every word in it is; a newly added word makes it unlearned again. */
-    fun knowsAll(words: List<Word>): Boolean = words.isNotEmpty() && words.all { isKnown(it) }
+    /** A topic is done once its test was passed; a word added later makes it open again until the next test. */
+    fun hasPassed(topic: String, words: List<Word>): Boolean = words.isNotEmpty() && (passedTopics[topic] ?: -1) >= words.size
 
     fun boxOf(word: Word): Int = cards[word.danish]?.box ?: 0
 

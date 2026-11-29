@@ -49,6 +49,8 @@ object ProgressCodec {
             "examples" to p.exampleSentences.mapValues { (_, e) -> json("da" to e.danish, "uk" to e.ukrainian) },
             "history" to p.history,
             "mistakes" to p.mistakes,
+            "passed" to p.passedTopics,
+            "blitz" to p.blitzBest,
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -104,6 +106,8 @@ object ProgressCodec {
             exampleSentences = o.child("examples")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { Example(it.str("da"), it.str("uk")) } },
             history = counts(o.child("history")),
             mistakes = counts(o.child("mistakes")),
+            passedTopics = counts(o.child("passed")),
+            blitzBest = o.int("blitz"),
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),

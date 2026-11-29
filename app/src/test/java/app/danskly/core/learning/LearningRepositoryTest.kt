@@ -231,13 +231,25 @@ class LearningRepositoryTest {
     private fun details() = WordDetails("іменник", "часто", listOf("a" to "b"), listOf(LabeledExample("l", "d", "u")), listOf(Example("p", "q")))
 
     @Test
-    fun aTopicIsLearnedOnlyWhenEveryWordIs() {
-        val words = repo.wordsIn(repo.topics.last().name).take(2)
-        assertFalse(repo.progress.value.knowsAll(emptyList()))
-        repeat(3) { repo.grade(words[0], true) }
-        assertFalse(repo.progress.value.knowsAll(words))
-        repeat(3) { repo.grade(words[1], true) }
-        assertTrue(repo.progress.value.knowsAll(words))
+    fun aTopicIsDoneWhenItsTestIsPassedUntilANewWordComes() {
+        val topic = LearningRepository.MY_WORDS
+        assertFalse(repo.isTopicDone(topic))
+        repo.addCustomWord(app.danskly.core.model.Word("kuffertrem", "ремінь", topic))
+        repo.passTopic(topic)
+        assertTrue(repo.isTopicDone(topic))
+        assertFalse(repo.progress.value.hasPassed(topic, emptyList()))
+        repo.addCustomWord(app.danskly.core.model.Word("paraply", "парасолька", topic))
+        assertFalse(repo.isTopicDone(topic))
+        assertEquals(mapOf(topic to 1), app.danskly.core.progress.ProgressCodec.decode(app.danskly.core.progress.ProgressCodec.encode(repo.progress.value)).passedTopics)
+    }
+
+    @Test
+    fun blitzKeepsTheBestScore() {
+        assertTrue(repo.saveBlitz(5))
+        assertFalse(repo.saveBlitz(3))
+        assertFalse(repo.saveBlitz(5))
+        assertTrue(repo.saveBlitz(6))
+        assertEquals(6, app.danskly.core.progress.ProgressCodec.decode(app.danskly.core.progress.ProgressCodec.encode(repo.progress.value)).blitzBest)
     }
 
     @Test

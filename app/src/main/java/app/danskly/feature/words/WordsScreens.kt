@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
@@ -56,6 +57,7 @@ import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
+import app.danskly.core.exercise.PASS_PERCENT
 import app.danskly.core.learning.AddWordResult
 import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
@@ -101,7 +103,7 @@ fun TopicsScreen(graph: AppGraph) {
             Triple("➕", "Додати своє слово", "Слова з уроків чи з життя") to Route.AddWord(null),
             Triple("📷", "Слова з фото", "Сфотографуй текст і вибери нові слова") to Route.PhotoWords,
             Triple("🗂️", "Усі слова", "${repo.words.size} слів") to Route.Topic(null),
-        ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
+        ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(t.name, repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
             val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok else TileColors.words.first
@@ -110,34 +112,39 @@ fun TopicsScreen(graph: AppGraph) {
         val goal = progress.settings.goal
         if (goal != null && repo.recommendedTopics.isNotEmpty()) {
             SectionTitle("Для тебе · ${goal.emoji} ${goal.title}")
-            TopicGrid(repo.recommendedTopics, colorOffset = 3) { topic, color ->
+            TopicGrid(repo.recommendedTopics, { topicColor(repo, it.name) }) { topic, color ->
                 TopicTile(topic, repo.wordsIn(topic.name), progress, color) { graph.navigator.open(Route.Topic(topic.name)) }
             }
         }
         repo.topicGroups.forEachIndexed { g, group ->
             SectionTitle(group.name)
-            TopicGrid(group.topics, colorOffset = g) { topic, color ->
+            TopicGrid(group.topics, { groupColor(g) }) { topic, color ->
                 TopicTile(topic, repo.wordsIn(topic.name), progress, color) { graph.navigator.open(Route.Topic(topic.name)) }
             }
         }
     }
 }
 
-private fun topicProgress(words: List<Word>, progress: Progress) =
-    if (progress.knowsAll(words)) "✓ Тему вивчено · ${words.size} слів" else "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
+private fun topicProgress(topic: String, words: List<Word>, progress: Progress) =
+    if (progress.hasPassed(topic, words)) "✓ Тему пройдено · ${words.size} слів" else "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
+
+/** One colour per group of topics, so the topics of a group (and their cards) belong together. */
+fun groupColor(group: Int): Color = TileColors.list[group % TileColors.list.size]
+
+/** The colour of [topic]'s group; the learner's own topics are blue like «Слова». */
+fun topicColor(repo: LearningRepository, topic: String?): Color {
+    val group = repo.topicGroups.indexOfFirst { g -> g.topics.any { it.name == topic } }
+    return if (group >= 0) groupColor(group) else TileColors.words.first
+}
 
 /** Topics as square tiles, three in a row. */
 @Composable
-private fun TopicGrid(topics: List<Topic>, colorOffset: Int, tile: @Composable RowScope.(Topic, Color) -> Unit) {
+private fun TopicGrid(topics: List<Topic>, colorOf: (Topic) -> Color, tile: @Composable RowScope.(Topic, Color) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        topics.chunked(TOPICS_PER_ROW).forEachIndexed { r, row ->
+        topics.chunked(TOPICS_PER_ROW).forEach { row ->
             // Tiles in a row share the tallest tile's height, so large fonts never push text out.
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEachIndexed { c, topic ->
-                    // One colour per group, so the topics of a group belong together visually.
-                    val color = TileColors.list[colorOffset % TileColors.list.size]
-                    tile(topic, color)
-                }
+                row.forEach { topic -> tile(topic, colorOf(topic)) }
                 repeat(TOPICS_PER_ROW - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -149,8 +156,8 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
     val p = LocalPalette.current
     val nameScale = minOf(1f, MAX_NAME_SCALE / LocalDensity.current.fontScale)
     val shape = RoundedCornerShape(18.dp)
-    // Every word learned: the tile turns green and gets a tick, until a new word is added to the topic.
-    val learned = progress.knowsAll(words)
+    // Test passed: the tile turns green and gets a tick, until a new word is added to the topic.
+    val learned = progress.hasPassed(topic.name, words)
     Column(
         Modifier
             .weight(1f)
@@ -196,7 +203,7 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            if (learned) "✓ Вивчено" else "${words.count { progress.isKnown(it) }}/${words.size}",
+            if (learned) "✓ Пройдено" else "${words.count { progress.isKnown(it) }}/${words.size}",
             color = if (learned) p.ok else p.muted,
             fontSize = 11.sp,
             fontWeight = if (learned) FontWeight.SemiBold else FontWeight.Normal,
@@ -224,6 +231,16 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
                 SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
+            }
+            if (topic != null) {
+                val done = progress.hasPassed(topic, words)
+                Text(
+                    if (done) "✓ Тему пройдено: тест складено" else "Склади тест теми на $PASS_PERCENT% — і тема стане зеленою ✓",
+                    Modifier.padding(bottom = 10.dp).testTag("topic-test-status"),
+                    color = if (done) p.ok else p.muted,
+                    fontSize = 13.sp,
+                    fontWeight = if (done) FontWeight.SemiBold else FontWeight.Normal,
+                )
             }
             SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(bottom = 10.dp)) { graph.navigator.open(Route.AddWord(topic)) }
             if (topic != null && graph.isAiConfigured) {
@@ -290,6 +307,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val speaker = LocalSpeaker.current
     val scope = rememberCoroutineScope()
     val pool = remember { repo.wordsIn(topic) }
+    val color = remember { if (topic == LearningRepository.HARD_WORDS) TileColors.quiz.first else topicColor(repo, topic) }
     fun pick(previous: Word?): Word {
         val weighted = pool.filter { it != previous }.flatMap { w -> List(5 - progress.boxOf(w).coerceAtMost(4)) { w } }
         return (weighted.ifEmpty { pool }).random(graph.random)
@@ -303,7 +321,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     if (auto && !flipped) LaunchedEffect(word) { speaker.speak(word.display) }
 
     ScreenColumn {
-        FlipCard(word, flipped) { flipped = !flipped }
+        FlipCard(word, flipped, color) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             SpeakPair(word.display, big = true)
             Chip("Автоозвучення", selected = auto) {
@@ -346,12 +364,37 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 flipped = false
                 exampleError = null
             }
-            SecondaryButton("Ще раз", Modifier.weight(1f), enabled = flipped, color = p.accent) { next(false) }
-            PrimaryButton("Знаю", Modifier.weight(1f), enabled = flipped) { next(true) }
+            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, color = TileColors.today.first) { next(false) }
+            PrimaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, fill = p.ok) { next(true) }
         }
-        Subtitle("Рівень слова: ${progress.boxOf(word)}/4 · вивчено ${pool.count { progress.isKnown(it) }} з ${pool.size}", Modifier.padding(top = 12.dp), center = true)
+        WordLevel(progress.boxOf(word), color)
+        Subtitle("Вивчено ${pool.count { progress.isKnown(it) }} з ${pool.size}", Modifier.padding(top = 4.dp), center = true)
     }
 }
+
+/** How well the word is known: four dots, filled in the topic's colour (the word counts as learned from three). */
+@Composable
+private fun WordLevel(box: Int, color: Color) {
+    val p = LocalPalette.current
+    Row(
+        Modifier.fillMaxWidth().padding(top = 14.dp).semantics(mergeDescendants = true) { contentDescription = "Рівень слова: $box з $MAX_BOX" },
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Рівень слова", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(end = 10.dp))
+        repeat(MAX_BOX) { i ->
+            Box(
+                Modifier
+                    .padding(horizontal = 3.dp)
+                    .size(14.dp)
+                    .clip(CircleShape)
+                    .background(if (i < box) color else p.line),
+            )
+        }
+    }
+}
+
+private const val MAX_BOX = 4
 
 /** Form for adding the learner's own word. */
 @Composable

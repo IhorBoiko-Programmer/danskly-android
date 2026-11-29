@@ -71,6 +71,18 @@ class LearningRepository(
         else -> words.filter { it.topic == topic }
     }
 
+    /** Marks [topic] as done: its test was passed with all the words it has now. */
+    fun passTopic(topic: String) = update { it.copy(passedTopics = it.passedTopics + (topic to wordsIn(topic).size)) }
+
+    fun isTopicDone(topic: String): Boolean = current.hasPassed(topic, wordsIn(topic))
+
+    /** Saves a Бліц score; true when it is a new record. */
+    fun saveBlitz(score: Int): Boolean {
+        val record = score > current.blitzBest
+        if (record) update { it.copy(blitzBest = score) }
+        return record
+    }
+
     /** A word of the learner's level for today; a different one every day. */
     fun wordOfDay(): Word {
         val pool = content.words.filter { it.level == level.number }.ifEmpty { content.words }

@@ -3,6 +3,7 @@ package app.danskly.feature.today
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -23,9 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -37,6 +42,7 @@ import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.feature.words.topicColor
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
@@ -131,7 +137,7 @@ fun ReviewScreen(graph: AppGraph) {
         if (autoSpeak && !flipped) LaunchedEffect(word, done) { speaker.speak(word.display) }
         ProgressLine(done / total.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
         Subtitle("$done з $total" + if (word.danish !in repo.progress.value.cards) " · нове слово" else "", Modifier.padding(top = 6.dp), center = true)
-        FlipCard(word, flipped) { flipped = !flipped }
+        FlipCard(word, flipped, topicColor(repo, word.topic)) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
         if (flipped) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
@@ -154,38 +160,39 @@ fun ReviewScreen(graph: AppGraph) {
     }
 }
 
-/** Danish on the front, translation on the back; it turns over like a real card. */
+/**
+ * Danish on the front, translation on the back; it turns over like a real card.
+ * The card has the colour of the word's topic group: lighter on the front, deeper on the back.
+ */
 @Composable
-fun FlipCard(word: Word, flipped: Boolean, onFlip: () -> Unit) {
-    val p = LocalPalette.current
+fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
     val turn by animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
     // Past the middle of the turn the back is showing; it is mirrored once more so its text reads normally.
     val backShowing = turn > HALF_TURN / 2
-    Glass(
+    val shape = RoundedCornerShape(24.dp)
+    val colors = if (backShowing) listOf(color, lerp(color, Color.Black, DEEPER)) else listOf(lerp(color, Color.White, LIGHTER), color)
+    Box(
         Modifier
             .padding(top = 4.dp)
+            .fillMaxWidth()
             .graphicsLayer {
                 rotationY = turn
                 cameraDistance = CAMERA_DISTANCE * density
             }
+            .clip(shape)
+            .background(Brush.linearGradient(colors))
+            .clickable(onClickLabel = "Перевернути картку", onClick = onFlip)
+            .padding(vertical = 48.dp, horizontal = 20.dp)
             .testTag("flip-card"),
-        radius = 24.dp,
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClickLabel = "Перевернути картку", onClick = onFlip)
-                .padding(vertical = 48.dp, horizontal = 20.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Column(Modifier.graphicsLayer { rotationY = if (backShowing) HALF_TURN else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
-                if (backShowing) {
-                    Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
-                    Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
-                } else {
-                    Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
-                    Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
-                }
+        Column(Modifier.graphicsLayer { rotationY = if (backShowing) HALF_TURN else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
+            if (backShowing) {
+                Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = Color.White, textAlign = TextAlign.Center)
+                Text(word.topic, color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+            } else {
+                Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                Text("торкнись, щоб побачити переклад", color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
     }
@@ -217,3 +224,5 @@ private const val MAX_DUE = 30
 private const val HALF_TURN = 180f
 private const val FLIP_MS = 420
 private const val CAMERA_DISTANCE = 14f
+private const val LIGHTER = 0.25f
+private const val DEEPER = 0.3f

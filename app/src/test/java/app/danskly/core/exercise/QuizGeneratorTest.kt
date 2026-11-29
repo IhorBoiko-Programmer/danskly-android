@@ -29,7 +29,7 @@ class QuizGeneratorTest {
     @Test
     fun roundHasTheChosenLengthWithoutRepeats() {
         val g = QuizGenerator(words, Random(2))
-        for (n in QuizGenerator.LENGTHS) {
+        for (n in listOf(10, 20, 50)) {
             val round = g.round(QuizMode.TRANSLATE, n)
             assertEquals(n, round.size)
             assertEquals(n, round.questions.map { it.word }.toSet().size)
@@ -100,5 +100,35 @@ class QuizGeneratorTest {
     @Test(expected = IllegalArgumentException::class)
     fun needsAtLeastOneQuestion() {
         QuizGenerator(words).round(QuizMode.TRANSLATE, 0)
+    }
+
+    @Test
+    fun blitzAsksBothWaysAndCountsLives() {
+        val words = app.danskly.core.TestContent.content.words.take(40)
+        val gen = QuizGenerator(words, kotlin.random.Random(3))
+        val modes = List(20) { gen.blitzQuestion().mode }.toSet()
+        assertEquals(setOf(QuizMode.TRANSLATE, QuizMode.REVERSE), modes)
+        var game = BlitzState(gen.blitzQuestion())
+        game = game.answer(game.question.answer)
+        assertEquals(1, game.score)
+        assertEquals(game, game.answer("x"))
+        repeat(BlitzState.LIVES) {
+            game = game.next(gen.blitzQuestion())
+            game = game.answer(game.question.options.first { it != game.question.answer })
+        }
+        assertTrue(game.isOver)
+        assertEquals(1, game.score)
+        assertEquals(0, game.lives)
+    }
+
+    @Test
+    fun passingNeedsEightyPercent() {
+        val round = QuizGenerator(app.danskly.core.TestContent.content.words.take(20), kotlin.random.Random(1)).round(QuizMode.TRANSLATE, 5)
+        var r = round
+        repeat(5) { i -> r = r.answer(if (i < 4) r.current.answer else "x").next() }
+        assertTrue(r.passed)
+        r = round
+        repeat(5) { i -> r = r.answer(if (i < 3) r.current.answer else "x").next() }
+        assertFalse(r.passed)
     }
 }
