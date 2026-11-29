@@ -62,12 +62,12 @@ class TopicsScreenTest : UiTest() {
         val body = g.repository.wordsIn("Тіло")
         body.forEach { w -> repeat(3) { g.repository.grade(w, true) } }
         launch(Route.Topics, g)
-        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         assertTrue(exists("✓ Вивчено"))
 
         g.repository.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
         compose.waitForIdle()
-        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло")).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         assertTrue(exists("${body.size}/${body.size + 1}"))
     }
 
