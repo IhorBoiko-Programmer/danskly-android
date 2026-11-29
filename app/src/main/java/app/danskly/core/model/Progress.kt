@@ -30,6 +30,8 @@ data class Settings(
     val onboarded: Boolean = false,
     /** Daily reminder time in minutes after midnight; null = no reminder. */
     val reminderMinutes: Int? = null,
+    /** True once the learner closed the "З чого почати" card on the home screen. */
+    val tipsSeen: Boolean = false,
 )
 
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)

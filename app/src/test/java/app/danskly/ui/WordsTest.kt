@@ -126,31 +126,31 @@ class TopicScreenTest : UiTest() {
     @Test
     fun addsWordsWithAi() {
         launch(Route.Topic("Подорожі"))
-        click("✨ Додати слова з ШІ")
+        click("✨ Підібрати нові слова")
         assertTrue(exists("Додано слів: 2"))
         assertNotNull(graph.repository.findWord("billetautomat"))
-        click("✨ Додати слова з ШІ")
+        click("✨ Підібрати нові слова")
         assertTrue(exists("Нових слів не знайшлося, спробуй ще раз."))
     }
 
     @Test
     fun aiErrorsAreShown() {
         launch(Route.Topic("Подорожі"), testGraph(ai = FakeAiClient(error = AiErrorKind.RATE_LIMITED)))
-        click("✨ Додати слова з ШІ")
+        click("✨ Підібрати нові слова")
         assertTrue(exists(AiErrorKind.RATE_LIMITED.message))
     }
 
     @Test
     fun allWordsHasNoAiButtonAndNoServerHidesIt() {
         launch(Route.Topic(null))
-        assertFalse(exists("✨ Додати слова з ШІ"))
+        assertFalse(exists("✨ Підібрати нові слова"))
         assertTrue(exists("Усі слова"))
     }
 
     @Test
     fun noAiButtonWithoutServer() {
         launch(Route.Topic("Подорожі"), testGraph(serverUrl = ""))
-        assertFalse(exists("✨ Додати слова з ШІ"))
+        assertFalse(exists("✨ Підібрати нові слова"))
     }
 }
 
@@ -162,7 +162,7 @@ class CardsScreenTest : UiTest() {
         assertTrue(exists("торкнись, щоб побачити переклад"))
         assertTrue(exists("Рівень слова: 0/4", substring = true))
         clickTag("flip-card")
-        click("Показати приклад (ШІ)")
+        click("Показати приклад")
         assertTrue(exists("Jeg læser en bog."))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: Jeg læser en bog.")).performClick()
         assertEquals("Jeg læser en bog.", speaker.last)
@@ -187,7 +187,7 @@ class CardsScreenTest : UiTest() {
     fun opensDetailsAndShowsExampleErrors() {
         launch(Route.Cards("Подорожі"), testGraph(ai = FakeAiClient(error = AiErrorKind.NETWORK)))
         clickTag("flip-card")
-        click("Показати приклад (ШІ)")
+        click("Показати приклад")
         assertTrue(exists(AiErrorKind.NETWORK.message))
         click("Усі форми й приклади ›")
         assertTrue(graph.navigator.current is Route.WordDetails)
@@ -197,7 +197,7 @@ class CardsScreenTest : UiTest() {
     fun noExampleButtonWithoutServer() {
         launch(Route.Cards("Подорожі"), testGraph(serverUrl = ""))
         clickTag("flip-card")
-        assertFalse(exists("Показати приклад (ШІ)"))
+        assertFalse(exists("Показати приклад"))
     }
 }
 
@@ -297,7 +297,7 @@ class WordDetailsScreenTest : UiTest() {
     fun aiFormsAreUsedWhenNoTableExists() {
         launch(Route.WordDetails("kuffert"), aiGraph())
         assertTrue(exists("kufferter"))
-        assertTrue(exists("Форми згенерував ШІ, вони можуть містити помилки."))
+        assertTrue(exists("Форми підготував ШІ — зрідка можливі неточності."))
         assertTrue(exists("pakke kufferten"))
     }
 

@@ -51,12 +51,14 @@ import app.danskly.R
 import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import java.io.IOException
@@ -116,13 +118,19 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         )
         val newApp by graph.updates.newApp.collectAsState()
         newApp?.let { release -> NewVersionCard(release, graph.installer, onLater = graph.updates::dismissNewApp) }
+        if (!progress.settings.tipsSeen) GettingStarted { repo.updateSettings { it.copy(tipsSeen = true) } }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
             WideTile("☀️", "Сьогодні", todaySubtitle, TileColors.today, onClick = { open(Route.Today) }) {
                 ProgressLine(log.actions / LearningRepository.DAILY_GOAL.toFloat(), TileColors.today.first, TileColors.today.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 val streak = if (progress.streak > 0) " · серія ${progress.streak} дн." else ""
-                Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій$streak", color = p.muted, fontSize = 13.sp)
+                if (log.actions >= LearningRepository.DAILY_GOAL) {
+                    Text("🎉 Мету дня виконано!$streak", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                } else {
+                    Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій$streak", color = p.muted, fontSize = 13.sp)
+                }
             }
+            WordOfDay(repo.wordOfDay()) { open(Route.WordDetails(it.danish)) }
             WideTile("📚", "Слова", "${repo.words.size} слів · ${repo.topics.size} тем", TileColors.words, onClick = { open(Route.Topics) }) {
                 ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
@@ -136,7 +144,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 Tile("🔊", "Вимова", "Алфавіт і звуки", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
-                Tile("✍️", "Письмо", "${content.writingTasks.size} типів текстів", TileColors.writing) { open(Route.WritingList) },
+                Tile("✍️", "Письмо", "${content.writingTasks.size} завдань з прикладами", TileColors.writing) { open(Route.WritingList) },
                 Tile("🎯", "Тест", "Перевір себе", TileColors.quiz) { open(Route.Quiz(null)) },
             )
             WideTile("✨", "ШІ-тренер", "Розмова, вправи, перевірка тексту", TileColors.tutor, onClick = { open(Route.Tutor) })
@@ -179,6 +187,69 @@ private fun WideTile(icon: String, title: String, subtitle: String, colors: Pair
     }
 }
 
+/** For a new learner: what the main parts of the app are for. Closed for good with «Зрозуміло». */
+@Composable
+private fun GettingStarted(onClose: () -> Unit) {
+    val shape = RoundedCornerShape(26.dp)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp)
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(Color(0xFF0A84FF), Color(0xFF5E5CE6), Color(0xFFAF52DE))))
+            .padding(18.dp)
+            .testTag("getting-started"),
+    ) {
+        Text("👋 З чого почати", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        listOf(
+            "☀️" to "«Сьогодні» — щоденний план: нові слова й повторення. Мета — 20 дій на день.",
+            "📚" to "«Слова» — теми твого рівня. Вивчена тема стає зеленою.",
+            "✏️" to "Завдання, тексти, письмо й вимова — практика того, що вивчив.",
+            "✨" to "ШІ-тренер пояснить правило, поговорить з тобою данською й перевірить твій текст.",
+        ).forEach { (icon, text) ->
+            Row(Modifier.padding(top = 10.dp)) {
+                Text(icon, fontSize = 18.sp)
+                Text(text, Modifier.padding(start = 10.dp), color = Color.White, fontSize = 14.sp, lineHeight = 19.sp)
+            }
+        }
+        Text(
+            "Зрозуміло",
+            Modifier
+                .padding(top = 14.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(Color.White.copy(alpha = 0.22f))
+                .clickable(role = Role.Button, onClick = onClose)
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            color = Color.White,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+/** Today's word: big, colourful, with its translation; tap for the full entry, 🔊 to hear it. */
+@Composable
+private fun WordOfDay(word: Word, onOpen: (Word) -> Unit) {
+    val shape = RoundedCornerShape(26.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(Color(0xFFFF2D55), Color(0xFFFF6B81), Color(0xFFFF9F0A))))
+            .clickable(role = Role.Button, onClickLabel = "Слово дня: ${word.display}") { onOpen(word) }
+            .padding(18.dp)
+            .testTag("word-of-day"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("СЛОВО ДНЯ", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text(word.display, color = Color.White, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
+            Text(word.ukrainian, color = Color.White, fontSize = 15.sp)
+            Text("${word.topic} · натисни, щоб побачити приклади", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+        }
+        SpeakButton(word.display)
+    }
+}
+
 /** A big tile that shrinks a little while pressed, with a springy bounce back. */
 @Composable
 private fun TileCard(
@@ -200,8 +271,8 @@ private fun TileCard(
             .heightIn(min = if (wide) 0.dp else 160.dp)
             .scale(scale)
             .clip(shape)
-            .background(Brush.linearGradient(listOf(p.glass, p.glass, colors.second.copy(alpha = 0.18f))))
-            .border(1.dp, p.line, shape)
+            .background(Brush.linearGradient(listOf(colors.second.copy(alpha = 0.10f), p.glass, colors.first.copy(alpha = 0.22f))))
+            .border(1.dp, colors.first.copy(alpha = 0.28f), shape)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onClick)
             .padding(16.dp)
             .testTag("tile:$label"),

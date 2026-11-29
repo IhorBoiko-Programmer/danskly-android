@@ -73,4 +73,16 @@ class StatsAndSearchTest {
         val advanced = repo.content.words.first { it.level == 3 }
         assertTrue(search.find(advanced.danish).contains(advanced))
     }
+
+    @Test
+    fun wordOfTheDayIsAtTheLearnersLevelAndChangesDaily() {
+        val first = repo.wordOfDay()
+        assertEquals(repo.level.number, first.level)
+        clock.advanceDays(1)
+        assertTrue(repo.wordOfDay() != first)
+        val onlyTwo = TestContent.content.copy(words = TestContent.content.words.filter { it.level == 2 })
+        val other = LearningRepository(onlyTwo, InMemoryProgressStore(), clock)
+        other.updateSettings { it.copy(level = app.danskly.core.model.Level.BEGINNER) }
+        assertEquals(2, other.wordOfDay().level)
+    }
 }

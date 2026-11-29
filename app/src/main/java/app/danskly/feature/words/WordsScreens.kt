@@ -225,7 +225,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             }
             SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(bottom = 10.dp)) { graph.navigator.open(Route.AddWord(topic)) }
             if (topic != null && graph.isAiConfigured) {
-                SecondaryButton("✨ Додати слова з ШІ", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {
+                SecondaryButton("✨ Підібрати нові слова", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {
                     loading = true
                     message = "Генерую слова…"
                     scope.launch {
@@ -319,7 +319,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                     }
                     SpeakButton(example.danish)
                 }
-                graph.isAiConfigured -> SecondaryButton(if (loadingExample) "Генерую…" else "Показати приклад (ШІ)", Modifier.fillMaxWidth(), enabled = !loadingExample) {
+                graph.isAiConfigured -> SecondaryButton(if (loadingExample) "Генерую…" else "Показати приклад", Modifier.fillMaxWidth(), enabled = !loadingExample) {
                     loadingExample = true
                     exampleError = null
                     val forWord = word

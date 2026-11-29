@@ -108,7 +108,7 @@ class SettingsScreenTest : UiTest() {
         click("Автоозвучення в картках")
         assertTrue(settings.autoSpeak)
         assertTrue(exists("Увімкнено"))
-        click("Очистити збережені приклади ШІ")
+        click("Очистити збережені приклади")
         click("Скинути прогрес")
         click("Скасувати")
         assertFalse(graph.repository.progress.value.cards.isEmpty())

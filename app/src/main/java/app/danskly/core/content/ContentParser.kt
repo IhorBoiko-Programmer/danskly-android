@@ -52,7 +52,9 @@ object ContentParser {
             words = words.list("words").map { it.obj().toWord() },
             grammar = Json.parse(read(ContentFiles.GRAMMAR)).arr().map { it.obj().toSection() },
             writingTasks = writing.list("tasks").map {
-                it.obj().let { o -> WritingTask(o.str("title"), o.str("task"), o.str("sample"), o.str("tips")) }
+                it.obj().let { o ->
+                    WritingTask(o.str("title"), o.str("task"), o.str("sample"), o.str("tips"), o.strOrNull("icon") ?: "📝", o.int("level", Level.DEFAULT.number))
+                }
             },
             writingPhrases = writing.strings("phrases"),
             reading = Json.parse(read(ContentFiles.READING)).arr().map { it.obj().toReading() },

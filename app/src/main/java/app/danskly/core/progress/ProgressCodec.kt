@@ -61,6 +61,7 @@ object ProgressCodec {
                     "goal" to it.goal?.name,
                     "onboarded" to it.onboarded,
                     "reminder" to it.reminderMinutes,
+                    "tips" to it.tipsSeen,
                 )
             },
         ),
@@ -115,6 +116,7 @@ object ProgressCodec {
                     goal = LearningGoal.entries.firstOrNull { it.name == s.strOrNull("goal") },
                     onboarded = s.bool("onboarded"),
                     reminderMinutes = s.int("reminder", -1).takeIf { it >= 0 },
+                    tipsSeen = s.bool("tips"),
                 )
             } ?: Settings(),
         )

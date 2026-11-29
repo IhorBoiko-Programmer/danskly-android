@@ -138,6 +138,21 @@ class ScreenshotTest : UiTest() {
         }
         click("🎤 Сказати")
     }
+    /** The home screen of a learner who closed «З чого почати». */
+    @Test fun homeReturning() {
+        val g = app.danskly.support.testGraph()
+        g.repository.updateSettings { it.copy(tipsSeen = true) }
+        launch(null, g)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/light/01b_home_returning.png")
+    }
+    @Test fun homeReturningDark() {
+        val g = app.danskly.support.testGraph()
+        g.repository.updateSettings { it.copy(tipsSeen = true) }
+        launch(null, g, dark = true)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/dark/01b_home_returning.png")
+    }
     @Test fun stats() {
         val g = app.danskly.support.testGraph()
         val words = g.repository.words.take(6)

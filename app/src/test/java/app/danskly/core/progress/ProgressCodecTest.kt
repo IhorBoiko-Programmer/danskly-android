@@ -33,7 +33,7 @@ class ProgressCodecTest {
         customWords = listOf(Word("skraldespand", "смітник", "Мої слова", Article.EN, true), Word("at støvsuge", "пилососити", "Мої слова", null, true)),
         wordDetails = mapOf("bog" to WordDetails("іменник", "часто", listOf("Множина" to "bøger"), listOf(LabeledExample("Дім", "Jeg læser.", "Я читаю.")), listOf(Example("en god bog", "добра книга")))),
         exampleSentences = mapOf("hus" to Example("Huset er stort.", "Будинок великий.")),
-        settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example", Level.ADVANCED, LearningGoal.WORK, onboarded = true, reminderMinutes = 1170),
+        settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example", Level.ADVANCED, LearningGoal.WORK, onboarded = true, reminderMinutes = 1170, tipsSeen = true),
         history = mapOf("2026-11-28" to 12, "2026-11-29" to 3),
         mistakes = mapOf("bog" to 2),
     )

@@ -71,6 +71,12 @@ class LearningRepository(
         else -> words.filter { it.topic == topic }
     }
 
+    /** A word of the learner's level for today; a different one every day. */
+    fun wordOfDay(): Word {
+        val pool = content.words.filter { it.level == level.number }.ifEmpty { content.words }
+        return pool[Math.floorMod(clock.today().toEpochDay() * WORD_OF_DAY_STEP, pool.size.toLong()).toInt()]
+    }
+
     /** Words answered wrong that are not learned yet, the most often missed first (any level). */
     fun hardWords(): List<Word> = allWords
         .filter { (current.mistakes[it.danish] ?: 0) > 0 && !current.isKnown(it) }
@@ -234,5 +240,7 @@ class LearningRepository(
         /** A virtual topic: the learner's hard words (see [hardWords]). */
         const val HARD_WORDS = "Важкі слова"
         const val WEEK = 7
+        /** Jumps through the list, so consecutive days show words from different topics. */
+        private const val WORD_OF_DAY_STEP = 37L
     }
 }

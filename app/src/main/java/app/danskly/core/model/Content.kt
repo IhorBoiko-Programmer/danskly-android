@@ -42,7 +42,15 @@ data class GrammarRule(val title: String, val body: String, val examples: List<E
 
 data class GrammarSection(val title: String, val icon: String, val rules: List<GrammarRule>)
 
-data class WritingTask(val title: String, val task: String, val sample: String, val tips: String)
+data class WritingTask(
+    val title: String,
+    val task: String,
+    val sample: String,
+    val tips: String,
+    val icon: String = "📝",
+    /** 1 = A1–A2, 2 = A2–B1, 3 = B2+ (see [Level]). */
+    val level: Int = Level.DEFAULT.number,
+)
 
 /** A comprehension question; the first option is always the correct one. */
 data class ReadingQuestion(val question: String, val hint: String, val options: List<String>)

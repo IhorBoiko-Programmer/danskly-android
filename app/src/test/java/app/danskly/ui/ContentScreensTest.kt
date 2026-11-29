@@ -154,14 +154,14 @@ class WritingScreensTest : UiTest() {
         launch(Route.Writing(0))
         click("Приклад відповіді")
         tag("sample").assertExists()
-        click("Переклад (ШІ)")
+        click("Переклад")
         assertTrue(exists("Шановні слухачі курсів"))
         click("Сховати приклад відповіді")
         assertTrue(exists("Корисні фрази"))
-        click("Перевірити з ШІ")
+        click("Перевірити мій текст")
         assertTrue(exists("Спочатку напиши текст."))
         tag("draft").performTextInput("Kære Anne, jeg kan desværre ikke komme til prøven.")
-        click("Перевірити з ШІ")
+        click("Перевірити мій текст")
         assertTrue(exists("Hej! Jeg er din dansklærer."))
     }
 
@@ -169,10 +169,10 @@ class WritingScreensTest : UiTest() {
     fun aiErrorsAreShown() {
         launch(Route.Writing(0), testGraph(ai = FakeAiClient(error = AiErrorKind.ACCESS_CODE)))
         click("Приклад відповіді")
-        click("Переклад (ШІ)")
+        click("Переклад")
         tag("translation").assertExists()
         tag("draft").performTextInput("Kære Anne, jeg kan desværre ikke komme til prøven.")
-        click("Перевірити з ШІ")
+        click("Перевірити мій текст")
         assertTrue(exists(AiErrorKind.ACCESS_CODE.message))
     }
 
@@ -180,7 +180,7 @@ class WritingScreensTest : UiTest() {
     fun withoutServerTheCheckIsExplained() {
         launch(Route.Writing(1), testGraph(serverUrl = ""))
         click("Приклад відповіді")
-        assertFalse(exists("Переклад (ШІ)"))
+        assertFalse(exists("Переклад"))
         assertTrue(exists("Перевірка тексту запрацює", substring = true))
     }
 

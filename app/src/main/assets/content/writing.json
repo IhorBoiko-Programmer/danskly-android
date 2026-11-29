@@ -2,39 +2,123 @@
  "tasks": [
   {
    "title": "Формальний лист",
+   "icon": "📧",
+   "level": 2,
    "task": "Du kan ikke komme til din prøve på sprogskolen. Skriv til skolen, forklar hvorfor, og spørg om en ny tid. (ca. 80 ord)",
    "sample": "Kære Anne,\n\nJeg hedder Maria Hansen, og jeg går på hold 3.5. Desværre kan jeg ikke komme til prøven på torsdag, fordi jeg er blevet syg. Jeg har været hos lægen, og han har sagt, at jeg skal blive hjemme i en uge.\n\nKunne jeg få en ny tid til prøven? Jeg kan komme både mandag og onsdag efter klokken 14. Jeg sender gerne en lægeerklæring.\n\nTak for hjælpen.\n\nMed venlig hilsen\nMaria Hansen",
    "tips": "Структура: привітання, хто ти, проблема й причина, прохання, подяка, прощання. Звертайся на «du» до школи й підписуйся повним ім’ям."
   },
   {
    "title": "Лист другу",
+   "icon": "💌",
+   "level": 1,
    "task": "Skriv en mail til en ven. Inviter ham til din fødselsdag, og fortæl hvor og hvornår den er. (ca. 80 ord)",
    "sample": "Hej Mikkel,\n\nHvordan går det? Jeg skriver, fordi jeg gerne vil invitere dig til min fødselsdag lørdag den 12. december. Vi holder fest i min lejlighed i København, og den begynder klokken 18.\n\nJeg laver mad, men du må gerne tage noget at drikke med. Kan du komme? Skriv til mig, hvis du ikke kan.\n\nVi ses forhåbentlig!\n\nHilsen\nMaria",
    "tips": "Неформальний стиль: Hej, коротші речення, Hilsen. Не забудь дату, місце, час і прохання відповісти."
   },
   {
    "title": "Текст-думка",
+   "icon": "💭",
+   "level": 3,
    "task": "Hvad synes du om at arbejde hjemmefra? Skriv en tekst, og begrund din mening. (ca. 100 ord)",
    "sample": "Jeg synes, at det er en god idé at arbejde hjemmefra nogle dage om ugen. For det første sparer man tid, fordi man ikke skal køre på arbejde. For det andet kan man ofte koncentrere sig bedre, når der er ro.\n\nTil gengæld kan det være ensomt, og man savner sine kolleger. Derfor mener jeg, at den bedste løsning er to dage hjemme og tre dage på kontoret.",
    "tips": "Структура: твоя думка, 2 аргументи (for det første / for det andet), мінус (til gengæld), висновок (derfor)."
   },
   {
    "title": "Скарга",
+   "icon": "📣",
+   "level": 2,
    "task": "Du har købt en cykel i en butik, men den er gået i stykker. Skriv en klage til butikken, og bed om at få pengene tilbage. (ca. 80 ord)",
    "sample": "Kære Cykelbutik,\n\nJeg købte en cykel hos jer den 3. november. Den kostede 2.500 kroner. Desværre gik bremserne i stykker allerede efter en uge, og det er farligt at køre på den.\n\nJeg synes, at det er dårlig service, fordi jeg har betalt for en ny cykel. Jeg vil derfor gerne have pengene tilbage eller en ny cykel. Jeg har kvitteringen, og jeg kan komme forbi i weekenden.\n\nJeg håber at høre fra jer snart.\n\nMed venlig hilsen\nMaria Hansen",
    "tips": "Структура: що купив і коли, у чому проблема, чого хочеш (гроші назад чи заміна), термін, ввічливе завершення. Тон ввічливий, але чіткий."
   },
   {
    "title": "Заява на роботу",
+   "icon": "💼",
+   "level": 2,
    "task": "Du vil søge et job som lagermedarbejder. Skriv en kort ansøgning, og fortæl om dig selv og hvorfor du passer til jobbet. (ca. 100 ord)",
    "sample": "Kære Hr. Jensen,\n\nJeg skriver, fordi jeg gerne vil søge stillingen som lagermedarbejder. Jeg hedder Maria Hansen, og jeg er 32 år. Jeg har boet i Danmark i to år og taler dansk på niveau B1.\n\nI Ukraine arbejdede jeg på et lager i fem år. Jeg er punktlig, flittig og god til at samarbejde. Jeg kan løfte tungt og er vant til at arbejde med computer.\n\nJeg kunne godt tænke mig at komme til en samtale. Jeg kan starte med det samme.\n\nMed venlig hilsen\nMaria Hansen",
    "tips": "Структура: яку посаду, хто ти, досвід, риси характеру, прохання про співбесіду, дата початку. Пиши про факти, а не про загальні слова."
   },
   {
    "title": "Пропозиція",
+   "icon": "💡",
+   "level": 3,
    "task": "Din sprogskole eller arbejdsplads kan blive bedre. Skriv et forslag til din lærer eller leder, og forklar hvorfor det er en god idé. (ca. 100 ord)",
    "sample": "Hej Lars,\n\nJeg har et forslag til vores sprogskole. Jeg synes, at vi skal have en samtaleklub hver fredag efter timen.\n\nFor det første kan vi øve os i at tale dansk uden at være bange for at lave fejl. For det andet lærer vi hinanden bedre at kende, og det gør klassen hyggeligere. Desuden koster det ikke noget, fordi vi kan sidde i kantinen.\n\nJeg tror, at mange har lyst til at deltage. Hvad synes du om idéen?\n\nVenlig hilsen\nMaria",
    "tips": "Структура: твоя ідея, 2–3 аргументи (for det første, for det andet, desuden), запитання до адресата."
+  },
+  {
+   "title": "Про себе",
+   "icon": "👋",
+   "level": 1,
+   "task": "Skriv om dig selv: hvad du hedder, hvor gammel du er, hvor du kommer fra, din familie, og hvad du laver. (ca. 40 ord)",
+   "sample": "Jeg hedder Olena, og jeg er 34 år gammel. Jeg kommer fra Kyiv i Ukraine, men nu bor jeg i Odense. Jeg er gift, og vi har en søn på otte år. Om formiddagen går jeg på sprogskole, og om eftermiddagen arbejder jeg i et supermarked. I min fritid kan jeg godt lide at læse og gå ture.",
+   "tips": "Пиши короткими реченнями в теперішньому часі. Порядок: ім’я й вік → звідки ти й де живеш → родина → робота чи навчання → що любиш робити. Слова-зв’язки: og, men, om formiddagen, i min fritid."
+  },
+  {
+   "title": "Повідомлення: я захворів",
+   "icon": "🤒",
+   "level": 1,
+   "task": "Du er syg i dag og kan ikke komme på arbejde. Skriv en sms til din chef. Fortæl, hvad der er galt, og hvornår du tror, du kommer igen. (ca. 30 ord)",
+   "sample": "Hej Lise. Jeg er desværre syg i dag. Jeg har feber og ondt i halsen, så jeg kan ikke komme på arbejde. Jeg håber, at jeg er rask igen på torsdag. Jeg giver besked i morgen. Mvh Ahmad",
+   "tips": "У повідомленні начальникові: привітання, що сталося (jeg er syg, jeg har feber), коли плануєш повернутися, підпис. Корисне: desværre — на жаль, jeg giver besked — я повідомлю, Mvh — з повагою (скорочено)."
+  },
+  {
+   "title": "Мої вихідні",
+   "icon": "🌳",
+   "level": 1,
+   "task": "Skriv om din sidste weekend. Hvad lavede du, hvor var du, og hvem var du sammen med? Hvordan var det? (ca. 50 ord)",
+   "sample": "I weekenden var jeg sammen med min familie. Om lørdagen tog vi til stranden, fordi vejret var godt. Vi spiste is og gik en lang tur. Om søndagen besøgte vi nogle venner, og vi lavede mad sammen. Om aftenen så vi en film. Det var en rigtig hyggelig weekend.",
+   "tips": "Пиши в минулому часі: var, tog, spiste, gik, besøgte, lavede, så. Після слів om lørdagen, i weekenden дієслово стоїть на другому місці: «Om lørdagen tog vi…». Закінчи оцінкою: Det var hyggeligt / sjovt / dejligt."
+  },
+  {
+   "title": "Лист орендодавцю",
+   "icon": "🔧",
+   "level": 2,
+   "task": "Der er et problem i din lejlighed: varmen virker ikke. Skriv til din udlejer. Forklar problemet, hvor længe det har varet, og spørg, hvornår det kan blive repareret. (ca. 80 ord)",
+   "sample": "Kære Jens Madsen\n\nJeg bor i lejligheden på 2. sal til venstre. Jeg skriver, fordi varmen i stuen og soveværelset ikke virker. Radiatorerne har været kolde siden mandag, og nu er der kun 15 grader i lejligheden. Det er især et problem for mine børn, som er blevet forkølede.\n\nKan du sende en VVS-mand så hurtigt som muligt? Jeg er hjemme hver dag efter kl. 15, men du kan også låne min nøgle hos naboen.\n\nJeg håber at høre fra dig snart.\n\nVenlig hilsen\nNatalia Kovalenko",
+   "tips": "Структура: привітання → хто ти (адреса квартири) → проблема й з якого часу (siden mandag) → чому це важливо → прохання з терміном (så hurtigt som muligt) → коли ти вдома → прощання. Корисне: Jeg skriver, fordi… / Kan du…? / Jeg håber at høre fra dig snart."
+  },
+  {
+   "title": "Лист учителю дитини",
+   "icon": "🏫",
+   "level": 2,
+   "task": "Dit barn skal til lægen på fredag og kan ikke komme i skole. Skriv en besked til klasselæreren i Aula. Spørg også, hvilke lektier barnet skal lave. (ca. 70 ord)",
+   "sample": "Kære Anne\n\nMin datter Sofia kan desværre ikke komme i skole på fredag, fordi hun skal til øjenlægen kl. 10 i Vejle. Vi kommer først hjem sidst på eftermiddagen.\n\nVil du sende mig de lektier, hun skal lave til mandag? Så kan hun lave dem i weekenden. Hvis der er noget, hun skal have med til skoleturen i næste uge, må du også gerne skrive det.\n\nPå forhånd tak.\n\nVenlig hilsen\nIryna, mor til Sofia i 3.B",
+   "tips": "Учителю пишуть просто й ввічливо, на «du» та на ім’я. Вкажи ім’я дитини й клас, коли та чому дитини не буде, і чітке прохання. Корисне: desværre, fordi…, Vil du…? / På forhånd tak — заздалегідь дякую."
+  },
+  {
+   "title": "Відгук",
+   "icon": "⭐",
+   "level": 2,
+   "task": "Du har været på et kursus i førstehjælp. Skriv en anmeldelse til kursets hjemmeside. Hvad var godt? Hvad kunne være bedre? Vil du anbefale kurset til andre? (ca. 80 ord)",
+   "sample": "Jeg var på kursus i førstehjælp i sidste uge, og jeg var meget tilfreds. Underviseren forklarede alt tydeligt og langsomt, så det var nemt at forstå, også for mig, der ikke har dansk som modersmål. Det bedste var, at vi øvede meget i praksis, for eksempel hjertemassage på en dukke.\n\nDet eneste, der kunne være bedre, var lokalet. Det var lidt for lille til 20 personer, og det var varmt.\n\nAlt i alt vil jeg varmt anbefale kurset. Jeg føler mig nu mere sikker, hvis der sker en ulykke.",
+   "tips": "Відгук: загальне враження → що було добре з прикладом (for eksempel…) → що можна покращити → висновок і порада. Корисне: Jeg var meget tilfreds / Det bedste var… / Det eneste, der kunne være bedre… / Alt i alt vil jeg anbefale…"
+  },
+  {
+   "title": "Лист у газету",
+   "icon": "📰",
+   "level": 3,
+   "task": "Kommunen vil lukke det lokale bibliotek for at spare penge. Skriv et læserbrev til den lokale avis, hvor du argumenterer for eller imod. Brug mindst to argumenter og et eksempel. (ca. 150 ord)",
+   "sample": "Lad biblioteket blive!\n\nKommunen foreslår at lukke biblioteket i Vestbyen for at spare to millioner kroner om året. Det mener jeg er en stor fejl.\n\nFor det første er biblioteket meget mere end bøger. Det er et sted, hvor børn laver lektier, hvor ældre får hjælp til Borgerservice på nettet, og hvor nye borgere som mig øver dansk i sprogcaféen. Da jeg kom til Danmark for to år siden, var det netop her, jeg fik mine første danske venner.\n\nFor det andet rammer en lukning dem, der har mindst. Familier uden bil kan ikke bare tage til hovedbiblioteket i centrum, og mange har ikke råd til at købe bøger.\n\nJeg forstår godt, at kommunen skal spare. Men i stedet for at lukke kunne man for eksempel forkorte åbningstiden eller samarbejde med skolen.\n\nBiblioteket er et fællesskab, som er svært at bygge op igen, når det først er lukket.\n\nOleksandr Bondar, Vestbyen",
+   "tips": "Лист у газету: заголовок-думка → про що йдеться → твоя позиція → аргументи (For det første… For det andet…) з прикладом із життя → визнай іншу сторону (Jeg forstår godt, at…, men…) → пропозиція → сильне завершення. Підпиши ім’ям і районом."
+  },
+  {
+   "title": "Данія та моя країна",
+   "icon": "🌍",
+   "level": 3,
+   "task": "Sammenlign skolen i Danmark med skolen i dit hjemland. Hvad er de største forskelle? Hvad er fordele og ulemper ved de to systemer? (ca. 150 ord)",
+   "sample": "Mine børn har gået i skole både i Ukraine og i Danmark, og der er store forskelle.\n\nI Ukraine er skolen mere traditionel. Læreren står ved tavlen, og eleverne skal lære meget udenad. Der er mange lektier og karakterer helt fra de små klasser. Fordelen er, at børnene lærer meget faktuel viden og bliver vant til at arbejde hårdt.\n\nI Danmark arbejder eleverne derimod ofte i grupper, og de skal diskutere og sige deres mening. Der gives først karakterer fra 8. klasse, og forholdet mellem lærere og elever er mere afslappet. Det giver selvstændige børn, som tør stille spørgsmål. Ulempen er måske, at nogle elever har brug for mere struktur.\n\nJeg synes, at begge systemer har noget at lære af hinanden. Det bedste ville være en skole, der både giver solid viden og lærer børn at tænke selv.",
+   "tips": "Порівняння: вступ (звідки ти знаєш обидві системи) → абзац про одну країну з плюсом → абзац про іншу (derimod — натомість) з плюсом і мінусом → твій висновок. Корисне: Der er store forskelle / Fordelen er… / Ulempen er… / Jeg synes, at begge…"
+  },
+  {
+   "title": "Мотиваційний лист",
+   "icon": "🎓",
+   "level": 3,
+   "task": "Du vil søge ind på en uddannelse som social- og sundhedsassistent. Skriv en motiveret ansøgning: hvorfor vil du gerne have uddannelsen, og hvilke erfaringer og egenskaber har du? (ca. 150 ord)",
+   "sample": "Ansøgning om optagelse på social- og sundhedsassistentuddannelsen\n\nJeg søger ind på uddannelsen, fordi jeg gerne vil arbejde med mennesker og gøre en forskel i deres hverdag.\n\nI Ukraine arbejdede jeg i fem år som sygeplejerske på et hospital, og siden jeg kom til Danmark, har jeg været frivillig på et plejehjem to dage om ugen. Her hjælper jeg beboerne med at spise og går ture med dem. Det har lært mig meget om den danske ældrepleje og om, hvor vigtigt det er at have tid til at lytte.\n\nJeg er ansvarsfuld, tålmodig og god til at samarbejde. Mit dansk er på niveau med Prøve i Dansk 3, og jeg øver mig hver dag for at blive endnu bedre.\n\nJeg håber, at I vil give mig muligheden for at tage uddannelsen, så jeg kan bruge mine erfaringer i et nyt land.\n\nVenlig hilsen\nHalyna Shevchenko",
+   "tips": "Мотиваційний лист: заголовок → навіщо тобі це навчання → досвід з конкретними прикладами → твої якості (ansvarsfuld, tålmodig, god til at samarbejde) → рівень данської → надія на позитивну відповідь. Пиши впевнено, без надмірних вибачень."
   }
  ],
  "phrases": [

@@ -17,6 +17,31 @@ import org.junit.Test
 class HomeScreenTest : UiTest() {
 
     @Test
+    fun gettingStartedCardCanBeClosed() {
+        launch()
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("getting-started")).fetchSemanticsNodes().isNotEmpty())
+        click("Зрозуміло")
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("getting-started")).fetchSemanticsNodes().isEmpty())
+        assertTrue(graph.repository.progress.value.settings.tipsSeen)
+    }
+
+    @Test
+    fun wordOfTheDayOpensItsEntry() {
+        launch()
+        clickTag("word-of-day")
+        assertEquals(Route.WordDetails(graph.repository.wordOfDay().danish), graph.navigator.current)
+    }
+
+    @Test
+    fun reachedGoalIsCelebrated() {
+        val g = testGraph()
+        repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL) { g.repository.recordAction() }
+        launch(g = g)
+        assertTrue(exists("🎉 Мету дня виконано! · серія 1 дн."))
+    }
+
+
+    @Test
     fun everyTileOpensItsSection() {
         launch()
         val expected = listOf(

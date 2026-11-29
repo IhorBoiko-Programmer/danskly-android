@@ -23,6 +23,7 @@ import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
+import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
@@ -31,8 +32,8 @@ import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
-import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.ReportAi
+import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
@@ -41,17 +42,23 @@ import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
-private val TASK_ICONS = listOf("📧", "💌", "💭", "📣", "💼", "💡")
 
 @Composable
 fun WritingListScreen(graph: AppGraph) {
     val tasks = graph.repository.content.writingTasks
     ScreenColumn {
         LargeTitle("Письмо")
-        Subtitle("Обери тип тексту")
-        GroupedList(tasks.withIndex().toList()) { (i, t) ->
-            ListRow(TASK_ICONS.getOrElse(i) { "📝" }, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.list[i % TileColors.list.size]) {
-                graph.navigator.open(Route.Writing(i))
+        Subtitle("Обери завдання: прочитай умову, напиши свій текст і отримай перевірку")
+        // The learner's level first, then the others.
+        val mine = graph.repository.level
+        val byLevel = tasks.withIndex().groupBy { it.value.level }
+        val levels = (listOf(mine) + Level.entries.filter { it != mine }).mapNotNull { l -> byLevel[l.number]?.let { l to it } }
+        levels.forEach { (level, list) ->
+            SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
+            GroupedList(list) { (i, t) ->
+                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.list[i % TileColors.list.size]) {
+                    graph.navigator.open(Route.Writing(i))
+                }
             }
         }
     }
@@ -81,7 +88,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 10.dp)) {
                     SpeakPair(task.sample)
                     if (graph.isAiConfigured) {
-                        SecondaryButton("Переклад (ШІ)", Modifier.padding(start = 12.dp)) {
+                        SecondaryButton("Переклад", Modifier.padding(start = 12.dp)) {
                             translation = "Перекладаю…"
                             scope.launch {
                                 translation = try {
@@ -108,7 +115,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
         )
         when {
             !graph.isAiConfigured -> Note("Перевірка тексту запрацює, коли в Налаштуваннях буде вказано сервер ШІ.")
-            else -> PrimaryButton(if (busy) "Перевіряю…" else "Перевірити з ШІ", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = !busy) {
+            else -> PrimaryButton(if (busy) "Перевіряю…" else "Перевірити мій текст", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = !busy) {
                 if (draft.trim().length < MIN_TEXT) {
                     review = "Спочатку напиши текст."
                     reviewIsAi = false

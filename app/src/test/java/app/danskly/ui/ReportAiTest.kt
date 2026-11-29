@@ -45,7 +45,7 @@ class ReportAiTest : UiTest() {
     fun failedReportExplainsWhy() {
         launch(Route.Writing(0))
         tag("draft").performTextInput("Kære Anne, jeg kan desværre ikke komme til prøven.")
-        click("Перевірити з ШІ")
+        click("Перевірити мій текст")
         clickTag("report")
         ai.error = AiErrorKind.NETWORK
         click("Неправильна інформація")
@@ -62,7 +62,7 @@ class ReportAiTest : UiTest() {
     @Test
     fun hintsCannotBeReported() {
         launch(Route.Writing(0))
-        click("Перевірити з ШІ")
+        click("Перевірити мій текст")
         assertTrue(exists("Спочатку напиши текст."))
         assertEquals(0, reportButtons())
     }

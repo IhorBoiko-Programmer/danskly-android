@@ -171,7 +171,53 @@ fun SettingsScreen(graph: AppGraph) {
         PrimaryButton("Перевірити голос", Modifier.fillMaxWidth().padding(top = 12.dp)) { speaker.speak(VoiceSelector.SAMPLE) }
         Note(VOICE_HELP)
 
-        SectionTitle("ШІ")
+        SectionTitle("Навчання")
+        GroupedList(listOf(0, 3, 4, 1, 2)) { row ->
+            when (row) {
+                3 -> ListRow("💾", "Зберегти прогрес у файл", "Щоб перенести на інший телефон чи зберегти про запас", trailing = "") {
+                    saveBackup.launch("danskly-${repo.todayLog().date}.json")
+                }
+                4 -> ListRow("📂", "Відновити прогрес з файлу", "Замінить поточний прогрес збереженим", trailing = "") {
+                    openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                }
+                0 -> ListRow("🔁", "Автоозвучення в картках", if (s.autoSpeak) "Увімкнено" else "Вимкнено", trailing = if (s.autoSpeak) "✓" else "") {
+                    repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
+                }
+                1 -> ListRow("🧹", "Очистити збережені приклади", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
+                else -> ListRow("⚠️", "Скинути прогрес", "Рівні слів, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
+            }
+        }
+
+        SectionTitle("Нагадування")
+        val reminder = s.reminderMinutes
+        GroupedList(listOf(0)) {
+            ListRow(
+                "🔔",
+                "Щоденне нагадування",
+                if (reminder != null) "Щодня о ${Reminders.label(reminder)}" else "Вимкнено",
+                trailing = if (reminder != null) "✓" else "",
+            ) {
+                if (reminder != null) {
+                    setReminder(null)
+                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || hasPermission(context, Manifest.permission.POST_NOTIFICATIONS)) {
+                    setReminder(Reminders.DEFAULT_TIME)
+                } else {
+                    askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
+        }
+        if (reminder != null) {
+            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Reminders.TIMES.forEach { t ->
+                    Chip(Reminders.label(t), selected = t == reminder, modifier = Modifier.testTag("reminder:${Reminders.label(t)}")) { setReminder(t) }
+                }
+            }
+        }
+        Note(reminderNote ?: REMINDER_HELP, Modifier.padding(top = 10.dp))
+        backupNote?.let { Note(it, Modifier.padding(top = 10.dp).testTag("backup-note")) }
+
+        SectionTitle("Сервер (для адміністратора)")
+        if (graph.builtInServerUrl.isNotBlank()) Note("Тут нічого не треба змінювати: застосунок уже підключений до сервера Danskly.", Modifier.padding(bottom = 10.dp))
         Glass(padding = 16.dp) {
             OutlinedTextField(
                 value = s.serverUrl,
@@ -208,51 +254,6 @@ fun SettingsScreen(graph: AppGraph) {
             }
             aiStatus?.let { Text(it, color = p.ink, modifier = Modifier.padding(top = 8.dp).testTag("ai-status")) }
         }
-
-        SectionTitle("Навчання")
-        GroupedList(listOf(0, 3, 4, 1, 2)) { row ->
-            when (row) {
-                3 -> ListRow("💾", "Зберегти прогрес у файл", "Щоб перенести на інший телефон чи зберегти про запас", trailing = "") {
-                    saveBackup.launch("danskly-${repo.todayLog().date}.json")
-                }
-                4 -> ListRow("📂", "Відновити прогрес з файлу", "Замінить поточний прогрес збереженим", trailing = "") {
-                    openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
-                }
-                0 -> ListRow("🔁", "Автоозвучення в картках", if (s.autoSpeak) "Увімкнено" else "Вимкнено", trailing = if (s.autoSpeak) "✓" else "") {
-                    repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
-                }
-                1 -> ListRow("🧹", "Очистити збережені приклади ШІ", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
-                else -> ListRow("⚠️", "Скинути прогрес", "Рівні слів, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
-            }
-        }
-
-        SectionTitle("Нагадування")
-        val reminder = s.reminderMinutes
-        GroupedList(listOf(0)) {
-            ListRow(
-                "🔔",
-                "Щоденне нагадування",
-                if (reminder != null) "Щодня о ${Reminders.label(reminder)}" else "Вимкнено",
-                trailing = if (reminder != null) "✓" else "",
-            ) {
-                if (reminder != null) {
-                    setReminder(null)
-                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || hasPermission(context, Manifest.permission.POST_NOTIFICATIONS)) {
-                    setReminder(Reminders.DEFAULT_TIME)
-                } else {
-                    askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-                }
-            }
-        }
-        if (reminder != null) {
-            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Reminders.TIMES.forEach { t ->
-                    Chip(Reminders.label(t), selected = t == reminder, modifier = Modifier.testTag("reminder:${Reminders.label(t)}")) { setReminder(t) }
-                }
-            }
-        }
-        Note(reminderNote ?: REMINDER_HELP, Modifier.padding(top = 10.dp))
-        backupNote?.let { Note(it, Modifier.padding(top = 10.dp).testTag("backup-note")) }
 
         SectionTitle("Про застосунок")
         Glass(padding = 16.dp) {
