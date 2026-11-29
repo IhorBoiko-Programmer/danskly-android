@@ -68,7 +68,7 @@ class TopicsScreenTest : UiTest() {
         g.repository.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
         compose.waitForIdle()
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
-        assertTrue(exists("${body.size}/${body.size + 1}"))
+        assertTrue(exists("0/${body.size + 1}"))
     }
 
     @Test

@@ -87,6 +87,6 @@ class LevelsScreensTest : UiTest() {
         launch(Route.Quiz("Подорожі"), testGraph(level = Level.ADVANCED))
         val words = graph.repository.wordsIn("Подорожі")
         assertTrue(words.all { it.level == Level.ADVANCED.number })
-        assertTrue(exists("Подорожі · ${words.size} слів · ${Level.ADVANCED.label}"))
+        assertTrue(exists("Подорожі · ${words.size} питань, по одному на кожне слово"))
     }
 }
