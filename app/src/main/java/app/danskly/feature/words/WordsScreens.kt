@@ -101,7 +101,7 @@ fun TopicsScreen(graph: AppGraph) {
         ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
-            val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok to LocalPalette.current.ok else TileColors.list[i % TileColors.list.size]
+            val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok else TileColors.list[i % TileColors.list.size]
             ListRow(icon, title, subtitle, color) { graph.navigator.open(row.second) }
         }
         val goal = progress.settings.goal
