@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -246,7 +247,10 @@ private fun WordOfDay(word: Word, onOpen: (Word) -> Unit) {
             Text(word.ukrainian, color = Color.White, fontSize = 15.sp)
             Text("${word.topic} · натисни, щоб побачити приклади", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         }
-        SpeakButton(word.display)
+        // A white disc keeps the button visible on the bright card in light and dark mode.
+        Box(Modifier.clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+            SpeakButton(word.display)
+        }
     }
 }
 
