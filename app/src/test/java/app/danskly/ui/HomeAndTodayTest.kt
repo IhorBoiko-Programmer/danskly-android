@@ -16,6 +16,49 @@ import org.junit.Test
 
 class HomeScreenTest : UiTest() {
 
+    private fun celebrating() = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("celebration")).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun confettiWhenTheDailyGoalIsReached() {
+        val g = testGraph()
+        repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL - 1) { g.repository.recordAction() }
+        launch(g = g)
+        assertFalse(celebrating())
+        compose.mainClock.autoAdvance = false
+        g.repository.recordAction()
+        compose.mainClock.advanceTimeBy(500)
+        assertTrue(celebrating())
+        assertTrue(exists("🎉 Мету дня виконано!"))
+        clickTag("celebration")
+        compose.mainClock.advanceTimeBy(100)
+        assertFalse(celebrating())
+    }
+
+    @Test
+    fun confettiForALearnedTopicGoesAwayByItself() {
+        val g = testGraph()
+        launch(g = g)
+        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        compose.waitForIdle()
+        assertFalse(celebrating())
+    }
+
+    @Test
+    fun withAnimationsOffOnlyTheMessageShows() {
+        android.provider.Settings.Global.putFloat(
+            androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>().contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+            0f,
+        )
+        val g = testGraph()
+        launch(g = g)
+        compose.mainClock.autoAdvance = false
+        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        compose.mainClock.advanceTimeBy(500)
+        assertTrue(exists("🏆 Тему «Тіло» вивчено!"))
+    }
+
+
     @Test
     fun gettingStartedCardCanBeClosed() {
         launch()

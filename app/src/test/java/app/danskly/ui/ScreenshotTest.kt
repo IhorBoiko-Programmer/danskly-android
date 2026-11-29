@@ -153,6 +153,17 @@ class ScreenshotTest : UiTest() {
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("screenshots/dark/01b_home_returning.png")
     }
+    /** Confetti in the middle of its fall, the moment the daily goal is reached. */
+    @Test fun celebration() {
+        val g = app.danskly.support.testGraph()
+        g.repository.updateSettings { it.copy(tipsSeen = true) }
+        repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL - 1) { g.repository.recordAction() }
+        launch(null, g)
+        compose.mainClock.autoAdvance = false
+        g.repository.recordAction()
+        compose.mainClock.advanceTimeBy(900)
+        compose.onRoot().captureRoboImage("screenshots/light/26_celebration.png")
+    }
     @Test fun stats() {
         val g = app.danskly.support.testGraph()
         val words = g.repository.words.take(6)

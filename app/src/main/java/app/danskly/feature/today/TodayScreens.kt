@@ -1,9 +1,11 @@
 package app.danskly.feature.today
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,8 +23,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -38,6 +41,7 @@ import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
+import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
@@ -46,7 +50,6 @@ import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
-import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import java.time.LocalDate
@@ -151,13 +154,20 @@ fun ReviewScreen(graph: AppGraph) {
     }
 }
 
-/** Danish on the front, translation on the back. */
+/** Danish on the front, translation on the back; it turns over like a real card. */
 @Composable
 fun FlipCard(word: Word, flipped: Boolean, onFlip: () -> Unit) {
     val p = LocalPalette.current
+    val turn by animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
+    // Past the middle of the turn the back is showing; it is mirrored once more so its text reads normally.
+    val backShowing = turn > HALF_TURN / 2
     Glass(
         Modifier
             .padding(top = 4.dp)
+            .graphicsLayer {
+                rotationY = turn
+                cameraDistance = CAMERA_DISTANCE * density
+            }
             .testTag("flip-card"),
         radius = 24.dp,
     ) {
@@ -168,8 +178,8 @@ fun FlipCard(word: Word, flipped: Boolean, onFlip: () -> Unit) {
                 .padding(vertical = 48.dp, horizontal = 20.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (flipped) {
+            Column(Modifier.graphicsLayer { rotationY = if (backShowing) HALF_TURN else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
+                if (backShowing) {
                     Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
                     Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
                 } else {
@@ -203,3 +213,7 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
 }
 
 private const val MAX_DUE = 30
+
+private const val HALF_TURN = 180f
+private const val FLIP_MS = 420
+private const val CAMERA_DISTANCE = 14f

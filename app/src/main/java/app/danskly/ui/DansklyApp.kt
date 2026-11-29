@@ -20,11 +20,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.danskly.AppGraph
+import app.danskly.core.learning.Milestones
 import app.danskly.core.navigation.Route
 import app.danskly.feature.exercises.ExerciseScreen
 import app.danskly.feature.exercises.ExercisesScreen
@@ -54,6 +56,7 @@ import app.danskly.feature.words.WordDetailsScreen
 import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
+import app.danskly.ui.components.Celebration
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.TopBar
 import app.danskly.ui.theme.DansklyTheme
@@ -96,6 +99,15 @@ private fun MainScreen(graph: AppGraph) {
         val stack by graph.navigator.backStack.collectAsState()
         val route = stack.last()
         BackHandler(enabled = stack.size > 1) { graph.navigator.back() }
+        // Confetti the moment the daily goal is reached or a topic becomes learned, on whatever screen.
+        val progress by graph.repository.progress.collectAsState()
+        val achieved = remember(progress) { Milestones.of(graph.repository) }
+        var seen by remember { mutableStateOf(achieved) }
+        var party by remember { mutableStateOf<String?>(null) }
+        LaunchedEffect(achieved) {
+            Milestones.celebrate(seen, achieved)?.let { party = it }
+            seen = achieved
+        }
         AppBackground {
             Column(Modifier.fillMaxSize()) {
                 TopBar(
@@ -109,6 +121,7 @@ private fun MainScreen(graph: AppGraph) {
                     key(stack.size, route) { RouteScreen(route, graph) }
                 }
             }
+            party?.let { Celebration(it) { party = null } }
         }
     }
 }

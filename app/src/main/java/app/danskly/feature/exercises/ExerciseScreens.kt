@@ -1,5 +1,10 @@
 package app.danskly.feature.exercises
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,6 +33,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -101,10 +109,29 @@ fun OptionButton(text: String, state: OptionState, onClick: () -> Unit) {
         else -> p.line
     }
     val shape = RoundedCornerShape(14.dp)
+    // A right answer gives a little bounce, a wrong one a shake ("no"), with a light buzz.
+    val bounce = remember { Animatable(1f) }
+    val shake = remember { Animatable(0f) }
+    val haptic = LocalHapticFeedback.current
+    LaunchedEffect(state) {
+        if (state == OptionState.RIGHT) {
+            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+            bounce.animateTo(BOUNCE, tween(BOUNCE_MS))
+            bounce.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+        } else if (state == OptionState.WRONG) {
+            haptic.performHapticFeedback(HapticFeedbackType.Reject)
+            shake.animateTo(0f, keyframes { durationMillis = SHAKE_MS; SHAKE at 60; -SHAKE at 140; SHAKE / 2 at 220; -SHAKE / 2 at 300 })
+        }
+    }
     Text(
         text,
         Modifier
             .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = bounce.value
+                scaleY = bounce.value
+                translationX = shake.value * density
+            }
             .padding(vertical = 4.dp)
             .alpha(if (state == OptionState.DIMMED) 0.5f else 1f)
             .clip(shape)
@@ -313,3 +340,8 @@ private fun Results(session: SessionState, onAgain: () -> Unit, onBack: () -> Un
         PrimaryButton("Ще раз", Modifier.weight(1f), onClick = onAgain)
     }
 }
+
+private const val BOUNCE = 1.05f
+private const val BOUNCE_MS = 120
+private const val SHAKE = 10f
+private const val SHAKE_MS = 380

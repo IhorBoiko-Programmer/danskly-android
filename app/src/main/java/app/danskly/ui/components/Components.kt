@@ -1,6 +1,8 @@
 package app.danskly.ui.components
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -329,10 +332,13 @@ fun SpeakPair(text: String, big: Boolean = false) {
 @Composable
 fun ProgressLine(fraction: Float, start: Color, end: Color, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
+    // Fills from empty when it appears, and glides to a new value.
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(fraction) { shown.animateTo(fraction, tween(PROGRESS_MS)) }
     Box(modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(4.dp)).background(p.line)) {
         Box(
             Modifier
-                .fillMaxWidth(fraction.coerceIn(0.02f, 1f))
+                .fillMaxWidth(shown.value.coerceIn(0.02f, 1f))
                 .height(7.dp)
                 .clip(RoundedCornerShape(4.dp))
                 .background(Brush.horizontalGradient(listOf(start, end))),
@@ -378,3 +384,5 @@ fun DanishLetters(onLetter: (String) -> Unit) {
 
 /** The gradient behind a list or topic icon: a lighter shade of [color] at the top left to [color] itself. */
 fun iconBrush(color: Color): Brush = Brush.linearGradient(listOf(lerp(color, Color.White, 0.35f), color))
+
+private const val PROGRESS_MS = 700

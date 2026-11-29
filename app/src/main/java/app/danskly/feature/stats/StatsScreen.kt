@@ -1,5 +1,7 @@
 package app.danskly.feature.stats
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,8 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -114,6 +118,9 @@ private fun RowScope.StatBox(icon: String, value: String, label: String) {
 private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
     val p = LocalPalette.current
     val top = maxOf(goal, week.maxOf { it.second })
+    // The bars grow from the bottom when the screen opens.
+    val grow = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { grow.animateTo(1f, tween(GROW_MS)) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         week.forEach { (day, actions) ->
             Column(
@@ -126,7 +133,7 @@ private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
                     Box(
                         Modifier
                             .fillMaxWidth()
-                            .height((BAR_HEIGHT * actions / top).coerceAtLeast(MIN_BAR).dp)
+                            .height((BAR_HEIGHT * actions / top * grow.value).coerceAtLeast(MIN_BAR.toFloat()).dp)
                             .clip(RoundedCornerShape(6.dp))
                             .background(if (actions >= goal) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
                     )
@@ -142,3 +149,4 @@ private const val PERCENT = 100
 private const val MAX_HARD_SHOWN = 10
 private const val BAR_HEIGHT = 80
 private const val MIN_BAR = 3
+private const val GROW_MS = 800
