@@ -47,7 +47,7 @@ class ReminderReceiverTest {
         assertEquals("10 нових слів на сьогодні", shown.extras.getString("android.text"))
         assertNotNull(shown.contentIntent)
         assertNotNull(app.getSystemService(NotificationManager::class.java).getNotificationChannel(ReminderReceiver.CHANNEL))
-        assertTrue(alarms.nextScheduledAlarm.triggerAtTime > now)
+        assertTrue(alarms.nextScheduledAlarm!!.triggerAtTime > now)
     }
 
     @Test
@@ -64,7 +64,7 @@ class ReminderReceiverTest {
         graph(7 * 60)
         receive(Intent.ACTION_BOOT_COMPLETED)
         assertTrue(notifications.isEmpty())
-        assertEquals(now + 7 * 3_600_000L - java.util.TimeZone.getDefault().getOffset(now), alarms.nextScheduledAlarm.triggerAtTime)
+        assertEquals(now + 7 * 3_600_000L - java.util.TimeZone.getDefault().getOffset(now), alarms.nextScheduledAlarm!!.triggerAtTime)
     }
 
     @Test
