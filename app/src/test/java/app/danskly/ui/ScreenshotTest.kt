@@ -83,6 +83,16 @@ class ScreenshotTest : UiTest() {
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("screenshots/light/05c_long_phrase.png")
     }
+    /** A learned topic: green with a tick. */
+    @Test fun learnedTopic() {
+        val g = testGraph()
+        val trem = app.danskly.core.model.Word("kuffertrem", "ремінь для валізи", app.danskly.core.learning.LearningRepository.MY_WORDS, null)
+        g.repository.addCustomWord(trem)
+        repeat(3) { g.repository.grade(trem, true) }
+        launch(Route.Topics, g)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/light/04b_topics_learned.png")
+    }
     @Test fun addWord() = shoot("08_add_word", Route.AddWord(null))
     @Test fun photoWords() = shoot("08b_photo_words", Route.PhotoWords) {
         activityResults.result = true

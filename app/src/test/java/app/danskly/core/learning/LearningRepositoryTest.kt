@@ -229,4 +229,14 @@ class LearningRepositoryTest {
     }
 
     private fun details() = WordDetails("іменник", "часто", listOf("a" to "b"), listOf(LabeledExample("l", "d", "u")), listOf(Example("p", "q")))
+
+    @Test
+    fun aTopicIsLearnedOnlyWhenEveryWordIs() {
+        val words = repo.wordsIn(repo.topics.last().name).take(2)
+        assertFalse(repo.progress.value.knowsAll(emptyList()))
+        repeat(3) { repo.grade(words[0], true) }
+        assertFalse(repo.progress.value.knowsAll(words))
+        repeat(3) { repo.grade(words[1], true) }
+        assertTrue(repo.progress.value.knowsAll(words))
+    }
 }

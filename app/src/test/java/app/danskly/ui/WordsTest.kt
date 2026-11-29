@@ -57,6 +57,22 @@ class TopicsScreenTest : UiTest() {
     }
 
     @Test
+    fun learnedTopicTurnsGreenUntilANewWordIsAdded() {
+        val g = testGraph()
+        val trem = Word("kuffertrem", "ремінь для валізи", LearningRepository.MY_WORDS, null)
+        g.repository.addCustomWord(trem)
+        repeat(3) { g.repository.grade(trem, true) }
+        launch(Route.Topics, g)
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:${LearningRepository.MY_WORDS}")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(exists("✓ Вивчено"))
+
+        g.repository.addCustomWord(Word("en paraply", "парасолька", LearningRepository.MY_WORDS, null))
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:${LearningRepository.MY_WORDS}")).fetchSemanticsNodes().isEmpty())
+        assertTrue(exists("1/2"))
+    }
+
+    @Test
     fun ownTopicsAppearAboveTheGroups() {
         val g = testGraph()
         g.repository.addCustomWord(Word("kuffertrem", "ремінь для валізи", LearningRepository.MY_WORDS, null))

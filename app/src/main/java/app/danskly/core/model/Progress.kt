@@ -59,6 +59,9 @@ data class Progress(
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX
 
+    /** A topic is learned when every word in it is; a newly added word makes it unlearned again. */
+    fun knowsAll(words: List<Word>): Boolean = words.isNotEmpty() && words.all { isKnown(it) }
+
     fun boxOf(word: Word): Int = cards[word.danish]?.box ?: 0
 
     companion object {

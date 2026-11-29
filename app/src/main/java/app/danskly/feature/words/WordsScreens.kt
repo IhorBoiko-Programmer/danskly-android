@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -41,6 +43,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -52,7 +56,6 @@ import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
-import app.danskly.core.ai.Role as ChatRole
 import app.danskly.core.learning.AddWordResult
 import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
@@ -82,6 +85,7 @@ import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
+import app.danskly.core.ai.Role as ChatRole
 
 @Composable
 fun TopicsScreen(graph: AppGraph) {
@@ -139,22 +143,37 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
     val p = LocalPalette.current
     val nameScale = minOf(1f, MAX_NAME_SCALE / LocalDensity.current.fontScale)
     val shape = RoundedCornerShape(18.dp)
+    // Every word learned: the tile turns green and gets a tick, until a new word is added to the topic.
+    val learned = progress.knowsAll(words)
     Column(
         Modifier
             .weight(1f)
             .fillMaxHeight()
             .heightIn(min = 112.dp)
             .clip(shape)
-            .background(p.glass)
-            .border(1.dp, p.line, shape)
+            .background(if (learned) p.ok.copy(alpha = 0.16f) else p.glass)
+            .border(if (learned) 2.dp else 1.dp, if (learned) p.ok else p.line, shape)
             .clickable(onClickLabel = topic.name, role = Role.Button, onClick = onClick)
+            .semantics { if (learned) stateDescription = "Тему вивчено" }
             .padding(8.dp)
             .testTag("topic:${topic.name}"),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(color), contentAlignment = Alignment.Center) {
-            Text(topic.icon, fontSize = 26.sp)
+        Box {
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(if (learned) p.ok else color), contentAlignment = Alignment.Center) {
+                Text(topic.icon, fontSize = 26.sp)
+            }
+            if (learned) {
+                Box(
+                    Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).size(22.dp)
+                        .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
+                        .testTag("learned:${topic.name}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("✓", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+            }
         }
         Text(
             topic.name,
@@ -170,7 +189,12 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        Text("${words.count { progress.isKnown(it) }}/${words.size}", color = p.muted, fontSize = 11.sp)
+        Text(
+            if (learned) "✓ Вивчено" else "${words.count { progress.isKnown(it) }}/${words.size}",
+            color = if (learned) p.ok else p.muted,
+            fontSize = 11.sp,
+            fontWeight = if (learned) FontWeight.SemiBold else FontWeight.Normal,
+        )
     }
 }
 
