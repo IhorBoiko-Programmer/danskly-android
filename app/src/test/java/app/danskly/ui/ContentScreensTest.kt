@@ -74,7 +74,7 @@ class ReadingScreensTest : UiTest() {
 
     @Test
     fun lastTextWrapsToTheFirst() {
-        launch(Route.Reading(5))
+        launch(Route.Reading(22))
         answerAll(correct = true)
         click("Перевірити відповіді")
         click("Наступний текст")
@@ -92,9 +92,9 @@ class ReadingScreensTest : UiTest() {
     @Test
     fun textsAreGroupedByLevelWithTheLearnersFirst() {
         launch(Route.ReadingList, testGraph(level = app.danskly.core.model.Level.ADVANCED))
-        val mine = text("Рівень 3 · B2+ · твій рівень").fetchSemanticsNode().boundsInRoot.top
-        val other = text("Рівень 2 · A2–B1").fetchSemanticsNode().boundsInRoot.top
-        assertTrue(mine < other)
+        val sections = compose.onAllNodes(androidx.compose.ui.test.hasText("Рівень ", substring = true)).fetchSemanticsNodes()
+            .mapNotNull { n -> n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.firstOrNull()?.text }
+        assertEquals(listOf("Рівень 3 · B2+ · твій рівень", "Рівень 1 · A1–A2", "Рівень 2 · A2–B1"), sections)
         click("Як працює данська демократія")
         assertEquals(Route.Reading(22), graph.navigator.current)
     }

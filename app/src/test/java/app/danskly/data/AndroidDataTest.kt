@@ -148,7 +148,7 @@ class AndroidStorageTest {
     fun loadsBundledContentFromAssets() {
         val content = AssetContent.load(context)
         assertTrue(content.words.size >= 1000)
-        assertEquals(6, content.reading.size)
+        assertEquals(23, content.reading.size)
     }
 
     @Test
