@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -115,21 +114,23 @@ private fun RowScope.StatBox(icon: String, value: String, label: String) {
 private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
     val p = LocalPalette.current
     val top = maxOf(goal, week.maxOf { it.second })
-    Row(Modifier.fillMaxWidth().height(CHART_HEIGHT.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         week.forEach { (day, actions) ->
             Column(
-                Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = "${DAYS[day.dayOfWeek.value - 1]}: $actions" },
+                Modifier.weight(1f).semantics { contentDescription = "${DAYS[day.dayOfWeek.value - 1]}: $actions" },
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Bottom,
             ) {
                 Text("$actions", color = p.muted, fontSize = 11.sp)
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height((BAR_HEIGHT * actions / top).coerceAtLeast(MIN_BAR).dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(if (actions >= goal) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
-                )
+                // The bars stand in a box of fixed height, so labels of any font size fit above and below.
+                Box(Modifier.fillMaxWidth().height(BAR_HEIGHT.dp), contentAlignment = Alignment.BottomCenter) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height((BAR_HEIGHT * actions / top).coerceAtLeast(MIN_BAR).dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(if (actions >= goal) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
+                    )
+                }
                 Text(DAYS[day.dayOfWeek.value - 1], color = p.ink, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
             }
         }
@@ -139,6 +140,5 @@ private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
 private val DAYS = listOf("пн", "вт", "ср", "чт", "пт", "сб", "нд")
 private const val PERCENT = 100
 private const val MAX_HARD_SHOWN = 10
-private const val CHART_HEIGHT = 130
 private const val BAR_HEIGHT = 80
 private const val MIN_BAR = 3
