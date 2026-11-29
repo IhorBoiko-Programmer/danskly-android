@@ -150,7 +150,7 @@ class BlitzScreenTest : UiTest() {
         .flatMap { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() } }.map { it.text }
 
     /** The options on screen, read from their tags. */
-    private fun options(): List<String> = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("option:", substring = true)).fetchSemanticsNodes()
+    private fun options(): List<String> = compose.onAllNodes(tagStartsWith("option:")).fetchSemanticsNodes()
         .map { it.config[androidx.compose.ui.semantics.SemanticsProperties.TestTag].removePrefix("option:") }
 
     private fun answer(right: Boolean) {
