@@ -32,11 +32,9 @@ import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
-import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
-import app.danskly.ui.components.Segmented
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -63,58 +61,36 @@ fun ReadingListScreen(graph: AppGraph) {
     }
 }
 
-private enum class ReadingMode { READ, LISTEN }
-
-/** A text with comprehension questions. In listening mode the text appears only after checking. */
+/** A text with comprehension questions; 🔊 reads it aloud (without the speakers' names in dialogues). */
 @Composable
 fun ReadingScreen(graph: AppGraph, index: Int) {
     val repo = graph.repository
     val text = repo.content.reading[index]
     val p = LocalPalette.current
-    val speaker = LocalSpeaker.current
     val spoken = remember(index) { TextTools.withoutSpeakerNames(text.danish) }
-    var mode by remember { mutableStateOf(ReadingMode.READ) }
     var translated by remember { mutableStateOf(false) }
     var checked by remember { mutableStateOf(false) }
     val answers = remember { mutableStateMapOf<Int, Int>() }
     // Options are shuffled once per visit; option 0 in the data is always the right one.
     val order = remember(index) { text.questions.map { q -> q.options.indices.shuffled(graph.random) } }
     val score = text.questions.indices.count { answers[it] == 0 }
-    val showText = mode == ReadingMode.READ || checked
 
     ScreenColumn {
         LargeTitle(text.title)
         Subtitle(text.kind)
-        Segmented(listOf(ReadingMode.READ to "📖 Читати", ReadingMode.LISTEN to "🎧 Слухати"), mode) {
-            mode = it
-            translated = false
-            if (it == ReadingMode.LISTEN && !checked) speaker.speak(spoken)
-        }
-        if (mode == ReadingMode.LISTEN) {
-            Glass(Modifier.padding(vertical = 8.dp), padding = 16.dp) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { SpeakPair(spoken, big = true) }
+        Glass(Modifier.padding(vertical = 8.dp), padding = 16.dp) {
+            Text(if (translated) text.ukrainian else text.danish, color = p.ink, lineHeight = 24.sp, modifier = Modifier.testTag("reading-text"))
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
+                SpeakPair(spoken)
                 Text(
-                    if (checked) "Текст відкрито нижче." else "Послухай текст (можна кілька разів) і дай відповіді. Текст з’явиться після перевірки.",
-                    color = p.muted,
-                    modifier = Modifier.padding(top = 10.dp),
+                    if (translated) "Показати данською" else "Показати переклад",
+                    color = p.accent,
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                        .clickable(role = Role.Button) { translated = !translated }
+                        .padding(6.dp)
+                        .testTag("translate-toggle"),
                 )
-            }
-        }
-        if (showText) {
-            Glass(Modifier.padding(vertical = 8.dp), padding = 16.dp) {
-                Text(if (translated) text.ukrainian else text.danish, color = p.ink, lineHeight = 24.sp, modifier = Modifier.testTag("reading-text"))
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
-                    if (mode == ReadingMode.READ) SpeakPair(spoken)
-                    Text(
-                        if (translated) "Показати данською" else "Показати переклад",
-                        color = p.accent,
-                        modifier = Modifier
-                            .padding(start = 12.dp)
-                            .clickable(role = Role.Button) { translated = !translated }
-                            .padding(6.dp)
-                            .testTag("translate-toggle"),
-                    )
-                }
             }
         }
         SectionTitle("Питання")

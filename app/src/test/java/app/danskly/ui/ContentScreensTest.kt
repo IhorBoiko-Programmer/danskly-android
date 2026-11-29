@@ -56,18 +56,16 @@ class ReadingScreensTest : UiTest() {
     }
 
     @Test
-    fun listeningHidesTextAndReadsWithoutSpeakerNames() {
+    fun textIsReadAloudWithoutSpeakerNames() {
         launch(Route.Reading(3))
-        click("🎧 Слухати")
+        assertFalse(exists("🎧 Слухати"))
+        tag("reading-text").assertExists()
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Прослухати", substring = true))[0].performClick()
         assertTrue(speaker.last!!.startsWith("Lægehuset, det er Mette."))
         assertFalse(speaker.last!!.contains("Sekretær:"))
-        assertTrue(compose.onAllNodes(hasTestTag("reading-text")).fetchSemanticsNodes().isEmpty())
         answerAll(correct = false)
         click("Перевірити відповіді")
         assertTrue(exists("Результат: 0 з 3"))
-        assertTrue(exists("Текст відкрито нижче."))
-        tag("reading-text").assertExists()
-        click("📖 Читати")
         click("Наступний текст")
         assertEquals(Route.Reading(4), graph.navigator.current)
     }
