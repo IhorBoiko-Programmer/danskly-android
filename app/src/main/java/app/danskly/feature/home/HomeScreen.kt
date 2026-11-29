@@ -130,7 +130,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             WideTile("📷", "Слова з фото", "Сфотографуй текст і додай нові слова в словник", TileColors.photo, onClick = { open(Route.PhotoWords) })
             TileRow(
                 Tile("✏️", "Завдання", "7 типів вправ", TileColors.exercises) { open(Route.Exercises) },
-                Tile("🎧", "Читання й слухання", "${content.reading.size} текстів як на PD3", TileColors.reading) { open(Route.ReadingList) },
+                Tile("🎧", "Читання й слухання", "${content.reading.size} текстів з питаннями", TileColors.reading) { open(Route.ReadingList) },
             )
             TileRow(
                 Tile("🧩", "Граматика", "${content.ruleCount} правил", TileColors.grammar) { open(Route.Grammar) },

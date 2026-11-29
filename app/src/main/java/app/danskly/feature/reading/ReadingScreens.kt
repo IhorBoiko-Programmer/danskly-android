@@ -47,7 +47,7 @@ fun ReadingListScreen(graph: AppGraph) {
     val texts = graph.repository.content.reading
     ScreenColumn {
         LargeTitle("Читання й слухання")
-        Subtitle("Тексти як на PD3: читай або слухай і відповідай на питання")
+        Subtitle("Короткі тексти з життя в Данії: читай або слухай і відповідай на питання")
         GroupedList(texts.withIndex().toList()) { (i, t) ->
             val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
             ListRow(t.icon, t.title, t.kind + score, TileColors.list[i % TileColors.list.size]) { graph.navigator.open(Route.Reading(i)) }

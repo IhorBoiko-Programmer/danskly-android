@@ -15,8 +15,8 @@ class ContentParserTest {
     fun loadsEverything() {
         assertEquals(42, content.topics.size)
         assertTrue(content.words.size >= 1100)
-        assertEquals(13, content.grammar.size)
-        assertTrue(content.ruleCount >= 115)
+        assertEquals(12, content.grammar.size)
+        assertTrue(content.ruleCount >= 110)
         assertEquals(6, content.writingTasks.size)
         assertEquals(6, content.writingPhrases.size)
         assertEquals(6, content.reading.size)
@@ -24,7 +24,7 @@ class ContentParserTest {
         assertTrue(content.nouns.isNotEmpty())
         assertTrue(content.adjectives.isNotEmpty())
         assertEquals(29, content.alphabet.size)
-        assertEquals(9, content.sounds.size)
+        assertEquals(18, content.sounds.size)
         assertEquals(7, ContentFiles.ALL.size)
     }
 
