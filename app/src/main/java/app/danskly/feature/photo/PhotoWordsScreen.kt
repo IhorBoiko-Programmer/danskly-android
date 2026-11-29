@@ -93,7 +93,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
                     null
                 }
             } catch (e: Exception) {
-                CANNOT_READ
+                "$CANNOT_READ\n(${e.message ?: e.javaClass.simpleName})"
             }
             busy = false
         }
@@ -216,7 +216,7 @@ private fun newPhotoUri(context: Context): Uri {
 
 const val READING = "Читаю текст з фото…"
 const val NO_TEXT = "На фото не знайшлося тексту. Спробуй сфотографувати ближче."
-const val CANNOT_READ = "Не вдалося прочитати текст. Спробуй ще раз при доброму світлі."
+const val CANNOT_READ = "Не вдалося прочитати фото."
 const val NO_APP = "На телефоні немає програми для фото."
 const val TRANSLATING = "Перекладаю слова…"
 const val NOTHING_BACK = "ШІ не повернув жодного слова, спробуй ще раз."

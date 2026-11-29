@@ -114,7 +114,7 @@ class PhotoWordsTest : UiTest() {
         launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(error = IOException("blurry"))))
         activityResults.result = true
         click("📷 Камера")
-        assertTrue(exists(CANNOT_READ))
+        assertTrue(exists("$CANNOT_READ\n(blurry)"))
         reader.error = null
         reader.text = "  "
         click("📷 Камера")

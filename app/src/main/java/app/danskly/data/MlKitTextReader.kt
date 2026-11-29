@@ -12,7 +12,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * Reads text from a photo on the phone itself with Google's ML Kit (Latin script covers æ, ø and å).
- * Nothing is uploaded; the recognition model comes with Google Play services.
+ * Nothing is uploaded, and the recognition model is built into the app, so it works at once, offline,
+ * without waiting for Google Play services to download it.
  */
 class MlKitTextReader(private val context: Context) : TextReader {
 

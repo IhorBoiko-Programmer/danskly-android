@@ -35,6 +35,8 @@ android {
         buildConfigField("String", "AI_SERVER_URL", "\"${setting("ai.serverUrl", "DANSKLY_AI_URL") ?: ""}\"")
         // APKs shared outside Google Play tell the learner about a newer build; Play builds leave updates to Play.
         buildConfigField("boolean", "SELF_UPDATE", selfUpdate.toString())
+        // The text recognizer for "Слова з фото" ships native code; phones are ARM, so leave out the x86 copies.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     signingConfigs {
@@ -107,7 +109,7 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.coroutines.android)
     implementation(libs.okhttp)
-    // Reads text from photos on the phone (the "Слова з фото" screen).
+    // Reads text from photos on the phone (the "Слова з фото" screen). The model is built in, so it works offline at once.
     implementation(libs.mlkit.text)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
