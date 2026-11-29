@@ -241,27 +241,28 @@ private fun GettingStarted(onClose: () -> Unit) {
 /** Today's word: big, colourful, with its translation; tap for the full entry, 🔊 to hear it. */
 @Composable
 private fun WordOfDay(word: Word, onOpen: (Word) -> Unit) {
+    val p = LocalPalette.current
+    val colors = TileColors.pronunciation
     val shape = RoundedCornerShape(26.dp)
+    // See-through like the other tiles: glass with a pink wash and edge, the word in normal text.
     Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.linearGradient(listOf(Color(0xFFFF2D55), Color(0xFFFF6B81), Color(0xFFFF9F0A))))
+            .background(Brush.linearGradient(listOf(colors.second.copy(alpha = 0.10f), p.glass, colors.first.copy(alpha = 0.22f))))
+            .border(1.dp, colors.first.copy(alpha = 0.28f), shape)
             .clickable(role = Role.Button, onClickLabel = "Слово дня: ${word.display}") { onOpen(word) }
             .padding(18.dp)
             .testTag("word-of-day"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("СЛОВО ДНЯ", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-            Text(word.display, color = Color.White, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
-            Text(word.ukrainian, color = Color.White, fontSize = 15.sp)
-            Text("${word.topic} · натисни, щоб побачити приклади", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+            Text("СЛОВО ДНЯ", color = colors.first, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text(word.display, color = p.ink, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
+            Text(word.ukrainian, color = p.ink, fontSize = 15.sp)
+            Text("${word.topic} · натисни, щоб побачити приклади", color = p.muted, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))
         }
-        // A white disc keeps the button visible on the bright card in light and dark mode.
-        Box(Modifier.clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-            SpeakButton(word.display)
-        }
+        SpeakButton(word.display)
     }
 }
 
