@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import app.danskly.AppGraph
 import app.danskly.core.learning.Milestones
 import app.danskly.core.navigation.Route
+import app.danskly.feature.exam.ExamScreen
+import app.danskly.feature.exam.OralExamScreen
 import app.danskly.feature.exercises.ExerciseScreen
 import app.danskly.feature.exercises.ExercisesScreen
 import app.danskly.feature.grammar.GrammarScreen
@@ -180,6 +182,8 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     Route.Speaking -> SpeakingScreen(graph)
     Route.Numbers -> NumbersScreen(graph)
     Route.Mistakes -> MistakesScreen(graph)
+    Route.Exam -> ExamScreen(graph)
+    Route.Oral -> OralExamScreen(graph)
     Route.Search -> SearchScreen(graph)
     Route.Stats -> StatsScreen(graph)
     is Route.Quiz -> if (route.topic == null) BlitzScreen(graph) else QuizScreen(graph, route.topic)
@@ -213,6 +217,8 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.Speaking -> "Говоримо вголос"
         Route.Numbers -> "Числа на слух"
         Route.Mistakes -> "Мої помилки"
+        Route.Exam -> "Іспит PD3"
+        Route.Oral -> "Усна частина"
         Route.Search -> "Пошук"
         Route.Stats -> "Мій прогрес"
         is Route.Quiz -> if (route.topic == null) "Бліц" else "Тест"

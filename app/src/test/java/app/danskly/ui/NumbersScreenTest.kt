@@ -49,7 +49,7 @@ class NumbersScreenTest : UiTest() {
         }
         assertTrue(exists("Результат: 8 з 10"))
         assertTrue(exists("Чудово! Данські числа тобі вже не страшні."))
-        assertEquals(10, graph.repository.progress.value.history.values.sumOf { it.actions })
+        assertEquals(10, graph.repository.progress.value.history.values.sum())
         val said = speaker.spoken.size
         click("Ще раз")
         assertTrue(exists("1 з 10 · Числа", substring = true))

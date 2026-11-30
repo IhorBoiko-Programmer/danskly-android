@@ -19,6 +19,8 @@ sealed interface Route {
     data object Speaking : Route
     data object Numbers : Route
     data object Mistakes : Route
+    data object Exam : Route
+    data object Oral : Route
     data object Search : Route
     data object Stats : Route
     data class Quiz(val topic: String?) : Route

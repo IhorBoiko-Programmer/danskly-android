@@ -89,6 +89,15 @@ data class Letter(val letter: String, val word: String, val ukrainian: String)
 
 data class SoundTopic(val title: String, val body: String, val examples: List<Example>)
 
+/** A topic for part 1 of the oral exam: the learner presents it; [points] are questions to cover. */
+data class OralTopic(val icon: String, val title: String, val ukrainian: String, val points: List<Example>)
+
+/** One of the two pictures in part 2 of the oral exam, drawn with emoji and described in a sentence. */
+data class Picture(val emoji: String, val danish: String, val ukrainian: String)
+
+/** Part 2 of the oral exam: two pictures on one subject and questions the examiner may ask. */
+data class PictureTalk(val icon: String, val title: String, val ukrainian: String, val pictures: List<Picture>, val questions: List<Example>)
+
 /** Everything the app teaches. Loaded once from the bundled JSON files. */
 data class Content(
     val topics: List<Topic>,
@@ -104,6 +113,8 @@ data class Content(
     val sounds: List<SoundTopic>,
     /** Ready-made dictionary entries for bundled words, so the word page opens instantly and offline. */
     val details: Map<String, WordDetails> = emptyMap(),
+    val oralTopics: List<OralTopic> = emptyList(),
+    val pictureTalks: List<PictureTalk> = emptyList(),
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }

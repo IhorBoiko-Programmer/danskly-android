@@ -124,6 +124,13 @@ class ScreenshotTest : UiTest() {
         tag("number-answer").performTextInput("12")
         click("Перевірити")
     }
+    @Test fun exam() = shoot("10e_exam", Route.Exam)
+    @Test fun oralMenu() = shoot("10f_oral_menu", Route.Oral)
+    @Test fun oralTalk() = shoot("10g_oral_pictures", Route.Oral) {
+        click(graph.repository.content.pictureTalks.first().title)
+        tag("oral-answer").performTextInput("Jeg ser en mand, der cykler til arbejde.")
+        click("Відповісти")
+    }
     @Test fun readingList() = shoot("15_reading_list", Route.ReadingList)
     @Test fun reading() = shoot("16_reading", Route.Reading(3))
     @Test fun readingWord() = shoot("16b_reading_word", Route.Reading(3)) {

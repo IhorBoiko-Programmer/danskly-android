@@ -1,0 +1,276 @@
+package app.danskly.feature.exam
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.danskly.AppGraph
+import app.danskly.core.ai.AiException
+import app.danskly.core.exam.OralExam
+import app.danskly.core.exam.OralPart
+import app.danskly.core.model.PictureTalk
+import app.danskly.feature.speaking.NO_RECOGNIZER
+import app.danskly.feature.speaking.recognizeIntent
+import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.Glass
+import app.danskly.ui.components.GroupedList
+import app.danskly.ui.components.LargeTitle
+import app.danskly.ui.components.ListRow
+import app.danskly.ui.components.ListeningMic
+import app.danskly.ui.components.LocalSpeaker
+import app.danskly.ui.components.Note
+import app.danskly.ui.components.PrimaryButton
+import app.danskly.ui.components.ReportAi
+import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.SectionTitle
+import app.danskly.ui.components.SpeakButton
+import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.Thinking
+import app.danskly.ui.components.TypingDots
+import app.danskly.ui.theme.LocalPalette
+import app.danskly.ui.theme.TileColors
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
+
+/** The oral exam with the AI as examiner: pick a part and a topic, then talk (by voice or typing). */
+@Composable
+fun OralExamScreen(graph: AppGraph) {
+    var exam by remember { mutableStateOf<OralExam?>(null) }
+    var talk by remember { mutableStateOf<PictureTalk?>(null) }
+    val current = exam
+    if (current == null) {
+        OralMenu(graph) { e, t ->
+            exam = e
+            talk = t
+        }
+    } else {
+        OralConversation(graph, current, talk, onChange = { exam = it }, onOther = { exam = null })
+    }
+}
+
+@Composable
+private fun OralMenu(graph: AppGraph, onStart: (OralExam, PictureTalk?) -> Unit) {
+    val content = graph.repository.content
+    val color = TileColors.exam.first
+    ScreenColumn {
+        LargeTitle("Усна частина")
+        Subtitle("Екзаменатор — ШІ. Говори в мікрофон або пиши, а наприкінці отримаєш відгук і орієнтовну оцінку.")
+        if (!graph.isAiConfigured) Note("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 10.dp))
+        SectionTitle(OralPart.PRESENTATION.title)
+        Text(OralPart.PRESENTATION.subtitle, color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+        GroupedList(content.oralTopics) { t ->
+            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.presentation(t), null) }
+        }
+        SectionTitle(OralPart.PICTURES.title)
+        Text(OralPart.PICTURES.subtitle, color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+        GroupedList(content.pictureTalks) { t ->
+            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pictures(t), t) }
+        }
+    }
+}
+
+@Composable
+private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?, onChange: (OralExam) -> Unit, onOther: () -> Unit) {
+    val p = LocalPalette.current
+    val speaker = LocalSpeaker.current
+    val scope = rememberCoroutineScope()
+    var draft by remember { mutableStateOf("") }
+    var listening by remember { mutableStateOf(false) }
+    var note by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var feedback by remember { mutableStateOf<String?>(null) }
+    var feedbackDone by remember { mutableStateOf(false) }
+    val color = TileColors.exam.first
+
+    // What the phone heard is added to the answer, so a long presentation can be said in several goes.
+    val listen = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        listening = false
+        val heard = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        if (result.resultCode == Activity.RESULT_OK && !heard.isNullOrBlank()) draft = listOf(draft.trim(), heard.trim()).filter { it.isNotEmpty() }.joinToString(" ")
+    }
+
+    fun askExaminer(from: OralExam) {
+        error = null
+        scope.launch {
+            try {
+                val reply = graph.ai.complete(from.examinerMessages()).text
+                onChange(from.examinerSays(reply))
+            } catch (e: AiException) {
+                error = e.message
+            }
+        }
+    }
+    fun askFeedback(from: OralExam) {
+        error = null
+        feedback = null
+        feedbackDone = false
+        scope.launch {
+            var failed = false
+            graph.ai.stream(from.feedbackMessages())
+                .catch { e ->
+                    failed = true
+                    error = (e as? AiException)?.message ?: e.message.orEmpty()
+                }
+                .collect { feedback = it }
+            if (!failed) {
+                feedbackDone = true
+                graph.repository.recordAction()
+            }
+        }
+    }
+    fun send() {
+        val next = exam.answer(draft)
+        draft = ""
+        onChange(next)
+        if (next.isOver) askFeedback(next) else askExaminer(next)
+    }
+
+    // The examiner's words are read aloud as they come.
+    val lastExaminer = exam.turns.lastOrNull { it.examiner }?.text
+    LaunchedEffect(exam.turns.size) { if (exam.turns.last().examiner && lastExaminer != null) speaker.speak(lastExaminer) }
+
+    ScreenColumn {
+        LargeTitle(exam.title)
+        Subtitle("${exam.part.title} · відповідь ${minOf(exam.answered + 1, exam.part.answers)} з ${exam.part.answers}")
+        talk?.let { Pictures(it) }
+        exam.turns.forEachIndexed { i, t -> Bubble(t.examiner, t.text, Modifier.testTag("turn:$i")) }
+        when {
+            exam.waitsForExaminer && error == null -> Bubble(true, null, Modifier)
+            error != null -> {
+                Note(error.orEmpty(), Modifier.padding(top = 8.dp))
+                SecondaryButton("Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 8.dp), tint = color) {
+                    if (exam.isOver) askFeedback(exam) else askExaminer(exam)
+                }
+            }
+            exam.isOver -> FeedbackCard(graph, feedback, feedbackDone)
+            else -> Answer(draft, listening, note, color, onDraft = { draft = it }, onSpeak = {
+                note = null
+                listening = true
+                try {
+                    listen.launch(recognizeIntent("Говори данською"))
+                } catch (e: ActivityNotFoundException) {
+                    listening = false
+                    note = NO_RECOGNIZER
+                }
+            }, onSend = { send() })
+        }
+        if (exam.isOver && feedbackDone) {
+            Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SecondaryButton("Інша тема", Modifier.weight(1f), tint = color, onClick = onOther)
+                PrimaryButton("Ще раз", Modifier.weight(1f), fill = color) {
+                    feedback = null
+                    feedbackDone = false
+                    onChange(exam.copy(turns = exam.turns.take(1)))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Pictures(talk: PictureTalk) {
+    val p = LocalPalette.current
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        talk.pictures.forEachIndexed { i, pic ->
+            Glass(Modifier.weight(1f).testTag("picture:$i"), padding = 12.dp) {
+                Text(pic.emoji, fontSize = 40.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Text(pic.danish, color = p.ink, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
+                Text(pic.ukrainian, color = p.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
+            }
+        }
+    }
+}
+
+/** A line of the conversation; an examiner bubble without [text] shows typing dots. */
+@Composable
+private fun Bubble(examiner: Boolean, text: String?, modifier: Modifier) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(18.dp)
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = if (examiner) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier
+                .widthIn(max = 300.dp)
+                .clip(shape)
+                .background(if (examiner) TileColors.exam.first.copy(alpha = 0.14f) else p.accent.copy(alpha = 0.16f))
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+        ) {
+            if (text == null) TypingDots("Екзаменатор думає") else Text(text, color = p.ink, fontSize = 16.sp, lineHeight = 22.sp)
+        }
+        if (examiner && text != null) Box(Modifier.padding(start = 6.dp)) { SpeakButton(text) }
+    }
+}
+
+@Composable
+private fun Answer(
+    draft: String,
+    listening: Boolean,
+    note: String?,
+    color: androidx.compose.ui.graphics.Color,
+    onDraft: (String) -> Unit,
+    onSpeak: () -> Unit,
+    onSend: () -> Unit,
+) {
+    val p = LocalPalette.current
+    Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        if (listening) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                ListeningMic(color)
+                Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
+            }
+        }
+        OutlinedTextField(
+            value = draft,
+            onValueChange = onDraft,
+            label = { Text("Твоя відповідь") },
+            placeholder = { Text("Натисни 🎤 і говори, або пиши тут…") },
+            minLines = 3,
+            modifier = Modifier.fillMaxWidth().testTag("oral-answer"),
+        )
+        note?.let { Note(it, Modifier.padding(top = 6.dp)) }
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            SecondaryButton("🎤 Говорити", Modifier.weight(1f), enabled = !listening, tint = color, onClick = onSpeak)
+            PrimaryButton("Відповісти", Modifier.weight(1f), enabled = draft.isNotBlank() && !listening, fill = color, onClick = onSend)
+        }
+    }
+}
+
+@Composable
+private fun FeedbackCard(graph: AppGraph, feedback: String?, done: Boolean) {
+    val p = LocalPalette.current
+    Glass(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("oral-feedback"), padding = 16.dp) {
+        Text("Відгук екзаменатора", color = p.ink, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        if (feedback.isNullOrEmpty()) {
+            Thinking("Оцінюю відповіді", Modifier.padding(top = 8.dp))
+        } else {
+            Text(feedback, color = p.ink, lineHeight = 22.sp, modifier = Modifier.padding(top = 8.dp))
+            if (done) ReportAi(feedback, graph.ai)
+        }
+    }
+}

@@ -16,6 +16,9 @@ import app.danskly.core.model.Example
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
+import app.danskly.core.model.OralTopic
+import app.danskly.core.model.Picture
+import app.danskly.core.model.PictureTalk
 import app.danskly.core.model.Level
 import app.danskly.core.model.NounEntry
 import app.danskly.core.model.ReadingQuestion
@@ -36,7 +39,8 @@ object ContentFiles {
     const val FORMS = "forms.json"
     const val PRONUNCIATION = "pronunciation.json"
     const val DETAILS = "details.json"
-    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS)
+    const val ORAL = "oral.json"
+    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL)
 }
 
 /** Turns the bundled JSON files into a [Content] model. `read` returns a file's text by name. */
@@ -47,6 +51,7 @@ object ContentParser {
         val writing = Json.parse(read(ContentFiles.WRITING)).obj()
         val forms = Json.parse(read(ContentFiles.FORMS)).obj()
         val pronunciation = Json.parse(read(ContentFiles.PRONUNCIATION)).obj()
+        val oral = Json.parse(read(ContentFiles.ORAL)).obj()
         return Content(
             topics = words.list("topics").map { it.obj().let { o -> Topic(o.str("name"), o.str("icon"), o.strOrNull("group").orEmpty()) } },
             words = words.list("words").map { it.obj().toWord() },
@@ -68,11 +73,23 @@ object ContentParser {
                 it.obj().let { o -> SoundTopic(o.str("title"), o.str("body"), o.examples()) }
             },
             details = Json.parse(read(ContentFiles.DETAILS)).obj().fields.mapValues { (_, v) -> ProgressCodec.decodeDetails(v.obj()) },
+            oralTopics = oral.list("topics").map { it.obj().let { o -> OralTopic(o.str("icon"), o.str("title"), o.str("uk"), o.pairs("points")) } },
+            pictureTalks = oral.list("talks").map {
+                it.obj().let { o ->
+                    PictureTalk(
+                        o.str("icon"), o.str("title"), o.str("uk"),
+                        o.list("pictures").map { pic -> pic.obj().let { x -> Picture(x.str("emoji"), x.str("da"), x.str("uk")) } },
+                        o.pairs("questions"),
+                    )
+                }
+            },
         )
     }
 
     private fun JsonValue.Obj.toWord() =
         Word(danish = str("da"), ukrainian = str("uk"), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
+
+    private fun JsonValue.Obj.pairs(name: String) = list(name).map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } }
 
     private fun JsonValue.Obj.examples() = list("examples").map { it.obj().let { o -> Example(o.str("da"), o.str("uk"), o.strings("wrong")) } }
 

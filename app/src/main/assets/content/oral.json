@@ -1,0 +1,484 @@
+{
+ "topics": [
+  {
+   "icon": "💪",
+   "title": "Sundhed og motion",
+   "uk": "Здоров’я й рух",
+   "points": [
+    {
+     "da": "Hvad gør du selv for at holde dig sund?",
+     "uk": "Що ти сам робиш, щоб бути здоровим?"
+    },
+    {
+     "da": "Hvordan er motion en del af hverdagen i Danmark?",
+     "uk": "Як рух є частиною повсякдення в Данії?"
+    },
+    {
+     "da": "Hvordan var det i dit hjemland?",
+     "uk": "Як було у твоїй країні?"
+    },
+    {
+     "da": "Hvad kan samfundet gøre for folkesundheden?",
+     "uk": "Що суспільство може зробити для здоров’я людей?"
+    }
+   ]
+  },
+  {
+   "icon": "💼",
+   "title": "Arbejde og arbejdsliv",
+   "uk": "Робота й робоче життя",
+   "points": [
+    {
+     "da": "Hvad arbejder du med, eller hvad vil du gerne arbejde med?",
+     "uk": "Ким ти працюєш або ким хочеш працювати?"
+    },
+    {
+     "da": "Hvordan er en typisk arbejdsdag?",
+     "uk": "Який у тебе звичайний робочий день?"
+    },
+    {
+     "da": "Hvad er forskellen på at arbejde i Danmark og i dit hjemland?",
+     "uk": "Чим відрізняється робота в Данії й у твоїй країні?"
+    },
+    {
+     "da": "Hvad er vigtigt for dig i et job?",
+     "uk": "Що для тебе важливо в роботі?"
+    }
+   ]
+  },
+  {
+   "icon": "🏘️",
+   "title": "Bolig: by eller land",
+   "uk": "Житло: місто чи село",
+   "points": [
+    {
+     "da": "Hvor og hvordan bor du?",
+     "uk": "Де й як ти живеш?"
+    },
+    {
+     "da": "Hvad er fordele og ulemper ved at bo i byen?",
+     "uk": "Які переваги й недоліки життя в місті?"
+    },
+    {
+     "da": "Hvad med at bo på landet?",
+     "uk": "А життя в селі?"
+    },
+    {
+     "da": "Hvordan vil du gerne bo om ti år?",
+     "uk": "Як ти хотів би жити через десять років?"
+    }
+   ]
+  },
+  {
+   "icon": "👨‍👩‍👧",
+   "title": "Familieliv",
+   "uk": "Родинне життя",
+   "points": [
+    {
+     "da": "Fortæl om din familie.",
+     "uk": "Розкажи про свою родину."
+    },
+    {
+     "da": "Hvordan fordeler I opgaverne derhjemme?",
+     "uk": "Як ви розподіляєте обов’язки вдома?"
+    },
+    {
+     "da": "Hvordan er familielivet i Danmark anderledes end i dit hjemland?",
+     "uk": "Чим родинне життя в Данії відрізняється від твоєї країни?"
+    },
+    {
+     "da": "Hvad betyder familien for dig?",
+     "uk": "Що для тебе означає родина?"
+    }
+   ]
+  },
+  {
+   "icon": "🎓",
+   "title": "Uddannelse og læring",
+   "uk": "Освіта й навчання",
+   "points": [
+    {
+     "da": "Hvilken uddannelse har du?",
+     "uk": "Яка в тебе освіта?"
+    },
+    {
+     "da": "Hvordan lærer du bedst dansk?",
+     "uk": "Як тобі найкраще вчити данську?"
+    },
+    {
+     "da": "Hvad er forskellen på skolen i Danmark og i dit hjemland?",
+     "uk": "Чим відрізняється школа в Данії й у твоїй країні?"
+    },
+    {
+     "da": "Hvorfor er det vigtigt at blive ved med at lære hele livet?",
+     "uk": "Чому важливо вчитися все життя?"
+    }
+   ]
+  },
+  {
+   "icon": "🌍",
+   "title": "Natur, klima og miljø",
+   "uk": "Природа, клімат і довкілля",
+   "points": [
+    {
+     "da": "Hvad gør du for miljøet i din hverdag?",
+     "uk": "Що ти робиш для довкілля щодня?"
+    },
+    {
+     "da": "Hvordan sorterer man affald i Danmark?",
+     "uk": "Як у Данії сортують сміття?"
+    },
+    {
+     "da": "Hvad betyder naturen for dig?",
+     "uk": "Що для тебе означає природа?"
+    },
+    {
+     "da": "Hvem har ansvaret for klimaet: politikerne eller os selv?",
+     "uk": "Хто відповідає за клімат: політики чи ми самі?"
+    }
+   ]
+  },
+  {
+   "icon": "⚽",
+   "title": "Fritid og foreningsliv",
+   "uk": "Дозвілля й клуби",
+   "points": [
+    {
+     "da": "Hvad laver du i din fritid?",
+     "uk": "Що ти робиш у вільний час?"
+    },
+    {
+     "da": "Hvad er en forening, og hvorfor er foreninger populære i Danmark?",
+     "uk": "Що таке «forening» і чому клуби популярні в Данії?"
+    },
+    {
+     "da": "Er du eller dine børn med i en forening?",
+     "uk": "Ти чи твої діти ходите в якийсь клуб?"
+    },
+    {
+     "da": "Hvordan kan fritidsaktiviteter hjælpe med integration?",
+     "uk": "Як дозвілля допомагає інтеграції?"
+    }
+   ]
+  },
+  {
+   "icon": "📱",
+   "title": "Digitalt liv",
+   "uk": "Цифрове життя",
+   "points": [
+    {
+     "da": "Hvordan bruger du internettet og mobilen i hverdagen?",
+     "uk": "Як ти користуєшся інтернетом і телефоном щодня?"
+    },
+    {
+     "da": "Hvordan er Danmark digitalt: MitID, e-Boks, apps?",
+     "uk": "Наскільки Данія цифрова: MitID, e-Boks, застосунки?"
+    },
+    {
+     "da": "Hvad er fordele og ulemper ved sociale medier?",
+     "uk": "Які плюси й мінуси соцмереж?"
+    },
+    {
+     "da": "Hvor meget skærmtid bør børn have?",
+     "uk": "Скільки часу перед екраном мають проводити діти?"
+    }
+   ]
+  },
+  {
+   "icon": "🍲",
+   "title": "Mad og madvaner",
+   "uk": "Їжа й харчові звички",
+   "points": [
+    {
+     "da": "Hvad spiser du til hverdag og til fest?",
+     "uk": "Що ти їси щодня й на свята?"
+    },
+    {
+     "da": "Hvad er typisk dansk mad?",
+     "uk": "Що таке типова данська їжа?"
+    },
+    {
+     "da": "Hvordan er madkulturen i dit hjemland?",
+     "uk": "Яка харчова культура у твоїй країні?"
+    },
+    {
+     "da": "Er det vigtigt at spise sundt og købe økologisk?",
+     "uk": "Чи важливо харчуватися здорово й купувати органічне?"
+    }
+   ]
+  },
+  {
+   "icon": "🇩🇰",
+   "title": "At være ny i Danmark",
+   "uk": "Бути новим у Данії",
+   "points": [
+    {
+     "da": "Hvornår og hvorfor kom du til Danmark?",
+     "uk": "Коли й чому ти приїхав до Данії?"
+    },
+    {
+     "da": "Hvad var svært i begyndelsen?",
+     "uk": "Що було складно спочатку?"
+    },
+    {
+     "da": "Hvad har overrasket dig ved danskerne?",
+     "uk": "Що тебе здивувало в данцях?"
+    },
+    {
+     "da": "Hvilke råd vil du give til en, der lige er kommet til Danmark?",
+     "uk": "Яку пораду ти даси тому, хто щойно приїхав до Данії?"
+    }
+   ]
+  }
+ ],
+ "talks": [
+  {
+   "icon": "🚦",
+   "title": "Transport",
+   "uk": "Транспорт",
+   "pictures": [
+    {
+     "emoji": "🚲🌧️",
+     "da": "En kvinde cykler på arbejde i regnvejr.",
+     "uk": "Жінка їде на роботу велосипедом під дощем."
+    },
+    {
+     "emoji": "🚗🚗🚗",
+     "da": "En mand sidder i kø i sin bil om morgenen.",
+     "uk": "Чоловік стоїть у заторі на своїй машині вранці."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvordan kommer du selv på arbejde eller i skole?",
+     "uk": "Як ти сам добираєшся на роботу чи навчання?"
+    },
+    {
+     "da": "Hvad er bedst for miljøet og for økonomien?",
+     "uk": "Що краще для довкілля й для гаманця?"
+    },
+    {
+     "da": "Bør bilister betale mere for at køre ind i byen?",
+     "uk": "Чи мають водії платити більше за в’їзд у місто?"
+    }
+   ]
+  },
+  {
+   "icon": "🍽️",
+   "title": "Måltider",
+   "uk": "Їжа разом і поодинці",
+   "pictures": [
+    {
+     "emoji": "👨‍👩‍👧🍲",
+     "da": "En familie spiser aftensmad sammen ved bordet.",
+     "uk": "Родина вечеряє разом за столом."
+    },
+    {
+     "emoji": "🧑‍💻🍔",
+     "da": "En ung mand spiser fastfood alene foran computeren.",
+     "uk": "Молодий чоловік їсть фастфуд сам перед комп’ютером."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvordan spiser I hjemme hos dig?",
+     "uk": "Як ви їсте у себе вдома?"
+    },
+    {
+     "da": "Hvorfor er det vigtigt at spise sammen?",
+     "uk": "Чому важливо їсти разом?"
+    },
+    {
+     "da": "Har unge i dag dårligere madvaner end før?",
+     "uk": "Чи в сучасної молоді гірші харчові звички, ніж раніше?"
+    }
+   ]
+  },
+  {
+   "icon": "🏠",
+   "title": "Bolig",
+   "uk": "Житло",
+   "pictures": [
+    {
+     "emoji": "🏙️🏢",
+     "da": "En lille lejlighed midt i byen med en altan.",
+     "uk": "Невелика квартира в центрі міста з балконом."
+    },
+    {
+     "emoji": "🏡🌳",
+     "da": "Et hus med en stor have på landet.",
+     "uk": "Будинок з великим садом у селі."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvor vil du helst bo, og hvorfor?",
+     "uk": "Де ти хотів би жити й чому?"
+    },
+    {
+     "da": "Hvad er vigtigt for en børnefamilie?",
+     "uk": "Що важливо для родини з дітьми?"
+    },
+    {
+     "da": "Hvorfor flytter så mange unge til de store byer?",
+     "uk": "Чому так багато молоді переїжджає у великі міста?"
+    }
+   ]
+  },
+  {
+   "icon": "💻",
+   "title": "Arbejdsplads",
+   "uk": "Місце роботи",
+   "pictures": [
+    {
+     "emoji": "🏠💻",
+     "da": "En kvinde arbejder hjemmefra ved køkkenbordet.",
+     "uk": "Жінка працює з дому за кухонним столом."
+    },
+    {
+     "emoji": "🏢👥",
+     "da": "Kolleger holder møde på et kontor.",
+     "uk": "Колеги проводять нараду в офісі."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Kan du lide at arbejde hjemmefra?",
+     "uk": "Тобі подобається працювати з дому?"
+    },
+    {
+     "da": "Hvad mister man, når man ikke ser sine kolleger?",
+     "uk": "Що втрачаєш, коли не бачиш колег?"
+    },
+    {
+     "da": "Skal arbejdsgiveren bestemme, hvor man arbejder?",
+     "uk": "Чи має роботодавець вирішувати, де працювати?"
+    }
+   ]
+  },
+  {
+   "icon": "🛍️",
+   "title": "Indkøb",
+   "uk": "Покупки",
+   "pictures": [
+    {
+     "emoji": "🛒👨‍👩‍👦",
+     "da": "En familie handler ind i et supermarked.",
+     "uk": "Родина робить покупки в супермаркеті."
+    },
+    {
+     "emoji": "📱📦",
+     "da": "En kvinde bestiller varer på nettet og får dem bragt hjem.",
+     "uk": "Жінка замовляє товари в інтернеті з доставкою додому."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvor handler du helst?",
+     "uk": "Де ти найчастіше робиш покупки?"
+    },
+    {
+     "da": "Hvad er fordelene ved at handle på nettet?",
+     "uk": "Які переваги покупок в інтернеті?"
+    },
+    {
+     "da": "Hvad betyder netbutikkerne for de små butikker i byen?",
+     "uk": "Що інтернет-магазини означають для маленьких крамниць у місті?"
+    }
+   ]
+  },
+  {
+   "icon": "🎈",
+   "title": "Børns fritid",
+   "uk": "Дозвілля дітей",
+   "pictures": [
+    {
+     "emoji": "⚽👦👧",
+     "da": "Børn spiller fodbold i en klub.",
+     "uk": "Діти грають у футбол у клубі."
+    },
+    {
+     "emoji": "🛋️📱",
+     "da": "En dreng sidder alene med sin mobil i sofaen.",
+     "uk": "Хлопчик сидить сам із телефоном на дивані."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvad lavede du selv i din fritid som barn?",
+     "uk": "Що ти сам робив у вільний час у дитинстві?"
+    },
+    {
+     "da": "Hvor meget tid bør børn bruge på skærme?",
+     "uk": "Скільки часу діти мають проводити перед екранами?"
+    },
+    {
+     "da": "Hvem har ansvaret: forældrene eller skolen?",
+     "uk": "Хто відповідає: батьки чи школа?"
+    }
+   ]
+  },
+  {
+   "icon": "👵",
+   "title": "Ældre",
+   "uk": "Літні люди",
+   "pictures": [
+    {
+     "emoji": "👵👨‍👩‍👧🏠",
+     "da": "En bedstemor bor sammen med sin søn og hans familie.",
+     "uk": "Бабуся живе разом із сином і його родиною."
+    },
+    {
+     "emoji": "👴🏠🧑‍⚕️",
+     "da": "En ældre mand bor alene og får besøg af en hjemmehjælper.",
+     "uk": "Літній чоловік живе сам, до нього приходить доглядальниця."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvordan lever de ældre i dit hjemland?",
+     "uk": "Як живуть літні люди у твоїй країні?"
+    },
+    {
+     "da": "Hvad er bedst for de ældre, synes du?",
+     "uk": "Що, на твою думку, найкраще для літніх людей?"
+    },
+    {
+     "da": "Skal kommunen eller familien tage sig af de ældre?",
+     "uk": "Хто має доглядати літніх: комуна чи родина?"
+    }
+   ]
+  },
+  {
+   "icon": "🏖️",
+   "title": "Ferie",
+   "uk": "Відпустка",
+   "pictures": [
+    {
+     "emoji": "⛺🌲",
+     "da": "En familie er på campingferie i Danmark.",
+     "uk": "Родина відпочиває в кемпінгу в Данії."
+    },
+    {
+     "emoji": "✈️🏝️",
+     "da": "Et par ligger på stranden i et varmt land.",
+     "uk": "Пара відпочиває на пляжі в теплій країні."
+    }
+   ],
+   "questions": [
+    {
+     "da": "Hvordan holder du helst ferie?",
+     "uk": "Як ти найбільше любиш відпочивати?"
+    },
+    {
+     "da": "Hvad er godt ved at holde ferie i Danmark?",
+     "uk": "Що доброго у відпустці в Данії?"
+    },
+    {
+     "da": "Bør vi flyve mindre for klimaets skyld?",
+     "uk": "Чи варто менше літати заради клімату?"
+    }
+   ]
+  }
+ ]
+}

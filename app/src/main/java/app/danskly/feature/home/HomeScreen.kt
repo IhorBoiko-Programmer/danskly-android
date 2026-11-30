@@ -146,27 +146,28 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
             }
+            WideTile("🎓", "Іспит PD3", "Пробний іспит і усна частина з ШІ-екзаменатором", TileColors.exam, Modifier.appear(3, intro), onClick = { open(Route.Exam) }) {}
             // The small tiles come in one by one, left then right, row after row.
             TileRow(
-                3,
+                4,
                 intro,
                 Tile("✏️", "Завдання", TileColors.exercises) { open(Route.Exercises) },
                 Tile("🎧", "Читання й слухання", TileColors.reading) { open(Route.ReadingList) },
             )
             TileRow(
-                5,
+                6,
                 intro,
                 Tile("🧩", "Граматика", TileColors.grammar) { open(Route.Grammar) },
                 Tile("🔊", "Вимова", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
-                7,
+                8,
                 intro,
                 Tile("✍️", "Письмо", TileColors.writing) { open(Route.WritingList) },
                 Tile("⚡", "Бліц", TileColors.quiz) { open(Route.Quiz(null)) },
             )
             TileRow(
-                9,
+                10,
                 intro,
                 Tile("✨", "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
                 Tile("📊", "Мій прогрес", TileColors.stats) { open(Route.Stats) },
