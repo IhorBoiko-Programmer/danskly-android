@@ -108,6 +108,20 @@ class OralExamScreenTest : UiTest() {
     }
 
     @Test
+    fun theFeedbackIsAwaitedWithAThinkingNote() {
+        launch(Route.Oral)
+        click("Sundhed og motion")
+        repeat(3) { say("Svar $it.") }
+        ai.gate = CompletableDeferred()
+        say("Det sidste svar.")
+        assertTrue(exists("Оцінюю відповіді"))
+        ai.gate!!.complete(Unit)
+        compose.waitForIdle()
+        assertTrue(exists("Відгук екзаменатора"))
+        assertTrue(!exists("Оцінюю відповіді"))
+    }
+
+    @Test
     fun aiErrorsCanBeRetriedForQuestionsAndForTheFeedback() {
         val fake = FakeAiClient(error = AiErrorKind.UNAVAILABLE)
         launch(Route.Oral, testGraph(ai = fake))
