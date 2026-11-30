@@ -106,8 +106,9 @@ class MockExamScreenTest : UiTest() {
         assertEquals(1, graph.repository.progress.value.history.values.sum())
         // Options can no longer be changed.
         tag("opt:find:0:0").assertIsNotEnabled()
-        press("Ще раз")
-        compose.mainClock.advanceTimeBy(500)
+        // The clock has stopped, so the usual taps work again.
+        compose.mainClock.autoAdvance = true
+        click("Ще раз")
         assertTrue(compose.onRoot(useUnmergedTree = true).printToString(), exists("Почати · 25 хв"))
     }
 
