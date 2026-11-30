@@ -122,11 +122,17 @@
   }
  ],
  "phrases": [
-  "Привітання: Kære Anne, / Hej Mikkel,",
-  "Мета: Jeg skriver, fordi … / Jeg vil gerne spørge, om …",
-  "Прохання: Kunne du …? / Det ville være rart, hvis …",
+  "Привітання: Kære Anne, / Hej Mikkel, / Kære alle,",
+  "Початок: Tak for din mail. / Jeg håber, du har det godt. / Undskyld det sene svar.",
+  "Мета: Jeg skriver, fordi … / Jeg skriver for at … / Jeg henvender mig, fordi …",
+  "Питання: Jeg vil gerne spørge, om … / Jeg vil gerne vide, hvornår …",
+  "Прохання: Kunne du …? / Det ville være rart, hvis … / Jeg vil sætte stor pris på …",
+  "Проблема: Jeg vil gerne gøre opmærksom på, at … / Jeg vil gerne klage over …",
   "Зв’язки: for det første, for det andet, desuden, til gengæld, derfor, men",
-  "Думка: Jeg synes, at … / Efter min mening …",
-  "Завершення: Tak for hjælpen. / Med venlig hilsen / Hilsen"
+  "Думка: Jeg synes, at … / Efter min mening … / Jeg mener, at …",
+  "Порівняння: Fordelen er, at … / Ulempen er, at … / Til sammenligning …",
+  "Висновок: Alt i alt … / Til sidst vil jeg sige, at …",
+  "Документи: Jeg vedhæfter … / Hermed sender jeg … / Som aftalt …",
+  "Завершення: Jeg ser frem til at høre fra dig. / På forhånd tak. / Med venlig hilsen"
  ]
 }

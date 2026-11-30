@@ -69,8 +69,11 @@ class AndroidSpeaker(
         if (native != null) engine.voice = native else engine.language = DANISH
         engine.setSpeechRate(VoiceSelector.rate(s, slow))
         val params = Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, s.volume) }
-        VoiceSelector.utterances(text).forEachIndexed { i, sentence ->
-            engine.speak(sentence, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, params, "danskly-$i")
+        // Slow: two words at a time with a short pause between, on top of the lower rate.
+        val parts = VoiceSelector.utterances(text).flatMap { if (slow) VoiceSelector.slowParts(it) else listOf(it) }
+        parts.forEachIndexed { i, part ->
+            engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, params, "danskly-$i")
+            if (slow) engine.playSilentUtterance(VoiceSelector.SLOW_PAUSE_MS, TextToSpeech.QUEUE_ADD, "danskly-pause-$i")
         }
     }
 

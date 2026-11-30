@@ -54,12 +54,23 @@ object VoiceSelector {
     fun rate(settings: Settings, slow: Boolean): Float =
         if (slow) maxOf(MIN_RATE, Math.round(settings.speechRate * SLOW_FACTOR * 100) / 100f) else settings.speechRate
 
+    /**
+     * The pieces of a sentence for slow (turtle) playback: a few words each, so a short pause can go
+     * between them. Some voices barely react to a lower speech rate, but the pauses are always heard.
+     */
+    fun slowParts(sentence: String): List<String> =
+        sentence.split(Regex("\\s+")).filter { it.isNotBlank() }.chunked(SLOW_WORDS) { it.joinToString(" ") }
+
     /** Splits text into utterances: no highlight marks, no "Name:" prefixes, one sentence each. */
     fun utterances(text: String): List<String> = TextTools.sentences(TextTools.forSpeech(TextTools.withoutSpeakerNames(text)))
 
     const val MIN_RATE = 0.4f
     const val MAX_RATE = 1.6f
-    private const val SLOW_FACTOR = 0.6f
+    private const val SLOW_FACTOR = 0.5f
+    private const val SLOW_WORDS = 2
+
+    /** The pause between the pieces of a slow sentence. */
+    const val SLOW_PAUSE_MS = 220L
 
     const val SAMPLE = "Hej! Velkommen. Jeg hjælper dig med at lære dansk."
     const val PREVIEW = "Hej! Hvordan går det?"

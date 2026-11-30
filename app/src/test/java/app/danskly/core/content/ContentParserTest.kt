@@ -13,14 +13,14 @@ class ContentParserTest {
 
     @Test
     fun loadsEverything() {
-        assertEquals(42, content.topics.size)
+        assertEquals(47, content.topics.size)
         assertTrue(content.words.size >= 1100)
         assertEquals(12, content.grammar.size)
         assertTrue(content.ruleCount >= 110)
         assertEquals(15, content.writingTasks.size)
         assertEquals(setOf(1, 2, 3), content.writingTasks.map { it.level }.toSet())
         assertTrue(content.writingTasks.all { it.icon != "📝" && it.sample.length > 100 })
-        assertEquals(6, content.writingPhrases.size)
+        assertEquals(12, content.writingPhrases.size)
         assertEquals(23, content.reading.size)
         assertEquals(setOf(1, 2, 3), content.reading.map { it.level }.toSet())
         content.reading.forEach { t -> assertTrue(t.title, t.questions.size == 3 && t.questions.all { it.options.size == 3 }) }
@@ -33,9 +33,18 @@ class ContentParserTest {
     }
 
     @Test
+    fun usefulPhrasesHaveTenAtEveryLevelWithExamples() {
+        val phrases = content.topics.filter { it.group == "Корисні вирази" }
+        assertEquals(listOf("Листи й повідомлення", "Щоденні розмови", "Телефон і запис", "Думка й аргументи", "Прохання й проблеми"), phrases.map { it.name })
+        for (t in phrases) for (level in 1..3) {
+            assertEquals("${t.name} $level", 10, content.words.count { it.topic == t.name && it.level == level })
+        }
+    }
+
+    @Test
     fun topicsAreSmallAndGrouped() {
         assertEquals(listOf("Корисні фрази"), content.topics.filter { it.group.isEmpty() }.map { it.name })
-        assertEquals(9, content.topics.map { it.group }.filter { it.isNotEmpty() }.distinct().size)
+        assertEquals(10, content.topics.map { it.group }.filter { it.isNotEmpty() }.distinct().size)
         val sizes = content.topics.associate { t -> t.name to content.words.count { it.topic == t.name } }
         assertTrue("every topic has words: $sizes", sizes.values.all { it > 0 })
         // At one level a subtopic stays short enough to learn in a few days.

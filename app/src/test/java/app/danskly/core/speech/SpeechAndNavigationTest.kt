@@ -48,7 +48,9 @@ class VoiceSelectorTest {
     @Test
     fun slowRateHasAFloor() {
         assertEquals(0.95f, VoiceSelector.rate(Settings(), slow = false))
-        assertEquals(0.57f, VoiceSelector.rate(Settings(), slow = true))
+        assertEquals(0.48f, VoiceSelector.rate(Settings(), slow = true))
+        assertEquals(listOf("Jeg hedder", "Olena, og", "jeg bor", "i Odense."), VoiceSelector.slowParts("Jeg hedder Olena, og jeg bor i Odense."))
+        assertEquals(listOf("Hej!"), VoiceSelector.slowParts("Hej!"))
         assertEquals(VoiceSelector.MIN_RATE, VoiceSelector.rate(Settings(speechRate = 0.4f), slow = true))
         assertTrue(VoiceSelector.MAX_RATE > 1f)
     }

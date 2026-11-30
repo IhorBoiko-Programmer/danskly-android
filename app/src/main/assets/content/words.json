@@ -6,6 +6,31 @@
    "group": ""
   },
   {
+   "name": "Листи й повідомлення",
+   "icon": "✉️",
+   "group": "Корисні вирази"
+  },
+  {
+   "name": "Щоденні розмови",
+   "icon": "☕",
+   "group": "Корисні вирази"
+  },
+  {
+   "name": "Телефон і запис",
+   "icon": "📞",
+   "group": "Корисні вирази"
+  },
+  {
+   "name": "Думка й аргументи",
+   "icon": "💡",
+   "group": "Корисні вирази"
+  },
+  {
+   "name": "Прохання й проблеми",
+   "icon": "🆘",
+   "group": "Корисні вирази"
+  },
+  {
    "name": "Спілкування",
    "icon": "🗣️",
    "group": "Люди й спілкування"
@@ -9395,7 +9420,7 @@
    "level": 2
   },
   {
-   "da": "Jeg er enig til en vis grad",
+   "da": "Jeg er til en vis grad enig",
    "uk": "Я певною мірою згоден",
    "topic": "Корисні фрази",
    "level": 3
@@ -10316,6 +10341,1056 @@
    "da": "i stedet for",
    "uk": "замість",
    "topic": "Місце й прийменники",
+   "level": 3
+  },
+  {
+   "da": "Kære…",
+   "uk": "Дорогий …, шановний … (на початку листа)",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Tak for din mail",
+   "uk": "Дякую за твій лист",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg skriver, fordi…",
+   "uk": "Пишу, тому що …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Med venlig hilsen",
+   "uk": "З повагою (у кінці листа)",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Kærlig hilsen",
+   "uk": "З любов’ю (у кінці листа)",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Mange hilsner",
+   "uk": "Щиро вітаю, всього найкращого (у кінці листа)",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Vi ses snart",
+   "uk": "До скорої зустрічі",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg glæder mig til at se dig",
+   "uk": "Чекаю не дочекаюся нашої зустрічі",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Skriv snart igen",
+   "uk": "Напиши скоро ще",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Tak for invitationen",
+   "uk": "Дякую за запрошення",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg skriver for at…",
+   "uk": "Я пишу, щоб …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg vil gerne spørge, om…",
+   "uk": "Я хотів би запитати, чи …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg håber, du har det godt",
+   "uk": "Сподіваюся, у тебе все добре",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Tak for dit svar",
+   "uk": "Дякую за відповідь",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg vedhæfter…",
+   "uk": "Додаю у вкладенні …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg ser frem til at høre fra dig",
+   "uk": "Чекаю на твою відповідь",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Desværre kan jeg ikke komme",
+   "uk": "На жаль, я не зможу прийти",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Undskyld det sene svar",
+   "uk": "Вибач за пізню відповідь",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Lad mig vide, hvis…",
+   "uk": "Дай знати, якщо …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Du er velkommen til at skrive",
+   "uk": "Пиши, будь ласка (якщо будуть питання)",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Hermed sender jeg…",
+   "uk": "Надсилаю …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg henvender mig, fordi…",
+   "uk": "Звертаюся до вас, тому що …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vil gerne gøre opmærksom på, at…",
+   "uk": "Хочу звернути увагу на те, що …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vil gerne klage over…",
+   "uk": "Я хочу поскаржитися на …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "På forhånd tak",
+   "uk": "Заздалегідь дякую",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Som aftalt…",
+   "uk": "Як ми домовлялися …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "I forlængelse af vores samtale…",
+   "uk": "Після нашої розмови …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vil sætte stor pris på…",
+   "uk": "Буду дуже вдячний за …",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg beklager ulejligheden",
+   "uk": "Перепрошую за незручності",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg håber på en positiv tilbagemelding",
+   "uk": "Сподіваюся на позитивну відповідь",
+   "topic": "Листи й повідомлення",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hvordan går det?",
+   "uk": "Як справи?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det går fint",
+   "uk": "Усе добре",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvad med dig?",
+   "uk": "А в тебе? А ти?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvad laver du?",
+   "uk": "Що ти робиш? Ким ти працюєш?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvor bor du?",
+   "uk": "Де ти живеш?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvor gammel er du?",
+   "uk": "Скільки тобі років?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Har du børn?",
+   "uk": "У тебе є діти?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det var hyggeligt",
+   "uk": "Було приємно, затишно",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Godnat",
+   "uk": "На добраніч",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Sov godt",
+   "uk": "Солодких снів, добре спи",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvad skal du i weekenden?",
+   "uk": "Що робитимеш на вихідних?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Hvordan var din weekend?",
+   "uk": "Як пройшли твої вихідні?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det lyder spændende",
+   "uk": "Звучить цікаво",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det var godt at se dig",
+   "uk": "Було приємно тебе побачити",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Hils din familie",
+   "uk": "Передавай вітання родині",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Hvor længe har du boet her?",
+   "uk": "Як довго ти тут живеш?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Sikke et vejr!",
+   "uk": "Ну й погода!",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det er lang tid siden",
+   "uk": "Давно не бачилися",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Skal vi drikke en kop kaffe?",
+   "uk": "Вип’ємо кави?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Hvad har du lavet i dag?",
+   "uk": "Що ти сьогодні робив?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Hvad går du og laver for tiden?",
+   "uk": "Чим ти зараз займаєшся?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det er godt at høre",
+   "uk": "Радий це чути",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det må have været hårdt",
+   "uk": "Мабуть, це було важко",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det kan jeg godt forstå",
+   "uk": "Я це добре розумію",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Nå, men…",
+   "uk": "Ну, гаразд … (щоб змінити тему чи завершити розмову)",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det siger du ikke!",
+   "uk": "Та невже!",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hold da op!",
+   "uk": "Ого! Оце так!",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg skal ikke forstyrre mere",
+   "uk": "Більше не заважатиму",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Vi må finde på noget snart",
+   "uk": "Треба скоро щось разом придумати",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hvordan er du havnet i Danmark?",
+   "uk": "Як ти опинився в Данії?",
+   "topic": "Щоденні розмови",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det er…",
+   "uk": "Це … (говорить), коли представляєшся по телефону",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Ring til mig",
+   "uk": "Подзвони мені",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg ringer senere",
+   "uk": "Я подзвоню пізніше",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvem taler jeg med?",
+   "uk": "З ким я розмовляю?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Et øjeblik",
+   "uk": "Хвилинку",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg vil gerne tale med…",
+   "uk": "Я хотів би поговорити з …",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Kan du ringe tilbage?",
+   "uk": "Можеш передзвонити?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg kan ikke høre dig",
+   "uk": "Я тебе не чую",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvad er dit nummer?",
+   "uk": "Який у тебе номер?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Tak for opkaldet",
+   "uk": "Дякую за дзвінок",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg vil gerne aflyse min tid",
+   "uk": "Я хотів би скасувати свій запис",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg vil gerne flytte min tid",
+   "uk": "Я хотів би перенести свій запис",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Har I en ledig tid?",
+   "uk": "У вас є вільний час (для запису)?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Passer det dig på torsdag?",
+   "uk": "Тобі зручно в четвер?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Vil du lægge en besked?",
+   "uk": "Бажаєте залишити повідомлення?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg ringer angående…",
+   "uk": "Я дзвоню щодо …",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Linjen er optaget",
+   "uk": "Лінія зайнята",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg bliver stillet om",
+   "uk": "Мене переключають (на іншого)",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Kan du stave dit navn?",
+   "uk": "Можете назвати ім’я по літерах?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Mit CPR-nummer er…",
+   "uk": "Мій номер CPR …",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg har fået en indkaldelse",
+   "uk": "Я отримав виклик (запрошення) на прийом",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg venter i telefonkø",
+   "uk": "Я чекаю в черзі на лінії",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Du har ringet til…",
+   "uk": "Ви зателефонували до … (автовідповідач)",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg er ikke til at træffe i dag",
+   "uk": "Сьогодні зі мною не можна зв’язатися",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Kan jeg få en tid hurtigst muligt?",
+   "uk": "Чи можна записатися якнайшвидше?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det haster",
+   "uk": "Це терміново",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vender tilbage",
+   "uk": "Я повернуся до цього, відповім пізніше",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Kan jeg få det på skrift?",
+   "uk": "Можна отримати це письмово?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vil gerne bekræfte min tid",
+   "uk": "Я хотів би підтвердити свій запис",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hvornår kan jeg forvente svar?",
+   "uk": "Коли можна чекати відповіді?",
+   "topic": "Телефон і запис",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg synes, at…",
+   "uk": "Я вважаю, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvad synes du?",
+   "uk": "Як ти вважаєш? Що скажеш?",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg kan godt lide…",
+   "uk": "Мені подобається …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg kan ikke lide…",
+   "uk": "Мені не подобається …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det er godt, fordi…",
+   "uk": "Це добре, тому що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det er dårligt, fordi…",
+   "uk": "Це погано, тому що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det synes jeg også",
+   "uk": "Я теж так вважаю",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det synes jeg ikke",
+   "uk": "Я так не вважаю",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Måske har du ret",
+   "uk": "Можливо, ти маєш рацію",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg tror ikke",
+   "uk": "Не думаю",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg mener, at…",
+   "uk": "Я вважаю, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "For mig er det vigtigt, at…",
+   "uk": "Для мене важливо, щоб …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Fordelen er, at…",
+   "uk": "Перевага в тому, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Ulempen er, at…",
+   "uk": "Недолік у тому, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det er et godt spørgsmål",
+   "uk": "Це гарне питання",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg er helt enig",
+   "uk": "Я цілком згоден",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det er jeg ikke så sikker på",
+   "uk": "У цьому я не такий певен",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det har jeg ikke tænkt over",
+   "uk": "Я про це не думав",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Først og fremmest",
+   "uk": "Насамперед",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Til sidst vil jeg sige, at…",
+   "uk": "Наостанок хочу сказати, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg er overbevist om, at…",
+   "uk": "Я переконаний, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Man kan argumentere for, at…",
+   "uk": "Можна стверджувати, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det er vigtigt at understrege, at…",
+   "uk": "Важливо підкреслити, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Alt i alt",
+   "uk": "Загалом, зрештою",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det er en skam, at…",
+   "uk": "Шкода, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg forstår godt dit synspunkt, men…",
+   "uk": "Я розумію твою точку зору, але …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Det taler for, at…",
+   "uk": "Це свідчить на користь того, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hvis jeg skal være ærlig",
+   "uk": "Якщо чесно",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Sammenfattende kan man sige, at…",
+   "uk": "Підсумовуючи, можна сказати, що …",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Set i det lys",
+   "uk": "З огляду на це, у цьому світлі",
+   "topic": "Думка й аргументи",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Kan du hjælpe mig?",
+   "uk": "Можеш мені допомогти?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvor er toilettet?",
+   "uk": "Де туалет?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det virker ikke",
+   "uk": "Це не працює",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg har et problem",
+   "uk": "У мене проблема",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Hvad skal jeg gøre?",
+   "uk": "Що мені робити?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Vent lidt",
+   "uk": "Зачекай трохи",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Kan jeg låne…?",
+   "uk": "Можна позичити …?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Det er for dyrt",
+   "uk": "Це занадто дорого",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Kan du vise mig det?",
+   "uk": "Можеш мені показати?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Ring 112",
+   "uk": "Дзвоніть 112",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "Jeg er faret vild",
+   "uk": "Я заблукав",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg har mistet min pung",
+   "uk": "Я загубив гаманець",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Der er sket en fejl",
+   "uk": "Сталася помилка",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg vil gerne bytte den her",
+   "uk": "Я хотів би обміняти це",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Kan jeg få pengene tilbage?",
+   "uk": "Чи можна повернути гроші?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg har brug for en tolk",
+   "uk": "Мені потрібен перекладач",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Kan du forklare det igen?",
+   "uk": "Можеш пояснити ще раз?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg har glemt min kode",
+   "uk": "Я забув свій код (пароль)",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Undskyld, jeg kom til at…",
+   "uk": "Вибач, я випадково …",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Det var ikke med vilje",
+   "uk": "Це було не навмисно",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "Jeg vil gerne indgive en klage",
+   "uk": "Я хотів би подати скаргу",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Der må være sket en misforståelse",
+   "uk": "Мабуть, сталося непорозуміння",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hvem kan jeg tale med om det?",
+   "uk": "З ким я можу про це поговорити?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vil gerne tale med en leder",
+   "uk": "Я хотів би поговорити з керівником",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg føler mig dårligt behandlet",
+   "uk": "Я відчуваю, що зі мною повелися погано",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Kan jeg få en kvittering?",
+   "uk": "Можна отримати квитанцію?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg har ret til…",
+   "uk": "Я маю право на …",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Jeg vil gerne have det undersøgt",
+   "uk": "Я хотів би, щоб це перевірили",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Hvad er fristen?",
+   "uk": "Який кінцевий термін?",
+   "topic": "Прохання й проблеми",
+   "article": null,
+   "level": 3
+  },
+  {
+   "da": "Kan jeg få udsættelse?",
+   "uk": "Чи можна отримати відстрочку?",
+   "topic": "Прохання й проблеми",
+   "article": null,
    "level": 3
   }
  ]

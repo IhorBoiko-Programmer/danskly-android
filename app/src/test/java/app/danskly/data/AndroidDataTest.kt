@@ -48,6 +48,10 @@ class RecordingEngine(context: Context, listener: OnInitListener, private val in
         spoken += Triple(text.toString(), queueMode, params?.getFloat(Engine.KEY_PARAM_VOLUME) ?: -1f)
         return SUCCESS
     }
+    override fun playSilentUtterance(durationInMs: Long, queueMode: Int, utteranceId: String?): Int {
+        spoken += Triple("<pause $durationInMs>", queueMode, -1f)
+        return SUCCESS
+    }
     override fun stop(): Int {
         stopped = true
         return SUCCESS
@@ -112,8 +116,14 @@ class AndroidSpeakerTest {
             listOf(Triple("Hej!", TextToSpeech.QUEUE_FLUSH, 0.5f), Triple("Kan I komme kl. 14.30?", TextToSpeech.QUEUE_ADD, 0.5f)),
             engine.spoken,
         )
-        s.speak("Hej", slow = true)
-        assertEquals(0.66f, engine.rate, 0.001f)
+        engine.spoken.clear()
+        s.speak("Hej, hvordan går det med dig?", slow = true)
+        assertEquals(0.55f, engine.rate, 0.001f)
+        assertEquals(
+            listOf("Hej, hvordan", "<pause 220>", "går det", "<pause 220>", "med dig?", "<pause 220>"),
+            engine.spoken.map { it.first },
+        )
+        assertEquals(TextToSpeech.QUEUE_FLUSH, engine.spoken.first().second)
     }
 
     @Test
