@@ -98,6 +98,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("відповіді: 15 з 15"))
         handIn()
         assertTrue(exists("Результат: 15 з 15 (100 %)"))
+        assertTrue(has("exam-result") && has("exam-result-end"))
         assertFalse(exists("⏰ Час вийшов — роботу здано автоматично."))
         // After handing in: translations and the right answers.
         assertTrue(exists(exam.texts.first().ukrainian))

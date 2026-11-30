@@ -154,7 +154,7 @@ class ScreenshotTest : UiTest() {
         text("Здати роботу").performClick()
         // The first try earns a badge; wait for its confetti to go away.
         compose.mainClock.advanceTimeBy(3_600)
-        tag("exam-result").scrollIfPossible()
+        tag("exam-result-end").scrollIfPossible()
         compose.mainClock.advanceTimeBy(100)
     }
     @Test fun mockWriting() = shoot("10j_mock_writing", Route.MockExam(app.danskly.core.exam.ExamPart.WRITING)) {

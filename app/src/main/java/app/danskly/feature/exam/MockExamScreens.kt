@@ -125,12 +125,7 @@ private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
             PrimaryButton("Почати · ${part.minutes} хв", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
         } else {
             if (handedIn) {
-                val score = sheet.score(questions)
-                Glass(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("exam-result"), padding = 16.dp) {
-                    if (timeUp) Text("⏰ Час вийшов — роботу здано автоматично.", color = p.bad, fontSize = 14.sp)
-                    Text("Результат: $score з ${questions.size} (${score * 100 / questions.size} %)", color = p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                    Text("Нижче — правильні відповіді й переклад. Перечитай тексти, де помилився.", color = p.muted, fontSize = 14.sp)
-                }
+                ResultCard(sheet.score(questions), questions.size, timeUp, "exam-result")
             } else {
                 ClockBar(left, "відповіді: ${questions.size - sheet.unanswered(questions)} з ${questions.size}")
             }
@@ -139,6 +134,8 @@ private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
             if (!handedIn) {
                 PrimaryButton("Здати роботу", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { handIn(false) }
             } else {
+                // Handing in happens at the bottom of a long page: the score is shown there too.
+                ResultCard(sheet.score(questions), questions.size, timeUp, "exam-result-end")
                 PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) {
                     sheet = ExamSheet()
                     left = part.minutes * 60
@@ -148,6 +145,16 @@ private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ResultCard(score: Int, total: Int, timeUp: Boolean, tag: String) {
+    val p = LocalPalette.current
+    Glass(Modifier.fillMaxWidth().padding(top = 8.dp).testTag(tag), padding = 16.dp) {
+        if (timeUp) Text("⏰ Час вийшов — роботу здано автоматично.", color = p.bad, fontSize = 14.sp)
+        Text("Результат: $score з $total (${score * 100 / total} %)", color = p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+        Text("Нижче — правильні відповіді й переклад. Перечитай тексти, де помилився.", color = p.muted, fontSize = 14.sp)
     }
 }
 
