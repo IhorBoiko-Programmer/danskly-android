@@ -13,7 +13,7 @@ class ContentParserTest {
 
     @Test
     fun loadsEverything() {
-        assertEquals(46, content.topics.size)
+        assertEquals(47, content.topics.size)
         assertTrue(content.words.size >= 1100)
         assertEquals(12, content.grammar.size)
         assertTrue(content.ruleCount >= 110)

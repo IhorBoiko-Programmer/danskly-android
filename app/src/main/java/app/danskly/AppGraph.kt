@@ -9,6 +9,7 @@ import app.danskly.core.content.UpdateChecker
 import app.danskly.core.exercise.ExerciseGenerator
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.WordFormsBuilder
+import app.danskly.core.learning.WordLookup
 import app.danskly.core.learning.WordSearch
 import app.danskly.core.navigation.Navigator
 import app.danskly.core.photo.TextReader
@@ -50,6 +51,7 @@ class AppGraph(
 ) {
     val forms = WordFormsBuilder(repository.content)
     val search = WordSearch({ repository.allWords }, forms)
+    val lookup = WordLookup({ repository.allWords }, forms, repository.content.details)
 
     /** The AI server address: the one set in Settings, else the one built into the app. */
     val serverUrl: String get() = repository.progress.value.settings.serverUrl.ifBlank { builtInServerUrl }

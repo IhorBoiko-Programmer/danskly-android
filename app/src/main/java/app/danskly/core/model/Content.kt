@@ -35,7 +35,6 @@ data class Topic(val name: String, val icon: String, val group: String = "")
 /** A heading on the words screen with its topics, e.g. "Дієслова" → Щоденні дії, Мова й думки… */
 data class TopicGroup(val name: String, val topics: List<Topic>)
 
-/** A Danish sentence with its translation. `danish` may mark highlighted parts with *asterisks*. */
 /** A Danish sentence with its translation. In grammar, [wrong] holds hand-picked wrong words for the gap exercise. */
 data class Example(val danish: String, val ukrainian: String, val wrong: List<String> = emptyList())
 

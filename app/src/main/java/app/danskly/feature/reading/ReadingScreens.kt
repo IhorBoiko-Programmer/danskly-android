@@ -69,6 +69,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
     val p = LocalPalette.current
     val spoken = remember(index) { TextTools.withoutSpeakerNames(text.danish) }
     var translated by remember { mutableStateOf(false) }
+    var tapped by remember(index) { mutableStateOf<Tap?>(null) }
     var checked by remember { mutableStateOf(false) }
     val answers = remember { mutableStateMapOf<Int, Int>() }
     // Options are shuffled once per visit; option 0 in the data is always the right one.
@@ -78,8 +79,15 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
     ScreenColumn {
         LargeTitle(text.title)
         Subtitle(text.kind)
+        Text("👆 Натисни на слово, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
         Glass(Modifier.padding(vertical = 8.dp), padding = 16.dp) {
-            Text(if (translated) text.ukrainian else text.danish, color = p.ink, lineHeight = 24.sp, modifier = Modifier.testTag("reading-text"))
+            if (translated) {
+                Text(text.ukrainian, color = p.ink, lineHeight = 24.sp, modifier = Modifier.testTag("reading-translation"))
+            } else {
+                TappableText(text.danish, tapped, onTap = { tapped = if (tapped == it) null else it }) { tap ->
+                    WordCard(graph, tap, spoken) { tapped = null }
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
                 SpeakPair(spoken)
                 Text(

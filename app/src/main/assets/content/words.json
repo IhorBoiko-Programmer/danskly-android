@@ -211,6 +211,11 @@
    "group": "Прикметники"
   },
   {
+   "name": "Особові займенники",
+   "icon": "🙋",
+   "group": "Службові слова"
+  },
+  {
    "name": "Питання й займенники",
    "icon": "❓",
    "group": "Службові слова"
@@ -11387,6 +11392,629 @@
    "topic": "Прохання й проблеми",
    "article": null,
    "level": 3
+  },
+  {
+   "da": "jeg",
+   "uk": "я",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "du",
+   "uk": "ти",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "han",
+   "uk": "він",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "hun",
+   "uk": "вона",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "vi",
+   "uk": "ми",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "de",
+   "uk": "вони",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "man",
+   "uk": "людина взагалі (неозначено-особове)",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "mig",
+   "uk": "мене, мені",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "dig",
+   "uk": "тебе, тобі",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "ham",
+   "uk": "його, йому",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "hende",
+   "uk": "її, їй",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "os",
+   "uk": "нас, нам",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "jer",
+   "uk": "вас, вам (кількох людей)",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "dem",
+   "uk": "їх, їм",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "sig",
+   "uk": "себе, собі",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "min",
+   "uk": "мій, моя",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "din",
+   "uk": "твій, твоя",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "sin",
+   "uk": "свій, своя (його/її власний)",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "hans",
+   "uk": "його (чий)",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "hendes",
+   "uk": "її (чия)",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "vores",
+   "uk": "наш, наша, наші",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "deres",
+   "uk": "їхній; ваш",
+   "topic": "Особові займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "i",
+   "uk": "в, у; протягом",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "på",
+   "uk": "на; у (в установі)",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "af",
+   "uk": "з, від; (ким)",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "ved",
+   "uk": "біля, коло",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "bag",
+   "uk": "за, позаду",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "den",
+   "uk": "він, вона, воно (про en-слово); цей",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "det",
+   "uk": "це; воно (про et-слово)",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "som",
+   "uk": "який, котрий; як",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "mange",
+   "uk": "багато (чого можна порахувати)",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "nogle",
+   "uk": "кілька, деякі",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "hver",
+   "uk": "кожен, кожна",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "anden",
+   "uk": "інший; другий",
+   "topic": "Питання й займенники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "ikke",
+   "uk": "не",
+   "topic": "Прислівники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "ja",
+   "uk": "так",
+   "topic": "Прислівники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "nej",
+   "uk": "ні",
+   "topic": "Прислівники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "lige",
+   "uk": "щойно; якраз; рівний",
+   "topic": "Прислівники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "igen",
+   "uk": "знову, ще раз",
+   "topic": "Прислівники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "at",
+   "uk": "що; частка перед інфінітивом",
+   "topic": "Сполучники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "da",
+   "uk": "коли (один раз у минулому); тоді",
+   "topic": "Сполучники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "end",
+   "uk": "ніж",
+   "topic": "Сполучники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "et",
+   "uk": "одне; неозначений артикль середнього роду",
+   "topic": "Числа",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "dansk",
+   "uk": "данський; данська мова",
+   "topic": "Спілкування",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "dansker",
+   "uk": "данець, данка",
+   "topic": "Спілкування",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "ting",
+   "uk": "річ",
+   "topic": "Дім і побут",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "gang",
+   "uk": "раз",
+   "topic": "Коли й як часто",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "kultur",
+   "uk": "культура",
+   "topic": "Свята й традиції",
+   "article": "en",
+   "level": 2
+  },
+  {
+   "da": "at kunne",
+   "uk": "могти, вміти",
+   "topic": "Мова й думки",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "at skulle",
+   "uk": "мати (щось зробити), збиратися",
+   "topic": "Справи й рішення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "at ville",
+   "uk": "хотіти",
+   "topic": "Справи й рішення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "at måtte",
+   "uk": "могти (мати дозвіл); мусити",
+   "topic": "Справи й рішення",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "at burde",
+   "uk": "слід, варто",
+   "topic": "Справи й рішення",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "land",
+   "uk": "країна; село (не місто)",
+   "topic": "Суспільство й держава",
+   "article": "et",
+   "level": 1
+  },
+  {
+   "da": "kontor",
+   "uk": "офіс, кабінет",
+   "topic": "Робота й навчання",
+   "article": "et",
+   "level": 1
+  },
+  {
+   "da": "klasse",
+   "uk": "клас",
+   "topic": "Освіта",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "flere",
+   "uk": "більше (за кількістю); кілька",
+   "topic": "Прислівники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "tilbage",
+   "uk": "назад",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "gennem",
+   "uk": "через, крізь",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "imod",
+   "uk": "проти; до, назустріч",
+   "topic": "Місце й прийменники",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "senest",
+   "uk": "найпізніше, не пізніше",
+   "topic": "Коли й як часто",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "ekstra",
+   "uk": "додатковий; додатково",
+   "topic": "Покупки й гроші",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "fælles",
+   "uk": "спільний",
+   "topic": "Суспільство й держава",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "hilsen",
+   "uk": "привіт, вітання",
+   "topic": "Спілкування",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "nummer",
+   "uk": "номер",
+   "topic": "Числа",
+   "article": "et",
+   "level": 1
+  },
+  {
+   "da": "fordel",
+   "uk": "перевага",
+   "topic": "Думка й аргументи",
+   "article": "en",
+   "level": 2
+  },
+  {
+   "da": "krav",
+   "uk": "вимога",
+   "topic": "Робота й навчання",
+   "article": "et",
+   "level": 2
+  },
+  {
+   "da": "tidspunkt",
+   "uk": "момент, час (конкретний)",
+   "topic": "Дні й дати",
+   "article": "et",
+   "level": 2
+  },
+  {
+   "da": "velkommen",
+   "uk": "ласкаво просимо",
+   "topic": "Спілкування",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "mad",
+   "uk": "їжа",
+   "topic": "Продукти",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "tøj",
+   "uk": "одяг",
+   "topic": "Одяг",
+   "article": "et",
+   "level": 1
+  },
+  {
+   "da": "klokke",
+   "uk": "дзвоник; година (klokken)",
+   "topic": "Дні й дати",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "kær",
+   "uk": "дорогий, милий",
+   "topic": "Сім’я й люди",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "fin",
+   "uk": "гарний, добрий, тонкий",
+   "topic": "Оцінка",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "normal",
+   "uk": "нормальний, звичайний",
+   "topic": "Оцінка",
+   "article": null,
+   "level": 2
+  },
+  {
+   "da": "affald",
+   "uk": "сміття, відходи",
+   "topic": "Дім і побут",
+   "article": "et",
+   "level": 2
+  },
+  {
+   "da": "idé",
+   "uk": "ідея",
+   "topic": "Мова й думки",
+   "article": "en",
+   "level": 1
+  },
+  {
+   "da": "januar",
+   "uk": "січень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "februar",
+   "uk": "лютий",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "marts",
+   "uk": "березень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "april",
+   "uk": "квітень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "maj",
+   "uk": "травень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "juni",
+   "uk": "червень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "juli",
+   "uk": "липень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "august",
+   "uk": "серпень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "september",
+   "uk": "вересень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "oktober",
+   "uk": "жовтень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "november",
+   "uk": "листопад",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
+  },
+  {
+   "da": "december",
+   "uk": "грудень",
+   "topic": "Дні й дати",
+   "article": null,
+   "level": 1
   }
  ]
 }

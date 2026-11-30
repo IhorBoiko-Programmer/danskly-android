@@ -121,6 +121,16 @@ class ScreenshotTest : UiTest() {
     @Test fun dictation() = shoot("14_ex_dictation", Route.Exercise(ExerciseType.DICTATION))
     @Test fun readingList() = shoot("15_reading_list", Route.ReadingList)
     @Test fun reading() = shoot("16_reading", Route.Reading(3))
+    @Test fun readingWord() = shoot("16b_reading_word", Route.Reading(3)) {
+        // The first word of the text that is a form of a dictionary word, so the card shows "form → word".
+        val text = graph.repository.content.reading[3].danish
+        val tag = text.split('\n').withIndex().firstNotNullOf { (li, line) ->
+            app.danskly.core.learning.WordLookup.pieces(line).withIndex()
+                .firstOrNull { (_, p) -> p.word?.let { w -> graph.lookup.find(w)?.let { !it.danish.equals(w, true) } } == true }
+                ?.let { "w:$li:${it.index}" }
+        }
+        clickTag(tag)
+    }
     @Test fun grammar() = shoot("17_grammar", Route.Grammar)
     @Test fun grammarSection() = shoot("18_grammar_verbs", Route.GrammarSection(2))
     @Test fun grammarExam() = shoot("18b_grammar_exam", Route.GrammarSection(9))
