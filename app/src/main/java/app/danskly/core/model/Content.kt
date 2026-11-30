@@ -98,6 +98,40 @@ data class Picture(val emoji: String, val danish: String, val ukrainian: String)
 /** Part 2 of the oral exam: two pictures on one subject and questions the examiner may ask. */
 data class PictureTalk(val icon: String, val title: String, val ukrainian: String, val pictures: List<Picture>, val questions: List<Example>)
 
+/** A text in the mock exam; [id] is its letter or number. */
+data class ExamText(val id: String, val title: String, val danish: String, val ukrainian: String)
+
+/** A question with options, one of them right: a reading question, a word gap or a missing paragraph. */
+data class ExamQuestion(val danish: String, val ukrainian: String, val options: List<String>, val answer: Int)
+
+/** A text with gaps: [parts] has one piece more than [gaps], and gap i comes right after parts[i]. */
+data class GapText(val title: String, val ukrainian: String, val parts: List<String>, val gaps: List<ExamQuestion>)
+
+/** A writing task of the mock exam, with a bar chart (task A) or statements to comment on (task B). */
+data class ExamWriting(
+    val title: String,
+    val danish: String,
+    val ukrainian: String,
+    val minWords: Int,
+    val chart: List<Pair<String, Int>> = emptyList(),
+    val statements: List<Example> = emptyList(),
+)
+
+/** A whole practice Prøve i Dansk 3: two reading parts and the writing part. */
+data class MockExam(
+    val booklet: String,
+    val texts: List<ExamText>,
+    val findQuestions: List<ExamQuestion>,
+    val article: ExamText,
+    val articleQuestions: List<ExamQuestion>,
+    val paragraphs: GapText,
+    val paragraphOptions: List<Example>,
+    val words: GapText,
+    val email: ExamWriting,
+    val taskA: ExamWriting,
+    val taskB: ExamWriting,
+)
+
 /** Everything the app teaches. Loaded once from the bundled JSON files. */
 data class Content(
     val topics: List<Topic>,
@@ -115,6 +149,7 @@ data class Content(
     val details: Map<String, WordDetails> = emptyMap(),
     val oralTopics: List<OralTopic> = emptyList(),
     val pictureTalks: List<PictureTalk> = emptyList(),
+    val mockExam: MockExam? = null,
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }

@@ -62,7 +62,7 @@ class MistakesScreenTest : UiTest() {
         clickTag("option:kan")
         assertTrue(exists("Правильно!"))
         click("Далі")
-        tag("answer-field").performTextInput("Jeg bor der.")
+        tag("answer-field").performTextInput("Vi spiser nu.")
         click("Перевірити")
         assertTrue(exists("Не зовсім."))
         click("Результат")

@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.exam.ExamPart
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
@@ -33,12 +34,23 @@ fun ExamScreen(graph: AppGraph) {
                 Text(text, color = p.muted, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
-        SectionTitle("Тренування")
+        SectionTitle("Пробний іспит")
+        GroupedList(MOCK_PARTS) { (part, icon, text) ->
+            ListRow(icon, part.title, text, color) { graph.navigator.open(Route.MockExam(part)) }
+        }
+        SectionTitle("Усна частина")
         GroupedList(listOf(0)) {
             ListRow("🎤", "Усна частина з ШІ", "Презентація теми й розмова за картинками", color) { graph.navigator.open(Route.Oral) }
         }
     }
 }
+
+/** The written parts to practise, with the same time limits as the real exam. */
+private val MOCK_PARTS = listOf(
+    Triple(ExamPart.READING1, "📖", "Знайди текст: 15 питань · 25 хв"),
+    Triple(ExamPart.READING2, "📖", "Питання, пропущені абзаци й слова · 65 хв"),
+    Triple(ExamPart.WRITING, "✍️", "Лист і текст на 200+ слів з оцінкою ШІ · 2,5 год"),
+)
 
 /** The parts of the exam with their times, as the language schools describe them. */
 private val EXAM_PARTS = listOf(

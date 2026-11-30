@@ -29,7 +29,7 @@ class ContentParserTest {
         assertTrue(content.adjectives.isNotEmpty())
         assertEquals(29, content.alphabet.size)
         assertEquals(18, content.sounds.size)
-        assertEquals(8, ContentFiles.ALL.size)
+        assertEquals(9, ContentFiles.ALL.size)
     }
 
     @Test

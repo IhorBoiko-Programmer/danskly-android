@@ -1,5 +1,6 @@
 package app.danskly.core.navigation
 
+import app.danskly.core.exam.ExamPart
 import app.danskly.core.exercise.ExerciseType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +22,7 @@ sealed interface Route {
     data object Mistakes : Route
     data object Exam : Route
     data object Oral : Route
+    data class MockExam(val part: ExamPart) : Route
     data object Search : Route
     data object Stats : Route
     data class Quiz(val topic: String?) : Route

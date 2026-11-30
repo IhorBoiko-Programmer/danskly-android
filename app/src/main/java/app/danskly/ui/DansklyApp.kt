@@ -36,6 +36,7 @@ import app.danskly.AppGraph
 import app.danskly.core.learning.Milestones
 import app.danskly.core.navigation.Route
 import app.danskly.feature.exam.ExamScreen
+import app.danskly.feature.exam.MockExamScreen
 import app.danskly.feature.exam.OralExamScreen
 import app.danskly.feature.exercises.ExerciseScreen
 import app.danskly.feature.exercises.ExercisesScreen
@@ -184,6 +185,7 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     Route.Mistakes -> MistakesScreen(graph)
     Route.Exam -> ExamScreen(graph)
     Route.Oral -> OralExamScreen(graph)
+    is Route.MockExam -> MockExamScreen(graph, route.part)
     Route.Search -> SearchScreen(graph)
     Route.Stats -> StatsScreen(graph)
     is Route.Quiz -> if (route.topic == null) BlitzScreen(graph) else QuizScreen(graph, route.topic)
@@ -219,6 +221,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.Mistakes -> "Мої помилки"
         Route.Exam -> "Іспит PD3"
         Route.Oral -> "Усна частина"
+        is Route.MockExam -> route.part.title
         Route.Search -> "Пошук"
         Route.Stats -> "Мій прогрес"
         is Route.Quiz -> if (route.topic == null) "Бліц" else "Тест"

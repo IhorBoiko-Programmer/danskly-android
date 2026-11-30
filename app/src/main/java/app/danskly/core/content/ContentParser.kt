@@ -2,7 +2,9 @@ package app.danskly.core.content
 
 import app.danskly.core.json.Json
 import app.danskly.core.json.JsonValue
+import app.danskly.core.json.JsonException
 import app.danskly.core.json.arr
+import app.danskly.core.json.child
 import app.danskly.core.json.int
 import app.danskly.core.json.list
 import app.danskly.core.json.obj
@@ -13,6 +15,11 @@ import app.danskly.core.model.AdjectiveEntry
 import app.danskly.core.model.Article
 import app.danskly.core.model.Content
 import app.danskly.core.model.Example
+import app.danskly.core.model.ExamQuestion
+import app.danskly.core.model.ExamText
+import app.danskly.core.model.ExamWriting
+import app.danskly.core.model.GapText
+import app.danskly.core.model.MockExam
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
@@ -40,7 +47,8 @@ object ContentFiles {
     const val PRONUNCIATION = "pronunciation.json"
     const val DETAILS = "details.json"
     const val ORAL = "oral.json"
-    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL)
+    const val EXAM = "exam.json"
+    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL, EXAM)
 }
 
 /** Turns the bundled JSON files into a [Content] model. `read` returns a file's text by name. */
@@ -83,8 +91,49 @@ object ContentParser {
                     )
                 }
             },
+            mockExam = Json.parse(read(ContentFiles.EXAM)).obj().toMockExam(),
         )
     }
+
+    private fun JsonValue.Obj.toMockExam(): MockExam {
+        val r1 = part("reading1")
+        val r2 = part("reading2")
+        val writing = part("writing")
+        val texts = r1.list("texts").map { it.obj().toExamText() }
+        val ids = texts.map { it.id }
+        val paragraphs = r2.part("paragraphs")
+        val options = paragraphs.pairs("options")
+        val words = r2.part("words")
+        return MockExam(
+            booklet = r1.str("title"),
+            texts = texts,
+            findQuestions = r1.list("questions").map { it.obj().let { q -> ExamQuestion(q.str("da"), q.str("uk"), ids, ids.indexOf(q.str("answer"))) } },
+            article = r2.part("article").toExamText(),
+            articleQuestions = r2.list("questions").map { it.obj().let { q -> ExamQuestion(q.str("da"), q.str("uk"), q.strings("options"), q.int("answer", 0)) } },
+            paragraphs = GapText(
+                paragraphs.str("title"), paragraphs.str("uk"), paragraphs.strings("parts"),
+                paragraphs.list("answers").map { a -> ExamQuestion("", "", options.map { it.danish }, (a as JsonValue.Num).value.toInt()) },
+            ),
+            paragraphOptions = options,
+            words = GapText(
+                words.str("title"), words.str("uk"), words.strings("parts"),
+                words.list("gaps").map { it.obj().let { g -> ExamQuestion("", "", g.strings("options"), g.int("answer", 0)) } },
+            ),
+            email = writing.part("email").toExamWriting(),
+            taskA = writing.part("a").toExamWriting(),
+            taskB = writing.part("b").toExamWriting(),
+        )
+    }
+
+    private fun JsonValue.Obj.part(key: String) = child(key) ?: throw JsonException("Missing object '$key'")
+
+    private fun JsonValue.Obj.toExamText() = ExamText(str("id"), str("title"), str("da"), str("uk"))
+
+    private fun JsonValue.Obj.toExamWriting() = ExamWriting(
+        str("title"), str("da"), str("uk"), int("minWords", 0),
+        chart = list("chart").map { it.obj().let { c -> c.str("label") to c.int("value", 0) } },
+        statements = pairs("statements"),
+    )
 
     private fun JsonValue.Obj.toWord() =
         Word(danish = str("da"), ukrainian = str("uk"), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
