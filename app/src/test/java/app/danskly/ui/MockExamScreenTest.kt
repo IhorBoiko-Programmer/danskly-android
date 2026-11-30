@@ -4,6 +4,8 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -105,7 +107,8 @@ class MockExamScreenTest : UiTest() {
         // Options can no longer be changed.
         tag("opt:find:0:0").assertIsNotEnabled()
         press("Ще раз")
-        assertTrue(exists("Почати · 25 хв"))
+        compose.mainClock.advanceTimeBy(500)
+        assertTrue(compose.onRoot(useUnmergedTree = true).printToString(), exists("Почати · 25 хв"))
     }
 
     @Test
