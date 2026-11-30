@@ -25,10 +25,13 @@ class MockExamScreenTest : UiTest() {
 
     private fun count(value: String) = compose.onAllNodes(androidx.compose.ui.test.hasText(value)).fetchSemanticsNodes().size
 
-    /** Scrolls and lets a frame pass, so the click lands where the node now is (the clock does not move by itself here). */
+    /**
+     * Scrolling animates, and the clock does not move by itself here: let the scroll finish so the click lands
+     * where the node now is.
+     */
     private fun androidx.compose.ui.test.SemanticsNodeInteraction.scrollThere(): androidx.compose.ui.test.SemanticsNodeInteraction {
         scrollIfPossible()
-        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(SCROLL_MS)
         return this
     }
 
@@ -110,7 +113,7 @@ class MockExamScreenTest : UiTest() {
         val wrong = (exam.findQuestions.first().answer + 1) % exam.texts.size
         tap("opt:find:0:$wrong")
         compose.mainClock.advanceTimeBy(61_000)
-        assertTrue(exists("⏱ 23:59"))
+        assertTrue(exists("⏱ 23:58"))
         compose.mainClock.advanceTimeBy(24 * 60_000L + 3_500)
         assertTrue(exists("⏰ Час вийшов — роботу здано автоматично."))
         assertTrue(exists("Результат: 0 з 15 (0 %)"))
@@ -205,5 +208,9 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях."))
         type("exam-email", "Hej Karin.")
         tag("grade:email").assertIsNotEnabled()
+    }
+
+    private companion object {
+        const val SCROLL_MS = 1_000L
     }
 }

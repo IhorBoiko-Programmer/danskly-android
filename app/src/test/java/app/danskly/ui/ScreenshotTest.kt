@@ -134,23 +134,23 @@ class ScreenshotTest : UiTest() {
     @Test fun mockReading() = shoot("10h_mock_reading1", Route.MockExam(app.danskly.core.exam.ExamPart.READING1)) {
         compose.mainClock.autoAdvance = false
         text("Почати · 25 хв").scrollIfPossible()
-        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(1_000)
         text("Почати · 25 хв").performClick()
         compose.mainClock.advanceTimeBy(83_000)
     }
     @Test fun mockReadingResult() = shoot("10i_mock_reading2_result", Route.MockExam(app.danskly.core.exam.ExamPart.READING2)) {
         compose.mainClock.autoAdvance = false
         text("Почати · 65 хв").scrollIfPossible()
-        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(1_000)
         text("Почати · 65 хв").performClick()
         compose.mainClock.advanceTimeBy(100)
         graph.repository.content.mockExam!!.articleQuestions.forEachIndexed { i, _ ->
             tag("opt:mc:$i:1").scrollIfPossible()
-            compose.mainClock.advanceTimeByFrame()
+            compose.mainClock.advanceTimeBy(1_000)
             tag("opt:mc:$i:1").performClick()
         }
         text("Здати роботу").scrollIfPossible()
-        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(1_000)
         text("Здати роботу").performClick()
         // The first try earns a badge; wait for its confetti to go away.
         compose.mainClock.advanceTimeBy(3_600)
@@ -160,7 +160,7 @@ class ScreenshotTest : UiTest() {
     @Test fun mockWriting() = shoot("10j_mock_writing", Route.MockExam(app.danskly.core.exam.ExamPart.WRITING)) {
         compose.mainClock.autoAdvance = false
         text("Почати · 2,5 год").scrollIfPossible()
-        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(1_000)
         text("Почати · 2,5 год").performClick()
         compose.mainClock.advanceTimeBy(100)
         tag("task:A").scrollIfPossible()
