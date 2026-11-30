@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -80,16 +81,31 @@ import app.danskly.ui.theme.TileColors
 @Composable
 fun ExercisesScreen(graph: AppGraph) {
     val types = remember { graph.exerciseGenerator().availableTypes() }
+    val progress by graph.repository.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Завдання")
         Subtitle("Кожна сесія — ${ExerciseSession.DEFAULT_LENGTH} вправ")
+        // Mistakes first: what is due today is the most useful thing to practise.
+        val due = remember(progress) { graph.repository.dueMistakes().size }
+        val kept = progress.mistakeLog.size
+        GroupedList(listOf(0)) {
+            val subtitle = if (kept == 0) "Тут збираються неправильні відповіді" else "На сьогодні: $due · усього: $kept"
+            ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
+        }
+        SectionTitle("Вправи")
         GroupedList(types.withIndex().toList()) { (i, t) ->
             ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }
         }
-        SectionTitle("Говоріння")
-        GroupedList(listOf(0)) {
-            ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.exercises.first) {
-                graph.navigator.open(Route.Speaking)
+        SectionTitle("Слухання й говоріння")
+        GroupedList(listOf(0, 1)) { i ->
+            if (i == 0) {
+                ListRow("🔢", "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", TileColors.exercises.first) {
+                    graph.navigator.open(Route.Numbers)
+                }
+            } else {
+                ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.exercises.first) {
+                    graph.navigator.open(Route.Speaking)
+                }
             }
         }
     }
@@ -146,11 +162,20 @@ fun OptionButton(text: String, state: OptionState, onClick: () -> Unit) {
     )
 }
 
-/** A session of 10 exercises of one type, then a results screen. */
+/** A session of 10 exercises of one type, then a results screen. Wrong answers go to «Мої помилки». */
 @Composable
 fun ExerciseScreen(graph: AppGraph, type: ExerciseType) {
+    ExerciseRun(graph, start = { ExerciseSession(type, graph.exerciseGenerator()) }, review = false)
+}
+
+/**
+ * Runs a session made by [start]. In a [review] of kept mistakes each answer moves the mistake on (or back);
+ * otherwise a wrong answer is kept as a new mistake. [onAgain] replaces "start again" on the results screen.
+ */
+@Composable
+fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, onAgain: (() -> Unit)? = null) {
     val repo = graph.repository
-    var session by remember { mutableStateOf(ExerciseSession(type, graph.exerciseGenerator())) }
+    var session by remember { mutableStateOf(start()) }
     // ExerciseSession is plain Kotlin; the UI draws an immutable snapshot that is refreshed after every change.
     var state by remember { mutableStateOf(session.state()) }
     val p = LocalPalette.current
@@ -158,8 +183,8 @@ fun ExerciseScreen(graph: AppGraph, type: ExerciseType) {
     ScreenColumn {
         if (state.isFinished) {
             LaunchedEffect(session) { repo.markDone(DailyTask.EXERCISE) }
-            Results(state, onAgain = {
-                session = ExerciseSession(type, graph.exerciseGenerator())
+            Results(state, againText = if (onAgain == null) "Ще раз" else "До списку", onAgain = onAgain ?: {
+                session = start()
                 state = session.state()
             }, onBack = { graph.navigator.back() })
             return@ScreenColumn
@@ -169,6 +194,7 @@ fun ExerciseScreen(graph: AppGraph, type: ExerciseType) {
         val record: (Verdict) -> Unit = { v ->
             val q = state.question
             if (q is TypingQuestion && q.word != null) repo.grade(q.word, v.correct) else repo.recordAction()
+            if (review) repo.reviewMistake(q, v.correct) else if (!v.correct) repo.recordMistake(q)
             state = session.state()
         }
         // The last branch is `else`: an exhaustive `is` check would add a fallback branch that can never run.
@@ -310,7 +336,7 @@ private fun Feedback(v: Verdict, q: Question) {
 }
 
 @Composable
-private fun Results(session: SessionState, onAgain: () -> Unit, onBack: () -> Unit) {
+private fun Results(session: SessionState, againText: String, onAgain: () -> Unit, onBack: () -> Unit) {
     val p = LocalPalette.current
     val percent = session.score * 100 / session.length
     val (emoji, text) = when {
@@ -337,7 +363,7 @@ private fun Results(session: SessionState, onAgain: () -> Unit, onBack: () -> Un
     }
     Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         SecondaryButton("До завдань", Modifier.weight(1f), onClick = onBack)
-        PrimaryButton("Ще раз", Modifier.weight(1f), onClick = onAgain)
+        PrimaryButton(againText, Modifier.weight(1f), onClick = onAgain)
     }
 }
 

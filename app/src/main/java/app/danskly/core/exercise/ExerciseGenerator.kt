@@ -17,7 +17,7 @@ class ExerciseGenerator(
     private val isStudied: (Word) -> Boolean,
     private val random: Random = Random.Default,
     private val speechAvailable: Boolean = true,
-) {
+) : QuestionSource {
     private data class GapItem(val sentence: String, val answer: String, val translation: String, val wrong: List<String>, val rule: GrammarRule, val full: String)
     private data class Sentence(val danish: String, val ukrainian: String)
 
@@ -54,7 +54,7 @@ class ExerciseGenerator(
 
     fun availableTypes(): List<ExerciseType> = ExerciseType.entries.filter { !it.needsSpeech || speechAvailable }
 
-    fun next(type: ExerciseType): Question = when (type) {
+    override fun next(type: ExerciseType): Question = when (type) {
         ExerciseType.MIX -> next(availableTypes().filter { it != ExerciseType.MIX }.random(random))
         ExerciseType.GAP -> gap()
         ExerciseType.BUILD -> build()

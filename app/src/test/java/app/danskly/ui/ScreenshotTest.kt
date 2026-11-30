@@ -119,6 +119,11 @@ class ScreenshotTest : UiTest() {
     @Test fun build() = shoot("12_ex_build", Route.Exercise(ExerciseType.BUILD)) { clickTag("bank:0") }
     @Test fun write() = shoot("13_ex_write", Route.Exercise(ExerciseType.WRITE))
     @Test fun dictation() = shoot("14_ex_dictation", Route.Exercise(ExerciseType.DICTATION))
+    @Test fun numbers() = shoot("10c_numbers", Route.Numbers)
+    @Test fun numbersAnswered() = shoot("10d_numbers_answered", Route.Numbers) {
+        tag("number-answer").performTextInput("12")
+        click("Перевірити")
+    }
     @Test fun readingList() = shoot("15_reading_list", Route.ReadingList)
     @Test fun reading() = shoot("16_reading", Route.Reading(3))
     @Test fun readingWord() = shoot("16b_reading_word", Route.Reading(3)) {

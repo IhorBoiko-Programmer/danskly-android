@@ -1,5 +1,8 @@
 package app.danskly.core.learning
 
+import app.danskly.core.exercise.ExerciseSession
+import app.danskly.core.exercise.Question
+import app.danskly.core.exercise.forReview
 import app.danskly.core.model.Content
 import app.danskly.core.model.DailyPlan
 import app.danskly.core.model.DailyTask
@@ -7,6 +10,7 @@ import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
+import app.danskly.core.model.MistakeEntry
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
 import app.danskly.core.model.Topic
@@ -154,6 +158,37 @@ class LearningRepository(
         recordAction(DailyTask.READING)
     }
 
+    // ---------- my mistakes ----------
+
+    /** Keeps a wrongly answered question to come back tomorrow (again from the start if it was already kept). */
+    fun recordMistake(question: Question) = update { p ->
+        val key = ExerciseSession.promptOf(question)
+        val entry = MistakeEntry(question.forReview(), step = 0, due = clock.nowMillis() + DAY_MILLIS)
+        p.copy(mistakeLog = (p.mistakeLog.filterNot { ExerciseSession.promptOf(it.question) == key } + entry).takeLast(MAX_MISTAKES))
+    }
+
+    /** Whole days until [entry] comes back; 0 when it is due. */
+    fun daysUntil(entry: MistakeEntry): Long = ((entry.due - clock.nowMillis() + DAY_MILLIS - 1) / DAY_MILLIS).coerceAtLeast(0)
+
+    /** Mistakes whose day has come, oldest first. */
+    fun dueMistakes(): List<MistakeEntry> = current.mistakeLog.filter { it.due <= clock.nowMillis() }.sortedBy { it.due }
+
+    /**
+     * A kept mistake answered again: right moves it on to come back after 3 and then 7 days and after the
+     * third right answer it is gone; wrong starts it again from 1 day.
+     */
+    fun reviewMistake(question: Question, correct: Boolean) = update { p ->
+        val key = ExerciseSession.promptOf(question)
+        val entry = p.mistakeLog.firstOrNull { ExerciseSession.promptOf(it.question) == key } ?: return@update p
+        val rest = p.mistakeLog - entry
+        val step = if (correct) entry.step + 1 else 0
+        if (step >= REVIEW_DAYS.size) {
+            p.copy(mistakeLog = rest)
+        } else {
+            p.copy(mistakeLog = rest + entry.copy(step = step, due = clock.nowMillis() + REVIEW_DAYS[step] * DAY_MILLIS))
+        }
+    }
+
     // ---------- today ----------
 
     fun todayLog(): DayLog = current.todayLog(clock.today().toString())
@@ -254,5 +289,10 @@ class LearningRepository(
         const val WEEK = 7
         /** Jumps through the list, so consecutive days show words from different topics. */
         private const val WORD_OF_DAY_STEP = 37L
+        const val DAY_MILLIS = 86_400_000L
+        /** After how many days a kept mistake comes back: first, after one right answer, after two. */
+        val REVIEW_DAYS = listOf(1L, 3L, 7L)
+        /** The oldest mistakes are dropped beyond this many. */
+        const val MAX_MISTAKES = 200
     }
 }

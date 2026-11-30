@@ -1,5 +1,7 @@
 package app.danskly.core.model
 
+import app.danskly.core.exercise.Question
+
 /** Spaced-repetition state of one word: its box (0–4) and when it is due again. */
 data class CardState(val box: Int, val dueAt: Long)
 
@@ -45,6 +47,12 @@ data class WordDetails(
     val phrases: List<Example>,
 )
 
+/**
+ * A question the learner got wrong. It comes back after 1, 3 and 7 days ([step] 0, 1, 2) and is gone once
+ * answered right three times in a row; a wrong answer starts it again from 1 day.
+ */
+data class MistakeEntry(val question: Question, val step: Int, val due: Long)
+
 /** Everything the learner has done. Saved on the device after every change. */
 data class Progress(
     val cards: Map<String, CardState> = emptyMap(),
@@ -67,6 +75,8 @@ data class Progress(
     val passedTopics: Map<String, Int> = emptyMap(),
     /** The best Бліц score. */
     val blitzBest: Int = 0,
+    /** Questions answered wrong, waiting to come back (see [MistakeEntry]). */
+    val mistakeLog: List<MistakeEntry> = emptyList(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX

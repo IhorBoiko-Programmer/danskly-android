@@ -1,5 +1,9 @@
 package app.danskly.core.progress
 
+import app.danskly.core.exercise.ChoiceQuestion
+import app.danskly.core.exercise.Question
+import app.danskly.core.exercise.TilesQuestion
+import app.danskly.core.exercise.TypingQuestion
 import app.danskly.core.json.Json
 import app.danskly.core.json.JsonException
 import app.danskly.core.json.JsonValue
@@ -22,6 +26,7 @@ import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.LearningGoal
+import app.danskly.core.model.MistakeEntry
 import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
@@ -51,6 +56,7 @@ object ProgressCodec {
             "mistakes" to p.mistakes,
             "passed" to p.passedTopics,
             "blitz" to p.blitzBest,
+            "review" to p.mistakeLog.map { json("q" to encodeQuestion(it.question), "step" to it.step, "due" to it.due) },
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -108,6 +114,11 @@ object ProgressCodec {
             mistakes = counts(o.child("mistakes")),
             passedTopics = counts(o.child("passed")),
             blitzBest = o.int("blitz"),
+            mistakeLog = o.list("review").mapNotNull { e ->
+                val x = e as? JsonValue.Obj ?: return@mapNotNull null
+                val q = x.child("q")?.let { decodeQuestion(it) } ?: return@mapNotNull null
+                MistakeEntry(q, x.int("step"), x.long("due"))
+            },
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),
@@ -133,6 +144,31 @@ object ProgressCodec {
         val index = k.toIntOrNull() ?: return@mapNotNull null
         index to ((v as? JsonValue.Num)?.value?.toInt() ?: 0)
     }.toMap()
+
+    /** A question as saved in the mistake log. The word a typing question practises is not kept. */
+    fun encodeQuestion(q: Question): JsonValue.Obj = when (q) {
+        is ChoiceQuestion -> json("type" to "choice", "tag" to q.tag, "prompt" to q.prompt, "hint" to q.hint, "options" to q.options, "answer" to q.answer, "speak" to q.speak, "explanation" to q.explanation)
+        is TilesQuestion -> json("type" to "tiles", "tag" to q.tag, "prompt" to q.prompt, "tiles" to q.tiles, "answer" to q.answer, "ending" to q.ending, "speak" to q.speak)
+        is TypingQuestion -> json(
+            "type" to "typing", "tag" to q.tag, "prompt" to q.prompt, "hint" to q.hint, "accepted" to q.accepted,
+            "alternatives" to q.alternatives, "speak" to q.speak, "audio" to q.audio, "explanation" to q.explanation,
+        )
+    }
+
+    /** The question saved by [encodeQuestion]; null when it is damaged or of an unknown kind. */
+    fun decodeQuestion(o: JsonValue.Obj): Question? = try {
+        when (o.strOrNull("type")) {
+            "choice" -> ChoiceQuestion(o.str("tag"), o.str("prompt"), o.strOrNull("hint"), o.strings("options"), o.str("answer"), o.str("speak"), o.strOrNull("explanation"))
+            "tiles" -> TilesQuestion(o.str("tag"), o.str("prompt"), o.strings("tiles"), o.strings("answer"), o.str("ending"), o.str("speak"))
+            "typing" -> TypingQuestion(
+                o.str("tag"), o.str("prompt"), o.strOrNull("hint"), o.strings("accepted"), o.strings("alternatives"), o.str("speak"),
+                audio = o.strOrNull("audio"), explanation = o.strOrNull("explanation"),
+            )
+            else -> null
+        }
+    } catch (e: JsonException) {
+        null
+    }
 
     fun encodeDetails(d: WordDetails): JsonValue.Obj = json(
         "pos" to d.partOfSpeech,

@@ -58,5 +58,8 @@ data class TypingQuestion(
     override val explanation: String? = null,
 ) : Question
 
+/** The question as kept for «Мої помилки»: without the dictionary word, which only a lesson grades. */
+fun Question.forReview(): Question = if (this is TypingQuestion) copy(word = null) else this
+
 /** Result of checking one answer. [note] explains a forgiven mistake. */
 data class Verdict(val correct: Boolean, val correctAnswer: String, val note: String? = null)

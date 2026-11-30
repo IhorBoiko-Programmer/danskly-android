@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.exercise.asChoice
 import app.danskly.core.exercise.PASS_PERCENT
 import app.danskly.core.exercise.QuizGenerator
 import app.danskly.core.exercise.QuizMode
@@ -76,6 +77,7 @@ fun QuizScreen(graph: AppGraph, topic: String) {
                 val q = current.current
                 repo.grade(q.word, option == q.answer)
                 repo.recordQuizAnswer(option == q.answer)
+                if (option != q.answer) repo.recordMistake(q.asChoice())
                 round = next
             },
             onNext = { round = current.next() },

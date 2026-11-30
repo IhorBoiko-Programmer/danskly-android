@@ -1,5 +1,17 @@
 package app.danskly.core.exercise
 
+/** Where a session gets its questions: the generator, or the learner's kept mistakes. */
+fun interface QuestionSource {
+    fun next(type: ExerciseType): Question
+}
+
+/** The kept mistakes in turn, for a «Мої помилки» session. */
+class ListSource(private val questions: List<Question>) : QuestionSource {
+    private var index = 0
+
+    override fun next(type: ExerciseType): Question = questions[index++ % questions.size]
+}
+
 /** A mistake shown on the results screen. */
 data class Mistake(val question: String, val correctAnswer: String)
 
@@ -22,7 +34,7 @@ data class SessionState(
  */
 class ExerciseSession(
     val type: ExerciseType,
-    private val generator: ExerciseGenerator,
+    private val generator: QuestionSource,
     val length: Int = DEFAULT_LENGTH,
 ) {
     private var index: Int = 0
@@ -73,6 +85,9 @@ class ExerciseSession(
     companion object {
         const val DEFAULT_LENGTH = 10
         private const val MAX_RETRIES = 6
+
+        /** How a question is listed: a dictation by its task, so the list does not give the sentence away. */
+        fun titleOf(q: Question): String = if (q is TypingQuestion && q.audio != null) q.prompt else promptOf(q)
 
         fun promptOf(q: Question): String = when (q) {
             is ChoiceQuestion -> q.prompt

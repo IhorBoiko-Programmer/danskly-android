@@ -2,6 +2,7 @@ package app.danskly.feature.reading
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -77,7 +79,9 @@ fun TappableText(text: String, tapped: Tap?, onTap: (Tap) -> Unit, card: @Compos
 private fun PieceText(piece: TextPiece, selected: Boolean, modifier: Modifier, onTap: (String) -> Unit) {
     val p = LocalPalette.current
     val word = piece.word
-    val tappable = if (word == null) Modifier else Modifier.clickable(role = Role.Button, onClickLabel = "Переклад слова") { onTap(word) }
+    // A name or a number takes its own taps, so they do not open the word next to it (a tap counts for any
+    // tappable word within the finger's reach).
+    val tappable = if (word == null) Modifier.pointerInput(Unit) { detectTapGestures { } } else Modifier.clickable(role = Role.Button, onClickLabel = "Переклад слова") { onTap(word) }
     Text(
         piece.text,
         modifier

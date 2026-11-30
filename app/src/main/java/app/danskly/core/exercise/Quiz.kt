@@ -13,6 +13,16 @@ enum class QuizMode(val label: String) {
 /** One quiz question about [word]. In [QuizMode.LISTEN] the prompt is spoken, not shown. */
 data class QuizQuestion(val word: Word, val mode: QuizMode, val prompt: String, val options: List<String>, val answer: String)
 
+/** The question as an exercise for «Мої помилки»; a listening question is then shown as text. */
+fun QuizQuestion.asChoice(): ChoiceQuestion = ChoiceQuestion(
+    tag = "Тест теми",
+    prompt = if (mode == QuizMode.LISTEN) word.display else prompt,
+    hint = mode.label,
+    options = options,
+    answer = answer,
+    speak = word.display,
+)
+
 /** Multiple-choice vocabulary quiz over a set of words (a topic or all words). */
 class QuizGenerator(private val words: List<Word>, private val random: Random = Random.Default) {
 

@@ -56,6 +56,7 @@ import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -103,6 +104,14 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         GroupedList(items) { item ->
             val done = item.task in log.done
             ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else TileColors.today.first) { graph.navigator.open(item.route) }
+        }
+        // Yesterday's mistakes, when there are some to go over today.
+        val mistakes = remember(progress) { repo.dueMistakes().size }
+        if (mistakes > 0) {
+            SectionTitle("Ще на сьогодні")
+            GroupedList(listOf(mistakes)) { n ->
+                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first) { graph.navigator.open(Route.Mistakes) }
+            }
         }
     }
 }
