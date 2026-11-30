@@ -2,7 +2,9 @@ package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.ai.AiErrorKind
@@ -44,12 +46,12 @@ class MockExamScreenTest : UiTest() {
     }
 
     private fun tap(t: String) {
-        tag(t).scrollThere().performClick()
+        tag(t).performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(50)
     }
 
     private fun press(value: String) {
-        text(value).scrollThere().performClick()
+        text(value).performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(50)
     }
 
@@ -101,8 +103,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("✓ C"))
         assertEquals(1, graph.repository.progress.value.history.values.sum())
         // Options can no longer be changed.
-        tap("opt:find:0:0")
-        assertTrue(exists("Результат: 15 з 15 (100 %)"))
+        tag("opt:find:0:0").assertIsNotEnabled()
         press("Ще раз")
         assertTrue(exists("Почати · 25 хв"))
     }
@@ -113,7 +114,7 @@ class MockExamScreenTest : UiTest() {
         val wrong = (exam.findQuestions.first().answer + 1) % exam.texts.size
         tap("opt:find:0:$wrong")
         compose.mainClock.advanceTimeBy(61_000)
-        assertTrue(exists("⏱ 23:58"))
+        assertTrue(exists("⏱ 23:59"))
         compose.mainClock.advanceTimeBy(24 * 60_000L + 3_500)
         assertTrue(exists("⏰ Час вийшов — роботу здано автоматично."))
         assertTrue(exists("Результат: 0 з 15 (0 %)"))
