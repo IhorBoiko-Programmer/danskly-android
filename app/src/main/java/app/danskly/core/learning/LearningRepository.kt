@@ -23,6 +23,8 @@ import app.danskly.core.time.Clock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 sealed interface AddWordResult {
     data class Added(val word: Word) : AddWordResult
@@ -183,7 +185,7 @@ class LearningRepository(
         val rest = p.mistakeLog - entry
         val step = if (correct) entry.step + 1 else 0
         if (step >= REVIEW_DAYS.size) {
-            p.copy(mistakeLog = rest)
+            p.copy(mistakeLog = rest, mistakesFixed = p.mistakesFixed + 1)
         } else {
             p.copy(mistakeLog = rest + entry.copy(step = step, due = clock.nowMillis() + REVIEW_DAYS[step] * DAY_MILLIS))
         }
@@ -273,10 +275,45 @@ class LearningRepository(
 
     private fun Progress.todayLog(today: String): DayLog = day?.takeIf { it.date == today } ?: DayLog(today)
 
+    /**
+     * Today's first action: the streak grows if the learner was here yesterday, or if freezes cover the days
+     * missed in between. Every 7 days in a row earn a freeze (at most [MAX_FREEZES]).
+     */
     private fun Progress.withStreak(today: String): Progress {
         if (lastActiveDate == today) return this
-        val yesterday = clock.today().minusDays(1).toString()
-        return copy(streak = if (lastActiveDate == yesterday) streak + 1 else 1, lastActiveDate = today)
+        val missed = missedDays()
+        val saved = missed != null && missed in 1..freezes
+        val next = if (missed == 0L || saved) streak + 1 else 1
+        val used = if (saved) missed!!.toInt() else 0
+        val earned = if (next % FREEZE_EVERY == 0) 1 else 0
+        return copy(
+            streak = next,
+            bestStreak = maxOf(bestStreak, next),
+            lastActiveDate = today,
+            freezes = minOf(MAX_FREEZES, freezes - used + earned),
+            freezeUsedOn = if (saved) today else freezeUsedOn,
+        )
+    }
+
+    /** Whole days without practice between the last active day and today; null before the first one. */
+    private fun Progress.missedDays(): Long? = lastActiveDate?.let { ChronoUnit.DAYS.between(LocalDate.parse(it), clock.today()) - 1 }
+
+    /** The streak as it stands today: kept while today, yesterday or freezes still cover the gap, else 0. */
+    fun currentStreak(): Int {
+        val missed = current.missedDays() ?: return 0
+        return if (missed <= current.freezes) current.streak else 0
+    }
+
+    /** Days missed that a freeze will cover if the learner practises today (0 when nothing is at risk). */
+    fun daysToFreeze(): Int = current.missedDays()?.takeIf { it in 1..current.freezes }?.toInt() ?: 0
+
+    /** True on the day a freeze saved the streak. */
+    fun freezeSavedToday(): Boolean = current.freezeUsedOn == clock.today().toString()
+
+    /** Keeps the best score of a reading part of the mock exam and counts the work for today. */
+    fun saveExamScore(part: String, score: Int) {
+        update { it.copy(examBest = it.examBest + (part to maxOf(score, it.examBest[part] ?: 0))) }
+        recordAction()
     }
 
     companion object {
@@ -294,5 +331,8 @@ class LearningRepository(
         val REVIEW_DAYS = listOf(1L, 3L, 7L)
         /** The oldest mistakes are dropped beyond this many. */
         const val MAX_MISTAKES = 200
+        /** A streak freeze is earned for every this many days in a row. */
+        const val FREEZE_EVERY = 7
+        const val MAX_FREEZES = 2
     }
 }

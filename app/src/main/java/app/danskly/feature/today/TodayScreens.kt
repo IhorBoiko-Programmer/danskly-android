@@ -71,6 +71,8 @@ private data class TodayItem(val task: DailyTask, val icon: String, val title: S
 fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
     val repo = graph.repository
     val progress by repo.progress.collectAsState()
+    // Read while progress is read above, so it follows every change; 0 once the streak is lost.
+    val streak = remember(progress) { repo.currentStreak() }
     val p = LocalPalette.current
     val log = repo.todayLog()
     val due = repo.dueWords().size
@@ -93,14 +95,15 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                 Text("${log.actions} з $goal", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = p.ink)
                 Text(if (log.actions >= goal) "Денну мету виконано!" else "дій до денної мети", color = p.muted)
                 // The streak only once there is one, on its own line with the flame.
-                if (progress.streak > 0) {
+                if (streak > 0) {
                     Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Flame(progress.streak, 15.sp)
-                        Text(" серія ${progress.streak} дн.", color = p.muted, maxLines = 1)
+                        Flame(streak, 15.sp)
+                        Text(" серія $streak дн.${if (progress.freezes > 0) " · 🧊 ${progress.freezes}" else ""}", color = p.muted, maxLines = 1)
                     }
                 }
             }
         }
+        FreezeNote(repo, progress)
         GroupedList(items) { item ->
             val done = item.task in log.done
             ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else TileColors.today.first) { graph.navigator.open(item.route) }
@@ -249,3 +252,15 @@ private const val CAMERA_DISTANCE = 14f
 private const val FRONT_WASH = 0.22f
 private const val BACK_WASH = 0.34f
 private const val EDGE = 0.35f
+
+/** Says when a streak freeze saved the streak today, or will save it once the learner does something today. */
+@Composable
+private fun FreezeNote(repo: app.danskly.core.learning.LearningRepository, progress: app.danskly.core.model.Progress) {
+    val (saved, risk) = remember(progress) { repo.freezeSavedToday() to repo.daysToFreeze() }
+    val text = when {
+        saved -> "🧊 Заморозка врятувала твою серію! Нова — за кожні 7 днів поспіль."
+        risk > 0 -> "🧊 Ти пропустив $risk дн. Зроби сьогодні хоч одну вправу — і заморозка збереже серію."
+        else -> null
+    }
+    text?.let { app.danskly.ui.components.Note(it, Modifier.padding(bottom = 12.dp).testTag("freeze-note")) }
+}

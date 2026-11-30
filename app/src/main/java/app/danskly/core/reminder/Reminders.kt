@@ -38,7 +38,7 @@ object Reminders {
         if (done >= LearningRepository.DAILY_GOAL) return null
         val due = repo.dueWords().size
         val fresh = repo.newWordsToday().count { it.danish !in repo.progress.value.cards }
-        val streak = repo.progress.value.streak
+        val streak = repo.currentStreak()
         val parts = buildList {
             when {
                 due > 0 -> add("$due ${words(due)} чекають на повторення")

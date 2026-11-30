@@ -133,25 +133,52 @@ class ScreenshotTest : UiTest() {
     }
     @Test fun mockReading() = shoot("10h_mock_reading1", Route.MockExam(app.danskly.core.exam.ExamPart.READING1)) {
         compose.mainClock.autoAdvance = false
-        text("Почати · 25 хв").scrollIfPossible().performClick()
+        text("Почати · 25 хв").scrollIfPossible()
+        compose.mainClock.advanceTimeByFrame()
+        text("Почати · 25 хв").performClick()
         compose.mainClock.advanceTimeBy(83_000)
     }
     @Test fun mockReadingResult() = shoot("10i_mock_reading2_result", Route.MockExam(app.danskly.core.exam.ExamPart.READING2)) {
         compose.mainClock.autoAdvance = false
-        text("Почати · 65 хв").scrollIfPossible().performClick()
+        text("Почати · 65 хв").scrollIfPossible()
+        compose.mainClock.advanceTimeByFrame()
+        text("Почати · 65 хв").performClick()
         compose.mainClock.advanceTimeBy(100)
-        graph.repository.content.mockExam!!.articleQuestions.forEachIndexed { i, _ -> tag("opt:mc:$i:1").scrollIfPossible().performClick() }
-        text("Здати роботу").scrollIfPossible().performClick()
-        compose.mainClock.advanceTimeBy(100)
+        graph.repository.content.mockExam!!.articleQuestions.forEachIndexed { i, _ ->
+            tag("opt:mc:$i:1").scrollIfPossible()
+            compose.mainClock.advanceTimeByFrame()
+            tag("opt:mc:$i:1").performClick()
+        }
+        text("Здати роботу").scrollIfPossible()
+        compose.mainClock.advanceTimeByFrame()
+        text("Здати роботу").performClick()
+        // The first try earns a badge; wait for its confetti to go away.
+        compose.mainClock.advanceTimeBy(3_600)
         tag("exam-result").scrollIfPossible()
         compose.mainClock.advanceTimeBy(100)
     }
     @Test fun mockWriting() = shoot("10j_mock_writing", Route.MockExam(app.danskly.core.exam.ExamPart.WRITING)) {
         compose.mainClock.autoAdvance = false
-        text("Почати · 2,5 год").scrollIfPossible().performClick()
+        text("Почати · 2,5 год").scrollIfPossible()
+        compose.mainClock.advanceTimeByFrame()
+        text("Почати · 2,5 год").performClick()
         compose.mainClock.advanceTimeBy(100)
         tag("task:A").scrollIfPossible()
         compose.mainClock.advanceTimeBy(100)
+    }
+    @Test fun statsBadges() {
+        val clock = app.danskly.core.time.FixedClock(20_000 * app.danskly.core.time.FixedClock.DAY_MILLIS)
+        val g = testGraph(clock = clock)
+        repeat(8) {
+            g.repository.recordAction()
+            clock.advanceDays(1)
+        }
+        g.repository.passTopic("Тіло")
+        g.repository.saveBlitz(14)
+        launch(Route.Stats, g)
+        tag("freezes").scrollIfPossible()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/light/22b_stats_badges.png")
     }
     @Test fun readingList() = shoot("15_reading_list", Route.ReadingList)
     @Test fun reading() = shoot("16_reading", Route.Reading(3))

@@ -47,12 +47,15 @@ class RemindersTest {
         words.forEach { repo.grade(it, true) }
         clock.advanceDays(1)
         repeat(1) { repo.recordAction() }
-        clock.advanceDays(10)
+        clock.advanceDays(1)
         // A two-day streak that today has not continued yet.
         val m = Reminders.message(repo)!!
         assertTrue(m.text, m.text.startsWith("3 слова чекають на повторення"))
         assertTrue(m.text, m.text.contains("не перерви серію: 2 дн."))
         repo.grade(words[0], true)
+        assertEquals(false, Reminders.message(repo)!!.text.contains("серію"))
+        // A lost streak is not mentioned.
+        clock.advanceDays(5)
         assertEquals(false, Reminders.message(repo)!!.text.contains("серію"))
     }
 

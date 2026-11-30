@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Danskly</string>
+    <string name="widget_description">Серія, мета дня і що повторити</string>
 </resources>

@@ -2,6 +2,7 @@ package app.danskly
 
 import android.app.Application
 import android.os.Bundle
+import app.danskly.data.DansklyWidget
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -24,5 +25,11 @@ class MainActivity : ComponentActivity() {
         // The welcome screen shows on a fresh start, not when the screen rotates.
         val fresh = savedInstanceState == null
         setContent { DansklyApp(graph, showIntro = fresh) }
+    }
+
+    /** Leaving the app: the home-screen widget shows what was just done. */
+    override fun onPause() {
+        super.onPause()
+        DansklyWidget.refresh(this)
     }
 }

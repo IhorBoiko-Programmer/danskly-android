@@ -113,7 +113,7 @@ private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
     fun handIn(late: Boolean) {
         timeUp = late
         handedIn = true
-        graph.repository.recordAction()
+        graph.repository.saveExamScore(part.name, sheet.score(questions))
     }
     Countdown(started && !handedIn, left, onTick = { left-- }, onTimeUp = { handIn(true) })
 

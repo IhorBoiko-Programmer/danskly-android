@@ -48,6 +48,8 @@ class ReminderReceiver : BroadcastReceiver() {
             Reminders.message(graph.repository)?.let { show(context, it) }
         }
         graph.reminders.schedule(minutes)
+        // Once a day anyway: a good moment to show the new day on the widget.
+        DansklyWidget.refresh(context)
     }
 
     private fun show(context: Context, message: ReminderMessage) {

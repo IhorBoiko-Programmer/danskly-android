@@ -36,12 +36,19 @@ class ProgressCodecTest {
         settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example", Level.ADVANCED, LearningGoal.WORK, onboarded = true, reminderMinutes = 1170, tipsSeen = true),
         history = mapOf("2026-11-28" to 12, "2026-11-29" to 3),
         mistakes = mapOf("bog" to 2),
+        freezes = 1,
+        bestStreak = 9,
+        freezeUsedOn = "2026-11-21",
+        mistakesFixed = 3,
+        examBest = mapOf("READING1" to 12),
     )
 
     @Test
     fun roundTripsEverything() {
         assertEquals(full, ProgressCodec.decode(ProgressCodec.encode(full)))
         assertEquals(Progress(), ProgressCodec.decode(ProgressCodec.encode(Progress())))
+        // Progress saved before the best streak was kept takes the current streak as the best.
+        assertEquals(4, ProgressCodec.decode("""{"version":1,"streak":4}""").bestStreak)
     }
 
     @Test

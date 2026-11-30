@@ -77,6 +77,16 @@ data class Progress(
     val blitzBest: Int = 0,
     /** Questions answered wrong, waiting to come back (see [MistakeEntry]). */
     val mistakeLog: List<MistakeEntry> = emptyList(),
+    /** Streak freezes held (one is earned for every 7 days in a row); each covers one missed day. */
+    val freezes: Int = 0,
+    /** The longest streak so far, for the badges. */
+    val bestStreak: Int = 0,
+    /** The day a freeze last saved the streak, so the app can say so that day. */
+    val freezeUsedOn: String? = null,
+    /** Kept mistakes answered right three times and gone from «Мої помилки». */
+    val mistakesFixed: Int = 0,
+    /** The best score of each reading part of the mock exam (by [app.danskly.core.exam.ExamPart] name). */
+    val examBest: Map<String, Int> = emptyMap(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX

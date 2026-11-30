@@ -80,6 +80,8 @@ fun greetingFor(hour: Int): Pair<String, String> = when {
 fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
     val repo = graph.repository
     val progress by repo.progress.collectAsState()
+    // Read while progress is read above, so it follows every change; 0 once the streak is lost.
+    val streak = remember(progress) { repo.currentStreak() }
     val p = LocalPalette.current
     val content = repo.content
     val known = repo.words.count { progress.isKnown(it) }
@@ -134,10 +136,10 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                     Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
                 }
                 // The streak on its own line, so it never squeezes into a narrow corner of the tile.
-                if (progress.streak > 0) {
+                if (streak > 0) {
                     Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Flame(progress.streak, 14.sp)
-                        Text(" серія ${progress.streak} дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
+                        Flame(streak, 14.sp)
+                        Text(" серія ${streak} дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
                     }
                 }
             }

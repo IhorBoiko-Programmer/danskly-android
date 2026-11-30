@@ -25,26 +25,39 @@ class MockExamScreenTest : UiTest() {
 
     private fun count(value: String) = compose.onAllNodes(androidx.compose.ui.test.hasText(value)).fetchSemanticsNodes().size
 
+    /** Scrolls and lets a frame pass, so the click lands where the node now is (the clock does not move by itself here). */
+    private fun androidx.compose.ui.test.SemanticsNodeInteraction.scrollThere(): androidx.compose.ui.test.SemanticsNodeInteraction {
+        scrollIfPossible()
+        compose.mainClock.advanceTimeByFrame()
+        return this
+    }
+
     /** The exam clock ticks with delay(), so these tests move time by hand. */
     private fun start(route: Route, button: String, g: app.danskly.AppGraph = testGraph()) {
         launch(route, g)
         compose.mainClock.autoAdvance = false
-        text(button).scrollIfPossible().performClick()
+        text(button).scrollThere().performClick()
         compose.mainClock.advanceTimeBy(100)
     }
 
     private fun tap(t: String) {
-        tag(t).scrollIfPossible().performClick()
+        tag(t).scrollThere().performClick()
         compose.mainClock.advanceTimeBy(50)
     }
 
     private fun press(value: String) {
-        text(value).scrollIfPossible().performClick()
+        text(value).scrollThere().performClick()
         compose.mainClock.advanceTimeBy(50)
     }
 
+    /** Hands in; the first try earns a badge, so wait for its confetti to go away. */
+    private fun handIn() {
+        press("Здати роботу")
+        compose.mainClock.advanceTimeBy(3_500)
+    }
+
     private fun type(t: String, value: String) {
-        tag(t).scrollIfPossible().performTextInput(value)
+        tag(t).scrollThere().performTextInput(value)
         compose.mainClock.advanceTimeBy(50)
     }
 
@@ -76,7 +89,7 @@ class MockExamScreenTest : UiTest() {
         assertFalse(exists(exam.texts.first().ukrainian))
         exam.findQuestions.forEachIndexed { i, q -> tap("opt:find:$i:${q.answer}") }
         assertTrue(exists("відповіді: 15 з 15"))
-        press("Здати роботу")
+        handIn()
         assertTrue(exists("Результат: 15 з 15 (100 %)"))
         assertFalse(exists("⏰ Час вийшов — роботу здано автоматично."))
         // After handing in: translations and the right answers.
@@ -98,7 +111,7 @@ class MockExamScreenTest : UiTest() {
         tap("opt:find:0:$wrong")
         compose.mainClock.advanceTimeBy(61_000)
         assertTrue(exists("⏱ 23:59"))
-        compose.mainClock.advanceTimeBy(24 * 60_000L)
+        compose.mainClock.advanceTimeBy(24 * 60_000L + 3_500)
         assertTrue(exists("⏰ Час вийшов — роботу здано автоматично."))
         assertTrue(exists("Результат: 0 з 15 (0 %)"))
         assertTrue(exists("✗ ${exam.texts[wrong].id}"))
@@ -122,7 +135,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("(1) fordi", substring = true))
         assertTrue(exists("(8) ______", substring = true))
         assertTrue(exists("відповіді: 15 з 16"))
-        press("Здати роботу")
+        handIn()
         assertTrue(exists("Результат: 15 з 16 (93 %)"))
         assertTrue(exists(exam.article.ukrainian))
         assertTrue(exists(exam.paragraphs.ukrainian))

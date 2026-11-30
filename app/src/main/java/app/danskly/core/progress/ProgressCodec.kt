@@ -57,6 +57,11 @@ object ProgressCodec {
             "passed" to p.passedTopics,
             "blitz" to p.blitzBest,
             "review" to p.mistakeLog.map { json("q" to encodeQuestion(it.question), "step" to it.step, "due" to it.due) },
+            "freezes" to p.freezes,
+            "bestStreak" to p.bestStreak,
+            "frozeOn" to p.freezeUsedOn,
+            "fixed" to p.mistakesFixed,
+            "exam" to p.examBest,
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -119,6 +124,11 @@ object ProgressCodec {
                 val q = x.child("q")?.let { decodeQuestion(it) } ?: return@mapNotNull null
                 MistakeEntry(q, x.int("step"), x.long("due"))
             },
+            freezes = o.int("freezes"),
+            bestStreak = maxOf(o.int("bestStreak"), o.int("streak")),
+            freezeUsedOn = o.strOrNull("frozeOn"),
+            mistakesFixed = o.int("fixed"),
+            examBest = counts(o.child("exam")),
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),

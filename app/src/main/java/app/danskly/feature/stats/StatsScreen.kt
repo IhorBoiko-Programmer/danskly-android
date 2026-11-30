@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -29,6 +30,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.learning.Badge
+import app.danskly.core.learning.Badges
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
@@ -60,12 +63,14 @@ fun StatsScreen(graph: AppGraph) {
     val hard = repo.hardWords()
     val goal = LearningRepository.DAILY_GOAL
     val quiz = if (progress.quizTotal == 0) null else progress.quizCorrect * PERCENT / progress.quizTotal
+    val streak = remember(progress) { repo.currentStreak() }
+    val badges = remember(progress) { Badges.of(repo) }
 
     ScreenColumn {
         LargeTitle("Мій прогрес")
         Subtitle(repo.level.label)
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatBox({ Flame(progress.streak, 22.sp) }, progress.streak, "", "дн. поспіль")
+            StatBox({ Flame(streak, 22.sp) }, streak, "", "дн. поспіль")
             StatBox({ Text("📚", fontSize = 22.sp) }, known, "", "слів вивчено")
             StatBox({ Text("🎯", fontSize = 22.sp) }, quiz, "%", "правильно в тестах")
         }
@@ -80,6 +85,17 @@ fun StatsScreen(graph: AppGraph) {
                 fontSize = 13.sp,
             )
         }
+
+        Text(
+            "🧊 Заморозки серії: ${progress.freezes} з ${LearningRepository.MAX_FREEZES} · нова за кожні ${LearningRepository.FREEZE_EVERY} днів поспіль. " +
+                "Заморозка рятує серію, якщо пропустиш день. Найдовша серія: ${progress.bestStreak} дн.",
+            Modifier.padding(top = 10.dp).testTag("freezes"),
+            color = p.muted,
+            fontSize = 13.sp,
+        )
+
+        SectionTitle("Нагороди · ${badges.count { it.earned }} з ${badges.size}")
+        BadgeGrid(badges)
 
         SectionTitle("Слова твого рівня")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
@@ -153,3 +169,28 @@ private const val MAX_HARD_SHOWN = 10
 private const val BAR_HEIGHT = 80
 private const val MIN_BAR = 3
 private const val GROW_MS = 800
+
+/** Badges three in a row: earned ones in colour, the rest faded with how far along the learner is. */
+@Composable
+private fun BadgeGrid(badges: List<Badge>) {
+    val p = LocalPalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        badges.chunked(BADGES_PER_ROW).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { b ->
+                    Glass(Modifier.weight(1f).alpha(if (b.earned) 1f else LOCKED_ALPHA).testTag("badge:${b.id}"), padding = 10.dp) {
+                        Text(b.icon, fontSize = 26.sp)
+                        Text(b.title, color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp)
+                        Text(if (b.earned) "✓ Отримано" else "${minOf(b.value, b.target)} / ${b.target}", color = if (b.earned) p.ok else p.muted, fontSize = 12.sp)
+                        Text(b.description, color = p.muted, fontSize = 11.sp, lineHeight = 14.sp)
+                    }
+                }
+                // Keeps the last row's badges as wide as the others.
+                repeat(BADGES_PER_ROW - row.size) { Box(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+private const val BADGES_PER_ROW = 3
+private const val LOCKED_ALPHA = 0.55f
