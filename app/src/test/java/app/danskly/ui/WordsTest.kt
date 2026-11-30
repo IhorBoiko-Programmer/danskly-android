@@ -37,8 +37,9 @@ class TopicsScreenTest : UiTest() {
         click("Додати своє слово")
         assertEquals(Route.AddWord(null), graph.navigator.current)
         clickTag("back")
-        click("Корисні фрази")
-        assertEquals(Route.Topic("Корисні фрази"), graph.navigator.current)
+        assertFalse(exists("Корисні фрази"))
+        click("Щоденні розмови")
+        assertEquals(Route.Topic("Щоденні розмови"), graph.navigator.current)
     }
 
     @Test

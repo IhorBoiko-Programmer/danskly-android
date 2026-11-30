@@ -1,11 +1,6 @@
 {
  "topics": [
   {
-   "name": "Корисні фрази",
-   "icon": "💬",
-   "group": ""
-  },
-  {
    "name": "Листи й повідомлення",
    "icon": "✉️",
    "group": "Корисні вирази"
@@ -744,84 +739,84 @@
   {
    "da": "Undskyld",
    "uk": "Вибачте",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Kan du gentage det?",
    "uk": "Можете повторити?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 1
   },
   {
    "da": "Jeg forstår ikke",
    "uk": "Я не розумію",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 1
   },
   {
    "da": "Hvad betyder det?",
    "uk": "Що це означає?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 1
   },
   {
    "da": "Tal langsomt, tak",
    "uk": "Говоріть повільніше, будь ласка",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 1
   },
   {
    "da": "Det er rigtigt",
    "uk": "Це правильно",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "article": null,
    "level": 1
   },
   {
    "da": "Jeg er enig",
    "uk": "Я згоден",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "article": null,
    "level": 2
   },
   {
    "da": "Jeg er uenig",
    "uk": "Я не згоден",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "article": null,
    "level": 2
   },
   {
    "da": "Det afhænger af",
    "uk": "Це залежить від",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "article": null,
    "level": 2
   },
   {
    "da": "Efter min mening",
    "uk": "На мою думку",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "article": null,
    "level": 2
   },
   {
    "da": "Det er en god idé",
    "uk": "Це гарна ідея",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "article": null,
    "level": 2
   },
   {
    "da": "Hvordan staver man det?",
    "uk": "Як це пишеться?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 2
   },
@@ -4783,84 +4778,84 @@
   {
    "da": "Godmorgen",
    "uk": "Доброго ранку",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Godaften",
    "uk": "Добрий вечір",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Farvel",
    "uk": "До побачення",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Tak for sidst",
    "uk": "Дякую за минулу зустріч",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 2
   },
   {
    "da": "Velbekomme",
    "uk": "Смачного / на здоров’я",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Held og lykke",
    "uk": "Щасти",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 2
   },
   {
    "da": "Det var så lidt",
    "uk": "Нема за що",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Hvad hedder du?",
    "uk": "Як тебе звати?",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Hvor kommer du fra?",
    "uk": "Звідки ти?",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Hvordan har du det?",
    "uk": "Як ти?",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "article": null,
    "level": 1
   },
   {
    "da": "Jeg har brug for hjælp",
    "uk": "Мені потрібна допомога",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 1
   },
   {
    "da": "Må jeg spørge om noget?",
    "uk": "Можна дещо запитати?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "article": null,
    "level": 2
   },
@@ -7674,307 +7669,307 @@
   {
    "da": "Hej",
    "uk": "Привіт",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Hej hej",
    "uk": "Бувай",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Vi ses",
    "uk": "Побачимось",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Tak",
    "uk": "Дякую",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Mange tak",
    "uk": "Щиро дякую",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Selv tak",
    "uk": "Будь ласка (у відповідь на дякую)",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Ja tak",
    "uk": "Так, будь ласка",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Nej tak",
    "uk": "Ні, дякую",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Det er i orden",
    "uk": "Усе гаразд",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Det gør ikke noget",
    "uk": "Нічого страшного",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Hvad koster det?",
    "uk": "Скільки це коштує?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 1
   },
   {
    "da": "Kan jeg betale med kort?",
    "uk": "Можна заплатити карткою?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 1
   },
   {
    "da": "Jeg vil gerne have…",
    "uk": "Я хотів би…",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 1
   },
   {
    "da": "Hvor ligger…?",
    "uk": "Де знаходиться…?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 1
   },
   {
    "da": "Hvad er klokken?",
    "uk": "Котра година?",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Jeg taler lidt dansk",
    "uk": "Я трохи розмовляю данською",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 1
   },
   {
    "da": "Kan du tale engelsk?",
    "uk": "Ви говорите англійською?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 1
   },
   {
    "da": "Hvad siger du?",
    "uk": "Що ви сказали?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 2
   },
   {
    "da": "Kan du skrive det ned?",
    "uk": "Можете це записати?",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 2
   },
   {
    "da": "Jeg skal til lægen",
    "uk": "Мені треба до лікаря",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 2
   },
   {
    "da": "Jeg har ondt i hovedet",
    "uk": "У мене болить голова",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 2
   },
   {
    "da": "Jeg vil gerne bestille en tid",
    "uk": "Я хотів би записатися на прийом",
-   "topic": "Корисні фрази",
+   "topic": "Телефон і запис",
    "level": 2
   },
   {
    "da": "Jeg er forsinket",
    "uk": "Я запізнююсь",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 2
   },
   {
    "da": "Jeg kommer fra Ukraine",
    "uk": "Я з України",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Jeg bor i Danmark",
    "uk": "Я живу в Данії",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Jeg har boet her i to år",
    "uk": "Я живу тут два роки",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Jeg arbejder som…",
    "uk": "Я працюю…",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Jeg går på sprogskole",
    "uk": "Я ходжу на мовні курси",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Hvad laver du i din fritid?",
    "uk": "Що ти робиш у вільний час?",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Det lyder godt",
    "uk": "Звучить добре",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Det ved jeg ikke",
    "uk": "Я не знаю",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 1
   },
   {
    "da": "Jeg er ikke sikker",
    "uk": "Я не впевнений",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 2
   },
   {
    "da": "Jeg tror, at…",
    "uk": "Я думаю, що…",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 2
   },
   {
    "da": "Til gengæld…",
    "uk": "Натомість…",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
    "da": "For eksempel",
    "uk": "Наприклад",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 2
   },
   {
    "da": "Med andre ord",
    "uk": "Іншими словами",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
    "da": "Det kommer an på",
    "uk": "Це залежить",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 2
   },
   {
    "da": "På den ene side… på den anden side…",
    "uk": "З одного боку… з іншого боку…",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
    "da": "Hav en god dag",
    "uk": "Гарного дня",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "God weekend",
    "uk": "Гарних вихідних",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "God bedring",
    "uk": "Одужуй",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 2
   },
   {
    "da": "Tillykke med fødselsdagen",
    "uk": "З днем народження",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Glædelig jul",
    "uk": "Веселого Різдва",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Godt nytår",
    "uk": "З Новим роком",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Skål",
    "uk": "Будьмо!",
-   "topic": "Корисні фрази",
+   "topic": "Щоденні розмови",
    "level": 1
   },
   {
    "da": "Det må du undskylde",
    "uk": "Вибачте, будь ласка (ввічливо)",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 3
   },
   {
    "da": "Jeg er ikke helt med",
    "uk": "Я не зовсім розумію",
-   "topic": "Корисні фрази",
+   "topic": "Прохання й проблеми",
    "level": 3
   },
   {
    "da": "Det har du ret i",
    "uk": "Тут ти маєш рацію",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
    "da": "Lad mig lige tænke over det",
    "uk": "Дай мені подумати",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
    "da": "Uanset hvad",
    "uk": "Хай там що",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
    "da": "I bund og grund",
    "uk": "По суті",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {
@@ -9422,7 +9417,7 @@
   {
    "da": "Jeg er til en vis grad enig",
    "uk": "Я певною мірою згоден",
-   "topic": "Корисні фрази",
+   "topic": "Думка й аргументи",
    "level": 3
   },
   {

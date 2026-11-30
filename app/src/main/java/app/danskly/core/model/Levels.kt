@@ -18,7 +18,7 @@ enum class Level(val number: Int, val cefr: String, val title: String, val descr
 
 /** Why the learner studies Danish. Its topics come first on the words screen. */
 enum class LearningGoal(val emoji: String, val title: String, val topics: List<String>) {
-    EXAM("🎓", "Іспит Prøve i Dansk", listOf("Думка й аргументи", "Листи й повідомлення", "Корисні фрази", "Освіта", "Суспільство й держава")),
+    EXAM("🎓", "Іспит Prøve i Dansk", listOf("Думка й аргументи", "Листи й повідомлення", "Прохання й проблеми", "Освіта", "Суспільство й держава")),
     WORK("💼", "Робота", listOf("Робота й навчання", "Професії", "Листи й повідомлення", "Телефон і запис", "Техніка й інтернет")),
     LIFE("🏡", "Життя в Данії", listOf("Щоденні розмови", "Прохання й проблеми", "Дім і побут", "Покупки й гроші", "Здоров’я")),
     STUDY("📚", "Навчання", listOf("Освіта", "Мова й думки", "Техніка й інтернет", "Сім’я й люди", "Дні й дати")),

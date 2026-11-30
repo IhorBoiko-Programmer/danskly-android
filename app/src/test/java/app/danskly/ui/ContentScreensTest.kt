@@ -155,7 +155,7 @@ class WritingScreensTest : UiTest() {
         click("Переклад")
         assertTrue(exists("Шановні слухачі курсів"))
         click("Сховати приклад відповіді")
-        assertTrue(exists("Корисні фрази"))
+        assertTrue(exists("Готові фрази для листа"))
         click("Перевірити мій текст")
         assertTrue(exists("Спочатку напиши текст."))
         tag("draft").performTextInput("Kære Anne, jeg kan desværre ikke komme til prøven.")

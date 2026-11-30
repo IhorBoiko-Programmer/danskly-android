@@ -109,7 +109,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
                 Text(task.tips, color = p.ink, modifier = Modifier.padding(top = 10.dp))
             }
         }
-        SectionTitle("Корисні фрази")
+        SectionTitle("Готові фрази для листа")
         Glass(padding = 16.dp) { content.writingPhrases.forEach { Text(it, color = p.ink, modifier = Modifier.padding(vertical = 3.dp)) } }
         SectionTitle("Твій текст")
         OutlinedTextField(

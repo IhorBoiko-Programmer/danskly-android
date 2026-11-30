@@ -51,7 +51,7 @@ class LargeFontScreenshotTest : UiTest() {
     }
     /** The longest phrase: the Danish and the translation must share the row, not squeeze each other. */
     @Test fun longPhrase() {
-        launch(Route.Topic("Корисні фрази"), testGraph(level = app.danskly.core.model.Level.ADVANCED))
+        launch(Route.Topic("Думка й аргументи"), testGraph(level = app.danskly.core.model.Level.ADVANCED))
         compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasTestTag("word:På den ene side… på den anden side…"))
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("screenshots/large/05c_long_phrase.png")

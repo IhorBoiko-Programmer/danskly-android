@@ -13,7 +13,7 @@ class ContentParserTest {
 
     @Test
     fun loadsEverything() {
-        assertEquals(47, content.topics.size)
+        assertEquals(46, content.topics.size)
         assertTrue(content.words.size >= 1100)
         assertEquals(12, content.grammar.size)
         assertTrue(content.ruleCount >= 110)
@@ -33,17 +33,17 @@ class ContentParserTest {
     }
 
     @Test
-    fun usefulPhrasesHaveTenAtEveryLevelWithExamples() {
+    fun usefulPhrasesHaveAtLeastTenAtEveryLevel() {
         val phrases = content.topics.filter { it.group == "Корисні вирази" }
         assertEquals(listOf("Листи й повідомлення", "Щоденні розмови", "Телефон і запис", "Думка й аргументи", "Прохання й проблеми"), phrases.map { it.name })
         for (t in phrases) for (level in 1..3) {
-            assertEquals("${t.name} $level", 10, content.words.count { it.topic == t.name && it.level == level })
+            assertTrue("${t.name} $level", content.words.count { it.topic == t.name && it.level == level } >= 10)
         }
     }
 
     @Test
     fun topicsAreSmallAndGrouped() {
-        assertEquals(listOf("Корисні фрази"), content.topics.filter { it.group.isEmpty() }.map { it.name })
+        assertTrue(content.topics.none { it.group.isEmpty() })
         assertEquals(10, content.topics.map { it.group }.filter { it.isNotEmpty() }.distinct().size)
         val sizes = content.topics.associate { t -> t.name to content.words.count { it.topic == t.name } }
         assertTrue("every topic has words: $sizes", sizes.values.all { it > 0 })
