@@ -177,53 +177,54 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             .padding(8.dp)
             .testTag("topic:${topic.name}"),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
     ) {
-        Box {
-            Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(iconBrush(if (learned) p.ok else color)), contentAlignment = Alignment.Center) {
-                Text(topic.icon, fontSize = 26.sp)
-            }
-            if (learned) {
-                // The tick jumps onto the tile when the topic shows as passed.
-                Box(
-                    Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).popIn().size(22.dp)
-                        .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
-                        .testTag("learned:${topic.name}"),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("✓", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        // Icon and names centred in the space above the count; the counts line up across a row.
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Box {
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(iconBrush(if (learned) p.ok else color)), contentAlignment = Alignment.Center) {
+                    Text(topic.icon, fontSize = 26.sp)
                 }
+                if (learned) {
+                    // The tick jumps onto the tile when the topic shows as passed.
+                    Box(
+                        Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).popIn().size(22.dp)
+                            .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
+                            .testTag("learned:${topic.name}"),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("✓", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+            Text(
+                topic.name,
+                Modifier.padding(top = 6.dp),
+                color = p.ink,
+                // Large phone fonts grow the name only a little, so long names never break inside a word.
+                fontSize = 13.sp * nameScale,
+                lineHeight = 15.sp * nameScale,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (topic.danish.isNotEmpty()) {
+                Text(
+                    topic.danish,
+                    Modifier.testTag("da:${topic.danish}"),
+                    color = p.accent,
+                    fontSize = 11.sp * nameScale,
+                    lineHeight = 13.sp * nameScale,
+                    fontStyle = FontStyle.Italic,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         Text(
-            topic.name,
-            Modifier.padding(top = 6.dp),
-            color = p.ink,
-            // Large phone fonts grow the name only a little, so long names never break inside a word.
-            fontSize = 13.sp * nameScale,
-            lineHeight = 15.sp * nameScale,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-            // Always two lines tall, so the counts line up across a row.
-            minLines = 2,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            topic.danish,
-            Modifier.testTag("da:${topic.danish}"),
-            color = p.accent,
-            fontSize = 11.sp * nameScale,
-            lineHeight = 13.sp * nameScale,
-            fontStyle = FontStyle.Italic,
-            textAlign = TextAlign.Center,
-            // Two lines like the name, so the counts still line up.
-            minLines = 2,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
             if (learned) "✓ Пройдено" else "${words.count { progress.isKnown(it) }}/${words.size}",
+            Modifier.padding(top = 6.dp),
             color = if (learned) p.ok else p.muted,
             fontSize = 11.sp,
             fontWeight = if (learned) FontWeight.SemiBold else FontWeight.Normal,
