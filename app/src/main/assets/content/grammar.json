@@ -3482,6 +3482,612 @@
       ]
      }
     ]
+   },
+   {
+    "title": "hvis чи om",
+    "body": "hvis — якщо (умова); om — чи (у непрямому питанні: Jeg ved ikke, om…).",
+    "examples": [
+     {
+      "da": "*Hvis* det regner, bliver jeg hjemme.",
+      "uk": "Якщо буде дощ, я залишуся вдома.",
+      "wrong": [
+       "Om",
+       "At",
+       "Eller"
+      ]
+     },
+     {
+      "da": "Jeg ved ikke, *om* han kommer.",
+      "uk": "Я не знаю, чи він прийде.",
+      "wrong": [
+       "hvis",
+       "når",
+       "at om"
+      ]
+     },
+     {
+      "da": "Hun spørger, *om* jeg er sulten.",
+      "uk": "Вона питає, чи я голодний.",
+      "wrong": [
+       "hvis",
+       "at",
+       "hvad"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "da чи når",
+    "body": "da — коли (один раз у минулому); når — коли (щоразу або в майбутньому).",
+    "examples": [
+     {
+      "da": "*Da* jeg var barn, boede jeg i Kyiv.",
+      "uk": "Коли я був дитиною, я жив у Києві.",
+      "wrong": [
+       "Når",
+       "Hvis",
+       "Om"
+      ]
+     },
+     {
+      "da": "*Når* jeg kommer hjem, laver jeg mad.",
+      "uk": "Коли я прийду додому, я готуватиму їжу.",
+      "wrong": [
+       "Da",
+       "Om",
+       "Hvornår"
+      ]
+     },
+     {
+      "da": "*Når* det sner, kører bussen langsomt.",
+      "uk": "Коли йде сніг, автобус їде повільно.",
+      "wrong": [
+       "Da",
+       "Om",
+       "Hvornår"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "sin, sit, sine чи hans, hendes",
+    "body": "sin/sit/sine — свій (належить тому, хто діє в реченні); hans/hendes — його/її (когось іншого). З de — завжди deres.",
+    "examples": [
+     {
+      "da": "Peter kysser *sin* kone.",
+      "uk": "Петер цілує свою дружину.",
+      "wrong": [
+       "hans",
+       "sit",
+       "sine"
+      ]
+     },
+     {
+      "da": "Hun ringer til *sin* mor.",
+      "uk": "Вона дзвонить своїй мамі.",
+      "wrong": [
+       "hendes",
+       "sit",
+       "sine"
+      ]
+     },
+     {
+      "da": "Han vasker *sit* tøj.",
+      "uk": "Він пере свій одяг.",
+      "wrong": [
+       "sin",
+       "sine",
+       "hans"
+      ]
+     },
+     {
+      "da": "De besøger *deres* venner.",
+      "uk": "Вони відвідують своїх друзів.",
+      "wrong": [
+       "sine",
+       "sin",
+       "hans"
+      ]
+     },
+     {
+      "da": "Jeg kender *hans* bror.",
+      "uk": "Я знаю його брата.",
+      "wrong": [
+       "sin",
+       "sit",
+       "sine"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "mange чи meget",
+    "body": "mange — багато (того, що можна порахувати); meget — багато (того, що не рахують), а ще «дуже».",
+    "examples": [
+     {
+      "da": "Der er *mange* biler i byen.",
+      "uk": "У місті багато машин.",
+      "wrong": [
+       "meget",
+       "mere",
+       "megen"
+      ]
+     },
+     {
+      "da": "Jeg drikker *meget* kaffe.",
+      "uk": "Я п’ю багато кави.",
+      "wrong": [
+       "mange",
+       "flere",
+       "mangen"
+      ]
+     },
+     {
+      "da": "Filmen var *meget* god.",
+      "uk": "Фільм був дуже гарний.",
+      "wrong": [
+       "mange",
+       "mere",
+       "megen"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "få чи lidt",
+    "body": "få — мало (того, що рахують); lidt — трохи, мало (того, що не рахують).",
+    "examples": [
+     {
+      "da": "Han har *få* venner.",
+      "uk": "У нього мало друзів.",
+      "wrong": [
+       "lidt",
+       "lille",
+       "små"
+      ]
+     },
+     {
+      "da": "Jeg har *lidt* tid i dag.",
+      "uk": "Сьогодні в мене мало часу.",
+      "wrong": [
+       "få",
+       "lille",
+       "små"
+      ]
+     },
+     {
+      "da": "Kan jeg få *lidt* mere kaffe?",
+      "uk": "Можна мені ще трохи кави?",
+      "wrong": [
+       "få",
+       "lille",
+       "små"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "ligge, sidde, stå чи lægge, sætte, stille",
+    "body": "ligge, sidde, stå — де щось є (лежить, сидить, стоїть); lægge, sætte, stille — куди щось кладуть, садять, ставлять.",
+    "examples": [
+     {
+      "da": "Bogen *ligger* på bordet.",
+      "uk": "Книжка лежить на столі.",
+      "wrong": [
+       "lægger",
+       "sætter",
+       "stiller"
+      ]
+     },
+     {
+      "da": "Jeg *lægger* nøglerne i tasken.",
+      "uk": "Я кладу ключі в сумку.",
+      "wrong": [
+       "ligger",
+       "sidder",
+       "står"
+      ]
+     },
+     {
+      "da": "Hun *sætter* sig ved vinduet.",
+      "uk": "Вона сідає біля вікна.",
+      "wrong": [
+       "sidder",
+       "ligger",
+       "står"
+      ]
+     },
+     {
+      "da": "Han *stiller* cyklen i gården.",
+      "uk": "Він ставить велосипед у дворі.",
+      "wrong": [
+       "står",
+       "ligger",
+       "sidder"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Дієслово на другому місці",
+    "body": "Якщо речення починається не з підмета (I dag, Om aftenen, Derfor…), дієслово стоїть другим — перед підметом.",
+    "examples": [
+     {
+      "da": "I dag *går jeg* i skole.",
+      "uk": "Сьогодні я йду до школи.",
+      "wrong": [
+       "jeg går",
+       "går",
+       "jeg gå"
+      ]
+     },
+     {
+      "da": "Om aftenen *ser vi* fjernsyn.",
+      "uk": "Увечері ми дивимося телевізор.",
+      "wrong": [
+       "vi ser",
+       "ser",
+       "vi se"
+      ]
+     },
+     {
+      "da": "Derfor *kommer hun* for sent.",
+      "uk": "Тому вона запізнюється.",
+      "wrong": [
+       "hun kommer",
+       "kommer",
+       "hun komme"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "ikke в підрядному реченні",
+    "body": "Після hvis, når, som та інших сполучників ikke стоїть перед дієсловом.",
+    "examples": [
+     {
+      "da": "Hvis du *ikke kommer*, ringer jeg.",
+      "uk": "Якщо ти не прийдеш, я подзвоню.",
+      "wrong": [
+       "kommer ikke",
+       "ikke kom",
+       "kommer nej"
+      ]
+     },
+     {
+      "da": "Jeg er glad, når det *ikke regner*.",
+      "uk": "Я радий, коли немає дощу.",
+      "wrong": [
+       "regner ikke",
+       "ikke regne",
+       "regner nej"
+      ]
+     },
+     {
+      "da": "Det er en film, som jeg *ikke kan* lide.",
+      "uk": "Це фільм, який мені не подобається.",
+      "wrong": [
+       "kan ikke",
+       "ikke kunne",
+       "kan ingen"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "hjem чи hjemme",
+    "body": "hjem — додому (рух); hjemme — вдома (місце). Так само ud/ude, ind/inde.",
+    "examples": [
+     {
+      "da": "Jeg går *hjem* klokken fire.",
+      "uk": "Я йду додому о четвертій.",
+      "wrong": [
+       "hjemme",
+       "hjemmet",
+       "til hjemme"
+      ]
+     },
+     {
+      "da": "Er du *hjemme* i aften?",
+      "uk": "Ти вдома сьогодні ввечері?",
+      "wrong": [
+       "hjem",
+       "hjemmet",
+       "til hjem"
+      ]
+     },
+     {
+      "da": "Børnene leger *ude* i haven.",
+      "uk": "Діти граються надворі в саду.",
+      "wrong": [
+       "ud",
+       "uden",
+       "ind"
+      ]
+     },
+     {
+      "da": "Kom *ind*, det er koldt!",
+      "uk": "Заходь, холодно!",
+      "wrong": [
+       "inde",
+       "ude",
+       "indre"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "synes, tro, tænke",
+    "body": "synes — вважати (моя думка, оцінка); tro — думати, гадати (не впевнений); tænke på — думати про когось чи щось.",
+    "examples": [
+     {
+      "da": "Jeg *synes*, at filmen var god.",
+      "uk": "Я вважаю, що фільм був гарний.",
+      "wrong": [
+       "tænker",
+       "tænker på",
+       "synnes"
+      ]
+     },
+     {
+      "da": "Jeg *tror*, det regner i morgen.",
+      "uk": "Я думаю, завтра буде дощ.",
+      "wrong": [
+       "synes",
+       "tænker",
+       "tænker på"
+      ]
+     },
+     {
+      "da": "Jeg *tænker på* dig.",
+      "uk": "Я думаю про тебе.",
+      "wrong": [
+       "synes",
+       "synes på",
+       "tænker om"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "gå, køre, tage",
+    "body": "gå — іти пішки; køre — їхати (за кермом або про транспорт); tage — їхати чимось (tage bussen, tage toget).",
+    "examples": [
+     {
+      "da": "Jeg *tager* bussen til arbejde.",
+      "uk": "Я їжджу на роботу автобусом.",
+      "wrong": [
+       "går",
+       "kører",
+       "rejser"
+      ]
+     },
+     {
+      "da": "Hun *kører* bil hver dag.",
+      "uk": "Вона щодня їздить машиною.",
+      "wrong": [
+       "tager",
+       "går",
+       "rider"
+      ]
+     },
+     {
+      "da": "Vi *går* en tur i parken.",
+      "uk": "Ми гуляємо в парку.",
+      "wrong": [
+       "kører",
+       "tager",
+       "rejser"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "i, på, om — коли",
+    "body": "på mandag — у понеділок; om aftenen — увечері (зазвичай); om to dage — через два дні; i sidste uge — минулого тижня.",
+    "examples": [
+     {
+      "da": "Vi ses *på* mandag.",
+      "uk": "Побачимося в понеділок.",
+      "wrong": [
+       "i",
+       "om",
+       "ved"
+      ]
+     },
+     {
+      "da": "Jeg træner *om* aftenen.",
+      "uk": "Я тренуюся вечорами.",
+      "wrong": [
+       "i",
+       "til",
+       "ved"
+      ]
+     },
+     {
+      "da": "Hun kommer *om* to dage.",
+      "uk": "Вона приїде через два дні.",
+      "wrong": [
+       "på",
+       "til",
+       "ad"
+      ]
+     },
+     {
+      "da": "Jeg var syg *i* sidste uge.",
+      "uk": "Я хворів минулого тижня.",
+      "wrong": [
+       "på",
+       "om",
+       "til"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "i чи på — де",
+    "body": "i — у країні, місті, будинку, магазині; på — на роботі, у мовній школі, на острові.",
+    "examples": [
+     {
+      "da": "Jeg bor *i* Danmark.",
+      "uk": "Я живу в Данії.",
+      "wrong": [
+       "på",
+       "til",
+       "ved"
+      ]
+     },
+     {
+      "da": "Hun er *på* arbejde.",
+      "uk": "Вона на роботі.",
+      "wrong": [
+       "i",
+       "til",
+       "ved"
+      ]
+     },
+     {
+      "da": "Vi lærer dansk *på* sprogskolen.",
+      "uk": "Ми вчимо данську в мовній школі.",
+      "wrong": [
+       "i",
+       "til",
+       "ved"
+      ]
+     },
+     {
+      "da": "Han bor *på* Fyn.",
+      "uk": "Він живе на Фюні.",
+      "wrong": [
+       "i",
+       "til",
+       "ved"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "anden, andet, andre",
+    "body": "anden — з en-словами; andet — з et-словами; andre — у множині.",
+    "examples": [
+     {
+      "da": "Har du en *anden* farve?",
+      "uk": "У вас є інший колір?",
+      "wrong": [
+       "andet",
+       "andre",
+       "andens"
+      ]
+     },
+     {
+      "da": "Vi bor i et *andet* hus nu.",
+      "uk": "Тепер ми живемо в іншому будинку.",
+      "wrong": [
+       "anden",
+       "andre",
+       "andets"
+      ]
+     },
+     {
+      "da": "*Andre* mennesker siger det samme.",
+      "uk": "Інші люди кажуть те саме.",
+      "wrong": [
+       "Anden",
+       "Andet",
+       "Andres"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "den store bil, а не store bilen",
+    "body": "З прикметником артикль окремо: den store bil, det lille hus, de nye bøger.",
+    "examples": [
+     {
+      "da": "Jeg kan lide *den røde* bil.",
+      "uk": "Мені подобається червона машина.",
+      "wrong": [
+       "røde",
+       "den rød",
+       "det røde"
+      ]
+     },
+     {
+      "da": "*Det lille* hus er vores.",
+      "uk": "Маленький будинок — наш.",
+      "wrong": [
+       "Den lille",
+       "Det små",
+       "Lille"
+      ]
+     },
+     {
+      "da": "*De nye* bøger ligger på bordet.",
+      "uk": "Нові книжки лежать на столі.",
+      "wrong": [
+       "Den nye",
+       "De ny",
+       "Det nye"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "begge чи både",
+    "body": "begge — обидва; både … og — і …, і.",
+    "examples": [
+     {
+      "da": "*Begge* mine børn går i skole.",
+      "uk": "Обоє моїх дітей ходять до школи.",
+      "wrong": [
+       "Både",
+       "Begges",
+       "Bægge"
+      ]
+     },
+     {
+      "da": "Hun taler *både* dansk og engelsk.",
+      "uk": "Вона говорить і данською, і англійською.",
+      "wrong": [
+       "begge",
+       "også",
+       "enten"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "høre, lytte, lyde",
+    "body": "høre — чути; lytte til — слухати (уважно); lyde — звучати.",
+    "examples": [
+     {
+      "da": "Jeg *lytter* til musik.",
+      "uk": "Я слухаю музику.",
+      "wrong": [
+       "lyder",
+       "høres",
+       "lytter på"
+      ]
+     },
+     {
+      "da": "Kan du *høre* mig?",
+      "uk": "Ти мене чуєш?",
+      "wrong": [
+       "lytte",
+       "lyde",
+       "høre til"
+      ]
+     },
+     {
+      "da": "Det *lyder* godt!",
+      "uk": "Звучить добре!",
+      "wrong": [
+       "hører",
+       "lytter",
+       "lyd"
+      ]
+     }
+    ]
    }
   ]
  },
