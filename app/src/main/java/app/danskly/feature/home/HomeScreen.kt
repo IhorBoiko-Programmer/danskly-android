@@ -148,28 +148,27 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
             }
-            WideTile("🎓", "Іспит PD3", "Пробний іспит і усна частина з ШІ-екзаменатором", TileColors.exam, Modifier.appear(3, intro), onClick = { open(Route.Exam) }) {}
             // The small tiles come in one by one, left then right, row after row.
             TileRow(
-                4,
+                3,
                 intro,
                 Tile("✏️", "Завдання", TileColors.exercises) { open(Route.Exercises) },
                 Tile("🎧", "Читання й слухання", TileColors.reading) { open(Route.ReadingList) },
             )
             TileRow(
-                6,
+                5,
                 intro,
                 Tile("🧩", "Граматика", TileColors.grammar) { open(Route.Grammar) },
                 Tile("🔊", "Вимова", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
-                8,
+                7,
                 intro,
                 Tile("✍️", "Письмо", TileColors.writing) { open(Route.WritingList) },
                 Tile("⚡", "Бліц", TileColors.quiz) { open(Route.Quiz(null)) },
             )
             TileRow(
-                10,
+                9,
                 intro,
                 Tile("✨", "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
                 Tile("📊", "Мій прогрес", TileColors.stats) { open(Route.Stats) },
@@ -237,7 +236,7 @@ private fun GettingStarted(onClose: () -> Unit) {
         listOf(
             "☀️" to "«Сьогодні» — щоденний план: нові слова й повторення. Мета — 20 дій на день.",
             "📚" to "«Слова» — теми твого рівня. Склади тест теми — і вона стане зеленою.",
-            "✏️" to "Завдання, тексти, письмо й вимова — практика того, що вивчив.",
+            "✏️" to "Завдання: вправи, твої помилки й пробний іспит PD3 з ШІ-екзаменатором.",
             "✨" to "ШІ-тренер пояснить правило, поговорить з тобою данською й перевірить твій текст.",
         ).forEach { (icon, text) ->
             Row(Modifier.padding(top = 10.dp)) {

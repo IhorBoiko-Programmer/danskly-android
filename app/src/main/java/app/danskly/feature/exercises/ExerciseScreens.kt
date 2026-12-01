@@ -92,6 +92,10 @@ fun ExercisesScreen(graph: AppGraph) {
             val subtitle = if (kept == 0) "Тут збираються неправильні відповіді" else "На сьогодні: $due · усього: $kept"
             ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
         }
+        SectionTitle("Іспит")
+        GroupedList(listOf(0)) {
+            ListRow("🎓", "Іспит PD3", "Пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) { graph.navigator.open(Route.Exam) }
+        }
         SectionTitle("Вправи")
         GroupedList(types.withIndex().toList()) { (i, t) ->
             ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }

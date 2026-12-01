@@ -35,8 +35,11 @@ class OralExamScreenTest : UiTest() {
     }
 
     @Test
-    fun homeTileOpensTheExamPageAndTheOralPart() {
+    fun theExamIsUnderExercisesNotOnTheHomeScreen() {
         launch()
+        assertTrue(!exists("Іспит PD3"))
+        click("Завдання")
+        assertEquals(Route.Exercises, graph.navigator.current)
         click("Іспит PD3")
         assertEquals(Route.Exam, graph.navigator.current)
         assertTrue(exists("📖 Читання 1 · 25 хв"))
