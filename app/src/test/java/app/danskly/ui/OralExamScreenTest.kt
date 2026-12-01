@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.ai.AiErrorKind
+import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exam.OralExam
 import app.danskly.core.navigation.Route
 import app.danskly.feature.speaking.NO_RECOGNIZER
@@ -41,17 +42,17 @@ class OralExamScreenTest : UiTest() {
         click("Завдання")
         assertEquals(Route.Exercises, graph.navigator.current)
         click("Іспит PD3")
-        assertEquals(Route.Exam, graph.navigator.current)
+        assertEquals(Route.Exam(ExamLevel.PD3), graph.navigator.current)
         assertTrue(exists("📖 Читання 1 · 25 хв"))
         click("Усна частина з ШІ")
-        assertEquals(Route.Oral, graph.navigator.current)
+        assertEquals(Route.Oral(ExamLevel.PD3), graph.navigator.current)
         assertTrue(exists("Sundhed og motion"))
         assertTrue(exists("Transport"))
     }
 
     @Test
     fun aPresentationWithFollowUpQuestionsEndsWithFeedback() {
-        launch(Route.Oral)
+        launch(Route.Oral(ExamLevel.PD3))
         click("Sundhed og motion")
         val topic = graph.repository.content.oralTopics.first()
         assertTrue(exists("Velkommen. Du skal fortælle om dit emne: ${topic.title}. Du har cirka to minutter. Værsgo."))
@@ -87,7 +88,7 @@ class OralExamScreenTest : UiTest() {
 
     @Test
     fun aPictureTalkShowsBothPictures() {
-        launch(Route.Oral)
+        launch(Route.Oral(ExamLevel.PD3))
         val talk = graph.repository.content.pictureTalks.first()
         click(talk.title)
         assertTrue(has("picture:0") && has("picture:1"))
@@ -101,7 +102,7 @@ class OralExamScreenTest : UiTest() {
     @Test
     fun theExaminerThinksWithDots() {
         val slow = FakeAiClient.smart().apply { gate = CompletableDeferred() }
-        launch(Route.Oral, testGraph(ai = slow))
+        launch(Route.Oral(ExamLevel.PD3), testGraph(ai = slow))
         click("Sundhed og motion")
         say("Jeg går ture.")
         assertTrue(has("typing"))
@@ -112,7 +113,7 @@ class OralExamScreenTest : UiTest() {
 
     @Test
     fun theFeedbackIsAwaitedWithAThinkingNote() {
-        launch(Route.Oral)
+        launch(Route.Oral(ExamLevel.PD3))
         click("Sundhed og motion")
         repeat(3) { say("Svar $it.") }
         ai.gate = CompletableDeferred()
@@ -127,7 +128,7 @@ class OralExamScreenTest : UiTest() {
     @Test
     fun aiErrorsCanBeRetriedForQuestionsAndForTheFeedback() {
         val fake = FakeAiClient(error = AiErrorKind.UNAVAILABLE)
-        launch(Route.Oral, testGraph(ai = fake))
+        launch(Route.Oral(ExamLevel.PD3), testGraph(ai = fake))
         click("Sundhed og motion")
         say("Jeg går ture.")
         assertTrue(exists(AiErrorKind.UNAVAILABLE.message))
@@ -149,16 +150,16 @@ class OralExamScreenTest : UiTest() {
 
     @Test
     fun withoutARecognizerOrAServer() {
-        launch(Route.Oral, testGraph(serverUrl = ""))
+        launch(Route.Oral(ExamLevel.PD3), testGraph(serverUrl = ""))
         assertTrue(exists("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях."))
         click("Sundhed og motion")
-        assertEquals(Route.Oral, graph.navigator.current)
+        assertEquals(Route.Oral(ExamLevel.PD3), graph.navigator.current)
         assertTrue(!exists("Відповісти"))
     }
 
     @Test
     fun aPhoneWithoutSpeechRecognition() {
-        launch(Route.Oral)
+        launch(Route.Oral(ExamLevel.PD3))
         click("Sundhed og motion")
         activityResults.noApp = true
         click("🎤 Говорити")
@@ -167,7 +168,7 @@ class OralExamScreenTest : UiTest() {
 
     @Test
     fun theMicListensUntilThePhoneAnswers() {
-        launch(Route.Oral)
+        launch(Route.Oral(ExamLevel.PD3))
         click("Sundhed og motion")
         heard("Hej")
         activityResults.hold = true
@@ -181,5 +182,41 @@ class OralExamScreenTest : UiTest() {
         activityResults.answer = { ActivityResult(Activity.RESULT_CANCELED, null) }
         click("🎤 Говорити")
         text("Відповісти").assertIsEnabled()
+    }
+
+    @Test
+    fun pd2HasPersonalTopicsOnePictureAndAPairTalk() {
+        launch(Route.Oral(ExamLevel.PD2))
+        assertTrue(exists("Усна частина · PD2"))
+        assertTrue(exists("Частина 2 · Розмова за картинкою"))
+        assertTrue(exists("Частина 3 · Розмова в парі"))
+        click("Min første tid i Danmark")
+        assertTrue(exists("Velkommen. Du skal fortælle om dit emne: Min første tid i Danmark. Du har cirka halvandet minut. Værsgo."))
+        say("Jeg kom til Danmark i 2022.")
+        assertTrue(ai.requests.last().single().content.contains("Prøve i Dansk 2 (рівень A2–B1)"))
+    }
+
+    @Test
+    fun pd2ShowsOnePicture() {
+        launch(Route.Oral(ExamLevel.PD2))
+        val talk = graph.repository.content.pictureTalks.first()
+        click(talk.title)
+        assertTrue(has("picture:0"))
+        assertTrue(!has("picture:1"))
+        assertTrue(exists("Частина 2 · Розмова за картинкою · відповідь 1 з 5"))
+    }
+
+    @Test
+    fun aPairTalkWithTheAiAsTheOtherCandidate() {
+        val slow = FakeAiClient.smart().apply { gate = CompletableDeferred() }
+        launch(Route.Oral(ExamLevel.PD2), testGraph(ai = slow))
+        val task = graph.repository.content.pairTasks.first()
+        click(task.title)
+        assertTrue(exists("${task.situation.danish} Du starter."))
+        say("Skal vi holde festen på fredag?")
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Партнер думає"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        slow.gate!!.complete(Unit)
+        compose.waitForIdle()
+        assertTrue(slow.requests.last().single().content.contains("другий кандидат"))
     }
 }

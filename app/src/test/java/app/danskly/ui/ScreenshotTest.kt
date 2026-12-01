@@ -124,30 +124,30 @@ class ScreenshotTest : UiTest() {
         tag("number-answer").performTextInput("12")
         click("Перевірити")
     }
-    @Test fun exam() = shoot("10e_exam", Route.Exam)
-    @Test fun oralMenu() = shoot("10f_oral_menu", Route.Oral)
-    @Test fun oralTalk() = shoot("10g_oral_pictures", Route.Oral) {
+    @Test fun exam() = shoot("10e_exam", Route.Exam(app.danskly.core.exam.ExamLevel.PD3))
+    @Test fun oralMenu() = shoot("10f_oral_menu", Route.Oral(app.danskly.core.exam.ExamLevel.PD3))
+    @Test fun oralTalk() = shoot("10g_oral_pictures", Route.Oral(app.danskly.core.exam.ExamLevel.PD3)) {
         click(graph.repository.content.pictureTalks.first().title)
         tag("oral-answer").performTextInput("Jeg ser en mand, der cykler til arbejde.")
         click("Відповісти")
     }
-    @Test fun mockReading() = shoot("10h_mock_reading1", Route.MockExam(app.danskly.core.exam.ExamPart.READING1)) {
+    @Test fun mockReading() = shoot("10h_mock_reading1", Route.MockExam(app.danskly.core.exam.ExamLevel.PD3, 0)) {
         compose.mainClock.autoAdvance = false
         text("Почати · 25 хв").scrollIfPossible()
         compose.mainClock.advanceTimeBy(1_000)
         text("Почати · 25 хв").performClick()
         compose.mainClock.advanceTimeBy(83_000)
     }
-    @Test fun mockReadingResult() = shoot("10i_mock_reading2_result", Route.MockExam(app.danskly.core.exam.ExamPart.READING2)) {
+    @Test fun mockReadingResult() = shoot("10i_mock_reading2_result", Route.MockExam(app.danskly.core.exam.ExamLevel.PD3, 1)) {
         compose.mainClock.autoAdvance = false
         text("Почати · 65 хв").scrollIfPossible()
         compose.mainClock.advanceTimeBy(1_000)
         text("Почати · 65 хв").performClick()
         compose.mainClock.advanceTimeBy(100)
-        graph.repository.content.mockExam!!.articleQuestions.forEachIndexed { i, _ ->
-            tag("opt:mc:$i:1").scrollIfPossible()
+        graph.repository.content.mockExams.getValue("pd3").reading[1].tasks[0].questions.forEachIndexed { i, _ ->
+            tag("opt:t0:$i:1").scrollIfPossible()
             compose.mainClock.advanceTimeBy(1_000)
-            tag("opt:mc:$i:1").performClick()
+            tag("opt:t0:$i:1").performClick()
         }
         text("Здати роботу").scrollIfPossible()
         compose.mainClock.advanceTimeBy(1_000)
@@ -157,13 +157,13 @@ class ScreenshotTest : UiTest() {
         tag("exam-result-end").scrollIfPossible()
         compose.mainClock.advanceTimeBy(100)
     }
-    @Test fun mockWriting() = shoot("10j_mock_writing", Route.MockExam(app.danskly.core.exam.ExamPart.WRITING)) {
+    @Test fun mockWriting() = shoot("10j_mock_writing", Route.MockExam(app.danskly.core.exam.ExamLevel.PD3, 2)) {
         compose.mainClock.autoAdvance = false
         text("Почати · 2,5 год").scrollIfPossible()
         compose.mainClock.advanceTimeBy(1_000)
         text("Почати · 2,5 год").performClick()
         compose.mainClock.advanceTimeBy(100)
-        tag("task:A").scrollIfPossible()
+        tag("task:1:A").scrollIfPossible()
         compose.mainClock.advanceTimeBy(100)
     }
     @Test fun statsBadges() {

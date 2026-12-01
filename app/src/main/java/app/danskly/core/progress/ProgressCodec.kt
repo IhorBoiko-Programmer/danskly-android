@@ -128,7 +128,8 @@ object ProgressCodec {
             bestStreak = maxOf(o.int("bestStreak"), o.int("streak")),
             freezeUsedOn = o.strOrNull("frozeOn"),
             mistakesFixed = o.int("fixed"),
-            examBest = counts(o.child("exam")),
+            // Scores saved before PD2 was added were PD3's, kept by part name.
+            examBest = counts(o.child("exam")).mapKeys { (k, _) -> LEGACY_EXAM_KEYS[k] ?: k },
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),
@@ -208,6 +209,8 @@ object ProgressCodec {
             Example(da, uk)
         },
     )
+
+    private val LEGACY_EXAM_KEYS = mapOf("READING1" to "pd3:0", "READING2" to "pd3:1")
 }
 
 /** Where progress is kept between app launches. */

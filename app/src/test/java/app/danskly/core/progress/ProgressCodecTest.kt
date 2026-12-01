@@ -40,7 +40,7 @@ class ProgressCodecTest {
         bestStreak = 9,
         freezeUsedOn = "2026-11-21",
         mistakesFixed = 3,
-        examBest = mapOf("READING1" to 12),
+        examBest = mapOf("pd3:0" to 12, "pd2:1" to 9),
     )
 
     @Test
@@ -49,6 +49,8 @@ class ProgressCodecTest {
         assertEquals(Progress(), ProgressCodec.decode(ProgressCodec.encode(Progress())))
         // Progress saved before the best streak was kept takes the current streak as the best.
         assertEquals(4, ProgressCodec.decode("""{"version":1,"streak":4}""").bestStreak)
+        // Scores saved before PD2 came were PD3's, by part name.
+        assertEquals(mapOf("pd3:0" to 12, "pd3:1" to 7), ProgressCodec.decode("""{"version":1,"exam":{"READING1":12,"READING2":7}}""").examBest)
     }
 
     @Test

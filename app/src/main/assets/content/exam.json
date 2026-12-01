@@ -1,370 +1,937 @@
 {
- "reading1": {
-  "title": "Kommunen informerer",
-  "texts": [
+ "pd2": {
+  "title": "Prøve i Dansk 2",
+  "about": [
    {
-    "id": "A",
-    "title": "Genbrugsstationen",
-    "da": "Genbrugsstationen på Industrivej har nye åbningstider fra 1. marts: hverdage kl. 10–18 og weekender kl. 9–16. Husk at sortere dit affald, før du kommer. Elektronik, metal og pap skal i hver sin container. Det er gratis at aflevere haveaffald. Har du store ting som sofaer eller køleskabe, kan du også bestille afhentning på kommunens hjemmeside. Det koster 150 kr.",
-    "uk": "Пункт переробки на Industrivej має нові години роботи з 1 березня: будні 10–18, вихідні 9–16. Не забудь розсортувати сміття, перш ніж приїдеш. Електроніка, метал і картон — кожне у свій контейнер. Садові відходи здавати безкоштовно. Якщо маєш великі речі, як-от дивани чи холодильники, можна також замовити вивезення на сайті комуни. Це коштує 150 крон."
+    "da": "📖 Читання 1 · 30 хв",
+    "uk": "Знайди відповіді в збірці текстів і з’єднай короткі оголошення зі списками слів (два оголошення зайві)."
    },
    {
-    "id": "B",
-    "title": "Svømmehallen",
-    "da": "Svømmehallen holder lukket i uge 27 og 28, fordi taget skal repareres. I den periode kan du svømme i Nordbadet, hvor dit årskort også gælder. Fra uge 29 åbner vi igen med en ny sauna og et varmtvandsbassin for børn under seks år. Babysvømning starter igen den 1. august. Du kan tilmelde dig i receptionen eller på nettet.",
-    "uk": "Басейн буде зачинений на 27-му і 28-му тижнях, бо треба ремонтувати дах. У цей час можна плавати в Nordbadet, де твій річний абонемент теж діє. З 29-го тижня ми знову відкриваємося з новою сауною і басейном з теплою водою для дітей до шести років. Плавання для немовлят знову починається 1 серпня. Записатися можна на рецепції або в інтернеті."
+    "da": "📖 Читання 2 · 60 хв",
+    "uk": "Встав слова в текст (5 зайвих), пропущені речення в текст і з’єднай 5 речень із 7 короткими текстами."
    },
    {
-    "id": "C",
-    "title": "Biblioteket",
-    "da": "På biblioteket kan du låne bøger, film og spil gratis. Du skal bare have dit sundhedskort med. Har du brug for hjælp til MitID, e-Boks eller digital post, kan du få gratis hjælp hver tirsdag kl. 14–16. Du behøver ikke at bestille tid. Biblioteket har også en sprogcafé hver torsdag, hvor du kan øve dig i at tale dansk med frivillige.",
-    "uk": "У бібліотеці можна безкоштовно позичати книжки, фільми й ігри. Треба лише мати з собою медичну картку. Якщо потрібна допомога з MitID, e-Boks чи цифровою поштою, щовівторка з 14 до 16 можна отримати безкоштовну допомогу. Записуватися не треба. Щочетверга в бібліотеці також працює мовне кафе, де можна потренуватися говорити данською з волонтерами."
+    "da": "✍️ Письмо · 1,5 год",
+    "uk": "Частина 1: завдання A або B. Частина 2: відповідь на лист, щонайменше 100 слів."
    },
    {
-    "id": "D",
-    "title": "Sundhedsplejersken",
-    "da": "Når du har fået et barn, får du besøg af en sundhedsplejerske. Det første besøg er normalt 4–6 dage efter fødslen. Sundhedsplejersken vejer og måler barnet og svarer på dine spørgsmål om amning, søvn og udvikling. Besøgene er gratis. Hvis du har brug for en tolk, skal du sige det, når sundhedsplejersken ringer for at aftale tid.",
-    "uk": "Коли в тебе народилася дитина, до тебе приходить патронажна медсестра. Перший візит зазвичай через 4–6 днів після пологів. Медсестра зважує й міряє дитину і відповідає на твої запитання про годування груддю, сон і розвиток. Візити безкоштовні. Якщо тобі потрібен перекладач, скажи про це, коли медсестра зателефонує домовитися про час."
-   },
-   {
-    "id": "E",
-    "title": "Parkering i bymidten",
-    "da": "Fra 1. april skal man betale for at parkere i bymidten mandag til lørdag kl. 9–18. Den første time er gratis, hvis du bruger en P-skive. Derefter koster det 15 kr. i timen. Du kan betale med en app eller i automaten. Beboere i området kan købe en beboerlicens for 500 kr. om året.",
-    "uk": "З 1 квітня за паркування в центрі міста треба платити з понеділка по суботу з 9 до 18. Перша година безкоштовна, якщо користуєшся паркувальним диском. Далі — 15 крон за годину. Платити можна в застосунку або в автоматі. Мешканці району можуть купити дозвіл для мешканців за 500 крон на рік."
-   },
-   {
-    "id": "F",
-    "title": "Aftenskolen",
-    "da": "Vil du lære noget nyt? Aftenskolen tilbyder kurser i madlavning, syning, yoga og guitar. Kurserne starter i uge 37 og varer 10 uger. Pensionister og studerende får 20 % rabat. Tilmeldingen skal ske senest den 1. september. Hvis du melder fra mindre end en uge før start, får du ikke pengene tilbage.",
-    "uk": "Хочеш навчитися чогось нового? Вечірня школа пропонує курси кулінарії, шиття, йоги й гітари. Курси починаються на 37-му тижні й тривають 10 тижнів. Пенсіонери й студенти мають знижку 20 %. Записатися треба не пізніше 1 вересня. Якщо відмовишся менш ніж за тиждень до початку, гроші не повернуть."
-   },
-   {
-    "id": "G",
-    "title": "Akuttelefonen",
-    "da": "Bliver du syg om aftenen, om natten eller i weekenden, og kan det ikke vente, til din egen læge har åbent? Så skal du i Region Hovedstaden ringe til Akuttelefonen på 1813. Ring altid, før du tager på skadestuen – du kan ikke bare møde op. Ved livsfare skal du ringe 112. Hav dit sundhedskort klar, når du ringer.",
-    "uk": "Захворів увечері, вночі чи на вихідних, і це не може чекати, поки відкриється твій лікар? Тоді в регіоні Столиця дзвони на гарячу лінію 1813. Завжди телефонуй, перш ніж їхати в травмпункт, — просто прийти не можна. Коли загроза життю, дзвони 112. Тримай медичну картку напоготові, коли телефонуєш."
-   },
-   {
-    "id": "H",
-    "title": "Afdelingsmøde",
-    "da": "Afdelingsmødet holdes onsdag den 18. september kl. 19 i fælleshuset. Vi skal blandt andet tale om det nye budget, som betyder, at huslejen stiger med 2 % fra januar. Desuden skal vi vælge to nye medlemmer til afdelingsbestyrelsen. Der er kaffe og kage. Vi kan arrangere børnepasning, hvis du giver besked til kontoret senest fredagen før mødet.",
-    "uk": "Збори мешканців відбудуться в середу 18 вересня о 19:00 у спільному будинку. Серед іншого говоритимемо про новий бюджет, через який з січня орендна плата зросте на 2 %. Крім того, оберемо двох нових членів правління. Будуть кава й торт. Можемо організувати догляд за дітьми, якщо повідомиш офіс не пізніше п’ятниці перед зборами."
+    "da": "🎤 Усна частина (у парі)",
+    "uk": "Презентація своєї особистої теми (≈1,5 хв + питання ≈3,5 хв), розмова за картинкою (≈6 хв) і розмова в парі (≈4 хв)."
    }
   ],
-  "questions": [
+  "reading": [
    {
-    "da": "… at man kan få hjælp til digital post?",
-    "uk": "… що можна отримати допомогу з цифровою поштою?",
-    "answer": "C"
+    "title": "Читання 1",
+    "minutes": 30,
+    "summary": "Збірка текстів і оголошення з пропущеними словами",
+    "rules": "Два завдання. 1) Знайди в текстах відповіді на 8 питань — на іспиті відповідь пишуть самі, тут обери з трьох варіантів. 2) У 8 оголошеннях пропущено слова: з’єднай кожен із 6 списків слів з оголошенням (A–H). Два оголошення зайві.",
+    "tasks": [
+     {
+      "type": "questions",
+      "title": "Opgave 1 · Find svarene",
+      "instruction": "Læs teksterne fra Kulturhuset, og vælg det rigtige svar.",
+      "texts": [
+       {
+        "id": "A",
+        "title": "Åbningstider",
+        "da": "Kulturhuset har åbent mandag til torsdag kl. 9–21, fredag kl. 9–17 og lørdag kl. 10–14. Søndag er der lukket. I juli har vi kun åbent om formiddagen kl. 9–12.",
+        "uk": "Будинок культури працює з понеділка по четвер з 9 до 21, у п’ятницю з 9 до 17 і в суботу з 10 до 14. У неділю зачинено. У липні ми працюємо лише зранку, з 9 до 12."
+       },
+       {
+        "id": "B",
+        "title": "Café Solsikken",
+        "da": "I caféen kan du købe kaffe, te, kage og sandwich. En kop kaffe koster 20 kr., og du kan få gratis påfyldning. Om fredagen er der suppe til 45 kr. Du kan betale med kort eller MobilePay, men ikke med kontanter.",
+        "uk": "У кафе можна купити каву, чай, торт і сендвічі. Чашка кави коштує 20 крон, і можна безкоштовно долити ще. По п’ятницях є суп за 45 крон. Платити можна карткою або MobilePay, але не готівкою."
+       },
+       {
+        "id": "C",
+        "title": "Danskcafé",
+        "da": "Hver onsdag kl. 16–18 kan du tale dansk med frivillige i Danskcafé. Det er gratis, og du behøver ikke at tilmelde dig. Tag gerne dine børn med – der er legetøj i hjørnet.",
+        "uk": "Щосереди з 16 до 18 у Danskcafé можна говорити данською з волонтерами. Це безкоштовно, і записуватися не треба. Можеш брати з собою дітей — у кутку є іграшки."
+       },
+       {
+        "id": "D",
+        "title": "Cykelværkstedet",
+        "da": "Er din cykel i stykker? På værkstedet i kælderen kan du låne værktøj og få hjælp til at reparere din cykel. Værkstedet har åbent tirsdag og torsdag kl. 15–19. Nye dæk og lygter kan købes til lave priser.",
+        "uk": "Зламався велосипед? У майстерні в підвалі можна позичити інструменти й отримати допомогу з ремонтом. Майстерня працює у вівторок і четвер з 15 до 19. Нові шини й ліхтарі можна купити за низькими цінами."
+       },
+       {
+        "id": "E",
+        "title": "Udflugt til Møns Klint",
+        "da": "Lørdag den 14. juni tager vi på udflugt med bus til Møns Klint. Bussen kører fra Kulturhuset kl. 8.30 og er tilbage kl. 18. Prisen er 150 kr. for voksne og 50 kr. for børn. Husk madpakke og gode sko. Tilmelding i receptionen senest den 7. juni.",
+        "uk": "У суботу 14 червня ми їдемо автобусом на екскурсію до Møns Klint. Автобус вирушає від Будинку культури о 8:30 і повертається о 18:00. Ціна — 150 крон для дорослих і 50 крон для дітей. Не забудь узяти їжу з собою і зручне взуття. Записатися на рецепції до 7 червня."
+       }
+      ],
+      "questions": [
+       {
+        "da": "Hvornår lukker Kulturhuset om fredagen?",
+        "uk": "Коли зачиняється Будинок культури в п’ятницю?",
+        "options": [
+         "Kl. 17",
+         "Kl. 21",
+         "Kl. 14"
+        ],
+        "answer": 0
+       },
+       {
+        "da": "Hvornår har Kulturhuset åbent i juli?",
+        "uk": "Коли Будинок культури працює в липні?",
+        "options": [
+         "Hele dagen",
+         "Om formiddagen",
+         "Kun om lørdagen"
+        ],
+        "answer": 1
+       },
+       {
+        "da": "Hvad koster en kop kaffe i caféen?",
+        "uk": "Скільки коштує чашка кави в кафе?",
+        "options": [
+         "20 kr.",
+         "45 kr.",
+         "Den er gratis"
+        ],
+        "answer": 0
+       },
+       {
+        "da": "Hvordan kan man ikke betale i caféen?",
+        "uk": "Як у кафе не можна заплатити?",
+        "options": [
+         "Med kort",
+         "Med MobilePay",
+         "Med kontanter"
+        ],
+        "answer": 2
+       },
+       {
+        "da": "Hvad skal man gøre for at komme i Danskcafé?",
+        "uk": "Що треба зробити, щоб прийти в Danskcafé?",
+        "options": [
+         "Tilmelde sig i receptionen",
+         "Betale 20 kr.",
+         "Bare komme om onsdagen"
+        ],
+        "answer": 2
+       },
+       {
+        "da": "Hvor ligger cykelværkstedet?",
+        "uk": "Де розташована велосипедна майстерня?",
+        "options": [
+         "I kælderen",
+         "I caféen",
+         "Ved receptionen"
+        ],
+        "answer": 0
+       },
+       {
+        "da": "Hvad koster udflugten for et barn?",
+        "uk": "Скільки коштує екскурсія для дитини?",
+        "options": [
+         "150 kr.",
+         "50 kr.",
+         "Den er gratis"
+        ],
+        "answer": 1
+       },
+       {
+        "da": "Hvad skal man huske til udflugten?",
+        "uk": "Що треба не забути на екскурсію?",
+        "options": [
+         "Cykel og lygter",
+         "Madpakke og gode sko",
+         "Værktøj"
+        ],
+        "answer": 1
+       }
+      ]
+     },
+     {
+      "type": "questions",
+      "title": "Opgave 2 · Annoncer",
+      "instruction": "Hvilken annonce mangler ordene på listen? To annoncer passer ikke.",
+      "texts": [
+       {
+        "id": "A",
+        "title": "Sælges",
+        "da": "Brugt barnevogn i god ___. Den har en stor kurv og et ___ mod regn. Pris: 600 kr. Ring til Sara på 22 33 44 55 efter kl. 17.",
+        "uk": "Продається вживаний дитячий візок у доброму стані. Має великий кошик і чохол від дощу. Ціна: 600 крон. Телефонуйте Сарі на 22 33 44 55 після 17:00."
+       },
+       {
+        "id": "B",
+        "title": "Lejlighed til leje",
+        "da": "2 værelser på 55 m² tæt på ___. Huslejen er 6.500 kr. om ___ plus vand og varme. Ledig fra 1. maj.",
+        "uk": "Квартира в оренду: 2 кімнати, 55 м², недалеко від станції. Оренда — 6500 крон на місяць плюс вода й опалення. Вільна з 1 травня."
+       },
+       {
+        "id": "C",
+        "title": "Bortløbet kat",
+        "da": "Vores kat Miso er sort med en hvid ___. Han forsvandt fra Parkvej i ___. Ring, hvis du har set ham.",
+        "uk": "Утік кіт. Наш кіт Місо чорний з білою лапкою. Він зник з Parkvej у вівторок. Телефонуйте, якщо бачили його."
+       },
+       {
+        "id": "D",
+        "title": "Fodboldklubben",
+        "da": "Vi søger en ___ til vores hold for drenge på 8–10 år. Vi træner hver ___ kl. 17–18.30.",
+        "uk": "Футбольний клуб шукає тренера для команди хлопців 8–10 років. Тренуємося щосереди з 17:00 до 18:30."
+       },
+       {
+        "id": "E",
+        "title": "Sommerferie",
+        "da": "Kom og lær at svømme i sommerferien! Det er ___ for alle børn i kommunen. Tilmeld dit barn ___ den 20. juni.",
+        "uk": "Приходь навчитися плавати на літніх канікулах! Це безкоштовно для всіх дітей комуни. Запиши дитину до 20 червня."
+       },
+       {
+        "id": "F",
+        "title": "Loppemarked",
+        "da": "Loppemarked i skolegården søndag kl. 10–15. Sælg dit gamle ___, dit legetøj og dine bøger. En stand ___ 50 kr.",
+        "uk": "Блошиний ринок на шкільному подвір’ї в неділю з 10 до 15. Продавай свій старий одяг, іграшки й книжки. Місце коштує 50 крон."
+       },
+       {
+        "id": "G",
+        "title": "Job",
+        "da": "Vi søger en rengøringsassistent ___ 20 timer om ugen. Du skal kunne arbejde ___ om morgenen.",
+        "uk": "Шукаємо прибиральника на 20 годин на тиждень. Треба мати змогу працювати рано-вранці."
+       },
+       {
+        "id": "H",
+        "title": "Nyt fitnesscenter",
+        "da": "Den første ___ er gratis! Kom og prøv vores hold i yoga og ___.",
+        "uk": "Новий фітнес-центр: перший місяць безкоштовно! Приходь спробувати наші групи з йоги та спінінгу."
+       }
+      ],
+      "questions": [
+       {
+        "da": "Ordliste 1: stand · overtræk",
+        "uk": "Список слів 1: стан · чохол",
+        "answer": "A"
+       },
+       {
+        "da": "Ordliste 2: stationen · måneden",
+        "uk": "Список слів 2: станції · місяць",
+        "answer": "B"
+       },
+       {
+        "da": "Ordliste 3: pote · tirsdags",
+        "uk": "Список слів 3: лапка · у вівторок",
+        "answer": "C"
+       },
+       {
+        "da": "Ordliste 4: træner · onsdag",
+        "uk": "Список слів 4: тренер · середа",
+        "answer": "D"
+       },
+       {
+        "da": "Ordliste 5: tøj · koster",
+        "uk": "Список слів 5: одяг · коштує",
+        "answer": "F"
+       },
+       {
+        "da": "Ordliste 6: måned · spinning",
+        "uk": "Список слів 6: місяць · спінінг",
+        "answer": "H"
+       }
+      ]
+     }
+    ]
    },
    {
-    "da": "… at det er gratis at aflevere noget?",
-    "uk": "… що щось можна здати безкоштовно?",
-    "answer": "A"
-   },
-   {
-    "da": "… at man kan øve sig i at tale dansk?",
-    "uk": "… що можна потренуватися говорити данською?",
-    "answer": "C"
-   },
-   {
-    "da": "… at man skal ringe, før man kommer?",
-    "uk": "… що треба зателефонувати, перш ніж прийти?",
-    "answer": "G"
-   },
-   {
-    "da": "… at huslejen bliver højere?",
-    "uk": "… що орендна плата зросте?",
-    "answer": "H"
-   },
-   {
-    "da": "… at noget holder lukket i to uger?",
-    "uk": "… що щось буде зачинене два тижні?",
-    "answer": "B"
-   },
-   {
-    "da": "… at nogle grupper får rabat?",
-    "uk": "… що деякі групи людей мають знижку?",
-    "answer": "F"
-   },
-   {
-    "da": "… at man kan få en tolk?",
-    "uk": "… що можна отримати перекладача?",
-    "answer": "D"
-   },
-   {
-    "da": "… at man skal betale for at parkere?",
-    "uk": "… що за паркування треба платити?",
-    "answer": "E"
-   },
-   {
-    "da": "… at man kan få hentet store ting?",
-    "uk": "… що великі речі можуть забрати?",
-    "answer": "A"
-   },
-   {
-    "da": "… at der kommer et nyt tilbud til små børn?",
-    "uk": "… що з’явиться щось нове для маленьких дітей?",
-    "answer": "B"
-   },
-   {
-    "da": "… at man kan miste sine penge, hvis man melder fra for sent?",
-    "uk": "… що можна втратити гроші, якщо відмовитися запізно?",
-    "answer": "F"
-   },
-   {
-    "da": "… at man skal vælge nogen til en bestyrelse?",
-    "uk": "… що треба обрати когось до правління?",
-    "answer": "H"
-   },
-   {
-    "da": "… at noget er gratis den første time?",
-    "uk": "… що перша година безкоштовна?",
-    "answer": "E"
-   },
-   {
-    "da": "… at nogen kommer hjem til dig?",
-    "uk": "… що хтось прийде до тебе додому?",
-    "answer": "D"
-   }
-  ]
- },
- "reading2": {
-  "article": {
-   "id": "1",
-   "title": "Cyklen vinder frem",
-   "da": "Flere og flere danskere cykler til arbejde. Ifølge en ny undersøgelse cykler hver fjerde københavner nu til arbejde hele året, også om vinteren. For ti år siden var det kun hver femte.\n\nForskerne bag undersøgelsen peger på flere årsager. Kommunen har bygget nye cykelstier og broer, som gør turen kortere og mere sikker. Samtidig er elcyklen blevet billigere, og med den kan man cykle længere uden at blive svedig.\n\nMen ikke alle er begejstrede. Mange cyklister klager over, at cykelstierne er alt for fyldte i myldretiden, og at der mangler pladser til cykler ved stationerne. »Om morgenen er det næsten umuligt at finde en plads til min cykel ved Nørreport,« siger Mette Holm, der pendler fra Valby.\n\nKommunen vil nu bruge flere penge på bredere cykelstier og flere cykelparkeringer. Målet er, at halvdelen af alle ture til arbejde og uddannelse skal foregå på cykel.",
-   "uk": "Дедалі більше данців їздять на роботу велосипедом. За новим дослідженням, кожен четвертий копенгагенець тепер їздить на роботу велосипедом цілий рік, також узимку. Десять років тому це був лише кожен п’ятий.\n\nДослідники називають кілька причин. Комуна збудувала нові велодоріжки й мости, які роблять дорогу коротшою і безпечнішою. Водночас електровелосипед подешевшав, і з ним можна проїхати більше, не спітнівши.\n\nАле не всі в захваті. Багато велосипедистів скаржаться, що в години пік велодоріжки переповнені і що біля станцій бракує місць для велосипедів. «Вранці біля Nørreport майже неможливо знайти місце для мого велосипеда», — каже Метте Гольм, яка їздить з Вальбю.\n\nТепер комуна витратить більше грошей на ширші велодоріжки й більше велопарковок. Мета — щоб половина всіх поїздок на роботу й навчання була на велосипеді."
-  },
-  "questions": [
-   {
-    "da": "Hvorfor cykler flere til arbejde ifølge forskerne?",
-    "uk": "Чому, за словами дослідників, більше людей їздять на роботу велосипедом?",
-    "options": [
-     "Fordi det er blevet forbudt at køre bil i byen.",
-     "Fordi der er bedre cykelstier, og elcykler er blevet billigere.",
-     "Fordi kommunen betaler folk for at cykle."
-    ],
-    "answer": 1
-   },
-   {
-    "da": "Hvad klager mange cyklister over?",
-    "uk": "На що скаржаться багато велосипедистів?",
-    "options": [
-     "At der er for mange cyklister om morgenen og for få cykelpladser.",
-     "At cykelstierne er dårlige om vinteren.",
-     "At elcykler stadig er for dyre."
-    ],
-    "answer": 0
-   },
-   {
-    "da": "Hvad vil kommunen gøre?",
-    "uk": "Що збирається зробити комуна?",
-    "options": [
-     "Bygge en ny station ved Nørreport.",
-     "Gøre det billigere at købe en elcykel.",
-     "Lave bredere cykelstier og flere pladser til cykler."
-    ],
-    "answer": 2
+    "title": "Читання 2",
+    "minutes": 60,
+    "summary": "Пропущені слова, речення й з’єднання текстів",
+    "rules": "Три завдання: встав 8 слів у лист (5 слів зайві), 5 пропущених речень у текст (одне зайве) і з’єднай 5 речень із 7 короткими текстами (два зайві).",
+    "tasks": [
+     {
+      "type": "gaps",
+      "title": "Opgave 1 · Manglende ord",
+      "instruction": "Vælg det ord, der passer ind i hvert hul. Fem ord passer ikke.",
+      "text": {
+       "title": "Et brev fra Olena",
+       "uk": "Дорога Маріє!\n\nДякую за твій довгий лист. У мене все добре, але зараз я дуже зайнята. Я щойно почала нову роботу в супермаркеті. Працюю чотири дні на тиждень і встаю рано, бо маю бути на роботі о 7. Мої колеги милі й допомагають мені, коли я чогось не розумію. Увечері я ходжу в мовну школу, тож часто втомлена, коли приходжу додому. Але на вихідних я вільна і гуляю з собакою біля моря. Може, приїдеш до мене в гості на літніх канікулах?\n\nЗ любов’ю,\nОлена",
+       "parts": [
+        "Kære Maria\n\nTak for dit ",
+        " brev. Jeg har det godt, men jeg har meget ",
+        " for tiden. Jeg er lige begyndt på et nyt ",
+        " i et supermarked. Jeg arbejder fire dage om ugen, og jeg ",
+        " tidligt op, fordi jeg skal være på arbejde kl. 7. Mine kolleger er søde, og de ",
+        " mig, når jeg ikke forstår noget. Om aftenen går jeg på sprogskole, så jeg er tit ",
+        ", når jeg kommer hjem. Men i weekenden har jeg ",
+        ", og så går jeg tur ved stranden med min hund. Kan du ikke komme og ",
+        " mig i sommerferien?\n\nKærlig hilsen\nOlena"
+       ]
+      },
+      "bank": [
+       {
+        "da": "besøge",
+        "uk": ""
+       },
+       {
+        "da": "billig",
+        "uk": ""
+       },
+       {
+        "da": "fri",
+        "uk": ""
+       },
+       {
+        "da": "hjælper",
+        "uk": ""
+       },
+       {
+        "da": "job",
+        "uk": ""
+       },
+       {
+        "da": "kører",
+        "uk": ""
+       },
+       {
+        "da": "lange",
+        "uk": ""
+       },
+       {
+        "da": "ringer",
+        "uk": ""
+       },
+       {
+        "da": "sover",
+        "uk": ""
+       },
+       {
+        "da": "står",
+        "uk": ""
+       },
+       {
+        "da": "travlt",
+        "uk": ""
+       },
+       {
+        "da": "træt",
+        "uk": ""
+       },
+       {
+        "da": "vindue",
+        "uk": ""
+       }
+      ],
+      "answers": [
+       6,
+       10,
+       4,
+       9,
+       3,
+       11,
+       2,
+       0
+      ]
+     },
+     {
+      "type": "gaps",
+      "title": "Opgave 2 · Manglende sætninger",
+      "instruction": "Vælg den sætning (A–F), der passer ind i hvert hul. Én sætning passer ikke.",
+      "text": {
+       "title": "Fællesspisning i opgangen",
+       "uk": "У нашому під’їзді живе 12 сімей. Рік тому ми майже не знали одне одного. [1]\n\nТоді моя сусідка Карен мала ідею. Вона повісила оголошення біля вхідних дверей і запросила всіх на спільну вечерю у дворі. [2]\n\nПершого разу прийшли лише чотири сім’ї. Але їжа була смачна, і ми гарно провели вечір. [3]\n\nТепер ми вечеряємо разом у першу п’ятницю кожного місяця. Узимку позичаємо будинок для мешканців. [4]\n\nСпільні вечері дуже все змінили. [5]",
+       "parts": [
+        "I vores opgang bor der 12 familier. For et år siden kendte vi næsten ikke hinanden.",
+        "Så fik min nabo Karen en idé. Hun hængte en seddel op ved hoveddøren og inviterede alle til fællesspisning i gården.",
+        "Den første gang kom kun fire familier. Men maden var god, og vi havde en hyggelig aften.",
+        "Nu spiser vi sammen den første fredag i hver måned. Om vinteren låner vi beboerhuset.",
+        "Fællesspisningen har gjort en stor forskel.",
+        ""
+       ]
+      },
+      "bank": [
+       {
+        "da": "Næste gang var vi dobbelt så mange.",
+        "uk": "Наступного разу нас було вдвічі більше."
+       },
+       {
+        "da": "Karen flyttede til Aarhus for ti år siden.",
+        "uk": "Карен переїхала в Орхус десять років тому."
+       },
+       {
+        "da": "Vi sagde kun hej, når vi mødtes på trappen.",
+        "uk": "Ми лише віталися, коли зустрічалися на сходах."
+       },
+       {
+        "da": "I dag hjælper vi hinanden med at passe børn og vande blomster, når nogen er på ferie.",
+        "uk": "Сьогодні ми допомагаємо одне одному доглядати дітей і поливати квіти, коли хтось у відпустці."
+       },
+       {
+        "da": "Alle skulle tage en ret mad med.",
+        "uk": "Кожен мав принести одну страву."
+       },
+       {
+        "da": "Børnene leger, mens de voksne snakker og drikker kaffe.",
+        "uk": "Діти граються, а дорослі розмовляють і п’ють каву."
+       }
+      ],
+      "answers": [
+       2,
+       4,
+       0,
+       5,
+       3
+      ]
+     },
+     {
+      "type": "questions",
+      "title": "Opgave 3 · Hvem er det?",
+      "instruction": "Hvilken tekst (A–G) passer til sætningen? To tekster passer ikke.",
+      "texts": [
+       {
+        "id": "A",
+        "title": "Ahmed",
+        "da": "Jeg hedder Ahmed og kører bus i Odense. Jeg elsker mit arbejde, fordi jeg møder mange mennesker. Men det er hårdt at stå tidligt op.",
+        "uk": "Мене звати Ахмед, я водій автобуса в Оденсе. Люблю свою роботу, бо зустрічаю багато людей. Але рано вставати важко."
+       },
+       {
+        "id": "B",
+        "title": "Lina",
+        "da": "Mit navn er Lina. Jeg er pædagog i en børnehave. Om sommeren er vi meget ude, og vi tager tit på tur i skoven.",
+        "uk": "Мене звати Ліна. Я вихователька в дитячому садку. Улітку ми багато часу на вулиці й часто ходимо в ліс."
+       },
+       {
+        "id": "C",
+        "title": "Piotr",
+        "da": "Jeg er Piotr. Jeg arbejder i receptionen på et hotel. Jeg taler fem sprog, og det er en stor fordel i mit job.",
+        "uk": "Я Пйотр. Працюю на рецепції в готелі. Я говорю п’ятьма мовами, і це велика перевага в моїй роботі."
+       },
+       {
+        "id": "D",
+        "title": "Mai",
+        "da": "Jeg hedder Mai og læser til sygeplejerske. Ved siden af studiet arbejder jeg i et supermarked to aftener om ugen.",
+        "uk": "Мене звати Май, я вчуся на медсестру. Крім навчання, два вечори на тиждень працюю в супермаркеті."
+       },
+       {
+        "id": "E",
+        "title": "Hassan",
+        "da": "Jeg er Hassan. Jeg har min egen lille restaurant med mad fra Syrien. Mine gæster kommer især for vores grillmad.",
+        "uk": "Я Хассан. Маю свій невеликий ресторан сирійської кухні. Гості приходять передусім заради страв на грилі."
+       },
+       {
+        "id": "F",
+        "title": "Olga",
+        "da": "Jeg hedder Olga og er gået på pension. Nu har jeg tid til min have og mine børnebørn, og jeg går til dans hver tirsdag.",
+        "uk": "Мене звати Ольга, я на пенсії. Тепер маю час для свого саду й онуків, а щовівторка ходжу на танці."
+       },
+       {
+        "id": "G",
+        "title": "Tom",
+        "da": "Mit navn er Tom. Jeg arbejder hjemme som programmør. Jeg ser ikke mine kolleger så tit, så jeg savner nogle gange at snakke med nogen.",
+        "uk": "Мене звати Том. Я працюю вдома програмістом. Колег бачу нечасто, тож іноді мені бракує, з ким поговорити."
+       }
+      ],
+      "questions": [
+       {
+        "da": "Personen bruger mange sprog på arbejdet.",
+        "uk": "Ця людина використовує на роботі багато мов.",
+        "answer": "C"
+       },
+       {
+        "da": "Personen både studerer og arbejder.",
+        "uk": "Ця людина і вчиться, і працює.",
+        "answer": "D"
+       },
+       {
+        "da": "Personen arbejder ikke længere.",
+        "uk": "Ця людина вже не працює.",
+        "answer": "F"
+       },
+       {
+        "da": "Personen savner at tale med andre på arbejdet.",
+        "uk": "Цій людині бракує спілкування з іншими на роботі.",
+        "answer": "G"
+       },
+       {
+        "da": "Personen er meget udenfor med børn på arbejdet.",
+        "uk": "Ця людина на роботі багато буває надворі з дітьми.",
+        "answer": "B"
+       }
+      ]
+     }
+    ]
    }
   ],
-  "paragraphs": {
-   "title": "Frivillig – hvorfor?",
-   "uk": "Багато данців займаються волонтерством. Вони тренують футбольні команди, роблять уроки з дітьми або продають каву на фестивалях. Але чому так багато людей витрачають вільний час на безкоштовну роботу?\n\n[1]\n\nСьогодні Амір має багато друзів у клубі й вважає, що волонтерство допомогло йому прижитися в Данії. Він також добре вивчив данську, бо щотижня говорить з батьками.\n\n[2]\n\nПроте багатьом об’єднанням важко знайти нових волонтерів. Особливо молодь 20–30 років зайнята навчанням, роботою й сім’єю.\n\n[3]\n\nНова форма волонтерства стала успішною. «Багато хто приходить уперше, щоб допомогти з однією справою, а потім залишається», — каже Лоне Берг, голова одного об’єднання в Оденсе.\n\n[4]\n\nАмір сам це відчув. Коли він шукав роботу помічником вихователя, роботодавець найбільше розпитував про його досвід тренера.\n\n[5]",
-   "parts": [
-    "Mange danskere laver frivilligt arbejde. De træner fodboldhold, læser lektier med børn eller sælger kaffe på festivaler. Men hvorfor bruger så mange deres fritid på at arbejde gratis?",
-    "I dag har Amir mange venner i klubben, og han mener, at det frivillige arbejde har gjort det lettere for ham at falde til i Danmark. Han har også lært meget dansk, fordi han taler med forældrene hver uge.",
-    "Alligevel har mange foreninger svært ved at finde nye frivillige. Især unge mellem 20 og 30 år har travlt med uddannelse, arbejde og familie.",
-    "Den nye form for frivillighed er blevet en succes. »Mange kommer første gang for at hjælpe med én ting, og så bliver de hængende,« siger Lone Berg, der er formand for en forening i Odense.",
-    "Det oplevede Amir selv. Da han søgte job som pædagogmedhjælper, var det hans erfaring som træner, som arbejdsgiveren spurgte mest ind til.",
-    ""
-   ],
-   "options": [
+  "writing": {
+   "minutes": 90,
+   "summary": "Завдання A або B і лист на 100+ слів з оцінкою ШІ",
+   "rules": "Частина 1 — обери завдання A або B. Частина 2 — відповідь на лист, щонайменше 100 слів. На іспиті можна користуватися словником і таблицею дієслів (без речень і коментарів). Коли допишеш — ШІ оцінить текст.",
+   "slots": [
     {
-     "da": "Frivilligt arbejde kan også være en fordel, når man søger job. Arbejdsgivere lægger mærke til, at man har taget ansvar og samarbejdet med andre, og man kan ofte få en anbefaling fra foreningen.",
-     "uk": "Волонтерство також може бути перевагою, коли шукаєш роботу. Роботодавці помічають, що ти брав на себе відповідальність і співпрацював з іншими, а від об’єднання часто можна отримати рекомендацію."
+     "title": "Del 1 · Vælg opgave A eller B",
+     "choices": [
+      {
+       "title": "Opgave A · Min weekend",
+       "short": "weekend",
+       "da": "Skriv om, hvad du lavede i sidste weekend. Fortæl:\n• hvad du lavede\n• hvem du var sammen med\n• hvad der var godt, og hvad der var mindre godt\n• hvad du skal lave i næste weekend",
+       "uk": "Напиши, що ти робив минулих вихідних. Розкажи:\n• що ти робив\n• з ким ти був\n• що було добре, а що не дуже\n• що робитимеш наступних вихідних",
+       "minWords": 0
+      },
+      {
+       "title": "Opgave B · Mad i mit hjemland og i Danmark",
+       "short": "mad",
+       "da": "Skriv om mad og måltider i dit hjemland og i Danmark. Fortæl:\n• hvad du spiser til morgenmad og til aftensmad\n• hvad der er anderledes i Danmark\n• hvilken dansk mad du kan lide eller ikke kan lide, og hvorfor",
+       "uk": "Напиши про їжу й прийоми їжі у твоїй країні та в Данії. Розкажи:\n• що ти їси на сніданок і на вечерю\n• що в Данії інакше\n• яка данська їжа тобі подобається чи не подобається і чому",
+       "minWords": 0
+      }
+     ]
     },
     {
-     "da": "For mange handler det først og fremmest om fællesskabet. »Jeg startede, fordi jeg var ny i byen og ikke kendte nogen,« fortæller 34-årige Amir, der i dag er træner for et børnehold i den lokale fodboldklub.",
-     "uk": "Для багатьох ідеться передусім про спільноту. «Я почав, бо був новим у місті й нікого не знав», — розповідає 34-річний Амір, який сьогодні тренує дитячу команду в місцевому футбольному клубі."
-    },
-    {
-     "da": "Mange frivillige får også løn for deres arbejde, især i de store sportsklubber, hvor trænerne arbejder på fuld tid.",
-     "uk": "Багато волонтерів також отримують зарплату за свою роботу, особливо у великих спортивних клубах, де тренери працюють повний день."
-    },
-    {
-     "da": "Derfor prøver flere foreninger nu at gøre det lettere at være med. I stedet for at love at være med et helt år kan man melde sig til en enkelt opgave, for eksempel at hjælpe på et loppemarked en lørdag.",
-     "uk": "Тому дедалі більше об’єднань намагаються спростити участь. Замість обіцяти участь на цілий рік можна записатися на одне завдання, наприклад допомогти на блошиному ринку в суботу."
-    },
-    {
-     "da": "Hvis du har lyst til at prøve, kan du finde frivillige opgaver på nettet eller spørge på dit lokale bibliotek. Der er opgaver for alle, uanset om du har en time om måneden eller flere timer om ugen.",
-     "uk": "Якщо хочеш спробувати, волонтерські завдання можна знайти в інтернеті або запитати в місцевій бібліотеці. Завдання є для всіх — чи маєш ти годину на місяць, чи кілька годин на тиждень."
-    },
-    {
-     "da": "Fodbold er Danmarks mest populære sport, og der findes fodboldklubber i næsten alle byer.",
-     "uk": "Футбол — найпопулярніший вид спорту в Данії, і футбольні клуби є майже в кожному місті."
-    },
-    {
-     "da": "Det er ikke kun de frivillige selv, der får noget ud af det. Ifølge foreningerne ville mange tilbud slet ikke findes uden de frivillige. Sportsklubber, lektiecaféer og sprogcaféer har brug for folk, der vil give en hånd med.",
-     "uk": "Користь отримують не лише самі волонтери. За словами об’єднань, без волонтерів багатьох послуг просто не існувало б. Спортивним клубам, кафе допомоги з уроками й мовним кафе потрібні люди, готові допомогти."
-    }
-   ],
-   "answers": [
-    1,
-    6,
-    3,
-    0,
-    4
-   ]
-  },
-  "words": {
-   "title": "Spar på strømmen",
-   "uk": "Багато сімей хочуть заощаджувати електрику, бо ціни за останні роки зросли. На щастя, є багато дрібниць, які можна зробити. Багато приладів споживають електрику, навіть коли стоять у режимі очікування, тож вимикай їх повністю, коли не користуєшся. Також можна прати одяг при 30 градусах замість 60. Це економить енергію, а одяг стає таким самим чистим. Якщо маєш посудомийку, вмикай її лише тоді, коли вона повна. На кухні можна накривати каструлі кришками, щоб вода закипала швидше. І нарешті, варто стежити, коли електрика найдешевша. Уночі ціна часто нижча, ніж увечері, коли багато людей готують. У застосунку можна легко побачити, скільки коштує електрика щогодини.",
-   "parts": [
-    "Mange familier vil gerne spare på strømmen, ",
-    " priserne er steget de seneste år. Heldigvis er der mange små ting, man kan gøre. Mange apparater ",
-    " nemlig strøm, selvom de står på standby, så sluk dem helt, når du ikke bruger dem. Man kan også vaske tøjet ved 30 grader i stedet ",
-    " 60 grader. Det sparer energi, og tøjet bliver ",
-    " rent. Har man en opvaskemaskine, bør man først starte den, når den er ",
-    ". I køkkenet kan man bruge låg på gryderne, ",
-    " vandet koger hurtigere. Endelig kan det betale sig at holde øje med, hvornår strømmen er billigst. Om natten er prisen ofte ",
-    " end om aftenen, hvor mange laver mad. Med en app kan man ",
-    " se, hvad strømmen koster time for time."
-   ],
-   "gaps": [
-    {
-     "options": [
-      "selvom",
-      "fordi",
-      "men",
-      "hvis"
-     ],
-     "answer": 1
-    },
-    {
-     "options": [
-      "laver",
-      "sparer",
-      "bruger",
-      "betaler"
-     ],
-     "answer": 2
-    },
-    {
-     "options": [
-      "af",
-      "til",
-      "med",
-      "for"
-     ],
-     "answer": 3
-    },
-    {
-     "options": [
-      "lige så",
-      "mere end",
-      "så meget",
-      "mindst"
-     ],
-     "answer": 0
-    },
-    {
-     "options": [
-      "tom",
-      "fuld",
-      "åben",
-      "varm"
-     ],
-     "answer": 1
-    },
-    {
-     "options": [
-      "men",
-      "eller",
-      "selvom",
-      "så"
-     ],
-     "answer": 3
-    },
-    {
-     "options": [
-      "lav",
-      "lavere",
-      "lavest",
-      "højere"
-     ],
-     "answer": 1
-    },
-    {
-     "options": [
-      "nem",
-      "nemme",
-      "nemt",
-      "nemmest"
-     ],
-     "answer": 2
+     "title": "Del 2 · Svar på en e-mail",
+     "choices": [
+      {
+       "title": "Del 2 · Svar til Jonas",
+       "short": "e-mail",
+       "da": "Du har fået denne e-mail fra din ven Jonas:\n\n»Hej! Jeg har hørt, at du er flyttet. Hvordan er din nye lejlighed? Hvordan er området? Har du lært dine naboer at kende? Skal vi ses en dag? Mange hilsner, Jonas«\n\nSkriv et svar til Jonas på mindst 100 ord. Svar på alle hans spørgsmål.",
+       "uk": "Ти отримав цей лист від друга Йонаса:\n\n«Привіт! Я чув, що ти переїхав. Яка в тебе нова квартира? Який район? Ти вже познайомився з сусідами? Може, зустрінемося якось? Привіт, Йонас»\n\nНапиши відповідь Йонасу щонайменше на 100 слів. Відповідай на всі його запитання.",
+       "minWords": 100
+      }
+     ]
     }
    ]
   }
  },
- "writing": {
-  "email": {
-   "title": "Delprøve 1 · Svar på en e-mail",
-   "da": "Du har fået denne e-mail fra din nabo Karin:\n\n»Hej! Vi holder sommerfest i gården lørdag den 21. juni, og vi vil rigtig gerne have hjælp. Kan du hjælpe med at gøre klar til festen? Vi mangler også nogen, der kan tage mad med. Har du en idé til, hvad vi kan lave for børnene? Skriv også, om du kommer, og hvor mange I bliver. Mange hilsner, Karin«\n\nSkriv et svar til Karin. Du skal:\n• takke for invitationen\n• skrive, om du kommer, og hvor mange I bliver\n• fortælle, hvad du kan hjælpe med, og hvad du tager med\n• foreslå en aktivitet for børnene",
-   "uk": "Ти отримав цей лист від сусідки Карін:\n\n«Привіт! Ми влаштовуємо літнє свято у дворі в суботу 21 червня й дуже хочемо, щоб нам допомогли. Можеш допомогти підготуватися до свята? Нам також бракує людей, які принесуть їжу. Маєш ідею, що можна зробити для дітей? Напиши також, чи прийдеш і скільки вас буде. З найкращими побажаннями, Карін»\n\nНапиши відповідь Карін. Треба:\n• подякувати за запрошення\n• написати, чи прийдеш і скільки вас буде\n• розповісти, з чим можеш допомогти і що принесеш\n• запропонувати розвагу для дітей",
-   "minWords": 0
-  },
-  "a": {
-   "title": "Delprøve 2 · Opgave A: Diagram",
-   "da": "Diagrammet viser, hvordan voksne i en dansk by kommer på arbejde (øvetal).\n\nSkriv en tekst på mindst 200 ord, hvor du:\n• beskriver diagrammet\n• forklarer, hvad der kan være årsagerne til, at så mange kører bil eller cykler\n• afslutter med din vurdering: Bør kommunerne gøre det sværere at køre bil i byerne?",
-   "uk": "Діаграма показує, як дорослі в одному данському місті добираються на роботу (тренувальні цифри).\n\nНапиши текст щонайменше на 200 слів, у якому ти:\n• описуєш діаграму\n• пояснюєш, чому так багато людей їздять автомобілем або велосипедом\n• завершуєш своєю оцінкою: чи повинні комуни ускладнити їзду автомобілем у містах?",
-   "chart": [
+ "pd3": {
+  "title": "Prøve i Dansk 3",
+  "about": [
+   {
+    "da": "📖 Читання 1 · 25 хв",
+    "uk": "Збірка коротких текстів і 15 питань: швидко знайти потрібну інформацію."
+   },
+   {
+    "da": "📖 Читання 2 · 65 хв",
+    "uk": "Три тексти: питання з вибором відповіді, 5 пропущених абзаців, 8 пропущених слів."
+   },
+   {
+    "da": "✍️ Письмо · 2,5 год",
+    "uk": "Відповідь на лист і текст на 200+ слів: опис діаграми або коментар до тверджень з оцінкою."
+   },
+   {
+    "da": "🎤 Усна частина",
+    "uk": "Презентація заздалегідь отриманої теми (≈2 хв + питання) і розмова за двома картинками (≈5 хв)."
+   }
+  ],
+  "reading": [
+   {
+    "title": "Читання 1",
+    "minutes": 25,
+    "summary": "Знайди текст: 15 питань",
+    "rules": "Збірка з 8 коротких текстів і 15 питань. Для кожного питання знайди текст (A–H), де про це сказано. Не читай усе підряд: переглядай заголовки й шукай ключові слова.",
+    "tasks": [
+     {
+      "type": "questions",
+      "title": "Tekster · Kommunen informerer",
+      "instruction": "I hvilken tekst kan man læse …",
+      "texts": [
+       {
+        "id": "A",
+        "title": "Genbrugsstationen",
+        "da": "Genbrugsstationen på Industrivej har nye åbningstider fra 1. marts: hverdage kl. 10–18 og weekender kl. 9–16. Husk at sortere dit affald, før du kommer. Elektronik, metal og pap skal i hver sin container. Det er gratis at aflevere haveaffald. Har du store ting som sofaer eller køleskabe, kan du også bestille afhentning på kommunens hjemmeside. Det koster 150 kr.",
+        "uk": "Пункт переробки на Industrivej має нові години роботи з 1 березня: будні 10–18, вихідні 9–16. Не забудь розсортувати сміття, перш ніж приїдеш. Електроніка, метал і картон — кожне у свій контейнер. Садові відходи здавати безкоштовно. Якщо маєш великі речі, як-от дивани чи холодильники, можна також замовити вивезення на сайті комуни. Це коштує 150 крон."
+       },
+       {
+        "id": "B",
+        "title": "Svømmehallen",
+        "da": "Svømmehallen holder lukket i uge 27 og 28, fordi taget skal repareres. I den periode kan du svømme i Nordbadet, hvor dit årskort også gælder. Fra uge 29 åbner vi igen med en ny sauna og et varmtvandsbassin for børn under seks år. Babysvømning starter igen den 1. august. Du kan tilmelde dig i receptionen eller på nettet.",
+        "uk": "Басейн буде зачинений на 27-му і 28-му тижнях, бо треба ремонтувати дах. У цей час можна плавати в Nordbadet, де твій річний абонемент теж діє. З 29-го тижня ми знову відкриваємося з новою сауною і басейном з теплою водою для дітей до шести років. Плавання для немовлят знову починається 1 серпня. Записатися можна на рецепції або в інтернеті."
+       },
+       {
+        "id": "C",
+        "title": "Biblioteket",
+        "da": "På biblioteket kan du låne bøger, film og spil gratis. Du skal bare have dit sundhedskort med. Har du brug for hjælp til MitID, e-Boks eller digital post, kan du få gratis hjælp hver tirsdag kl. 14–16. Du behøver ikke at bestille tid. Biblioteket har også en sprogcafé hver torsdag, hvor du kan øve dig i at tale dansk med frivillige.",
+        "uk": "У бібліотеці можна безкоштовно позичати книжки, фільми й ігри. Треба лише мати з собою медичну картку. Якщо потрібна допомога з MitID, e-Boks чи цифровою поштою, щовівторка з 14 до 16 можна отримати безкоштовну допомогу. Записуватися не треба. Щочетверга в бібліотеці також працює мовне кафе, де можна потренуватися говорити данською з волонтерами."
+       },
+       {
+        "id": "D",
+        "title": "Sundhedsplejersken",
+        "da": "Når du har fået et barn, får du besøg af en sundhedsplejerske. Det første besøg er normalt 4–6 dage efter fødslen. Sundhedsplejersken vejer og måler barnet og svarer på dine spørgsmål om amning, søvn og udvikling. Besøgene er gratis. Hvis du har brug for en tolk, skal du sige det, når sundhedsplejersken ringer for at aftale tid.",
+        "uk": "Коли в тебе народилася дитина, до тебе приходить патронажна медсестра. Перший візит зазвичай через 4–6 днів після пологів. Медсестра зважує й міряє дитину і відповідає на твої запитання про годування груддю, сон і розвиток. Візити безкоштовні. Якщо тобі потрібен перекладач, скажи про це, коли медсестра зателефонує домовитися про час."
+       },
+       {
+        "id": "E",
+        "title": "Parkering i bymidten",
+        "da": "Fra 1. april skal man betale for at parkere i bymidten mandag til lørdag kl. 9–18. Den første time er gratis, hvis du bruger en P-skive. Derefter koster det 15 kr. i timen. Du kan betale med en app eller i automaten. Beboere i området kan købe en beboerlicens for 500 kr. om året.",
+        "uk": "З 1 квітня за паркування в центрі міста треба платити з понеділка по суботу з 9 до 18. Перша година безкоштовна, якщо користуєшся паркувальним диском. Далі — 15 крон за годину. Платити можна в застосунку або в автоматі. Мешканці району можуть купити дозвіл для мешканців за 500 крон на рік."
+       },
+       {
+        "id": "F",
+        "title": "Aftenskolen",
+        "da": "Vil du lære noget nyt? Aftenskolen tilbyder kurser i madlavning, syning, yoga og guitar. Kurserne starter i uge 37 og varer 10 uger. Pensionister og studerende får 20 % rabat. Tilmeldingen skal ske senest den 1. september. Hvis du melder fra mindre end en uge før start, får du ikke pengene tilbage.",
+        "uk": "Хочеш навчитися чогось нового? Вечірня школа пропонує курси кулінарії, шиття, йоги й гітари. Курси починаються на 37-му тижні й тривають 10 тижнів. Пенсіонери й студенти мають знижку 20 %. Записатися треба не пізніше 1 вересня. Якщо відмовишся менш ніж за тиждень до початку, гроші не повернуть."
+       },
+       {
+        "id": "G",
+        "title": "Akuttelefonen",
+        "da": "Bliver du syg om aftenen, om natten eller i weekenden, og kan det ikke vente, til din egen læge har åbent? Så skal du i Region Hovedstaden ringe til Akuttelefonen på 1813. Ring altid, før du tager på skadestuen – du kan ikke bare møde op. Ved livsfare skal du ringe 112. Hav dit sundhedskort klar, når du ringer.",
+        "uk": "Захворів увечері, вночі чи на вихідних, і це не може чекати, поки відкриється твій лікар? Тоді в регіоні Столиця дзвони на гарячу лінію 1813. Завжди телефонуй, перш ніж їхати в травмпункт, — просто прийти не можна. Коли загроза життю, дзвони 112. Тримай медичну картку напоготові, коли телефонуєш."
+       },
+       {
+        "id": "H",
+        "title": "Afdelingsmøde",
+        "da": "Afdelingsmødet holdes onsdag den 18. september kl. 19 i fælleshuset. Vi skal blandt andet tale om det nye budget, som betyder, at huslejen stiger med 2 % fra januar. Desuden skal vi vælge to nye medlemmer til afdelingsbestyrelsen. Der er kaffe og kage. Vi kan arrangere børnepasning, hvis du giver besked til kontoret senest fredagen før mødet.",
+        "uk": "Збори мешканців відбудуться в середу 18 вересня о 19:00 у спільному будинку. Серед іншого говоритимемо про новий бюджет, через який з січня орендна плата зросте на 2 %. Крім того, оберемо двох нових членів правління. Будуть кава й торт. Можемо організувати догляд за дітьми, якщо повідомиш офіс не пізніше п’ятниці перед зборами."
+       }
+      ],
+      "questions": [
+       {
+        "da": "… at man kan få hjælp til digital post?",
+        "uk": "… що можна отримати допомогу з цифровою поштою?",
+        "answer": "C"
+       },
+       {
+        "da": "… at det er gratis at aflevere noget?",
+        "uk": "… що щось можна здати безкоштовно?",
+        "answer": "A"
+       },
+       {
+        "da": "… at man kan øve sig i at tale dansk?",
+        "uk": "… що можна потренуватися говорити данською?",
+        "answer": "C"
+       },
+       {
+        "da": "… at man skal ringe, før man kommer?",
+        "uk": "… що треба зателефонувати, перш ніж прийти?",
+        "answer": "G"
+       },
+       {
+        "da": "… at huslejen bliver højere?",
+        "uk": "… що орендна плата зросте?",
+        "answer": "H"
+       },
+       {
+        "da": "… at noget holder lukket i to uger?",
+        "uk": "… що щось буде зачинене два тижні?",
+        "answer": "B"
+       },
+       {
+        "da": "… at nogle grupper får rabat?",
+        "uk": "… що деякі групи людей мають знижку?",
+        "answer": "F"
+       },
+       {
+        "da": "… at man kan få en tolk?",
+        "uk": "… що можна отримати перекладача?",
+        "answer": "D"
+       },
+       {
+        "da": "… at man skal betale for at parkere?",
+        "uk": "… що за паркування треба платити?",
+        "answer": "E"
+       },
+       {
+        "da": "… at man kan få hentet store ting?",
+        "uk": "… що великі речі можуть забрати?",
+        "answer": "A"
+       },
+       {
+        "da": "… at der kommer et nyt tilbud til små børn?",
+        "uk": "… що з’явиться щось нове для маленьких дітей?",
+        "answer": "B"
+       },
+       {
+        "da": "… at man kan miste sine penge, hvis man melder fra for sent?",
+        "uk": "… що можна втратити гроші, якщо відмовитися запізно?",
+        "answer": "F"
+       },
+       {
+        "da": "… at man skal vælge nogen til en bestyrelse?",
+        "uk": "… що треба обрати когось до правління?",
+        "answer": "H"
+       },
+       {
+        "da": "… at noget er gratis den første time?",
+        "uk": "… що перша година безкоштовна?",
+        "answer": "E"
+       },
+       {
+        "da": "… at nogen kommer hjem til dig?",
+        "uk": "… що хтось прийде до тебе додому?",
+        "answer": "D"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Читання 2",
+    "minutes": 65,
+    "summary": "Питання, пропущені абзаци й слова",
+    "rules": "Три завдання: 3 питання до статті (з 3 варіантів), 5 пропущених абзаців (з 7 — два зайві) і 8 пропущених слів (з 4 варіантів).",
+    "tasks": [
+     {
+      "type": "questions",
+      "title": "Opgave 1 · Spørgsmål til teksten",
+      "instruction": "Vælg det rigtige svar.",
+      "texts": [
+       {
+        "id": "1",
+        "title": "Cyklen vinder frem",
+        "da": "Flere og flere danskere cykler til arbejde. Ifølge en ny undersøgelse cykler hver fjerde københavner nu til arbejde hele året, også om vinteren. For ti år siden var det kun hver femte.\n\nForskerne bag undersøgelsen peger på flere årsager. Kommunen har bygget nye cykelstier og broer, som gør turen kortere og mere sikker. Samtidig er elcyklen blevet billigere, og med den kan man cykle længere uden at blive svedig.\n\nMen ikke alle er begejstrede. Mange cyklister klager over, at cykelstierne er alt for fyldte i myldretiden, og at der mangler pladser til cykler ved stationerne. »Om morgenen er det næsten umuligt at finde en plads til min cykel ved Nørreport,« siger Mette Holm, der pendler fra Valby.\n\nKommunen vil nu bruge flere penge på bredere cykelstier og flere cykelparkeringer. Målet er, at halvdelen af alle ture til arbejde og uddannelse skal foregå på cykel.",
+        "uk": "Дедалі більше данців їздять на роботу велосипедом. За новим дослідженням, кожен четвертий копенгагенець тепер їздить на роботу велосипедом цілий рік, також узимку. Десять років тому це був лише кожен п’ятий.\n\nДослідники називають кілька причин. Комуна збудувала нові велодоріжки й мости, які роблять дорогу коротшою і безпечнішою. Водночас електровелосипед подешевшав, і з ним можна проїхати більше, не спітнівши.\n\nАле не всі в захваті. Багато велосипедистів скаржаться, що в години пік велодоріжки переповнені і що біля станцій бракує місць для велосипедів. «Вранці біля Nørreport майже неможливо знайти місце для мого велосипеда», — каже Метте Гольм, яка їздить з Вальбю.\n\nТепер комуна витратить більше грошей на ширші велодоріжки й більше велопарковок. Мета — щоб половина всіх поїздок на роботу й навчання була на велосипеді."
+       }
+      ],
+      "questions": [
+       {
+        "da": "Hvorfor cykler flere til arbejde ifølge forskerne?",
+        "uk": "Чому, за словами дослідників, більше людей їздять на роботу велосипедом?",
+        "options": [
+         "Fordi det er blevet forbudt at køre bil i byen.",
+         "Fordi der er bedre cykelstier, og elcykler er blevet billigere.",
+         "Fordi kommunen betaler folk for at cykle."
+        ],
+        "answer": 1
+       },
+       {
+        "da": "Hvad klager mange cyklister over?",
+        "uk": "На що скаржаться багато велосипедистів?",
+        "options": [
+         "At der er for mange cyklister om morgenen og for få cykelpladser.",
+         "At cykelstierne er dårlige om vinteren.",
+         "At elcykler stadig er for dyre."
+        ],
+        "answer": 0
+       },
+       {
+        "da": "Hvad vil kommunen gøre?",
+        "uk": "Що збирається зробити комуна?",
+        "options": [
+         "Bygge en ny station ved Nørreport.",
+         "Gøre det billigere at købe en elcykel.",
+         "Lave bredere cykelstier og flere pladser til cykler."
+        ],
+        "answer": 2
+       }
+      ]
+     },
+     {
+      "type": "gaps",
+      "title": "Opgave 2 · Manglende afsnit",
+      "instruction": "Vælg det afsnit (A–G), der passer ind i hvert hul. To afsnit passer ikke.",
+      "text": {
+       "title": "Frivillig – hvorfor?",
+       "uk": "Багато данців займаються волонтерством. Вони тренують футбольні команди, роблять уроки з дітьми або продають каву на фестивалях. Але чому так багато людей витрачають вільний час на безкоштовну роботу?\n\n[1]\n\nСьогодні Амір має багато друзів у клубі й вважає, що волонтерство допомогло йому прижитися в Данії. Він також добре вивчив данську, бо щотижня говорить з батьками.\n\n[2]\n\nПроте багатьом об’єднанням важко знайти нових волонтерів. Особливо молодь 20–30 років зайнята навчанням, роботою й сім’єю.\n\n[3]\n\nНова форма волонтерства стала успішною. «Багато хто приходить уперше, щоб допомогти з однією справою, а потім залишається», — каже Лоне Берг, голова одного об’єднання в Оденсе.\n\n[4]\n\nАмір сам це відчув. Коли він шукав роботу помічником вихователя, роботодавець найбільше розпитував про його досвід тренера.\n\n[5]",
+       "parts": [
+        "Mange danskere laver frivilligt arbejde. De træner fodboldhold, læser lektier med børn eller sælger kaffe på festivaler. Men hvorfor bruger så mange deres fritid på at arbejde gratis?",
+        "I dag har Amir mange venner i klubben, og han mener, at det frivillige arbejde har gjort det lettere for ham at falde til i Danmark. Han har også lært meget dansk, fordi han taler med forældrene hver uge.",
+        "Alligevel har mange foreninger svært ved at finde nye frivillige. Især unge mellem 20 og 30 år har travlt med uddannelse, arbejde og familie.",
+        "Den nye form for frivillighed er blevet en succes. »Mange kommer første gang for at hjælpe med én ting, og så bliver de hængende,« siger Lone Berg, der er formand for en forening i Odense.",
+        "Det oplevede Amir selv. Da han søgte job som pædagogmedhjælper, var det hans erfaring som træner, som arbejdsgiveren spurgte mest ind til.",
+        ""
+       ]
+      },
+      "bank": [
+       {
+        "da": "Frivilligt arbejde kan også være en fordel, når man søger job. Arbejdsgivere lægger mærke til, at man har taget ansvar og samarbejdet med andre, og man kan ofte få en anbefaling fra foreningen.",
+        "uk": "Волонтерство також може бути перевагою, коли шукаєш роботу. Роботодавці помічають, що ти брав на себе відповідальність і співпрацював з іншими, а від об’єднання часто можна отримати рекомендацію."
+       },
+       {
+        "da": "For mange handler det først og fremmest om fællesskabet. »Jeg startede, fordi jeg var ny i byen og ikke kendte nogen,« fortæller 34-årige Amir, der i dag er træner for et børnehold i den lokale fodboldklub.",
+        "uk": "Для багатьох ідеться передусім про спільноту. «Я почав, бо був новим у місті й нікого не знав», — розповідає 34-річний Амір, який сьогодні тренує дитячу команду в місцевому футбольному клубі."
+       },
+       {
+        "da": "Mange frivillige får også løn for deres arbejde, især i de store sportsklubber, hvor trænerne arbejder på fuld tid.",
+        "uk": "Багато волонтерів також отримують зарплату за свою роботу, особливо у великих спортивних клубах, де тренери працюють повний день."
+       },
+       {
+        "da": "Derfor prøver flere foreninger nu at gøre det lettere at være med. I stedet for at love at være med et helt år kan man melde sig til en enkelt opgave, for eksempel at hjælpe på et loppemarked en lørdag.",
+        "uk": "Тому дедалі більше об’єднань намагаються спростити участь. Замість обіцяти участь на цілий рік можна записатися на одне завдання, наприклад допомогти на блошиному ринку в суботу."
+       },
+       {
+        "da": "Hvis du har lyst til at prøve, kan du finde frivillige opgaver på nettet eller spørge på dit lokale bibliotek. Der er opgaver for alle, uanset om du har en time om måneden eller flere timer om ugen.",
+        "uk": "Якщо хочеш спробувати, волонтерські завдання можна знайти в інтернеті або запитати в місцевій бібліотеці. Завдання є для всіх — чи маєш ти годину на місяць, чи кілька годин на тиждень."
+       },
+       {
+        "da": "Fodbold er Danmarks mest populære sport, og der findes fodboldklubber i næsten alle byer.",
+        "uk": "Футбол — найпопулярніший вид спорту в Данії, і футбольні клуби є майже в кожному місті."
+       },
+       {
+        "da": "Det er ikke kun de frivillige selv, der får noget ud af det. Ifølge foreningerne ville mange tilbud slet ikke findes uden de frivillige. Sportsklubber, lektiecaféer og sprogcaféer har brug for folk, der vil give en hånd med.",
+        "uk": "Користь отримують не лише самі волонтери. За словами об’єднань, без волонтерів багатьох послуг просто не існувало б. Спортивним клубам, кафе допомоги з уроками й мовним кафе потрібні люди, готові допомогти."
+       }
+      ],
+      "answers": [
+       1,
+       6,
+       3,
+       0,
+       4
+      ]
+     },
+     {
+      "type": "gaps",
+      "title": "Opgave 3 · Manglende ord",
+      "instruction": "Vælg det ord, der passer ind i hvert hul.",
+      "text": {
+       "title": "Spar på strømmen",
+       "uk": "Багато сімей хочуть заощаджувати електрику, бо ціни за останні роки зросли. На щастя, є багато дрібниць, які можна зробити. Багато приладів споживають електрику, навіть коли стоять у режимі очікування, тож вимикай їх повністю, коли не користуєшся. Також можна прати одяг при 30 градусах замість 60. Це економить енергію, а одяг стає таким самим чистим. Якщо маєш посудомийку, вмикай її лише тоді, коли вона повна. На кухні можна накривати каструлі кришками, щоб вода закипала швидше. І нарешті, варто стежити, коли електрика найдешевша. Уночі ціна часто нижча, ніж увечері, коли багато людей готують. У застосунку можна легко побачити, скільки коштує електрика щогодини.",
+       "parts": [
+        "Mange familier vil gerne spare på strømmen, ",
+        " priserne er steget de seneste år. Heldigvis er der mange små ting, man kan gøre. Mange apparater ",
+        " nemlig strøm, selvom de står på standby, så sluk dem helt, når du ikke bruger dem. Man kan også vaske tøjet ved 30 grader i stedet ",
+        " 60 grader. Det sparer energi, og tøjet bliver ",
+        " rent. Har man en opvaskemaskine, bør man først starte den, når den er ",
+        ". I køkkenet kan man bruge låg på gryderne, ",
+        " vandet koger hurtigere. Endelig kan det betale sig at holde øje med, hvornår strømmen er billigst. Om natten er prisen ofte ",
+        " end om aftenen, hvor mange laver mad. Med en app kan man ",
+        " se, hvad strømmen koster time for time."
+       ]
+      },
+      "gaps": [
+       {
+        "options": [
+         "selvom",
+         "fordi",
+         "men",
+         "hvis"
+        ],
+        "answer": 1
+       },
+       {
+        "options": [
+         "laver",
+         "sparer",
+         "bruger",
+         "betaler"
+        ],
+        "answer": 2
+       },
+       {
+        "options": [
+         "af",
+         "til",
+         "med",
+         "for"
+        ],
+        "answer": 3
+       },
+       {
+        "options": [
+         "lige så",
+         "mere end",
+         "så meget",
+         "mindst"
+        ],
+        "answer": 0
+       },
+       {
+        "options": [
+         "tom",
+         "fuld",
+         "åben",
+         "varm"
+        ],
+        "answer": 1
+       },
+       {
+        "options": [
+         "men",
+         "eller",
+         "selvom",
+         "så"
+        ],
+        "answer": 3
+       },
+       {
+        "options": [
+         "lav",
+         "lavere",
+         "lavest",
+         "højere"
+        ],
+        "answer": 1
+       },
+       {
+        "options": [
+         "nem",
+         "nemme",
+         "nemt",
+         "nemmest"
+        ],
+        "answer": 2
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "writing": {
+   "minutes": 150,
+   "summary": "Лист і текст на 200+ слів з оцінкою ШІ",
+   "rules": "Частина 1 — відповідь на лист. Частина 2 — обери завдання A (діаграма) або B (твердження) і напиши щонайменше 200 слів. На іспиті можна користуватися словником. Коли допишеш — ШІ оцінить текст за данською шкалою.",
+   "slots": [
     {
-     "label": "Bil",
-     "value": 45
+     "title": "Delprøve 1 · Svar på en e-mail",
+     "choices": [
+      {
+       "title": "Delprøve 1 · Svar på en e-mail",
+       "da": "Du har fået denne e-mail fra din nabo Karin:\n\n»Hej! Vi holder sommerfest i gården lørdag den 21. juni, og vi vil rigtig gerne have hjælp. Kan du hjælpe med at gøre klar til festen? Vi mangler også nogen, der kan tage mad med. Har du en idé til, hvad vi kan lave for børnene? Skriv også, om du kommer, og hvor mange I bliver. Mange hilsner, Karin«\n\nSkriv et svar til Karin. Du skal:\n• takke for invitationen\n• skrive, om du kommer, og hvor mange I bliver\n• fortælle, hvad du kan hjælpe med, og hvad du tager med\n• foreslå en aktivitet for børnene",
+       "uk": "Ти отримав цей лист від сусідки Карін:\n\n«Привіт! Ми влаштовуємо літнє свято у дворі в суботу 21 червня й дуже хочемо, щоб нам допомогли. Можеш допомогти підготуватися до свята? Нам також бракує людей, які принесуть їжу. Маєш ідею, що можна зробити для дітей? Напиши також, чи прийдеш і скільки вас буде. З найкращими побажаннями, Карін»\n\nНапиши відповідь Карін. Треба:\n• подякувати за запрошення\n• написати, чи прийдеш і скільки вас буде\n• розповісти, з чим можеш допомогти і що принесеш\n• запропонувати розвагу для дітей",
+       "minWords": 0,
+       "short": "e-mail"
+      }
+     ]
     },
     {
-     "label": "Cykel",
-     "value": 25
-    },
-    {
-     "label": "Bus og tog",
-     "value": 18
-    },
-    {
-     "label": "Til fods",
-     "value": 8
-    },
-    {
-     "label": "Andet",
-     "value": 4
+     "title": "Delprøve 2 · Vælg opgave A eller B",
+     "choices": [
+      {
+       "title": "Delprøve 2 · Opgave A: Diagram",
+       "da": "Diagrammet viser, hvordan voksne i en dansk by kommer på arbejde (øvetal).\n\nSkriv en tekst på mindst 200 ord, hvor du:\n• beskriver diagrammet\n• forklarer, hvad der kan være årsagerne til, at så mange kører bil eller cykler\n• afslutter med din vurdering: Bør kommunerne gøre det sværere at køre bil i byerne?",
+       "uk": "Діаграма показує, як дорослі в одному данському місті добираються на роботу (тренувальні цифри).\n\nНапиши текст щонайменше на 200 слів, у якому ти:\n• описуєш діаграму\n• пояснюєш, чому так багато людей їздять автомобілем або велосипедом\n• завершуєш своєю оцінкою: чи повинні комуни ускладнити їзду автомобілем у містах?",
+       "chart": [
+        {
+         "label": "Bil",
+         "value": 45
+        },
+        {
+         "label": "Cykel",
+         "value": 25
+        },
+        {
+         "label": "Bus og tog",
+         "value": 18
+        },
+        {
+         "label": "Til fods",
+         "value": 8
+        },
+        {
+         "label": "Andet",
+         "value": 4
+        }
+       ],
+       "minWords": 200,
+       "short": "diagram"
+      },
+      {
+       "title": "Delprøve 2 · Opgave B: Udsagn",
+       "da": "Emnet er børn og skærme.\n\nSkriv en tekst på mindst 200 ord, hvor du:\n• kort beskriver emnet\n• kommenterer et eller to af udsagnene\n• afslutter med din vurdering: Hvor meget skal forældre bestemme over børns skærmtid?\n\nDin vurdering skal fylde mindst halvdelen af teksten.",
+       "uk": "Тема — діти й екрани.\n\nНапиши текст щонайменше на 200 слів, у якому ти:\n• коротко описуєш тему\n• коментуєш одне-два твердження\n• завершуєш своєю оцінкою: наскільки батьки мають вирішувати, скільки часу діти проводять за екранами?\n\nТвоя оцінка має займати щонайменше половину тексту.",
+       "statements": [
+        {
+         "da": "Børn lærer meget af at bruge tablets og computere.",
+         "uk": "Діти багато чого вчаться, користуючись планшетами й комп’ютерами."
+        },
+        {
+         "da": "Mobiltelefoner bør være forbudt i skolen.",
+         "uk": "Мобільні телефони мають бути заборонені в школі."
+        },
+        {
+         "da": "Det er forældrenes ansvar, hvor meget tid børn bruger på skærme.",
+         "uk": "Скільки часу діти проводять за екранами — відповідальність батьків."
+        },
+        {
+         "da": "Børn i dag leger for lidt udenfor.",
+         "uk": "Сучасні діти замало граються надворі."
+        }
+       ],
+       "minWords": 200,
+       "short": "udsagn"
+      }
+     ]
     }
-   ],
-   "minWords": 200
-  },
-  "b": {
-   "title": "Delprøve 2 · Opgave B: Udsagn",
-   "da": "Emnet er børn og skærme.\n\nSkriv en tekst på mindst 200 ord, hvor du:\n• kort beskriver emnet\n• kommenterer et eller to af udsagnene\n• afslutter med din vurdering: Hvor meget skal forældre bestemme over børns skærmtid?\n\nDin vurdering skal fylde mindst halvdelen af teksten.",
-   "uk": "Тема — діти й екрани.\n\nНапиши текст щонайменше на 200 слів, у якому ти:\n• коротко описуєш тему\n• коментуєш одне-два твердження\n• завершуєш своєю оцінкою: наскільки батьки мають вирішувати, скільки часу діти проводять за екранами?\n\nТвоя оцінка має займати щонайменше половину тексту.",
-   "statements": [
-    {
-     "da": "Børn lærer meget af at bruge tablets og computere.",
-     "uk": "Діти багато чого вчаться, користуючись планшетами й комп’ютерами."
-    },
-    {
-     "da": "Mobiltelefoner bør være forbudt i skolen.",
-     "uk": "Мобільні телефони мають бути заборонені в школі."
-    },
-    {
-     "da": "Det er forældrenes ansvar, hvor meget tid børn bruger på skærme.",
-     "uk": "Скільки часу діти проводять за екранами — відповідальність батьків."
-    },
-    {
-     "da": "Børn i dag leger for lidt udenfor.",
-     "uk": "Сучасні діти замало граються надворі."
-    }
-   ],
-   "minWords": 200
+   ]
   }
  }
 }

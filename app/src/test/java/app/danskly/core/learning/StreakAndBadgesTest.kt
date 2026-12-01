@@ -1,7 +1,8 @@
 package app.danskly.core.learning
 
 import app.danskly.core.TestContent
-import app.danskly.core.exam.ExamPart
+import app.danskly.core.exam.ExamLevel
+import app.danskly.core.exam.scoreKey
 import app.danskly.core.exercise.ChoiceQuestion
 import app.danskly.core.progress.InMemoryProgressStore
 import app.danskly.core.time.FixedClock
@@ -86,13 +87,16 @@ class StreakAndBadgesTest {
         assertTrue(badge("topics1").earned)
         repo.saveBlitz(12)
         assertTrue(badge("blitz10").earned)
-        repo.saveExamScore(ExamPart.READING1.name, 15)
-        repo.saveExamScore(ExamPart.READING1.name, 9)
-        assertEquals(15, p.examBest[ExamPart.READING1.name])
-        assertTrue(badge("exam").earned && badge("exam1").earned)
-        assertFalse(badge("exam2").earned)
-        repo.saveExamScore(ExamPart.READING2.name, 16)
-        assertTrue(badge("exam2").earned)
+        repo.saveExamScore(scoreKey(ExamLevel.PD3, 0), 15)
+        repo.saveExamScore(scoreKey(ExamLevel.PD3, 0), 9)
+        assertEquals(15, p.examBest["pd3:0"])
+        assertTrue(badge("exam").earned && badge("exam:pd3:0").earned)
+        assertEquals("PD3 · Читання 1 без помилок", badge("exam:pd3:0").title)
+        assertFalse(badge("exam:pd3:1").earned)
+        repo.saveExamScore(scoreKey(ExamLevel.PD3, 1), 16)
+        assertTrue(badge("exam:pd3:1").earned)
+        // PD2: 8 + 6 questions in reading 1.
+        assertEquals(14, badge("exam:pd2:0").target)
         repeat(5) { repo.saveReadingScore(it, 3) }
         assertTrue(badge("reading5").earned)
         repo.words.take(50).forEach { w -> repeat(3) { repo.grade(w, true) } }

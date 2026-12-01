@@ -107,30 +107,59 @@ data class ExamQuestion(val danish: String, val ukrainian: String, val options: 
 /** A text with gaps: [parts] has one piece more than [gaps], and gap i comes right after parts[i]. */
 data class GapText(val title: String, val ukrainian: String, val parts: List<String>, val gaps: List<ExamQuestion>)
 
-/** A writing task of the mock exam, with a bar chart (task A) or statements to comment on (task B). */
+/** A writing task of the mock exam, with a bar chart or statements to comment on. [short] names it on the A/B buttons. */
 data class ExamWriting(
     val title: String,
     val danish: String,
     val ukrainian: String,
     val minWords: Int,
+    val short: String = "",
     val chart: List<Pair<String, Int>> = emptyList(),
     val statements: List<Example> = emptyList(),
 )
 
-/** A whole practice Prøve i Dansk 3: two reading parts and the writing part. */
-data class MockExam(
-    val booklet: String,
+/** A task of a reading part. */
+sealed interface ReadingTask {
+    val title: String
+    val instruction: String
+    val questions: List<ExamQuestion>
+}
+
+/**
+ * Questions on one or more texts. When a question's options are the texts' letters, the answer is a text
+ * ("in which text…", "which ad is missing these words"); otherwise each question has its own options.
+ */
+data class QuestionsTask(
+    override val title: String,
+    override val instruction: String,
     val texts: List<ExamText>,
-    val findQuestions: List<ExamQuestion>,
-    val article: ExamText,
-    val articleQuestions: List<ExamQuestion>,
-    val paragraphs: GapText,
-    val paragraphOptions: List<Example>,
-    val words: GapText,
-    val email: ExamWriting,
-    val taskA: ExamWriting,
-    val taskB: ExamWriting,
-)
+    override val questions: List<ExamQuestion>,
+) : ReadingTask
+
+/** A text with gaps. With a [bank] every gap is filled from it (words, sentences or paragraphs); otherwise each gap has its own options. */
+data class GapTask(
+    override val title: String,
+    override val instruction: String,
+    val text: GapText,
+    val bank: List<Example>,
+) : ReadingTask {
+    override val questions: List<ExamQuestion> get() = text.gaps
+}
+
+/** A timed reading part of the exam. [summary] is the line shown on the exam page. */
+data class ReadingPart(val title: String, val minutes: Int, val summary: String, val rules: String, val tasks: List<ReadingTask>)
+
+/** One writing task, or a choice of two (A or B). */
+data class WritingSlot(val title: String, val choices: List<ExamWriting>)
+
+/** The writing part: all its tasks share one time limit. */
+data class WritingPart(val minutes: Int, val summary: String, val rules: String, val slots: List<WritingSlot>)
+
+/** A whole practice exam (Prøve i Dansk 2 or 3): how it goes, its reading parts and its writing part. */
+data class MockExam(val key: String, val title: String, val about: List<Example>, val reading: List<ReadingPart>, val writing: WritingPart)
+
+/** Part 3 of the oral Prøve i Dansk 2: a situation two candidates talk about together. */
+data class PairTask(val icon: String, val title: String, val ukrainian: String, val situation: Example)
 
 /** Everything the app teaches. Loaded once from the bundled JSON files. */
 data class Content(
@@ -149,7 +178,9 @@ data class Content(
     val details: Map<String, WordDetails> = emptyMap(),
     val oralTopics: List<OralTopic> = emptyList(),
     val pictureTalks: List<PictureTalk> = emptyList(),
-    val mockExam: MockExam? = null,
+    val mockExams: Map<String, MockExam> = emptyMap(),
+    val pd2Topics: List<OralTopic> = emptyList(),
+    val pairTasks: List<PairTask> = emptyList(),
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }

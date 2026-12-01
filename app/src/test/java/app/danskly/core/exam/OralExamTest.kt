@@ -25,7 +25,7 @@ class OralExamTest {
 
     @Test
     fun aPresentationTakesFourAnswersThenTheExaminerCloses() {
-        var exam = OralExam.presentation(content.oralTopics.first())
+        var exam = OralExam.presentation(content.oralTopics.first(), ExamLevel.PD3)
         assertEquals(OralPart.PRESENTATION, exam.part)
         assertTrue(exam.turns.single().examiner)
         assertTrue(exam.turns.single().text.contains(content.oralTopics.first().title))
@@ -37,7 +37,8 @@ class OralExamTest {
         val first = exam.examinerMessages()
         assertEquals(1, first.size)
         assertEquals(Role.USER, first.single().role)
-        assertTrue(first.single().content.contains("Prøve i Dansk 3"))
+        assertTrue(first.single().content.contains("Prøve i Dansk 3 (рівень B1–B2)"))
+        assertTrue(first.single().content.contains("Ти — екзаменатор"))
         assertTrue(first.single().content.endsWith("Кандидат: Jeg cykler hver dag."))
 
         exam = exam.examinerSays("Hvorfor cykler du? ")
@@ -56,7 +57,7 @@ class OralExamTest {
     @Test
     fun aPictureTalkDescribesBothPicturesAndTakesFiveAnswers() {
         val talk = content.pictureTalks.first()
-        var exam = OralExam.pictures(talk)
+        var exam = OralExam.pictures(talk, ExamLevel.PD3)
         assertEquals(OralPart.PICTURES, exam.part)
         exam = exam.answer("Jeg ser en kvinde på en cykel.")
         val prompt = exam.examinerMessages().first().content
@@ -68,12 +69,55 @@ class OralExamTest {
 
     @Test
     fun feedbackAsksForAGradeAndQuotesTheWholeConversation() {
-        val exam = OralExam.presentation(content.oralTopics[1]).answer("Jeg er kok.").examinerSays("Kan du lide det?")
+        val exam = OralExam.presentation(content.oralTopics[1], ExamLevel.PD3).answer("Jeg er kok.").examinerSays("Kan du lide det?")
         val msg = exam.feedbackMessages().single()
         assertEquals(Role.USER, msg.role)
         assertTrue(msg.content.contains("12, 10, 7, 4, 02, 00, −3"))
         assertTrue(msg.content.contains("Кандидат: Jeg er kok."))
         assertTrue(msg.content.contains("Екзаменатор: Kan du lide det?"))
         assertTrue(msg.content.contains(content.oralTopics[1].title))
+    }
+
+    @Test
+    fun pd2HasItsOwnTopicsAndAPairTalk() {
+        assertEquals(6, content.pd2Topics.size)
+        content.pd2Topics.forEach { assertEquals(it.title, 4, it.points.size) }
+        assertEquals(5, content.pairTasks.size)
+        content.pairTasks.forEach { assertTrue(it.situation.danish.startsWith("I ") || it.situation.danish.contains(" I ")) }
+
+        val talk = OralExam.presentation(content.pd2Topics.first(), ExamLevel.PD2)
+        assertTrue(talk.turns.single().text.contains("halvandet minut"))
+        assertTrue(talk.answer("Jeg kom i 2022.").examinerMessages().single().content.contains("простими словами"))
+
+        // One picture only in PD2.
+        val pictures = OralExam.pictures(content.pictureTalks.first(), ExamLevel.PD2).answer("Jeg ser en kvinde.")
+        val prompt = pictures.examinerMessages().single().content
+        assertTrue(prompt.contains(content.pictureTalks.first().pictures[0].danish))
+        assertFalse(prompt.contains(content.pictureTalks.first().pictures[1].danish))
+        assertTrue(pictures.turns.first().text.endsWith("Se på billedet, og fortæl, hvad du ser."))
+
+        var pair = OralExam.pair(content.pairTasks.first())
+        assertEquals(OralPart.PAIR, pair.part)
+        assertTrue(pair.turns.single().text.endsWith("Du starter."))
+        pair = pair.answer("Skal vi holde festen på fredag?")
+        val partner = pair.examinerMessages().single().content
+        assertTrue(partner.contains("другий кандидат") && partner.contains("Prøve i Dansk 2 (рівень A2–B1)"))
+        repeat(4) { pair = pair.examinerSays("Ja, god idé. Hvad med maden?").answer("Vi kan lave pizza.") }
+        assertTrue(pair.isOver)
+        val feedback = pair.feedbackMessages().single().content
+        assertTrue(feedback.contains("Партнер: Ja, god idé."))
+        assertTrue(feedback.contains("Частина 3 · Розмова в парі"))
+    }
+
+    @Test
+    fun partTitlesDependOnTheExam() {
+        assertEquals("Частина 2 · Розмова за картинкою", OralPart.PICTURES.title(ExamLevel.PD2))
+        assertEquals("Частина 2 · Розмова за картинками", OralPart.PICTURES.title(ExamLevel.PD3))
+        assertEquals("Частина 1 · Презентація", OralPart.PRESENTATION.title(ExamLevel.PD2))
+        ExamLevel.entries.forEach { level ->
+            OralPart.entries.forEach { assertTrue(it.subtitle(level).isNotBlank()) }
+        }
+        assertTrue(OralPart.PRESENTATION.subtitle(ExamLevel.PD2).contains("1,5 хв"))
+        assertTrue(OralPart.PICTURES.subtitle(ExamLevel.PD2).contains("6 хв"))
     }
 }

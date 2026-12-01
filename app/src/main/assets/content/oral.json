@@ -480,5 +480,192 @@
     }
    ]
   }
+ ],
+ "pd2Topics": [
+  {
+   "icon": "🇩🇰",
+   "title": "Min første tid i Danmark",
+   "uk": "Мій перший час у Данії",
+   "points": [
+    {
+     "da": "Hvornår og hvorfor kom du til Danmark?",
+     "uk": "Коли й чому ти приїхав у Данію?"
+    },
+    {
+     "da": "Hvad var svært i starten?",
+     "uk": "Що було важко на початку?"
+    },
+    {
+     "da": "Hvad overraskede dig?",
+     "uk": "Що тебе здивувало?"
+    },
+    {
+     "da": "Hvad kan du lide ved Danmark nu?",
+     "uk": "Що тобі тепер подобається в Данії?"
+    }
+   ]
+  },
+  {
+   "icon": "👨‍👩‍👧",
+   "title": "Min familie",
+   "uk": "Моя сім’я",
+   "points": [
+    {
+     "da": "Hvem er der i din familie?",
+     "uk": "Хто є у твоїй сім’ї?"
+    },
+    {
+     "da": "Hvad laver I sammen?",
+     "uk": "Що ви робите разом?"
+    },
+    {
+     "da": "Hvor bor resten af din familie?",
+     "uk": "Де живе решта твоєї родини?"
+    },
+    {
+     "da": "Hvordan holder I kontakten?",
+     "uk": "Як ви підтримуєте зв’язок?"
+    }
+   ]
+  },
+  {
+   "icon": "💼",
+   "title": "Mit arbejde eller min uddannelse",
+   "uk": "Моя робота або навчання",
+   "points": [
+    {
+     "da": "Hvad arbejder du med, eller hvad læser du?",
+     "uk": "Ким ти працюєш або що вивчаєш?"
+    },
+    {
+     "da": "Hvordan ser en almindelig dag ud?",
+     "uk": "Який у тебе звичайний день?"
+    },
+    {
+     "da": "Hvad kan du lide, og hvad er svært?",
+     "uk": "Що тобі подобається, а що важко?"
+    },
+    {
+     "da": "Hvad drømmer du om at arbejde med?",
+     "uk": "Ким ти мрієш працювати?"
+    }
+   ]
+  },
+  {
+   "icon": "⚽",
+   "title": "Min fritid",
+   "uk": "Мій вільний час",
+   "points": [
+    {
+     "da": "Hvad laver du i din fritid?",
+     "uk": "Що ти робиш у вільний час?"
+    },
+    {
+     "da": "Hvem er du sammen med?",
+     "uk": "З ким ти проводиш час?"
+    },
+    {
+     "da": "Hvad lavede du i din fritid i dit hjemland?",
+     "uk": "Що ти робив у вільний час у своїй країні?"
+    },
+    {
+     "da": "Hvad vil du gerne prøve i Danmark?",
+     "uk": "Що б ти хотів спробувати в Данії?"
+    }
+   ]
+  },
+  {
+   "icon": "🍲",
+   "title": "Mad og madlavning",
+   "uk": "Їжа й кулінарія",
+   "points": [
+    {
+     "da": "Hvad kan du godt lide at lave af mad?",
+     "uk": "Що ти любиш готувати?"
+    },
+    {
+     "da": "Hvad spiser man til fest i dit hjemland?",
+     "uk": "Що їдять на свята у твоїй країні?"
+    },
+    {
+     "da": "Hvad synes du om dansk mad?",
+     "uk": "Що ти думаєш про данську їжу?"
+    },
+    {
+     "da": "Hvem laver mad hjemme hos jer?",
+     "uk": "Хто у вас удома готує?"
+    }
+   ]
+  },
+  {
+   "icon": "🏠",
+   "title": "Min bolig",
+   "uk": "Моє житло",
+   "points": [
+    {
+     "da": "Hvordan bor du?",
+     "uk": "Як ти живеш (яке в тебе житло)?"
+    },
+    {
+     "da": "Hvordan er området, hvor du bor?",
+     "uk": "Який район, де ти живеш?"
+    },
+    {
+     "da": "Hvordan var din bolig i dit hjemland?",
+     "uk": "Яке було твоє житло на батьківщині?"
+    },
+    {
+     "da": "Hvordan vil du gerne bo om ti år?",
+     "uk": "Як ти хотів би жити через десять років?"
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "icon": "🎉",
+   "title": "Fest for en kollega",
+   "uk": "Свято для колеги",
+   "situation": {
+    "da": "En kollega skal på pension. I skal sammen planlægge en lille fest. Tal om, hvornår og hvor festen skal være, hvad I skal spise, og hvilken gave I skal købe.",
+    "uk": "Колега йде на пенсію. Ви разом плануєте невелике свято. Обговоріть, коли й де воно буде, що ви їстимете і який подарунок купите."
+   }
+  },
+  {
+   "icon": "🚆",
+   "title": "En tur i weekenden",
+   "uk": "Поїздка на вихідних",
+   "situation": {
+    "da": "I vil gerne på tur sammen i weekenden. Tal om, hvor I skal tage hen, hvordan I kommer derhen, og hvad det må koste.",
+    "uk": "Ви хочете разом поїхати кудись на вихідних. Обговоріть, куди поїдете, як туди дістанетеся і скільки це може коштувати."
+   }
+  },
+  {
+   "icon": "📦",
+   "title": "Nye naboer",
+   "uk": "Нові сусіди",
+   "situation": {
+    "da": "En ny familie er flyttet ind i jeres opgang. I vil gerne hjælpe dem. Tal om, hvad de har brug for at vide, og hvad I kan gøre for dem.",
+    "uk": "У ваш під’їзд переїхала нова сім’я. Ви хочете їм допомогти. Обговоріть, що їм треба знати і що ви можете для них зробити."
+   }
+  },
+  {
+   "icon": "🥗",
+   "title": "En sundere hverdag",
+   "uk": "Здоровіше повсякдення",
+   "situation": {
+    "da": "I vil begge gerne leve sundere. Tal om, hvad I kan gøre sammen med mad, motion og søvn.",
+    "uk": "Ви обоє хочете жити здоровіше. Обговоріть, що можете робити разом: їжа, рух і сон."
+   }
+  },
+  {
+   "icon": "🎂",
+   "title": "En fælles børnefødselsdag",
+   "uk": "Спільний дитячий день народження",
+   "situation": {
+    "da": "Jeres børn går i samme klasse og har fødselsdag i samme uge. I vil holde en fælles fødselsdag. Tal om sted, mad, lege, og hvem I skal invitere.",
+    "uk": "Ваші діти вчаться в одному класі й мають день народження того самого тижня. Ви хочете влаштувати спільне свято. Обговоріть місце, їжу, ігри та кого запросити."
+   }
+  }
  ]
 }

@@ -85,7 +85,7 @@ data class Progress(
     val freezeUsedOn: String? = null,
     /** Kept mistakes answered right three times and gone from «Мої помилки». */
     val mistakesFixed: Int = 0,
-    /** The best score of each reading part of the mock exam (by [app.danskly.core.exam.ExamPart] name). */
+    /** The best score of each reading part of the mock exams, by [app.danskly.core.exam.scoreKey]. */
     val examBest: Map<String, Int> = emptyMap(),
 ) {
     /** A word counts as learned once it reaches box 3. */

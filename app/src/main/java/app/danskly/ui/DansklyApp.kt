@@ -183,9 +183,9 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     Route.Speaking -> SpeakingScreen(graph)
     Route.Numbers -> NumbersScreen(graph)
     Route.Mistakes -> MistakesScreen(graph)
-    Route.Exam -> ExamScreen(graph)
-    Route.Oral -> OralExamScreen(graph)
-    is Route.MockExam -> MockExamScreen(graph, route.part)
+    is Route.Exam -> ExamScreen(graph, route.level)
+    is Route.Oral -> OralExamScreen(graph, route.level)
+    is Route.MockExam -> MockExamScreen(graph, route.level, route.part)
     Route.Search -> SearchScreen(graph)
     Route.Stats -> StatsScreen(graph)
     is Route.Quiz -> if (route.topic == null) BlitzScreen(graph) else QuizScreen(graph, route.topic)
@@ -219,9 +219,9 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.Speaking -> "Говоримо вголос"
         Route.Numbers -> "Числа на слух"
         Route.Mistakes -> "Мої помилки"
-        Route.Exam -> "Іспит PD3"
-        Route.Oral -> "Усна частина"
-        is Route.MockExam -> route.part.title
+        is Route.Exam -> "Іспит ${route.level.short}"
+        is Route.Oral -> "Усна частина ${route.level.short}"
+        is Route.MockExam -> "Пробний іспит ${route.level.short}"
         Route.Search -> "Пошук"
         Route.Stats -> "Мій прогрес"
         is Route.Quiz -> if (route.topic == null) "Бліц" else "Тест"

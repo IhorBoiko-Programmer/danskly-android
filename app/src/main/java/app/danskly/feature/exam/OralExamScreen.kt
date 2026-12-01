@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
+import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exam.OralExam
 import app.danskly.core.exam.OralPart
 import app.danskly.core.model.PictureTalk
@@ -61,12 +62,12 @@ import kotlinx.coroutines.launch
 
 /** The oral exam with the AI as examiner: pick a part and a topic, then talk (by voice or typing). */
 @Composable
-fun OralExamScreen(graph: AppGraph) {
+fun OralExamScreen(graph: AppGraph, level: ExamLevel) {
     var exam by remember { mutableStateOf<OralExam?>(null) }
     var talk by remember { mutableStateOf<PictureTalk?>(null) }
     val current = exam
     if (current == null) {
-        OralMenu(graph) { e, t ->
+        OralMenu(graph, level) { e, t ->
             exam = e
             talk = t
         }
@@ -76,24 +77,37 @@ fun OralExamScreen(graph: AppGraph) {
 }
 
 @Composable
-private fun OralMenu(graph: AppGraph, onStart: (OralExam, PictureTalk?) -> Unit) {
+private fun OralMenu(graph: AppGraph, level: ExamLevel, onStart: (OralExam, PictureTalk?) -> Unit) {
     val content = graph.repository.content
     val color = TileColors.exam.first
+    val pd2 = level == ExamLevel.PD2
     ScreenColumn {
-        LargeTitle("Усна частина")
+        LargeTitle("Усна частина · ${level.short}")
         Subtitle("Екзаменатор — ШІ. Говори в мікрофон або пиши, а наприкінці отримаєш відгук і орієнтовну оцінку.")
         if (!graph.isAiConfigured) Note("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 10.dp))
-        SectionTitle(OralPart.PRESENTATION.title)
-        Text(OralPart.PRESENTATION.subtitle, color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
-        GroupedList(content.oralTopics) { t ->
-            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.presentation(t), null) }
+        PartTitle(OralPart.PRESENTATION, level)
+        GroupedList(if (pd2) content.pd2Topics else content.oralTopics) { t ->
+            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.presentation(t, level), null) }
         }
-        SectionTitle(OralPart.PICTURES.title)
-        Text(OralPart.PICTURES.subtitle, color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+        PartTitle(OralPart.PICTURES, level)
         GroupedList(content.pictureTalks) { t ->
-            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pictures(t), t) }
+            // In PD2 the learner talks about one picture.
+            val shown = if (pd2) t.copy(pictures = t.pictures.take(1)) else t
+            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pictures(t, level), shown) }
+        }
+        if (pd2) {
+            PartTitle(OralPart.PAIR, level)
+            GroupedList(content.pairTasks) { t ->
+                ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pair(t), null) }
+            }
         }
     }
+}
+
+@Composable
+private fun PartTitle(part: OralPart, level: ExamLevel) {
+    SectionTitle(part.title(level))
+    Text(part.subtitle(level), color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
 }
 
 @Composable
@@ -158,11 +172,11 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
 
     ScreenColumn {
         LargeTitle(exam.title)
-        Subtitle("${exam.part.title} · відповідь ${minOf(exam.answered + 1, exam.part.answers)} з ${exam.part.answers}")
+        Subtitle("${exam.part.title(exam.level)} · відповідь ${minOf(exam.answered + 1, exam.part.answers)} з ${exam.part.answers}")
         talk?.let { Pictures(it) }
         exam.turns.forEachIndexed { i, t -> Bubble(t.examiner, t.text, Modifier.testTag("turn:$i")) }
         when {
-            exam.waitsForExaminer && error == null -> Bubble(true, null, Modifier)
+            exam.waitsForExaminer && error == null -> Bubble(true, null, Modifier, if (exam.part == OralPart.PAIR) "Партнер думає" else "Екзаменатор думає")
             error != null -> {
                 Note(error.orEmpty(), Modifier.padding(top = 8.dp))
                 SecondaryButton("Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 8.dp), tint = color) {
@@ -210,7 +224,7 @@ private fun Pictures(talk: PictureTalk) {
 
 /** A line of the conversation; an examiner bubble without [text] shows typing dots. */
 @Composable
-private fun Bubble(examiner: Boolean, text: String?, modifier: Modifier) {
+private fun Bubble(examiner: Boolean, text: String?, modifier: Modifier, thinking: String = "") {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(18.dp)
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = if (examiner) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
@@ -221,7 +235,7 @@ private fun Bubble(examiner: Boolean, text: String?, modifier: Modifier) {
                 .background(if (examiner) TileColors.exam.first.copy(alpha = 0.14f) else p.accent.copy(alpha = 0.16f))
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
-            if (text == null) TypingDots("Екзаменатор думає") else Text(text, color = p.ink, fontSize = 16.sp, lineHeight = 22.sp)
+            if (text == null) TypingDots(thinking) else Text(text, color = p.ink, fontSize = 16.sp, lineHeight = 22.sp)
         }
         if (examiner && text != null) Box(Modifier.padding(start = 6.dp)) { SpeakButton(text) }
     }

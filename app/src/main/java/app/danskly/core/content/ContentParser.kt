@@ -18,8 +18,15 @@ import app.danskly.core.model.Example
 import app.danskly.core.model.ExamQuestion
 import app.danskly.core.model.ExamText
 import app.danskly.core.model.ExamWriting
+import app.danskly.core.model.GapTask
 import app.danskly.core.model.GapText
 import app.danskly.core.model.MockExam
+import app.danskly.core.model.PairTask
+import app.danskly.core.model.QuestionsTask
+import app.danskly.core.model.ReadingPart
+import app.danskly.core.model.ReadingTask
+import app.danskly.core.model.WritingPart
+import app.danskly.core.model.WritingSlot
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
@@ -82,6 +89,8 @@ object ContentParser {
             },
             details = Json.parse(read(ContentFiles.DETAILS)).obj().fields.mapValues { (_, v) -> ProgressCodec.decodeDetails(v.obj()) },
             oralTopics = oral.list("topics").map { it.obj().let { o -> OralTopic(o.str("icon"), o.str("title"), o.str("uk"), o.pairs("points")) } },
+            pd2Topics = oral.list("pd2Topics").map { it.obj().let { o -> OralTopic(o.str("icon"), o.str("title"), o.str("uk"), o.pairs("points")) } },
+            pairTasks = oral.list("pairs").map { it.obj().let { o -> PairTask(o.str("icon"), o.str("title"), o.str("uk"), o.part("situation").let { s -> Example(s.str("da"), s.str("uk")) }) } },
             pictureTalks = oral.list("talks").map {
                 it.obj().let { o ->
                     PictureTalk(
@@ -91,38 +100,43 @@ object ContentParser {
                     )
                 }
             },
-            mockExam = Json.parse(read(ContentFiles.EXAM)).obj().toMockExam(),
+            mockExams = Json.parse(read(ContentFiles.EXAM)).obj().fields.mapValues { (key, exam) -> exam.obj().toMockExam(key) },
         )
     }
 
-    private fun JsonValue.Obj.toMockExam(): MockExam {
-        val r1 = part("reading1")
-        val r2 = part("reading2")
+    private fun JsonValue.Obj.toMockExam(key: String): MockExam {
         val writing = part("writing")
-        val texts = r1.list("texts").map { it.obj().toExamText() }
-        val ids = texts.map { it.id }
-        val paragraphs = r2.part("paragraphs")
-        val options = paragraphs.pairs("options")
-        val words = r2.part("words")
         return MockExam(
-            booklet = r1.str("title"),
-            texts = texts,
-            findQuestions = r1.list("questions").map { it.obj().let { q -> ExamQuestion(q.str("da"), q.str("uk"), ids, ids.indexOf(q.str("answer"))) } },
-            article = r2.part("article").toExamText(),
-            articleQuestions = r2.list("questions").map { it.obj().let { q -> ExamQuestion(q.str("da"), q.str("uk"), q.strings("options"), q.int("answer", 0)) } },
-            paragraphs = GapText(
-                paragraphs.str("title"), paragraphs.str("uk"), paragraphs.strings("parts"),
-                paragraphs.list("answers").map { a -> ExamQuestion("", "", options.map { it.danish }, (a as JsonValue.Num).value.toInt()) },
+            key = key,
+            title = str("title"),
+            about = pairs("about"),
+            reading = list("reading").map { it.obj().let { r -> ReadingPart(r.str("title"), r.int("minutes"), r.str("summary"), r.str("rules"), r.list("tasks").map { t -> t.obj().toReadingTask() }) } },
+            writing = WritingPart(
+                writing.int("minutes"), writing.str("summary"), writing.str("rules"),
+                writing.list("slots").map { it.obj().let { s -> WritingSlot(s.str("title"), s.list("choices").map { c -> c.obj().toExamWriting() }) } },
             ),
-            paragraphOptions = options,
-            words = GapText(
-                words.str("title"), words.str("uk"), words.strings("parts"),
-                words.list("gaps").map { it.obj().let { g -> ExamQuestion("", "", g.strings("options"), g.int("answer", 0)) } },
-            ),
-            email = writing.part("email").toExamWriting(),
-            taskA = writing.part("a").toExamWriting(),
-            taskB = writing.part("b").toExamWriting(),
         )
+    }
+
+    private fun JsonValue.Obj.toReadingTask(): ReadingTask {
+        if (str("type") == "gaps") {
+            val text = part("text")
+            val bank = pairs("bank")
+            // With a bank every gap picks from it; the answers are indexes into the bank.
+            val gaps = if (bank.isNotEmpty()) list("answers").map { a -> ExamQuestion("", "", bank.map { it.danish }, (a as JsonValue.Num).value.toInt()) }
+                else list("gaps").map { it.obj().let { g -> ExamQuestion("", "", g.strings("options"), g.int("answer", 0)) } }
+            return GapTask(str("title"), str("instruction"), GapText(text.str("title"), text.str("uk"), text.strings("parts"), gaps), bank)
+        }
+        val texts = list("texts").map { it.obj().toExamText() }
+        val ids = texts.map { it.id }
+        // Without options of its own a question is answered by a text's letter.
+        val questions = list("questions").map {
+            it.obj().let { q ->
+                if (q.fields["options"] == null) ExamQuestion(q.str("da"), q.str("uk"), ids, ids.indexOf(q.str("answer")))
+                else ExamQuestion(q.str("da"), q.str("uk"), q.strings("options"), q.int("answer", 0))
+            }
+        }
+        return QuestionsTask(str("title"), str("instruction"), texts, questions)
     }
 
     private fun JsonValue.Obj.part(key: String) = child(key) ?: throw JsonException("Missing object '$key'")
@@ -131,6 +145,7 @@ object ContentParser {
 
     private fun JsonValue.Obj.toExamWriting() = ExamWriting(
         str("title"), str("da"), str("uk"), int("minWords", 0),
+        short = strOrNull("short").orEmpty(),
         chart = list("chart").map { it.obj().let { c -> c.str("label") to c.int("value", 0) } },
         statements = pairs("statements"),
     )

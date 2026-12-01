@@ -4,26 +4,28 @@ import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
 import app.danskly.core.model.ExamQuestion
 import app.danskly.core.model.ExamWriting
-import app.danskly.core.model.MockExam
+import app.danskly.core.model.ReadingPart
 
-/** The parts of the written exam and their real time limits. */
-enum class ExamPart(val title: String, val minutes: Int) {
-    READING1("Читання 1", 25),
-    READING2("Читання 2", 65),
-    WRITING("Письмо", 150),
+/** The two state exams the app prepares for. [key] finds the exam in the content. */
+enum class ExamLevel(val key: String, val short: String, val title: String, val cefr: String) {
+    PD2("pd2", "PD2", "Prøve i Dansk 2", "A2–B1"),
+    PD3("pd3", "PD3", "Prøve i Dansk 3", "B1–B2"),
+    ;
+
+    companion object {
+        fun of(key: String): ExamLevel = entries.first { it.key == key }
+    }
 }
 
 /** A question of the mock exam with a key that stays the same while the learner answers. */
 data class SheetQuestion(val key: String, val question: ExamQuestion)
 
-/** Reading 1: find the text that says it. */
-fun MockExam.reading1(): List<SheetQuestion> = findQuestions.mapIndexed { i, q -> SheetQuestion("find:$i", q) }
+/** All questions of a reading part, task after task. */
+fun ReadingPart.sheet(): List<SheetQuestion> =
+    tasks.flatMapIndexed { t, task -> task.questions.mapIndexed { i, q -> SheetQuestion("t$t:$i", q) } }
 
-/** Reading 2: three questions on the article, five missing paragraphs and eight missing words. */
-fun MockExam.reading2(): List<SheetQuestion> =
-    articleQuestions.mapIndexed { i, q -> SheetQuestion("mc:$i", q) } +
-        paragraphs.gaps.mapIndexed { i, q -> SheetQuestion("par:$i", q) } +
-        words.gaps.mapIndexed { i, q -> SheetQuestion("gap:$i", q) }
+/** Where the best score of a reading part is kept in progress. */
+fun scoreKey(level: ExamLevel, part: Int): String = "${level.key}:$part"
 
 /** The learner's answer sheet: the option picked for each question. */
 data class ExamSheet(val picks: Map<String, Int> = emptyMap()) {
@@ -41,6 +43,10 @@ data class ExamSheet(val picks: Map<String, Int> = emptyMap()) {
 /** Letters for options shown as A, B, C… */
 fun letter(index: Int): String = ('A' + index).toString()
 
+/** A time limit as people say it: 25 хв, 65 хв, 1,5 год, 2 год, 2,5 год. */
+fun minutesText(minutes: Int): String =
+    if (minutes <= 60 || minutes % 30 != 0) "$minutes хв" else "${minutes / 60}${if (minutes % 60 == 0) "" else ",5"} год"
+
 /** A countdown as the exam room clock shows it: 24:59, or 2:29:59 for the writing part. */
 fun clockText(seconds: Int): String {
     val s = seconds.coerceAtLeast(0)
@@ -53,8 +59,8 @@ fun clockText(seconds: Int): String {
 /** Counts words the way a teacher would: anything between spaces that has a letter or a digit. */
 fun wordCount(text: String): Int = text.split(Regex("\\s+")).count { w -> w.any { it.isLetterOrDigit() } }
 
-/** Asks the AI to grade a written answer like a PD3 examiner, in Ukrainian. */
-fun gradeMessages(task: ExamWriting, text: String): List<ChatMessage> {
+/** Asks the AI to grade a written answer like an examiner of [level], in Ukrainian. */
+fun gradeMessages(level: ExamLevel, task: ExamWriting, text: String): List<ChatMessage> {
     val extra = buildString {
         if (task.chart.isNotEmpty()) append("Дані діаграми: ${task.chart.joinToString { (label, value) -> "$label $value %" }}.\n")
         if (task.statements.isNotEmpty()) append("Твердження: ${task.statements.joinToString(" ") { "«${it.danish}»" }}\n")
@@ -63,7 +69,7 @@ fun gradeMessages(task: ExamWriting, text: String): List<ChatMessage> {
     return listOf(
         ChatMessage(
             Role.USER,
-            "Ти — досвідчений екзаменатор письмової частини Prøve i Dansk 3 (рівень B1–B2). Оціни текст кандидата за завданням нижче. " +
+            "Ти — досвідчений екзаменатор письмової частини ${level.title} (рівень ${level.cefr}). Оціни текст кандидата за завданням нижче. " +
                 "Відповідай українською, коротко й по суті, без markdown (без зірочок і решіток), простим текстом з нумерованими пунктами:\n" +
                 "1) Виконання завдання: чи розкрито всі пункти завдання; якщо щось пропущено — що саме.\n" +
                 "2) Зв’язність і структура: абзаци, сполучники, логіка.\n" +

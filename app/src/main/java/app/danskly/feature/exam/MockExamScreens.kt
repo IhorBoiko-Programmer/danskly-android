@@ -35,19 +35,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
-import app.danskly.core.exam.ExamPart
+import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exam.ExamSheet
 import app.danskly.core.exam.SheetQuestion
 import app.danskly.core.exam.clockText
 import app.danskly.core.exam.gradeMessages
 import app.danskly.core.exam.letter
-import app.danskly.core.exam.reading1
-import app.danskly.core.exam.reading2
+import app.danskly.core.exam.minutesText
+import app.danskly.core.exam.scoreKey
+import app.danskly.core.exam.sheet
 import app.danskly.core.exam.wordCount
 import app.danskly.core.model.ExamText
 import app.danskly.core.model.ExamWriting
-import app.danskly.core.model.GapText
-import app.danskly.core.model.MockExam
+import app.danskly.core.model.GapTask
+import app.danskly.core.model.QuestionsTask
+import app.danskly.core.model.ReadingPart
+import app.danskly.core.model.WritingPart
+import app.danskly.core.model.WritingSlot
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.LargeTitle
@@ -64,11 +68,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
-/** A part of the practice written exam, with the real time limit. */
+/** A part of a practice written exam with the real time limit: a reading part by its index, or the writing part after them. */
 @Composable
-fun MockExamScreen(graph: AppGraph, part: ExamPart) {
-    val exam = graph.repository.content.mockExam ?: return
-    if (part == ExamPart.WRITING) ExamWritingScreen(graph, exam) else ExamReadingScreen(graph, exam, part)
+fun MockExamScreen(graph: AppGraph, level: ExamLevel, part: Int) {
+    val exam = graph.repository.content.mockExams[level.key] ?: return
+    if (part < exam.reading.size) ExamReadingScreen(graph, level, part, exam.reading[part]) else ExamWritingScreen(graph, level, exam.writing)
 }
 
 private val examColor: Color get() = TileColors.exam.first
@@ -101,9 +105,8 @@ private fun ClockBar(left: Int, info: String) {
 }
 
 @Composable
-private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
-    val p = LocalPalette.current
-    val questions = remember { if (part == ExamPart.READING1) exam.reading1() else exam.reading2() }
+private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, part: ReadingPart) {
+    val questions = remember { part.sheet() }
     var started by remember { mutableStateOf(false) }
     var left by remember { mutableIntStateOf(part.minutes * 60) }
     var sheet by remember { mutableStateOf(ExamSheet()) }
@@ -113,16 +116,16 @@ private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
     fun handIn(late: Boolean) {
         timeUp = late
         handedIn = true
-        graph.repository.saveExamScore(part.name, sheet.score(questions))
+        graph.repository.saveExamScore(scoreKey(level, index), sheet.score(questions))
     }
     Countdown(started && !handedIn, left, onTick = { left-- }, onTimeUp = { handIn(true) })
 
     ScreenColumn {
-        LargeTitle("${part.title} · пробний іспит")
+        LargeTitle("${part.title} · ${level.short}")
         if (!started) {
-            Subtitle(if (part == ExamPart.READING1) READING1_RULES else READING2_RULES)
+            Subtitle(part.rules)
             Note("Як на іспиті: без словника. Тексти й цифри вигадані для тренування.", Modifier.padding(top = 10.dp))
-            PrimaryButton("Почати · ${part.minutes} хв", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
+            PrimaryButton("Почати · ${minutesText(part.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
         } else {
             if (handedIn) {
                 ResultCard(sheet.score(questions), questions.size, timeUp, "exam-result")
@@ -130,7 +133,13 @@ private fun ExamReadingScreen(graph: AppGraph, exam: MockExam, part: ExamPart) {
                 ClockBar(left, "відповіді: ${questions.size - sheet.unanswered(questions)} з ${questions.size}")
             }
             val pick: (String, Int) -> Unit = { key, i -> sheet = sheet.pick(key, i) }
-            if (part == ExamPart.READING1) Reading1(exam, questions, sheet, handedIn, pick) else Reading2(exam, questions, sheet, handedIn, pick)
+            part.tasks.forEachIndexed { t, task ->
+                val keyed = task.questions.indices.map { i -> SheetQuestion("t$t:$i", task.questions[i]) }
+                when (task) {
+                    is QuestionsTask -> QuestionsTaskView(task, keyed, sheet, handedIn, pick)
+                    is GapTask -> GapTaskView(task, keyed, sheet, handedIn, pick)
+                }
+            }
             if (!handedIn) {
                 PrimaryButton("Здати роботу", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { handIn(false) }
             } else {
@@ -158,91 +167,81 @@ private fun ResultCard(score: Int, total: Int, timeUp: Boolean, tag: String) {
     }
 }
 
+/** Questions on texts: picking a text by its letter, or each question with options of its own. */
 @Composable
-private fun Reading1(exam: MockExam, questions: List<SheetQuestion>, sheet: ExamSheet, handedIn: Boolean, onPick: (String, Int) -> Unit) {
+private fun QuestionsTaskView(task: QuestionsTask, questions: List<SheetQuestion>, sheet: ExamSheet, handedIn: Boolean, onPick: (String, Int) -> Unit) {
     val p = LocalPalette.current
-    SectionTitle("Tekster · ${exam.booklet}")
-    exam.texts.forEach { BookletText(it, handedIn) }
-    SectionTitle("I hvilken tekst kan man læse …")
+    SectionTitle(task.title)
+    task.texts.forEach { BookletText(it, handedIn) }
+    Text(task.instruction, color = p.ink, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.padding(top = 10.dp))
+    val ids = task.texts.map { it.id }
     questions.forEachIndexed { i, q ->
         Glass(Modifier.fillMaxWidth().padding(vertical = 4.dp), padding = 12.dp) {
             Text("${i + 1}. ${q.question.danish}", color = p.ink, fontSize = 16.sp)
             if (handedIn) Text(q.question.ukrainian, color = p.muted, fontSize = 13.sp)
-            Options(q, q.question.options, sheet, handedIn, onPick)
-        }
-    }
-}
-
-@Composable
-private fun Reading2(exam: MockExam, questions: List<SheetQuestion>, sheet: ExamSheet, handedIn: Boolean, onPick: (String, Int) -> Unit) {
-    val p = LocalPalette.current
-    val byKey = questions.associateBy { it.key }
-
-    SectionTitle("Opgave 1 · Spørgsmål til teksten")
-    BookletText(exam.article, handedIn)
-    exam.articleQuestions.indices.forEach { i ->
-        val q = byKey.getValue("mc:$i")
-        Glass(Modifier.fillMaxWidth().padding(vertical = 4.dp), padding = 12.dp) {
-            Text("${i + 1}. ${q.question.danish}", color = p.ink, fontSize = 16.sp)
-            if (handedIn) Text(q.question.ukrainian, color = p.muted, fontSize = 13.sp)
-            q.question.options.forEachIndexed { o, text -> OptionLine(q, o, "${letter(o)}) $text", sheet, handedIn, onPick) }
-        }
-    }
-
-    SectionTitle("Opgave 2 · Manglende afsnit")
-    Text("Vælg det afsnit (A–G), der passer ind i hvert hul. To afsnit passer ikke.", color = p.muted, fontSize = 14.sp)
-    GapStory(exam.paragraphs, handedIn) { i ->
-        val q = byKey.getValue("par:$i")
-        Column(
-            Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(12.dp)).border(1.5.dp, examColor.copy(alpha = 0.5f), RoundedCornerShape(12.dp)).padding(10.dp),
-        ) {
-            Text("Hul ${i + 1}", color = examColor, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-            sheet.picked(q.key)?.let { Text(exam.paragraphOptions[it].danish, color = p.muted, fontStyle = FontStyle.Italic, fontSize = 14.sp) }
-            Options(q, q.question.options.indices.map { letter(it) }, sheet, handedIn, onPick)
-        }
-    }
-    Text("Afsnit", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
-    exam.paragraphOptions.forEachIndexed { i, par ->
-        Glass(Modifier.fillMaxWidth().padding(vertical = 4.dp), padding = 12.dp) {
-            Text("${letter(i)}. ${par.danish}", color = p.ink, fontSize = 15.sp, lineHeight = 21.sp)
-            if (handedIn) Text(par.ukrainian, color = p.muted, fontSize = 13.sp)
-        }
-    }
-
-    SectionTitle("Opgave 3 · Manglende ord")
-    Text("Vælg det ord, der passer ind i hvert hul.", color = p.muted, fontSize = 14.sp)
-    val words = exam.words
-    Glass(Modifier.fillMaxWidth().padding(vertical = 6.dp), padding = 14.dp) {
-        Text(words.title, color = p.ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-        val filled = buildString {
-            words.parts.forEachIndexed { i, part ->
-                append(part)
-                if (i < words.gaps.size) append("(${i + 1}) ${sheet.picked("gap:$i")?.let { words.gaps[i].options[it] } ?: "______"}")
+            // Letters side by side; longer answers each on its own line.
+            if (q.question.options == ids) {
+                Options(q, ids, sheet, handedIn, onPick)
+            } else {
+                q.question.options.forEachIndexed { o, text -> OptionLine(q, o, "${letter(o)}) $text", sheet, handedIn, onPick) }
             }
         }
-        Text(filled, color = p.ink, fontSize = 16.sp, lineHeight = 24.sp, modifier = Modifier.padding(top = 6.dp).testTag("gap-text"))
-        if (handedIn) Text(words.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
-    }
-    words.gaps.indices.forEach { i ->
-        val q = byKey.getValue("gap:$i")
-        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("${i + 1}.", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.width(28.dp))
-            Options(q, q.question.options, sheet, handedIn, onPick)
-        }
     }
 }
 
-/** The text of [gaps] with a box for each gap, drawn by [gap]. */
+/**
+ * A text with gaps. Sentences and paragraphs from a bank are picked by letter in a box in the text;
+ * words (from a bank or each gap's own) are filled into the text and picked below it.
+ */
 @Composable
-private fun GapStory(gaps: GapText, handedIn: Boolean, gap: @Composable (Int) -> Unit) {
+private fun GapTaskView(task: GapTask, questions: List<SheetQuestion>, sheet: ExamSheet, handedIn: Boolean, onPick: (String, Int) -> Unit) {
     val p = LocalPalette.current
-    Glass(Modifier.fillMaxWidth().padding(vertical = 6.dp), padding = 14.dp) {
-        Text(gaps.title, color = p.ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-        gaps.parts.forEachIndexed { i, part ->
-            if (part.isNotEmpty()) Text(part, color = p.ink, fontSize = 15.sp, lineHeight = 22.sp, modifier = Modifier.padding(top = 6.dp))
-            if (i < gaps.gaps.size) gap(i)
+    val gaps = task.text
+    SectionTitle(task.title)
+    Text(task.instruction, color = p.muted, fontSize = 14.sp)
+    if (task.bank.any { it.danish.length > LONG_OPTION }) {
+        Glass(Modifier.fillMaxWidth().padding(vertical = 6.dp), padding = 14.dp) {
+            Text(gaps.title, color = p.ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            gaps.parts.forEachIndexed { i, part ->
+                if (part.isNotEmpty()) Text(part, color = p.ink, fontSize = 15.sp, lineHeight = 22.sp, modifier = Modifier.padding(top = 6.dp))
+                if (i < questions.size) {
+                    val q = questions[i]
+                    Column(
+                        Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(12.dp)).border(1.5.dp, examColor.copy(alpha = 0.5f), RoundedCornerShape(12.dp)).padding(10.dp),
+                    ) {
+                        Text("Hul ${i + 1}", color = examColor, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        sheet.picked(q.key)?.let { Text(task.bank[it].danish, color = p.muted, fontStyle = FontStyle.Italic, fontSize = 14.sp) }
+                        Options(q, task.bank.indices.map { letter(it) }, sheet, handedIn, onPick)
+                    }
+                }
+            }
+            if (handedIn) Text(gaps.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         }
-        if (handedIn) Text(gaps.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+        task.bank.forEachIndexed { i, item ->
+            Glass(Modifier.fillMaxWidth().padding(vertical = 4.dp), padding = 12.dp) {
+                Text("${letter(i)}. ${item.danish}", color = p.ink, fontSize = 15.sp, lineHeight = 21.sp)
+                if (handedIn) Text(item.ukrainian, color = p.muted, fontSize = 13.sp)
+            }
+        }
+    } else {
+        if (task.bank.isNotEmpty()) Text("Ord: ${task.bank.joinToString(" · ") { it.danish }}", color = p.ink, fontSize = 15.sp, modifier = Modifier.padding(top = 6.dp))
+        Glass(Modifier.fillMaxWidth().padding(vertical = 6.dp), padding = 14.dp) {
+            Text(gaps.title, color = p.ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            val filled = buildString {
+                gaps.parts.forEachIndexed { i, part ->
+                    append(part)
+                    if (i < questions.size) append("(${i + 1}) ${sheet.picked(questions[i].key)?.let { questions[i].question.options[it] } ?: "______"}")
+                }
+            }
+            Text(filled, color = p.ink, fontSize = 16.sp, lineHeight = 24.sp, modifier = Modifier.padding(top = 6.dp).testTag("gap-text"))
+            if (handedIn) Text(gaps.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+        }
+        questions.forEachIndexed { i, q ->
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("${i + 1}.", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.width(28.dp))
+                Options(q, q.question.options, sheet, handedIn, onPick)
+            }
+        }
     }
 }
 
@@ -294,42 +293,44 @@ private fun OptionPill(q: SheetQuestion, i: Int, label: String, sheet: ExamSheet
 }
 
 @Composable
-private fun ExamWritingScreen(graph: AppGraph, exam: MockExam) {
-    val p = LocalPalette.current
+private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: WritingPart) {
     var started by remember { mutableStateOf(false) }
-    var left by remember { mutableIntStateOf(ExamPart.WRITING.minutes * 60) }
-    var email by remember { mutableStateOf("") }
-    var essay by remember { mutableStateOf("") }
-    var choice by remember { mutableStateOf(exam.taskA) }
+    var left by remember { mutableIntStateOf(writing.minutes * 60) }
     Countdown(started, left, onTick = { left-- }, onTimeUp = {})
 
     ScreenColumn {
-        LargeTitle("Письмо · пробний іспит")
+        LargeTitle("Письмо · ${level.short}")
         if (!started) {
-            Subtitle(WRITING_RULES)
+            Subtitle(writing.rules)
             Note("Тексти завдань і цифри вигадані для тренування. Оцінка ШІ — лише орієнтир.", Modifier.padding(top = 10.dp))
-            PrimaryButton("Почати · 2,5 год", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
+            PrimaryButton("Почати · ${minutesText(writing.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
         } else {
-            ClockBar(left, if (left == 0) "час вийшов" else "на обидві частини")
+            ClockBar(left, if (left == 0) "час вийшов" else "на всі частини")
             if (!graph.isAiConfigured) Note("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 8.dp))
-
-            SectionTitle(exam.email.title)
-            TaskCard(exam.email)
-            AnswerField(email, "exam-email", 0) { email = it }
-            Grade(graph, "email", exam.email, email)
-
-            SectionTitle("Delprøve 2 · Vælg opgave A eller B")
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf(Triple(exam.taskA, "A", "Opgave A · diagram"), Triple(exam.taskB, "B", "Opgave B · udsagn")).forEach { (task, key, label) ->
-                    val chosen = choice == task
-                    SecondaryButton(if (chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$key"), tint = if (chosen) examColor else p.muted) { choice = task }
-                }
-            }
-            TaskCard(choice)
-            AnswerField(essay, "exam-essay", choice.minWords) { essay = it }
-            Grade(graph, "essay", choice, essay)
+            writing.slots.forEachIndexed { i, slot -> Slot(graph, level, i, slot) }
         }
     }
+}
+
+/** One writing task, or a choice of A or B, with its own text and AI grade. */
+@Composable
+private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlot) {
+    val p = LocalPalette.current
+    var choice by remember { mutableStateOf(slot.choices.first()) }
+    var text by remember { mutableStateOf("") }
+    SectionTitle(slot.title)
+    if (slot.choices.size > 1) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            slot.choices.forEachIndexed { c, task ->
+                val chosen = choice == task
+                val label = "Opgave ${letter(c)} · ${task.short}"
+                SecondaryButton(if (chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$index:${letter(c)}"), tint = if (chosen) examColor else p.muted) { choice = task }
+            }
+        }
+    }
+    TaskCard(choice)
+    AnswerField(text, "exam-text:$index", choice.minWords) { text = it }
+    Grade(graph, level, "$index", choice, text)
 }
 
 @Composable
@@ -387,7 +388,7 @@ private fun AnswerField(text: String, tag: String, minWords: Int, onChange: (Str
 
 /** «Оцінити з ШІ» and the examiner's feedback, streamed as it is written. */
 @Composable
-private fun Grade(graph: AppGraph, name: String, task: ExamWriting, text: String) {
+private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWriting, text: String) {
     val p = LocalPalette.current
     val scope = rememberCoroutineScope()
     var busy by remember(task) { mutableStateOf(false) }
@@ -406,7 +407,7 @@ private fun Grade(graph: AppGraph, name: String, task: ExamWriting, text: String
         done = false
         scope.launch {
             var failed = false
-            graph.ai.stream(gradeMessages(task, text.trim()))
+            graph.ai.stream(gradeMessages(level, task, text.trim()))
                 .catch { e ->
                     failed = true
                     error = e.message.orEmpty()
@@ -433,11 +434,5 @@ private fun Grade(graph: AppGraph, name: String, task: ExamWriting, text: String
 private const val SECOND_MS = 1_000L
 private const val WARN_SECONDS = 5 * 60
 
-private const val READING1_RULES =
-    "Збірка з 8 коротких текстів і 15 питань. Для кожного питання знайди текст (A–H), де про це сказано. " +
-        "Не читай усе підряд: переглядай заголовки й шукай ключові слова."
-private const val READING2_RULES =
-    "Три завдання: 3 питання до статті (з 3 варіантів), 5 пропущених абзаців (з 7 — два зайві) і 8 пропущених слів (з 4 варіантів)."
-private const val WRITING_RULES =
-    "Частина 1 — відповідь на лист. Частина 2 — обери завдання A (діаграма) або B (твердження) і напиши щонайменше 200 слів. " +
-        "На іспиті можна користуватися словником. Коли допишеш — ШІ оцінить текст за данською шкалою."
+/** Bank entries longer than this are sentences or paragraphs, picked by letter. */
+private const val LONG_OPTION = 30

@@ -1,6 +1,8 @@
 package app.danskly.core.learning
 
-import app.danskly.core.exam.ExamPart
+import app.danskly.core.exam.ExamLevel
+import app.danskly.core.exam.scoreKey
+import app.danskly.core.exam.sheet
 
 /** A badge for something achieved: [value] of [target] so far. */
 data class Badge(val id: String, val icon: String, val title: String, val description: String, val value: Int, val target: Int) {
@@ -14,8 +16,6 @@ object Badges {
         val p = repo.progress.value
         val known = repo.allWords.count { p.isKnown(it) }
         val topics = repo.topics.count { repo.isTopicDone(it.name) }
-        val r1 = p.examBest[ExamPart.READING1.name]
-        val r2 = p.examBest[ExamPart.READING2.name]
         return listOf(
             Badge("streak3", "🔥", "3 дні поспіль", "Займайся 3 дні поспіль", p.bestStreak, 3),
             Badge("streak7", "🔥", "Тиждень поспіль", "Займайся 7 днів поспіль", p.bestStreak, 7),
@@ -37,8 +37,13 @@ object Badges {
             Badge("fixed10", "🩹", "10 виправлених помилок", "Виправ 10 помилок у «Мої помилки»", p.mistakesFixed, 10),
             Badge("fixed50", "🩹", "50 виправлених помилок", "Виправ 50 помилок у «Мої помилки»", p.mistakesFixed, 50),
             Badge("exam", "🎓", "Перший пробний іспит", "Здай будь-яку частину пробного читання", p.examBest.size, 1),
-            Badge("exam1", "🎓", "Читання 1 без помилок", "Усі 15 відповідей у «Читанні 1»", r1 ?: 0, 15),
-            Badge("exam2", "🎓", "Читання 2 без помилок", "Усі 16 відповідей у «Читанні 2»", r2 ?: 0, 16),
-        )
+        ) + ExamLevel.entries.flatMap { level ->
+            // A badge for every reading part answered without a mistake.
+            repo.content.mockExams[level.key]?.reading.orEmpty().mapIndexed { i, part ->
+                val total = part.sheet().size
+                val key = scoreKey(level, i)
+                Badge("exam:$key", "🎓", "${level.short} · ${part.title} без помилок", "Усі $total відповідей у «${part.title}» ${level.short}", p.examBest[key] ?: 0, total)
+            }
+        }
     }
 }

@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exercise.ChoiceQuestion
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.ExerciseType
@@ -93,8 +94,10 @@ fun ExercisesScreen(graph: AppGraph) {
             ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
         }
         SectionTitle("Іспит")
-        GroupedList(listOf(0)) {
-            ListRow("🎓", "Іспит PD3", "Пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) { graph.navigator.open(Route.Exam) }
+        GroupedList(ExamLevel.entries) { level ->
+            ListRow("🎓", "Іспит ${level.short}", "${level.title} · ${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) {
+                graph.navigator.open(Route.Exam(level))
+            }
         }
         SectionTitle("Вправи")
         GroupedList(types.withIndex().toList()) { (i, t) ->
