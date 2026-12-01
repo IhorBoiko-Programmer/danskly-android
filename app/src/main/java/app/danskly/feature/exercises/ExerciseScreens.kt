@@ -63,7 +63,6 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.DanishLetters
-import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
@@ -85,34 +84,33 @@ fun ExercisesScreen(graph: AppGraph) {
     val types = remember { graph.exerciseGenerator().availableTypes() }
     val progress by graph.repository.progress.collectAsState()
     ScreenColumn {
-        LargeTitle("Завдання")
-        DanishLine("Opgaver", fontSize = 16.sp)
+        LargeTitle("Завдання", danish = "Opgaver")
         Subtitle("Кожна сесія — ${ExerciseSession.DEFAULT_LENGTH} вправ")
         // Mistakes first: what is due today is the most useful thing to practise.
         val due = remember(progress) { graph.repository.dueMistakes().size }
         val kept = progress.mistakeLog.size
         GroupedList(listOf(0)) {
             val subtitle = if (kept == 0) "Тут збираються неправильні відповіді" else "На сьогодні: $due · усього: $kept"
-            ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
+            ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first, danish = "Mine fejl") { graph.navigator.open(Route.Mistakes) }
         }
-        SectionTitle("Іспит")
+        SectionTitle("Іспит", "Prøve")
         GroupedList(ExamLevel.entries) { level ->
-            ListRow("🎓", "Іспит ${level.short}", "${level.title} · ${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) {
+            ListRow("🎓", "Іспит ${level.short}", "${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first, danish = level.title) {
                 graph.navigator.open(Route.Exam(level))
             }
         }
-        SectionTitle("Вправи")
+        SectionTitle("Вправи", "Øvelser")
         GroupedList(types.withIndex().toList()) { (i, t) ->
-            ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }
+            ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first, danish = t.danish) { graph.navigator.open(Route.Exercise(t)) }
         }
-        SectionTitle("Слухання й говоріння")
+        SectionTitle("Слухання й говоріння", "Lytning og tale")
         GroupedList(listOf(0, 1)) { i ->
             if (i == 0) {
-                ListRow("🔢", "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", TileColors.exercises.first) {
+                ListRow("🔢", "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", TileColors.exercises.first, danish = "Tal på dansk") {
                     graph.navigator.open(Route.Numbers)
                 }
             } else {
-                ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.exercises.first) {
+                ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.exercises.first, danish = "Tal højt") {
                     graph.navigator.open(Route.Speaking)
                 }
             }
@@ -357,7 +355,7 @@ private fun Results(session: SessionState, againText: String, onAgain: () -> Uni
     Text("${session.score}/${session.length}", Modifier.fillMaxWidth().testTag("score"), fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, color = p.ink)
     Subtitle(text, center = true)
     if (session.mistakes.isNotEmpty()) {
-        SectionTitle("Помилки")
+        SectionTitle("Помилки", "Fejl")
         Glass(padding = 12.dp) {
             session.mistakes.forEach { m ->
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 6.dp)) {

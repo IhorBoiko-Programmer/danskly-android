@@ -46,8 +46,8 @@ import app.danskly.core.navigation.Route
 import app.danskly.feature.words.topicColor
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
-import app.danskly.ui.components.Glass
 import app.danskly.ui.components.Flame
+import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
@@ -87,7 +87,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         TodayItem(DailyTask.READING, "📖", "Текст дня", repo.content.reading[text].title, Route.Reading(text)),
     )
     ScreenColumn {
-        LargeTitle("Сьогодні")
+        LargeTitle("Сьогодні", danish = "I dag")
         Subtitle(date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("uk"))))
         Row(Modifier.padding(bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             GoalRing(log.actions / goal.toFloat())
@@ -111,9 +111,9 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         // Yesterday's mistakes, when there are some to go over today.
         val mistakes = remember(progress) { repo.dueMistakes().size }
         if (mistakes > 0) {
-            SectionTitle("Ще на сьогодні")
+            SectionTitle("Ще на сьогодні", "Mere i dag")
             GroupedList(listOf(mistakes)) { n ->
-                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first) { graph.navigator.open(Route.Mistakes) }
+                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first, danish = "Mine fejl") { graph.navigator.open(Route.Mistakes) }
             }
         }
     }

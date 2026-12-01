@@ -122,7 +122,7 @@ private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, par
     Countdown(started && !handedIn, left, onTick = { left-- }, onTimeUp = { handIn(true) })
 
     ScreenColumn {
-        LargeTitle("${part.title} · ${level.short}")
+        LargeTitle("${part.title} · ${level.short}", danish = "Læsning ${index + 1}")
         if (!started) {
             Subtitle(part.rules)
             Note("Як на іспиті: без словника. Тексти й цифри вигадані для тренування.", Modifier.padding(top = 10.dp))
@@ -300,7 +300,7 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
     Countdown(started, left, onTick = { left-- }, onTimeUp = {})
 
     ScreenColumn {
-        LargeTitle("Письмо · ${level.short}")
+        LargeTitle("Письмо · ${level.short}", danish = "Skriftlig fremstilling")
         if (!started) {
             Subtitle(writing.rules)
             Note("Тексти завдань і цифри вигадані для тренування. Оцінка ШІ — лише орієнтир.", Modifier.padding(top = 10.dp))

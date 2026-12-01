@@ -46,8 +46,7 @@ fun ReadingListScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     val texts = graph.repository.content.reading
     ScreenColumn {
-        LargeTitle("Читання й слухання")
-        DanishLine("Læsning og lytning", fontSize = 16.sp)
+        LargeTitle("Читання й слухання", danish = "Læsning og lytning")
         Subtitle("Короткі тексти з життя в Данії: читай або слухай і відповідай на питання")
         // The learner's level first, then the others.
         val mine = graph.repository.level
@@ -104,7 +103,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
                 )
             }
         }
-        SectionTitle("Питання")
+        SectionTitle("Питання", "Spørgsmål")
         text.questions.forEachIndexed { qi, q ->
             Column(Modifier.padding(bottom = 14.dp)) {
                 Text("${qi + 1}. ${q.question}", fontWeight = FontWeight.SemiBold, color = p.ink)

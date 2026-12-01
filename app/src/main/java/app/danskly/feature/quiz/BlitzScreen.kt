@@ -27,10 +27,10 @@ import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.PrimaryButton
-import app.danskly.ui.components.beatOn
-import app.danskly.ui.components.shakeOn
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.beatOn
+import app.danskly.ui.components.shakeOn
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.delay
@@ -76,7 +76,7 @@ fun BlitzScreen(graph: AppGraph) {
     ScreenColumn {
         // if/else rather than `when`: no generated fallback branch that could never run.
         if (stage == BlitzStage.RULES) {
-            LargeTitle("⚡ Бліц")
+            LargeTitle("⚡ Бліц", danish = "Lynquiz")
             Subtitle("Хвилина, три життя ❤️❤️❤️ і якомога більше слів. Помилка забирає одне життя.")
             Text(
                 if (repo.progress.value.blitzBest > 0) "🏆 Твій рекорд: ${repo.progress.value.blitzBest}" else "Рекорду ще немає — постав перший!",

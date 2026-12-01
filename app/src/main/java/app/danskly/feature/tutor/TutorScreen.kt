@@ -35,8 +35,8 @@ import app.danskly.ui.components.Chip
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
-import app.danskly.ui.components.TypingDots
 import app.danskly.ui.components.ReportAi
+import app.danskly.ui.components.TypingDots
 import app.danskly.ui.theme.LocalPalette
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -71,7 +71,7 @@ fun TutorScreen(graph: AppGraph) {
     }
 
     ScreenColumn {
-        LargeTitle("ШІ-тренер")
+        LargeTitle("ШІ-тренер", danish = "AI-træner")
         if (!graph.isAiConfigured) {
             Note("ШІ-тренер запрацює, коли в Налаштуваннях буде вказано сервер ШІ.")
             return@ScreenColumn

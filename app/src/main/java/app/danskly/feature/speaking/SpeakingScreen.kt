@@ -32,8 +32,8 @@ import app.danskly.core.speech.Spoken
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.LargeTitle
-import app.danskly.ui.components.Note
 import app.danskly.ui.components.ListeningMic
+import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
@@ -72,7 +72,7 @@ fun SpeakingScreen(graph: AppGraph) {
     }
 
     ScreenColumn {
-        LargeTitle("Говоримо вголос")
+        LargeTitle("Говоримо вголос", danish = "Tal højt")
         if (word == null) {
             Subtitle("Готово! Без помилок вимовлено $right з ${words.size}.")
             PrimaryButton("Ще ${SpeakingPractice.LENGTH} слів", Modifier.fillMaxWidth().padding(top = 12.dp)) { round++ }

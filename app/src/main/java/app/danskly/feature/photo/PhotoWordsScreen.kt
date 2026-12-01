@@ -37,6 +37,7 @@ import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
+import app.danskly.core.ai.Role as ChatRole
 import app.danskly.core.learning.AddWordResult
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.Word
@@ -49,13 +50,12 @@ import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SecondaryButton
-import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
 import java.io.File
 import kotlinx.coroutines.launch
-import app.danskly.core.ai.Role as ChatRole
 
 /**
  * "Слова з фото": take or pick a photo of a Danish text (or paste one), tap the new words,
@@ -121,7 +121,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
     }
 
     ScreenColumn {
-        LargeTitle("Слова з фото")
+        LargeTitle("Слова з фото", danish = "Ord fra et foto")
         Subtitle("Сфотографуй лист, оголошення чи сторінку підручника, а потім вибери слова для свого словника.")
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PrimaryButton("📷 Камера", Modifier.weight(1f), enabled = !busy) {
@@ -147,7 +147,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("photo-text"),
         )
         if (found.isNotEmpty()) {
-            SectionTitle("Слова в тексті")
+            SectionTitle("Слова в тексті", "Ord i teksten")
             Text("Натисни на нові слова, щоб вибрати їх. ✓ — слово вже є в словнику: натисни, щоб відкрити.", color = p.muted, fontSize = 13.sp, lineHeight = 17.sp)
             FlowRow(
                 Modifier.fillMaxWidth().padding(vertical = 10.dp),
@@ -188,7 +188,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
             }
         }
         if (proposals.isNotEmpty()) {
-            SectionTitle("Перевір переклад")
+            SectionTitle("Перевір переклад", "Tjek oversættelsen")
             Glass(Modifier.fillMaxWidth(), padding = 4.dp) {
                 proposals.forEach { w ->
                     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -80,7 +80,7 @@ fun NumbersScreen(graph: AppGraph) {
     LaunchedEffect(serial) { speaker.speak(item.spoken) }
 
     ScreenColumn {
-        LargeTitle("Числа на слух")
+        LargeTitle("Числа на слух", danish = "Tal på dansk")
         Subtitle("Слухай і пиши цифрами. Данці рахують двадцятками: halvtreds — 50, firs — 80.")
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip("Усе", selected = kind == null, modifier = Modifier.testTag("kind:all")) { newRound(null) }

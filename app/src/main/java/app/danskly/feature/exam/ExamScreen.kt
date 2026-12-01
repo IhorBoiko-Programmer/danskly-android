@@ -27,27 +27,28 @@ fun ExamScreen(graph: AppGraph, level: ExamLevel) {
     val color = TileColors.exam.first
     val exam = graph.repository.content.mockExams[level.key] ?: return
     ScreenColumn {
-        LargeTitle("Іспит ${level.short}")
+        LargeTitle("Іспит ${level.short}", danish = level.title)
         Subtitle("${level.title} (${level.cefr}) — письмова й усна частини, як на справжньому іспиті")
-        SectionTitle("Як проходить іспит")
+        SectionTitle("Як проходить іспит", "Sådan foregår prøven")
         Glass(padding = 16.dp) {
             exam.about.forEach {
                 Text(it.danish, color = p.ink, fontSize = 15.sp, modifier = Modifier.padding(top = 6.dp))
                 Text(it.ukrainian, color = p.muted, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
-        SectionTitle("Пробний іспит")
+        SectionTitle("Пробний іспит", "Øveprøve")
         // The reading parts by their index, then the writing part after them.
-        val parts = exam.reading.map { Triple("📖", it.title, "${it.summary} · ${minutesText(it.minutes)}") } +
-            Triple("✍️", "Письмо", "${exam.writing.summary} · ${minutesText(exam.writing.minutes)}")
+        val parts = exam.reading.mapIndexed { i, r -> Triple("📖", r.title, "${r.summary} · ${minutesText(r.minutes)}") to "Læsning ${i + 1}" } +
+            (Triple("✍️", "Письмо", "${exam.writing.summary} · ${minutesText(exam.writing.minutes)}") to "Skriftlig fremstilling")
         GroupedList(parts.withIndex().toList()) { (i, part) ->
-            val (icon, title, text) = part
-            ListRow(icon, title, text, color) { graph.navigator.open(Route.MockExam(level, i)) }
+            val (row, danish) = part
+            val (icon, title, text) = row
+            ListRow(icon, title, text, color, danish = danish) { graph.navigator.open(Route.MockExam(level, i)) }
         }
-        SectionTitle("Усна частина")
+        SectionTitle("Усна частина", "Mundtlig prøve")
         GroupedList(listOf(0)) {
             val text = if (level == ExamLevel.PD2) "Презентація, розмова за картинкою й розмова в парі" else "Презентація теми й розмова за картинками"
-            ListRow("🎤", "Усна частина з ШІ", text, color) { graph.navigator.open(Route.Oral(level)) }
+            ListRow("🎤", "Усна частина з ШІ", text, color, danish = "Mundtlig prøve med AI") { graph.navigator.open(Route.Oral(level)) }
         }
     }
 }

@@ -48,7 +48,10 @@ class DanishTitlesScreenTest : UiTest() {
     @Test
     fun exercisesAndPronunciation() {
         launch(Route.Exercises)
-        assertTrue(has("da:Opgaver"))
+        listOf("Opgaver", "Mine fejl", "Prøve", "Prøve i Dansk 2", "Øvelser", "Lidt af det hele", "Diktat", "Lytning og tale", "Tal på dansk", "Tal højt")
+            .forEach { assertTrue(it, has("da:$it")) }
+        click("Іспит PD2")
+        listOf("Sådan foregår prøven", "Øveprøve", "Læsning 1", "Skriftlig fremstilling", "Mundtlig prøve med AI").forEach { assertTrue(it, has("da:$it")) }
         graph.navigator.open(Route.Pronunciation)
         compose.waitForIdle()
         assertTrue(has("da:Udtale"))

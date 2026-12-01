@@ -100,8 +100,7 @@ fun TopicsScreen(graph: AppGraph) {
     val repo = graph.repository
     val progress by repo.progress.collectAsState()
     ScreenColumn {
-        LargeTitle("Слова")
-        DanishLine("Ord", fontSize = 16.sp)
+        LargeTitle("Слова", danish = "Ord")
         Subtitle("${repo.words.size} слів у ${repo.topics.size} темах · ${repo.level.label}")
         val rows = listOf(
             Triple("🔍", "Пошук слова", "Данською чи українською, на всіх рівнях") to Route.Search,
@@ -435,7 +434,7 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
     val topics = listOf(LearningRepository.MY_WORDS) + repo.topics.map { it.name }.filter { it != LearningRepository.MY_WORDS }
 
     ScreenColumn {
-        LargeTitle("Нове слово")
+        LargeTitle("Нове слово", danish = "Nyt ord")
         Subtitle("Слова з уроків, з роботи чи з життя")
         OutlinedTextField(
             value = danish,
@@ -522,7 +521,7 @@ fun SearchScreen(graph: AppGraph) {
     val results = remember(query, progress.customWords.size) { graph.search.find(query) }
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("search-list"), contentPadding = PaddingValues(16.dp)) {
         item {
-            LargeTitle("Пошук слова")
+            LargeTitle("Пошук слова", danish = "Søg efter et ord")
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },

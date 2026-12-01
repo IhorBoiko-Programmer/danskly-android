@@ -22,11 +22,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
-import app.danskly.core.exercise.asChoice
 import app.danskly.core.exercise.PASS_PERCENT
 import app.danskly.core.exercise.QuizGenerator
 import app.danskly.core.exercise.QuizMode
 import app.danskly.core.exercise.QuizRound
+import app.danskly.core.exercise.asChoice
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
@@ -97,10 +97,10 @@ private fun QuizSetup(
 ) {
     val p = LocalPalette.current
     ScreenColumn {
-        LargeTitle("Тест теми")
+        LargeTitle("Тест теми", danish = "Emnetest")
         Subtitle("$topic · $questions питань, по одному на кожне слово")
         Text("Склади тест на $PASS_PERCENT% — і тему буде пройдено ✓", color = p.ok, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
-        SectionTitle("Як питати")
+        SectionTitle("Як питати", "Sådan bliver du spurgt")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             modes.forEach { m -> Chip(m.label, selected = m == mode) { onMode(m) } }
         }
@@ -182,7 +182,7 @@ private fun QuizResult(round: QuizRound, onAgain: () -> Unit, onNew: () -> Unit)
             textAlign = TextAlign.Center,
         )
         if (round.mistakes.isNotEmpty()) {
-            SectionTitle("Повтори ці слова")
+            SectionTitle("Повтори ці слова", "Gentag disse ord")
             Glass {
                 round.mistakes.distinct().forEachIndexed { i, q ->
                     if (i > 0) RowDivider()

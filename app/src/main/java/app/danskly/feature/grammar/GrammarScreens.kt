@@ -43,8 +43,7 @@ import app.danskly.ui.theme.TileColors
 fun GrammarScreen(graph: AppGraph) {
     val sections = graph.repository.content.grammar
     ScreenColumn {
-        LargeTitle("Граматика")
-        DanishLine("Grammatik", fontSize = 16.sp)
+        LargeTitle("Граматика", danish = "Grammatik")
         Subtitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
             ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first, danish = s.danish) { graph.navigator.open(Route.GrammarSection(i)) }
@@ -81,8 +80,7 @@ fun PronunciationScreen(graph: AppGraph) {
     val p = LocalPalette.current
     val voice = VoiceSelector.choose(voices, progress.settings)
     ScreenColumn {
-        LargeTitle("Вимова")
-        DanishLine("Udtale", fontSize = 16.sp)
+        LargeTitle("Вимова", danish = "Udtale")
         Subtitle(
             when {
                 !available -> "На цьому телефоні не працює синтез мовлення. Перевір налаштування системи."
@@ -93,7 +91,7 @@ fun PronunciationScreen(graph: AppGraph) {
         PrimaryButton("🎤 Говоримо вголос: перевір свою вимову", Modifier.fillMaxWidth().padding(top = 10.dp)) {
             graph.navigator.open(Route.Speaking)
         }
-        SectionTitle("Алфавіт")
+        SectionTitle("Алфавіт", "Alfabetet")
         content.alphabet.chunked(LETTERS_PER_ROW).forEach { row ->
             Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { l ->
@@ -116,7 +114,7 @@ fun PronunciationScreen(graph: AppGraph) {
                 repeat(LETTERS_PER_ROW - row.size) { Column(Modifier.weight(1f)) {} }
             }
         }
-        SectionTitle("Звуки, які варто знати")
+        SectionTitle("Звуки, які варто знати", "Lyde, du skal kende")
         content.sounds.forEach { sound ->
             Glass(Modifier.padding(bottom = 12.dp), padding = 16.dp) {
                 Text(sound.title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = p.ink)

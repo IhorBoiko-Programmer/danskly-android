@@ -50,8 +50,7 @@ import kotlinx.coroutines.launch
 fun WritingListScreen(graph: AppGraph) {
     val tasks = graph.repository.content.writingTasks
     ScreenColumn {
-        LargeTitle("Письмо")
-        DanishLine("Skrivning", fontSize = 16.sp)
+        LargeTitle("Письмо", danish = "Skrivning")
         Subtitle("Обери завдання: прочитай умову, напиши свій текст і отримай перевірку")
         // The learner's level first, then the others.
         val mine = graph.repository.level
@@ -113,9 +112,9 @@ fun WritingScreen(graph: AppGraph, index: Int) {
                 Text(task.tips, color = p.ink, modifier = Modifier.padding(top = 10.dp))
             }
         }
-        SectionTitle("Готові фрази для листа")
+        SectionTitle("Готові фрази для листа", "Faste vendinger")
         Glass(padding = 16.dp) { content.writingPhrases.forEach { Text(it, color = p.ink, modifier = Modifier.padding(vertical = 3.dp)) } }
-        SectionTitle("Твій текст")
+        SectionTitle("Твій текст", "Din tekst")
         OutlinedTextField(
             value = draft,
             onValueChange = { draft = it },

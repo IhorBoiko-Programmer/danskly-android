@@ -83,11 +83,11 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         when {
             forms != null -> {
-                SectionTitle(if (forms.kind == FormsKind.VERB) "Усі часи й форми" else "Форми")
+                SectionTitle(if (forms.kind == FormsKind.VERB) "Усі часи й форми" else "Форми", if (forms.kind == FormsKind.VERB) "Alle tider og former" else "Former")
                 FormTable(forms.rows)
             }
             details != null && details.forms.isNotEmpty() -> {
-                SectionTitle("Форми")
+                SectionTitle("Форми", "Former")
                 FormTable(details.forms.map { (label, form) -> FormRow(label, form, WordFormsBuilder.TENSE_HINTS[label]) })
                 Subtitle("Форми підготував ШІ — зрідка можливі неточності.", Modifier.padding(top = 6.dp))
             }
@@ -103,7 +103,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         val local = graph.forms.examplesWith(forms?.spellings ?: listOf(word.verbBase.substringBefore(" ")))
         if (local.isNotEmpty()) {
-            SectionTitle("Приклади з граматики")
+            SectionTitle("Приклади з граматики", "Eksempler fra grammatikken")
             Glass(padding = 12.dp) { local.forEach { ExampleRow(it.example.danish, it.example.ukrainian, tag = it.section) } }
         }
         if (word.isCustom) {
@@ -137,13 +137,13 @@ private fun FormTable(rows: List<FormRow>) {
 private fun AiDetails(d: WordDetails) {
     val p = LocalPalette.current
     if (d.usage.isNotBlank()) {
-        SectionTitle("Коли вживається")
+        SectionTitle("Коли вживається", "Hvornår bruges det")
         Glass(padding = 16.dp) { Text(d.usage, color = p.ink) }
     }
-    SectionTitle("Приклади речень")
+    SectionTitle("Приклади речень", "Eksempelsætninger")
     Glass(padding = 12.dp) { d.examples.forEach { ExampleRow(it.danish, it.ukrainian, tag = it.label.ifBlank { null }) } }
     if (d.phrases.isNotEmpty()) {
-        SectionTitle("Сталі вирази")
+        SectionTitle("Сталі вирази", "Faste udtryk")
         Glass(padding = 12.dp) { d.phrases.forEach { ExampleRow(it.danish, it.ukrainian) } }
     }
     Subtitle("Пояснення й приклади підготував ШІ.", Modifier.padding(top = 8.dp))

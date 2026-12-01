@@ -146,8 +146,9 @@ fun Glass(modifier: Modifier = Modifier, radius: Dp = 18.dp, padding: Dp = 0.dp,
 }
 
 @Composable
-fun LargeTitle(text: String, modifier: Modifier = Modifier) {
+fun LargeTitle(text: String, modifier: Modifier = Modifier, danish: String = "") {
     Text(text, modifier.padding(top = 8.dp, bottom = 4.dp), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
+    if (danish.isNotEmpty()) DanishLine(danish, Modifier.padding(bottom = 6.dp), fontSize = 16.sp)
 }
 
 @Composable

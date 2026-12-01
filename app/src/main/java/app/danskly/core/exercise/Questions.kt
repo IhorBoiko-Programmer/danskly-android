@@ -3,14 +3,15 @@ package app.danskly.core.exercise
 import app.danskly.core.model.Word
 
 /** The exercise types offered on the "Exercises" screen. */
-enum class ExerciseType(val title: String, val subtitle: String, val icon: String, val needsSpeech: Boolean = false) {
-    MIX("Мікс", "Усього потроху", "🎲"),
-    GAP("Встав слово", "Речення з пропуском", "🧩"),
-    BUILD("Збери речення", "Переклад з української з плиток", "🧱"),
-    WRITE("Напиши данською", "Переклад слова з клавіатури", "⌨️"),
-    VERB("Форми дієслів", "Теперішній, минулий, перфект", "🏃"),
-    NOUN("Рід і множина", "en чи et, множина іменників", "🏠"),
-    DICTATION("Диктант", "Послухай і запиши", "🎧", needsSpeech = true),
+/** An exercise kind; [danish] is its name in Danish, shown under the Ukrainian one. */
+enum class ExerciseType(val title: String, val subtitle: String, val icon: String, val danish: String, val needsSpeech: Boolean = false) {
+    MIX("Мікс", "Усього потроху", "🎲", "Lidt af det hele"),
+    GAP("Встав слово", "Речення з пропуском", "🧩", "Indsæt ordet"),
+    BUILD("Збери речення", "Переклад з української з плиток", "🧱", "Byg sætningen"),
+    WRITE("Напиши данською", "Переклад слова з клавіатури", "⌨️", "Skriv på dansk"),
+    VERB("Форми дієслів", "Теперішній, минулий, перфект", "🏃", "Udsagnsordenes former"),
+    NOUN("Рід і множина", "en чи et, множина іменників", "🏠", "Køn og flertal"),
+    DICTATION("Диктант", "Послухай і запиши", "🎧", "Diktat", needsSpeech = true),
 }
 
 /** One exercise question. [speak] is the Danish text read aloud after answering. */
