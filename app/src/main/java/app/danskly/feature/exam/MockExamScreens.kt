@@ -136,10 +136,7 @@ private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, par
             val pick: (String, Int) -> Unit = { key, i -> sheet = sheet.pick(key, i) }
             part.tasks.forEachIndexed { t, task ->
                 val keyed = task.questions.indices.map { i -> SheetQuestion("t$t:$i", task.questions[i]) }
-                when (task) {
-                    is QuestionsTask -> QuestionsTaskView(task, keyed, sheet, handedIn, pick)
-                    is GapTask -> GapTaskView(task, keyed, sheet, handedIn, pick)
-                }
+                if (task is GapTask) GapTaskView(task, keyed, sheet, handedIn, pick) else QuestionsTaskView(task as QuestionsTask, keyed, sheet, handedIn, pick)
             }
             if (!handedIn) {
                 PrimaryButton("Здати роботу", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { handIn(false) }
