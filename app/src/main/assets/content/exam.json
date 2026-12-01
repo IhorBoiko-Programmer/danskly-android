@@ -148,7 +148,7 @@
      {
       "type": "questions",
       "title": "Opgave 2 · Annoncer",
-      "instruction": "Hvilken annonce mangler ordene på listen? To annoncer passer ikke.",
+      "instruction": "Hvilken annonce mangler ordene? Find annoncen (A–H) til hver liste med to ord. To annoncer passer ikke.",
       "texts": [
        {
         "id": "A",
@@ -201,33 +201,33 @@
       ],
       "questions": [
        {
-        "da": "Ordliste 1: stand · overtræk",
-        "uk": "Список слів 1: стан · чохол",
+        "da": "stand · overtræk",
+        "uk": "стан · чохол",
         "answer": "A"
        },
        {
-        "da": "Ordliste 2: stationen · måneden",
-        "uk": "Список слів 2: станції · місяць",
+        "da": "stationen · måneden",
+        "uk": "станції · місяць",
         "answer": "B"
        },
        {
-        "da": "Ordliste 3: pote · tirsdags",
-        "uk": "Список слів 3: лапка · у вівторок",
+        "da": "pote · tirsdags",
+        "uk": "лапка · у вівторок",
         "answer": "C"
        },
        {
-        "da": "Ordliste 4: træner · onsdag",
-        "uk": "Список слів 4: тренер · середа",
+        "da": "træner · onsdag",
+        "uk": "тренер · середа",
         "answer": "D"
        },
        {
-        "da": "Ordliste 5: tøj · koster",
-        "uk": "Список слів 5: одяг · коштує",
+        "da": "tøj · koster",
+        "uk": "одяг · коштує",
         "answer": "F"
        },
        {
-        "da": "Ordliste 6: måned · spinning",
-        "uk": "Список слів 6: місяць · спінінг",
+        "da": "måned · spinning",
+        "uk": "місяць · спінінг",
         "answer": "H"
        }
       ]

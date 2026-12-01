@@ -90,7 +90,7 @@ class ExamSheetTest {
         // Each ad has two gaps, and its list two words.
         ads.questions.forEach { q ->
             assertEquals(q.danish, 2, ads.texts[q.answer].danish.split("___").size - 1)
-            assertEquals(q.danish, 2, q.danish.substringAfter(": ").split(" · ").size)
+            assertEquals(q.danish, 2, q.danish.split(" · ").size)
         }
         val words = pd2.gaps(1, 0)
         assertEquals(13, words.bank.size)

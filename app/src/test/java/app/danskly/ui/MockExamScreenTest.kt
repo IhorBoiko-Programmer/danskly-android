@@ -197,7 +197,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("відповіді: 0 з 14"))
         // Questions with their own answers, then word lists matched to ads by letter.
         assertTrue(exists("A) Kl. 17"))
-        assertTrue(exists("Ordliste 1: stand · overtræk"))
+        assertTrue(exists("1. stand · overtræk"))
         answer(pd2.reading[0], skip = setOf("t1:5"))
         tap("opt:t1:5:4")
         handIn()
@@ -265,7 +265,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("● Opgave A · weekend"))
         assertTrue(exists("0 слів · мінімум 100"))
         tap("task:0:B")
-        assertTrue(exists("● Opgave B · mad"))
+        assertTrue(compose.onRoot(useUnmergedTree = true).printToString(), exists("● Opgave B · mad"))
         type("exam-text:1", "Hej Jonas!")
         tap("grade:1")
         assertTrue(ai.requests.last().single().content.contains("Prøve i Dansk 2 (рівень A2–B1)"))
