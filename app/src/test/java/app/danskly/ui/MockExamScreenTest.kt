@@ -265,6 +265,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("● Opgave A · weekend"))
         assertTrue(exists("0 слів · мінімум 100"))
         tap("task:0:B")
+        compose.mainClock.advanceTimeBy(500)
         assertTrue(compose.onRoot(useUnmergedTree = true).printToString(), exists("● Opgave B · mad"))
         type("exam-text:1", "Hej Jonas!")
         tap("grade:1")

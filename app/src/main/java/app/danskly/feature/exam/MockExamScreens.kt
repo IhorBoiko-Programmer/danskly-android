@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -296,6 +297,9 @@ private fun OptionPill(q: SheetQuestion, i: Int, label: String, sheet: ExamSheet
 private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: WritingPart) {
     var started by remember { mutableStateOf(false) }
     var left by remember { mutableIntStateOf(writing.minutes * 60) }
+    // Kept here, per slot: which task (A or B) is chosen and what has been written.
+    val chosen = remember { mutableStateListOf(*Array(writing.slots.size) { 0 }) }
+    val texts = remember { mutableStateListOf(*Array(writing.slots.size) { "" }) }
     Countdown(started, left, onTick = { left-- }, onTimeUp = {})
 
     ScreenColumn {
@@ -307,30 +311,32 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
         } else {
             ClockBar(left, if (left == 0) "час вийшов" else "на всі частини")
             if (!graph.isAiConfigured) Note("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 8.dp))
-            writing.slots.forEachIndexed { i, slot -> Slot(graph, level, i, slot) }
+            writing.slots.forEachIndexed { i, slot ->
+                Slot(graph, level, i, slot, chosen[i], texts[i], onChoose = { chosen[i] = it }, onText = { texts[i] = it })
+            }
         }
     }
 }
 
 /** One writing task, or a choice of A or B, with its own text and AI grade. */
 @Composable
-private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlot) {
+private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlot, chosen: Int, text: String, onChoose: (Int) -> Unit, onText: (String) -> Unit) {
     val p = LocalPalette.current
-    var choice by remember { mutableStateOf(slot.choices.first()) }
-    var text by remember { mutableStateOf("") }
+    val task = slot.choices[chosen]
     SectionTitle(slot.title)
     if (slot.choices.size > 1) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            slot.choices.forEachIndexed { c, task ->
-                val chosen = choice == task
-                val label = "Opgave ${letter(c)} · ${task.short}"
-                SecondaryButton(if (chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$index:${letter(c)}"), tint = if (chosen) examColor else p.muted) { choice = task }
+            slot.choices.forEachIndexed { c, choice ->
+                val label = "Opgave ${letter(c)} · ${choice.short}"
+                SecondaryButton(if (c == chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$index:${letter(c)}"), tint = if (c == chosen) examColor else p.muted) {
+                    onChoose(c)
+                }
             }
         }
     }
-    TaskCard(choice)
-    AnswerField(text, "exam-text:$index", choice.minWords) { text = it }
-    Grade(graph, level, "$index", choice, text)
+    TaskCard(task)
+    AnswerField(text, "exam-text:$index", task.minWords, onText)
+    Grade(graph, level, "$index", task, text)
 }
 
 @Composable
