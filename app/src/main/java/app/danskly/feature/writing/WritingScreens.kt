@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
@@ -26,6 +27,7 @@ import app.danskly.core.ai.Role
 import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
@@ -36,8 +38,8 @@ import app.danskly.ui.components.ReportAi
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakPair
-import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.flow.catch
@@ -49,6 +51,7 @@ fun WritingListScreen(graph: AppGraph) {
     val tasks = graph.repository.content.writingTasks
     ScreenColumn {
         LargeTitle("Письмо")
+        DanishLine("Skrivning", fontSize = 16.sp)
         Subtitle("Обери завдання: прочитай умову, напиши свій текст і отримай перевірку")
         // The learner's level first, then the others.
         val mine = graph.repository.level
@@ -57,7 +60,7 @@ fun WritingListScreen(graph: AppGraph) {
         levels.forEach { (level, list) ->
             SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
             GroupedList(list) { (i, t) ->
-                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first) {
+                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first, danish = t.titleDanish) {
                     graph.navigator.open(Route.Writing(i))
                 }
             }
@@ -82,6 +85,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
 
     ScreenColumn {
         LargeTitle(task.title)
+        DanishLine(task.titleDanish, Modifier.padding(bottom = 6.dp), fontSize = 16.sp)
         Note("Завдання. ${task.task}")
         SecondaryButton(if (showSample) "Сховати приклад відповіді" else "Приклад відповіді", Modifier.fillMaxWidth().padding(vertical = 6.dp)) { showSample = !showSample }
         if (showSample) {

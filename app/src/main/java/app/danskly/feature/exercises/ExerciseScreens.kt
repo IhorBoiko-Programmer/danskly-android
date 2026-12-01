@@ -22,8 +22,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
@@ -63,6 +63,7 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.DanishLetters
+import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
@@ -85,6 +86,7 @@ fun ExercisesScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Завдання")
+        DanishLine("Opgaver", fontSize = 16.sp)
         Subtitle("Кожна сесія — ${ExerciseSession.DEFAULT_LENGTH} вправ")
         // Mistakes first: what is due today is the most useful thing to practise.
         val due = remember(progress) { graph.repository.dueMistakes().size }

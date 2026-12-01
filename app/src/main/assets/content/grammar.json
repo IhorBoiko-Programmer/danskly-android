@@ -24,7 +24,8 @@
        "de"
       ]
      }
-    ]
+    ],
+    "da": "Køn: en eller et"
    },
    {
     "title": "Означена форма",
@@ -42,7 +43,8 @@
       "da": "en pige → pige*n*",
       "uk": "дівчина → ця дівчина"
      }
-    ]
+    ],
+    "da": "Bestemt form"
    },
    {
     "title": "Множина",
@@ -64,7 +66,8 @@
       "da": "en lærer → lærer*e*",
       "uk": "вчитель → вчителі"
      }
-    ]
+    ],
+    "da": "Flertal"
    },
    {
     "title": "Присвійний -s",
@@ -78,7 +81,8 @@
       "da": "min vens hus",
       "uk": "будинок мого друга"
      }
-    ]
+    ],
+    "da": "Ejefald med -s"
    },
    {
     "title": "Неправильна множина",
@@ -129,7 +133,8 @@
        "skøer"
       ]
      }
-    ]
+    ],
+    "da": "Uregelmæssigt flertal"
    },
    {
     "title": "Складні слова",
@@ -162,7 +167,8 @@
        "skoles lærer"
       ]
      }
-    ]
+    ],
+    "da": "Sammensatte ord"
    },
    {
     "title": "Незлічувані іменники",
@@ -195,7 +201,8 @@
        "en penge"
       ]
      }
-    ]
+    ],
+    "da": "Utællelige navneord"
    },
    {
     "title": "Означена множина: -ne, -ene",
@@ -213,7 +220,8 @@
       "da": "børn → børn*ene*",
       "uk": "діти → ці діти"
      }
-    ]
+    ],
+    "da": "Bestemt flertal: -ne, -ene"
    },
    {
     "title": "Прикметник перед іменником: den, det, de",
@@ -246,7 +254,8 @@
        "en"
       ]
      }
-    ]
+    ],
+    "da": "Tillægsord foran navneord: den, det, de"
    },
    {
     "title": "Суфікси -ing, -hed, -else, -skab",
@@ -268,9 +277,11 @@
       "da": "et ven*skab*",
       "uk": "дружба"
      }
-    ]
+    ],
+    "da": "Endelser: -ing, -hed, -else, -skab"
    }
-  ]
+  ],
+  "da": "Navneord"
  },
  {
   "title": "Займенники",
@@ -307,7 +318,8 @@
        "Dem"
       ]
      }
-    ]
+    ],
+    "da": "Personlige stedord"
    },
    {
     "title": "Присвійні",
@@ -330,7 +342,8 @@
       "da": "*vores* lejlighed",
       "uk": "наша квартира"
      }
-    ]
+    ],
+    "da": "Ejestedord"
    },
    {
     "title": "Свій: sin/sit/sine",
@@ -354,7 +367,8 @@
        "ham"
       ]
      }
-    ]
+    ],
+    "da": "Tilbagevisende ejestedord: sin, sit, sine"
    },
    {
     "title": "Питальні й вказівні",
@@ -378,7 +392,8 @@
        "Hvem"
       ]
      }
-    ]
+    ],
+    "da": "Spørgende og påpegende stedord"
    },
    {
     "title": "Зворотний sig",
@@ -402,7 +417,8 @@
        "min"
       ]
      }
-    ]
+    ],
+    "da": "Refleksivt stedord: sig"
    },
    {
     "title": "Відносні som і der",
@@ -430,7 +446,8 @@
       "da": "Bogen, (som) jeg læser, er god.",
       "uk": "Книга, яку я читаю, добра."
      }
-    ]
+    ],
+    "da": "Henførende stedord: som og der"
    },
    {
     "title": "Неозначені займенники",
@@ -481,7 +498,8 @@
        "Hele"
       ]
      }
-    ]
+    ],
+    "da": "Ubestemte stedord"
    },
    {
     "title": "Безособове man",
@@ -505,7 +523,8 @@
        "mands"
       ]
      }
-    ]
+    ],
+    "da": "Det upersonlige man"
    },
    {
     "title": "Формальні det і der",
@@ -542,7 +561,8 @@
        "Der har"
       ]
      }
-    ]
+    ],
+    "da": "Formelt grundled: det og der"
    },
    {
     "title": "hinanden — один одного",
@@ -566,7 +586,8 @@
        "hver"
       ]
      }
-    ]
+    ],
+    "da": "Gensidigt stedord: hinanden"
    },
    {
     "title": "selv — сам, навіть",
@@ -590,7 +611,8 @@
        "Egen"
       ]
      }
-    ]
+    ],
+    "da": "selv"
    },
    {
     "title": "begge, hver, hele",
@@ -623,9 +645,11 @@
        "helt"
       ]
      }
-    ]
+    ],
+    "da": "begge, hver, hele"
    }
-  ]
+  ],
+  "da": "Stedord"
  },
  {
   "title": "Дієслова",
@@ -647,7 +671,8 @@
       "da": "at spise → de spise*r*",
       "uk": "їсти → вони їдять"
      }
-    ]
+    ],
+    "da": "Nutid"
    },
    {
     "title": "Минулий час",
@@ -670,7 +695,8 @@
        "været"
       ]
      }
-    ]
+    ],
+    "da": "Datid"
    },
    {
     "title": "Перфект: har/er + дієприкметник",
@@ -703,7 +729,8 @@
        "spiser"
       ]
      }
-    ]
+    ],
+    "da": "Førnutid: har/er + kort tillægsform"
    },
    {
     "title": "Неправильні дієслова",
@@ -749,7 +776,8 @@
       "da": "at drikke – drak – drukket",
       "uk": "пити"
      }
-    ]
+    ],
+    "da": "Uregelmæssige udsagnsord"
    },
    {
     "title": "Модальні дієслова",
@@ -791,7 +819,8 @@
        "mår"
       ]
      }
-    ]
+    ],
+    "da": "Modalverber"
    },
    {
     "title": "Майбутнє",
@@ -824,7 +853,8 @@
        "skal at"
       ]
      }
-    ]
+    ],
+    "da": "Fremtid"
    },
    {
     "title": "Наказовий спосіб",
@@ -852,7 +882,8 @@
        "At skrive"
       ]
      }
-    ]
+    ],
+    "da": "Bydeform"
    },
    {
     "title": "Пасив",
@@ -876,7 +907,8 @@
        "bygges"
       ]
      }
-    ]
+    ],
+    "da": "Passiv"
    },
    {
     "title": "Плюсквамперфект",
@@ -900,7 +932,8 @@
        "var køre"
       ]
      }
-    ]
+    ],
+    "da": "Førdatid"
    },
    {
     "title": "Дієслова на -s",
@@ -933,7 +966,8 @@
        "findes at"
       ]
      }
-    ]
+    ],
+    "da": "Udsagnsord på -s"
    },
    {
     "title": "Зворотні дієслова",
@@ -975,7 +1009,8 @@
        "Sæt sig"
       ]
      }
-    ]
+    ],
+    "da": "Refleksive udsagnsord"
    },
    {
     "title": "Дієслова з часткою",
@@ -1017,7 +1052,8 @@
        "Hold på"
       ]
      }
-    ]
+    ],
+    "da": "Udsagnsord med biord (står op, tager med)"
    },
    {
     "title": "Дія в процесі",
@@ -1050,7 +1086,8 @@
        "står til"
       ]
      }
-    ]
+    ],
+    "da": "Handling i gang: sidder og læser"
    },
    {
     "title": "Звичка й щойно",
@@ -1083,7 +1120,8 @@
        "skal til og"
       ]
      }
-    ]
+    ],
+    "da": "Vane og lige: plejer, har lige"
    },
    {
     "title": "Умовний спосіб",
@@ -1116,7 +1154,8 @@
        "Så"
       ]
      }
-    ]
+    ],
+    "da": "Betinget form: ville, kunne, hvis"
    },
    {
     "title": "Модальні в минулому",
@@ -1149,7 +1188,8 @@
        "skullede"
       ]
      }
-    ]
+    ],
+    "da": "Modalverber i datid"
    },
    {
     "title": "Інфінітив з at і без at",
@@ -1182,7 +1222,8 @@
        "for"
       ]
      }
-    ]
+    ],
+    "da": "Navneform med og uden at"
    },
    {
     "title": "Непряма мова",
@@ -1206,7 +1247,8 @@
        "er at"
       ]
      }
-    ]
+    ],
+    "da": "Indirekte tale"
    },
    {
     "title": "Дієприкметник на -ende",
@@ -1230,7 +1272,8 @@
        "løbe"
       ]
      }
-    ]
+    ],
+    "da": "Lang tillægsform: -ende"
    },
    {
     "title": "Як справи: at have det",
@@ -1263,7 +1306,8 @@
        "går"
       ]
      }
-    ]
+    ],
+    "da": "at have det godt"
    },
    {
     "title": "Ще неправильні дієслова",
@@ -1317,7 +1361,8 @@
       "da": "at vide – vidste – vidst",
       "uk": "знати"
      }
-    ]
+    ],
+    "da": "Flere uregelmæssige udsagnsord"
    },
    {
     "title": "Перфект з er: рух і зміна",
@@ -1350,7 +1395,8 @@
        "er kørte"
       ]
      }
-    ]
+    ],
+    "da": "Førnutid med er: bevægelse og forandring"
    },
    {
     "title": "Пасив з blive",
@@ -1383,7 +1429,8 @@
        "lukkende"
       ]
      }
-    ]
+    ],
+    "da": "Passiv med blive"
    },
    {
     "title": "ligge/lægge, sidde/sætte, stå/stille",
@@ -1425,7 +1472,8 @@
        "stillede"
       ]
      }
-    ]
+    ],
+    "da": "At være et sted eller at flytte noget"
    },
    {
     "title": "kan lide, har lyst til, har brug for",
@@ -1458,7 +1506,8 @@
        "er brug for"
       ]
      }
-    ]
+    ],
+    "da": "Lyst og behov"
    },
    {
     "title": "skulle: план і обов’язок",
@@ -1491,7 +1540,8 @@
        "skaller"
       ]
      }
-    ]
+    ],
+    "da": "skulle: plan og pligt"
    },
    {
     "title": "Дієприкметник як прикметник",
@@ -1524,9 +1574,11 @@
        "købt"
       ]
      }
-    ]
+    ],
+    "da": "Tillægsform som tillægsord"
    }
-  ]
+  ],
+  "da": "Udsagnsord"
  },
  {
   "title": "Прикметники",
@@ -1558,7 +1610,8 @@
       "da": "*store* byer",
       "uk": "великі міста"
      }
-    ]
+    ],
+    "da": "Bøjning efter køn og tal"
    },
    {
     "title": "Означена форма",
@@ -1591,7 +1644,8 @@
        "gamlere"
       ]
      }
-    ]
+    ],
+    "da": "Bestemt form"
    },
    {
     "title": "Ступені порівняння",
@@ -1613,7 +1667,8 @@
       "da": "lille – mindre – mindst",
       "uk": "малий – менший – найменший"
      }
-    ]
+    ],
+    "da": "Gradbøjning"
    },
    {
     "title": "Незмінні прикметники",
@@ -1650,7 +1705,8 @@
        "lets"
       ]
      }
-    ]
+    ],
+    "da": "Ubøjelige tillægsord"
    },
    {
     "title": "lille і små",
@@ -1678,7 +1734,8 @@
        "lilt"
       ]
      }
-    ]
+    ],
+    "da": "lille og små"
    },
    {
     "title": "egen, eget, egne",
@@ -1711,7 +1768,8 @@
        "ejne"
       ]
      }
-    ]
+    ],
+    "da": "egen, eget, egne"
    },
    {
     "title": "Прислівник з прикметника",
@@ -1735,7 +1793,8 @@
        "hurtigst at"
       ]
      }
-    ]
+    ],
+    "da": "Biord af tillægsord: -t"
    },
    {
     "title": "Порівняння: end, som, mere",
@@ -1768,7 +1827,8 @@
        "mer"
       ]
      }
-    ]
+    ],
+    "da": "Sammenligning: end, som, mere"
    },
    {
     "title": "Прикметник після er",
@@ -1786,7 +1846,8 @@
       "da": "Maden er god.",
       "uk": "Їжа смачна."
      }
-    ]
+    ],
+    "da": "Tillægsord efter er"
    },
    {
     "title": "mange/meget, få/lidt",
@@ -1819,9 +1880,11 @@
        "mangt"
       ]
      }
-    ]
+    ],
+    "da": "Mængde: mange, meget, få, lidt"
    }
-  ]
+  ],
+  "da": "Tillægsord"
  },
  {
   "title": "Прислівники",
@@ -1862,7 +1925,8 @@
        "ude i"
       ]
      }
-    ]
+    ],
+    "da": "Sted og retning"
    },
    {
     "title": "Позиція коротких прислівників",
@@ -1895,7 +1959,8 @@
        "til"
       ]
      }
-    ]
+    ],
+    "da": "Korte biords plads"
    },
    {
     "title": "gerne",
@@ -1919,7 +1984,8 @@
        "gerner"
       ]
      }
-    ]
+    ],
+    "da": "gerne"
    },
    {
     "title": "Частки jo, nok, vel",
@@ -1952,7 +2018,8 @@
        "vild"
       ]
      }
-    ]
+    ],
+    "da": "Småord: jo, nok, vel"
    },
    {
     "title": "Ще, вже, досі",
@@ -1985,7 +2052,8 @@
        "endnu ikke at"
       ]
      }
-    ]
+    ],
+    "da": "stadig, allerede, endnu"
    },
    {
     "title": "altid, ofte, aldrig: де ставити",
@@ -2018,7 +2086,8 @@
        "sjæl"
       ]
      }
-    ]
+    ],
+    "da": "altid, ofte, aldrig: placering"
    },
    {
     "title": "også і heller ikke",
@@ -2051,9 +2120,11 @@
        "ikke heller"
       ]
      }
-    ]
+    ],
+    "da": "også og heller ikke"
    }
-  ]
+  ],
+  "da": "Biord"
  },
  {
   "title": "Прийменники",
@@ -2099,7 +2170,8 @@
        "af"
       ]
      }
-    ]
+    ],
+    "da": "Sted"
    },
    {
     "title": "Напрямок",
@@ -2132,7 +2204,8 @@
        "i hjem"
       ]
      }
-    ]
+    ],
+    "da": "Retning"
    },
    {
     "title": "Час",
@@ -2174,7 +2247,8 @@
        "ved"
       ]
      }
-    ]
+    ],
+    "da": "Tid"
    },
    {
     "title": "Інші частотні",
@@ -2216,7 +2290,8 @@
        "hos"
       ]
      }
-    ]
+    ],
+    "da": "Andre almindelige forholdsord"
    },
    {
     "title": "Час: for … siden, på, i",
@@ -2249,7 +2324,8 @@
        "til"
       ]
      }
-    ]
+    ],
+    "da": "Tid: for … siden, på, i"
    },
    {
     "title": "Сталі прийменники після дієслів",
@@ -2300,7 +2376,8 @@
        "interesseret til"
       ]
      }
-    ]
+    ],
+    "da": "Faste forholdsord efter udsagnsord"
    },
    {
     "title": "Транспорт і місця: med, på, i",
@@ -2342,7 +2419,8 @@
        "hos"
       ]
      }
-    ]
+    ],
+    "da": "Transport og steder: med, på, i"
    },
    {
     "title": "til, hos, for у сталих фразах",
@@ -2375,9 +2453,11 @@
        "med"
       ]
      }
-    ]
+    ],
+    "da": "til, hos, for i faste udtryk"
    }
-  ]
+  ],
+  "da": "Forholdsord"
  },
  {
   "title": "Сполучники",
@@ -2405,7 +2485,8 @@
        "fordi"
       ]
      }
-    ]
+    ],
+    "da": "Sideordnende bindeord: og, men, eller, for, så"
    },
    {
     "title": "Підрядні: at, fordi, hvis, når, selvom",
@@ -2447,7 +2528,8 @@
        "Så"
       ]
      }
-    ]
+    ],
+    "da": "Underordnende bindeord: at, fordi, hvis, når, selvom"
    },
    {
     "title": "Зв’язки для письма",
@@ -2489,7 +2571,8 @@
        "Selvom"
       ]
      }
-    ]
+    ],
+    "da": "Bindeord i skriftlig dansk"
    },
    {
     "title": "da чи når",
@@ -2513,7 +2596,8 @@
        "At"
       ]
      }
-    ]
+    ],
+    "da": "da eller når"
    },
    {
     "title": "hvis чи om",
@@ -2537,7 +2621,8 @@
        "fordi"
       ]
      }
-    ]
+    ],
+    "da": "hvis eller om"
    },
    {
     "title": "fordi чи for",
@@ -2561,7 +2646,8 @@
        "hvis"
       ]
      }
-    ]
+    ],
+    "da": "fordi eller for"
    },
    {
     "title": "Парні сполучники",
@@ -2594,7 +2680,8 @@
        "ikke"
       ]
      }
-    ]
+    ],
+    "da": "Dobbelte bindeord: både … og"
    },
    {
     "title": "Мета: for at",
@@ -2609,7 +2696,8 @@
        "til at"
       ]
      }
-    ]
+    ],
+    "da": "Formål: for at"
    },
    {
     "title": "før, efter at, mens, indtil, siden",
@@ -2651,7 +2739,8 @@
        "Mens at"
       ]
      }
-    ]
+    ],
+    "da": "Tid: før, efter at, mens, indtil, siden"
    },
    {
     "title": "så, derfor, selvom",
@@ -2684,9 +2773,11 @@
        "Så"
       ]
      }
-    ]
+    ],
+    "da": "Følge og modsætning: så, derfor, selvom"
    }
-  ]
+  ],
+  "da": "Bindeord"
  },
  {
   "title": "Порядок слів",
@@ -2714,7 +2805,8 @@
        "boet"
       ]
      }
-    ]
+    ],
+    "da": "Udsagnsordet på andenpladsen"
    },
    {
     "title": "Питання",
@@ -2738,7 +2830,8 @@
        "Når"
       ]
      }
-    ]
+    ],
+    "da": "Spørgsmål"
    },
    {
     "title": "Заперечення ikke",
@@ -2771,7 +2864,8 @@
        "nogensinde"
       ]
      }
-    ]
+    ],
+    "da": "Nægtelse: ikke"
    },
    {
     "title": "Непрямі питання",
@@ -2795,7 +2889,8 @@
        "kommer"
       ]
      }
-    ]
+    ],
+    "da": "Indirekte spørgsmål"
    },
    {
     "title": "Підрядне речення на початку",
@@ -2819,7 +2914,8 @@
        "at blive"
       ]
      }
-    ]
+    ],
+    "da": "Ledsætning først"
    },
    {
     "title": "Займенник-додаток та ikke",
@@ -2843,7 +2939,8 @@
        "ikke ikke"
       ]
      }
-    ]
+    ],
+    "da": "Stedord som genstand og ikke"
    },
    {
     "title": "Виділення: det er … der/som",
@@ -2867,7 +2964,8 @@
        "De er"
       ]
      }
-    ]
+    ],
+    "da": "Fremhævelse: det er … der/som"
    },
    {
     "title": "Схема головного речення",
@@ -2891,7 +2989,8 @@
        "er"
       ]
      }
-    ]
+    ],
+    "da": "Sætningsskema for hovedsætninger"
    },
    {
     "title": "Інверсія після слова часу чи прислівника",
@@ -2914,7 +3013,8 @@
        "Desværre kan"
       ]
      }
-    ]
+    ],
+    "da": "Omvendt ordstilling efter tid eller biord"
    },
    {
     "title": "ikke у підрядному реченні",
@@ -2947,7 +3047,8 @@
        "kan"
       ]
      }
-    ]
+    ],
+    "da": "ikke i ledsætninger"
    },
    {
     "title": "Модальне дієслово + інфінітив",
@@ -2980,9 +3081,11 @@
        "Villet"
       ]
      }
-    ]
+    ],
+    "da": "Modalverbum + navneform"
    }
-  ]
+  ],
+  "da": "Ordstilling"
  },
  {
   "title": "Числа й час",
@@ -3008,7 +3111,8 @@
       "da": "hundrede, tusind",
       "uk": "100, 1000"
      }
-    ]
+    ],
+    "da": "Tal 20–100"
    },
    {
     "title": "Година",
@@ -3041,7 +3145,8 @@
        "Kvart"
       ]
      }
-    ]
+    ],
+    "da": "Hvad er klokken?"
    },
    {
     "title": "Порядкові числівники й дати",
@@ -3065,7 +3170,8 @@
        "ene"
       ]
      }
-    ]
+    ],
+    "da": "Ordenstal og datoer"
    },
    {
     "title": "Складені числа",
@@ -3098,7 +3204,8 @@
        "femoghalvfjerds"
       ]
      }
-    ]
+    ],
+    "da": "Store tal"
    },
    {
     "title": "Роки, ціни, телефони",
@@ -3131,9 +3238,11 @@
        "niogfyrre femogfirs"
       ]
      }
-    ]
+    ],
+    "da": "Årstal, priser og telefonnumre"
    }
-  ]
+  ],
+  "da": "Tal og tid"
  },
  {
   "title": "Мовлення на іспиті",
@@ -3170,7 +3279,8 @@
        "synes ikke at"
       ]
      }
-    ]
+    ],
+    "da": "At sige sin mening"
    },
    {
     "title": "Згода й незгода",
@@ -3212,7 +3322,8 @@
        "rigtigt"
       ]
      }
-    ]
+    ],
+    "da": "Enig og uenig"
    },
    {
     "title": "Порівняти й навести приклад",
@@ -3245,7 +3356,8 @@
        "Til sammenligningen"
       ]
      }
-    ]
+    ],
+    "da": "At sammenligne og give eksempler"
    },
    {
     "title": "Ввічливе прохання",
@@ -3282,7 +3394,8 @@
       "da": "*Vil du være sød at* lukke døren?",
       "uk": "Будь ласка, зачини двері."
      }
-    ]
+    ],
+    "da": "Høflige ønsker"
    },
    {
     "title": "Розповідь про досвід",
@@ -3310,9 +3423,11 @@
       "da": "*Nu har jeg boet* her i tre år.",
       "uk": "Тепер я живу тут уже три роки."
      }
-    ]
+    ],
+    "da": "At fortælle om en oplevelse"
    }
-  ]
+  ],
+  "da": "At tale til prøven"
  },
  {
   "title": "Типові помилки",
@@ -3349,7 +3464,8 @@
        "véd"
       ]
      }
-    ]
+    ],
+    "da": "vide, kende eller kunne"
    },
    {
     "title": "spørge чи bede",
@@ -3391,7 +3507,8 @@
        "bede for"
       ]
      }
-    ]
+    ],
+    "da": "spørge eller bede"
    },
    {
     "title": "lære, undervise, studere",
@@ -3424,7 +3541,8 @@
        "lærer sig"
       ]
      }
-    ]
+    ],
+    "da": "lære, undervise eller studere"
    },
    {
     "title": "tid, gang, time",
@@ -3457,7 +3575,8 @@
        "timer"
       ]
      }
-    ]
+    ],
+    "da": "tid, gang eller time"
    },
    {
     "title": "Заперечення в питанні",
@@ -3481,7 +3600,8 @@
        "ikke ikke"
       ]
      }
-    ]
+    ],
+    "da": "Nægtelse i spørgsmål"
    },
    {
     "title": "hvis чи om",
@@ -3514,7 +3634,8 @@
        "hvad"
       ]
      }
-    ]
+    ],
+    "da": "hvis eller om"
    },
    {
     "title": "da чи når",
@@ -3547,7 +3668,8 @@
        "Hvornår"
       ]
      }
-    ]
+    ],
+    "da": "da eller når"
    },
    {
     "title": "sin, sit, sine чи hans, hendes",
@@ -3598,7 +3720,8 @@
        "sine"
       ]
      }
-    ]
+    ],
+    "da": "sin, sit, sine eller hans, hendes"
    },
    {
     "title": "mange чи meget",
@@ -3631,7 +3754,8 @@
        "megen"
       ]
      }
-    ]
+    ],
+    "da": "mange eller meget"
    },
    {
     "title": "få чи lidt",
@@ -3664,7 +3788,8 @@
        "små"
       ]
      }
-    ]
+    ],
+    "da": "få eller lidt"
    },
    {
     "title": "ligge, sidde, stå чи lægge, sætte, stille",
@@ -3706,7 +3831,8 @@
        "sidder"
       ]
      }
-    ]
+    ],
+    "da": "ligge, sidde, stå eller lægge, sætte, stille"
    },
    {
     "title": "Дієслово на другому місці",
@@ -3739,7 +3865,8 @@
        "hun komme"
       ]
      }
-    ]
+    ],
+    "da": "Udsagnsordet på andenpladsen"
    },
    {
     "title": "ikke в підрядному реченні",
@@ -3772,7 +3899,8 @@
        "kan ingen"
       ]
      }
-    ]
+    ],
+    "da": "ikke i ledsætninger"
    },
    {
     "title": "hjem чи hjemme",
@@ -3814,7 +3942,8 @@
        "indre"
       ]
      }
-    ]
+    ],
+    "da": "hjem eller hjemme"
    },
    {
     "title": "synes, tro, tænke",
@@ -3847,7 +3976,8 @@
        "tænker om"
       ]
      }
-    ]
+    ],
+    "da": "synes, tro eller tænke"
    },
    {
     "title": "gå, køre, tage",
@@ -3880,7 +4010,8 @@
        "rejser"
       ]
      }
-    ]
+    ],
+    "da": "gå, køre eller tage"
    },
    {
     "title": "i, på, om — коли",
@@ -3922,7 +4053,8 @@
        "til"
       ]
      }
-    ]
+    ],
+    "da": "Tid: i, på, om"
    },
    {
     "title": "i чи på — де",
@@ -3964,7 +4096,8 @@
        "ved"
       ]
      }
-    ]
+    ],
+    "da": "Sted: i eller på"
    },
    {
     "title": "anden, andet, andre",
@@ -3997,7 +4130,8 @@
        "Andres"
       ]
      }
-    ]
+    ],
+    "da": "anden, andet eller andre"
    },
    {
     "title": "den store bil, а не store bilen",
@@ -4030,7 +4164,8 @@
        "Det nye"
       ]
      }
-    ]
+    ],
+    "da": "Dobbelt bestemmelse: den store bil"
    },
    {
     "title": "begge чи både",
@@ -4054,7 +4189,8 @@
        "enten"
       ]
      }
-    ]
+    ],
+    "da": "begge eller både"
    },
    {
     "title": "høre, lytte, lyde",
@@ -4087,9 +4223,11 @@
        "lyd"
       ]
      }
-    ]
+    ],
+    "da": "høre, lytte eller lyde"
    }
-  ]
+  ],
+  "da": "Typiske fejl"
  },
  {
   "title": "Правопис і кома",
@@ -4135,7 +4273,8 @@
        "jer"
       ]
      }
-    ]
+    ],
+    "da": "Stort begyndelsesbogstav"
    },
    {
     "title": "Кома",
@@ -4149,7 +4288,8 @@
       "da": "Hvis det regner*,* bliver vi hjemme.",
       "uk": "Якщо піде дощ, лишимося вдома."
      }
-    ]
+    ],
+    "da": "Komma"
    },
    {
     "title": "Присвійний апостроф",
@@ -4163,8 +4303,10 @@
       "da": "*Annes* bil",
       "uk": "машина Анни"
      }
-    ]
+    ],
+    "da": "Apostrof i ejefald"
    }
-  ]
+  ],
+  "da": "Retskrivning og komma"
  }
 ]

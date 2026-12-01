@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -57,6 +58,7 @@ import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
+import app.danskly.core.ai.Role as ChatRole
 import app.danskly.core.exercise.PASS_PERCENT
 import app.danskly.core.learning.AddWordResult
 import app.danskly.core.learning.CustomWordFactory
@@ -72,6 +74,7 @@ import app.danskly.feature.today.FlipCard
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLetters
+import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
@@ -86,12 +89,11 @@ import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
-import app.danskly.ui.components.popIn
 import app.danskly.ui.components.iconBrush
+import app.danskly.ui.components.popIn
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
-import app.danskly.core.ai.Role as ChatRole
 
 @Composable
 fun TopicsScreen(graph: AppGraph) {
@@ -99,6 +101,7 @@ fun TopicsScreen(graph: AppGraph) {
     val progress by repo.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Слова")
+        DanishLine("Ord", fontSize = 16.sp)
         Subtitle("${repo.words.size} слів у ${repo.topics.size} темах · ${repo.level.label}")
         val rows = listOf(
             Triple("🔍", "Пошук слова", "Данською чи українською, на всіх рівнях") to Route.Search,
@@ -109,7 +112,8 @@ fun TopicsScreen(graph: AppGraph) {
         GroupedList(rows.withIndex().toList()) { (i, row) ->
             val (icon, title, subtitle) = row.first
             val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok else TileColors.words.first
-            ListRow(icon, title, subtitle, color) { graph.navigator.open(row.second) }
+            val danish = repo.topics.firstOrNull { it.name == title }?.danish.orEmpty()
+            ListRow(icon, title, subtitle, color, danish = danish) { graph.navigator.open(row.second) }
         }
         val goal = progress.settings.goal
         if (goal != null && repo.recommendedTopics.isNotEmpty()) {
@@ -119,7 +123,7 @@ fun TopicsScreen(graph: AppGraph) {
             }
         }
         repo.topicGroups.forEachIndexed { g, group ->
-            SectionTitle(group.name)
+            SectionTitle(group.name, group.danish)
             TopicGrid(group.topics, { groupColor(g) }) { topic, color ->
                 TopicTile(topic, repo.wordsIn(topic.name), progress, color) { graph.navigator.open(Route.Topic(topic.name)) }
             }
@@ -206,6 +210,19 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             overflow = TextOverflow.Ellipsis,
         )
         Text(
+            topic.danish,
+            Modifier.testTag("da:${topic.danish}"),
+            color = p.accent,
+            fontSize = 11.sp * nameScale,
+            lineHeight = 13.sp * nameScale,
+            fontStyle = FontStyle.Italic,
+            textAlign = TextAlign.Center,
+            // Two lines like the name, so the counts still line up.
+            minLines = 2,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
             if (learned) "✓ Пройдено" else "${words.count { progress.isKnown(it) }}/${words.size}",
             color = if (learned) p.ok else p.muted,
             fontSize = 11.sp,
@@ -230,6 +247,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), contentPadding = PaddingValues(16.dp)) {
         item {
             LargeTitle(topic ?: "Усі слова")
+            DanishLine(repo.topics.firstOrNull { it.name == topic }?.danish ?: "Alle ord", fontSize = 16.sp)
             Subtitle("${words.size} слів · вивчено ${words.count { progress.isKnown(it) }} · ${repo.level.label}")
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }

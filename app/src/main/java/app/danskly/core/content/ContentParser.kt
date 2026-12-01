@@ -1,8 +1,8 @@
 package app.danskly.core.content
 
 import app.danskly.core.json.Json
-import app.danskly.core.json.JsonValue
 import app.danskly.core.json.JsonException
+import app.danskly.core.json.JsonValue
 import app.danskly.core.json.arr
 import app.danskly.core.json.child
 import app.danskly.core.json.int
@@ -14,33 +14,33 @@ import app.danskly.core.json.strings
 import app.danskly.core.model.AdjectiveEntry
 import app.danskly.core.model.Article
 import app.danskly.core.model.Content
-import app.danskly.core.model.Example
 import app.danskly.core.model.ExamQuestion
 import app.danskly.core.model.ExamText
 import app.danskly.core.model.ExamWriting
+import app.danskly.core.model.Example
 import app.danskly.core.model.GapTask
 import app.danskly.core.model.GapText
-import app.danskly.core.model.MockExam
-import app.danskly.core.model.PairTask
-import app.danskly.core.model.QuestionsTask
-import app.danskly.core.model.ReadingPart
-import app.danskly.core.model.ReadingTask
-import app.danskly.core.model.WritingPart
-import app.danskly.core.model.WritingSlot
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
+import app.danskly.core.model.Level
+import app.danskly.core.model.MockExam
+import app.danskly.core.model.NounEntry
 import app.danskly.core.model.OralTopic
+import app.danskly.core.model.PairTask
 import app.danskly.core.model.Picture
 import app.danskly.core.model.PictureTalk
-import app.danskly.core.model.Level
-import app.danskly.core.model.NounEntry
+import app.danskly.core.model.QuestionsTask
+import app.danskly.core.model.ReadingPart
 import app.danskly.core.model.ReadingQuestion
+import app.danskly.core.model.ReadingTask
 import app.danskly.core.model.ReadingText
 import app.danskly.core.model.SoundTopic
 import app.danskly.core.model.Topic
 import app.danskly.core.model.VerbEntry
 import app.danskly.core.model.Word
+import app.danskly.core.model.WritingPart
+import app.danskly.core.model.WritingSlot
 import app.danskly.core.model.WritingTask
 import app.danskly.core.progress.ProgressCodec
 
@@ -68,12 +68,17 @@ object ContentParser {
         val pronunciation = Json.parse(read(ContentFiles.PRONUNCIATION)).obj()
         val oral = Json.parse(read(ContentFiles.ORAL)).obj()
         return Content(
-            topics = words.list("topics").map { it.obj().let { o -> Topic(o.str("name"), o.str("icon"), o.strOrNull("group").orEmpty()) } },
+            topics = words.list("topics").map {
+                it.obj().let { o ->
+                    val group = o.strOrNull("group").orEmpty()
+                    Topic(o.str("name"), o.str("icon"), group, o.strOrNull("da").orEmpty(), words.child("groups")?.strOrNull(group).orEmpty())
+                }
+            },
             words = words.list("words").map { it.obj().toWord() },
             grammar = Json.parse(read(ContentFiles.GRAMMAR)).arr().map { it.obj().toSection() },
             writingTasks = writing.list("tasks").map {
                 it.obj().let { o ->
-                    WritingTask(o.str("title"), o.str("task"), o.str("sample"), o.str("tips"), o.strOrNull("icon") ?: "📝", o.int("level", Level.DEFAULT.number))
+                    WritingTask(o.str("title"), o.str("task"), o.str("sample"), o.str("tips"), o.strOrNull("icon") ?: "📝", o.int("level", Level.DEFAULT.number), o.strOrNull("titleDa").orEmpty())
                 }
             },
             writingPhrases = writing.strings("phrases"),
@@ -160,7 +165,8 @@ object ContentParser {
     private fun JsonValue.Obj.toSection() = GrammarSection(
         title = str("title"),
         icon = str("icon"),
-        rules = list("rules").map { it.obj().let { r -> GrammarRule(r.str("title"), r.str("body"), r.examples()) } },
+        rules = list("rules").map { it.obj().let { r -> GrammarRule(r.str("title"), r.str("body"), r.examples(), r.strOrNull("da").orEmpty()) } },
+        danish = strOrNull("da").orEmpty(),
     )
 
     private fun JsonValue.Obj.toReading() = ReadingText(
@@ -168,6 +174,7 @@ object ContentParser {
         title = str("title"),
         kind = str("kind"),
         icon = str("icon"),
+        titleDanish = strOrNull("titleDa").orEmpty(),
         danish = str("da"),
         ukrainian = str("uk"),
         questions = list("questions").map {

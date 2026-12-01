@@ -34,7 +34,8 @@
      "Komme en anden dag uden at sige det."
     ]
    }
-  ]
+  ],
+  "titleDa": "Besked fra sprogskolen"
  },
  {
   "title": "Лист від орендодавця",
@@ -71,7 +72,8 @@
      "Naboen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Brev fra udlejeren"
  },
  {
   "title": "Оголошення про роботу",
@@ -108,7 +110,8 @@
      "Gøre rent i køkkenet."
     ]
    }
-  ]
+  ],
+  "titleDa": "Jobannonce"
  },
  {
   "title": "Дзвінок до лікаря",
@@ -145,7 +148,8 @@
      "Et brev fra skolen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Opkald til lægen"
  },
  {
   "title": "Новини: зміна маршруту автобуса",
@@ -182,7 +186,8 @@
      "Ved stationen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Nyheder: ny busrute"
  },
  {
   "title": "Блог Марії: моя перша зима",
@@ -219,7 +224,8 @@
      "Stoppe på sprogskolen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Marias blog: min første vinter"
  },
  {
   "title": "Привіт, я Олена",
@@ -256,7 +262,8 @@
      "Hun henter sin søn i skolen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Hej, jeg hedder Olena"
  },
  {
   "title": "Повідомлення від друга",
@@ -293,7 +300,8 @@
      "150 kr."
     ]
    }
-  ]
+  ],
+  "titleDa": "Besked fra en ven"
  },
  {
   "title": "Меню в кафе",
@@ -330,7 +338,8 @@
      "Om aftenen kl. 19."
     ]
    }
-  ]
+  ],
+  "titleDa": "Menukort på caféen"
  },
  {
   "title": "Бібліотека: години роботи",
@@ -367,7 +376,8 @@
      "Hver dag kl. 18."
     ]
    }
-  ]
+  ],
+  "titleDa": "Biblioteket: åbningstider"
  },
  {
   "title": "Погода на сьогодні",
@@ -404,7 +414,8 @@
      "En cykelhjelm."
     ]
    }
-  ]
+  ],
+  "titleDa": "Dagens vejr"
  },
  {
   "title": "Записка від сусіда",
@@ -441,7 +452,8 @@
      "En tur i parken."
     ]
    }
-  ]
+  ],
+  "titleDa": "Seddel fra naboen"
  },
  {
   "title": "Лист з комуни",
@@ -478,7 +490,8 @@
      "Der sker ingenting."
     ]
    }
-  ]
+  ],
+  "titleDa": "Brev fra kommunen"
  },
  {
   "title": "Повідомлення зі школи (Aula)",
@@ -515,7 +528,8 @@
      "Betale for turen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Besked fra skolen (Aula)"
  },
  {
   "title": "Оголошення: квартира в оренду",
@@ -552,7 +566,8 @@
      "Skrive til kommunen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Annonce: lejlighed til leje"
  },
  {
   "title": "В аптеці",
@@ -589,7 +604,8 @@
      "Han må ikke spise, når han tager dem."
     ]
    }
-  ]
+  ],
+  "titleDa": "På apoteket"
  },
  {
   "title": "Запрошення на співбесіду",
@@ -626,7 +642,8 @@
      "Sende en ny ansøgning."
     ]
    }
-  ]
+  ],
+  "titleDa": "Invitation til jobsamtale"
  },
  {
   "title": "Новина: нова велодоріжка",
@@ -663,7 +680,8 @@
      "En cykelsti til lufthavnen."
     ]
    }
-  ]
+  ],
+  "titleDa": "Nyhed: ny cykelsti"
  },
  {
   "title": "Данська культура праці",
@@ -700,7 +718,8 @@
      "At arbejde længere end de andre."
     ]
    }
-  ]
+  ],
+  "titleDa": "Dansk arbejdskultur"
  },
  {
   "title": "Нові правила сортування сміття",
@@ -737,7 +756,8 @@
      "Der er for få typer affald."
     ]
    }
-  ]
+  ],
+  "titleDa": "Nye regler for affaldssortering"
  },
  {
   "title": "Інтерв'ю з волонтеркою",
@@ -774,7 +794,8 @@
      "Det er kun for unge."
     ]
    }
-  ]
+  ],
+  "titleDa": "Interview med en frivillig"
  },
  {
   "title": "Думка: робота з дому",
@@ -811,7 +832,8 @@
      "At de selv arbejder hjemme."
     ]
    }
-  ]
+  ],
+  "titleDa": "Debat: hjemmearbejde"
  },
  {
   "title": "Як працює данська демократія",
@@ -848,6 +870,7 @@
      "At blive politiker."
     ]
    }
-  ]
+  ],
+  "titleDa": "Sådan fungerer dansk demokrati"
  }
 ]

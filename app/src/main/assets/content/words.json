@@ -3,239 +3,298 @@
   {
    "name": "Листи й повідомлення",
    "icon": "✉️",
-   "group": "Корисні вирази"
+   "group": "Корисні вирази",
+   "da": "Breve og beskeder"
   },
   {
    "name": "Щоденні розмови",
    "icon": "☕",
-   "group": "Корисні вирази"
+   "group": "Корисні вирази",
+   "da": "Hverdagssamtaler"
   },
   {
    "name": "Телефон і запис",
    "icon": "📞",
-   "group": "Корисні вирази"
+   "group": "Корисні вирази",
+   "da": "Telefon og tidsbestilling"
   },
   {
    "name": "Думка й аргументи",
    "icon": "💡",
-   "group": "Корисні вирази"
+   "group": "Корисні вирази",
+   "da": "Mening og argumenter"
   },
   {
    "name": "Прохання й проблеми",
    "icon": "🆘",
-   "group": "Корисні вирази"
+   "group": "Корисні вирази",
+   "da": "Ønsker og problemer"
   },
   {
    "name": "Спілкування",
    "icon": "🗣️",
-   "group": "Люди й спілкування"
+   "group": "Люди й спілкування",
+   "da": "Kommunikation"
   },
   {
    "name": "Сім’я й люди",
    "icon": "👪",
-   "group": "Люди й спілкування"
+   "group": "Люди й спілкування",
+   "da": "Familie og mennesker"
   },
   {
    "name": "Почуття й характер",
    "icon": "🙂",
-   "group": "Люди й спілкування"
+   "group": "Люди й спілкування",
+   "da": "Følelser og personlighed"
   },
   {
    "name": "Тіло",
    "icon": "💪",
-   "group": "Люди й спілкування"
+   "group": "Люди й спілкування",
+   "da": "Kroppen"
   },
   {
    "name": "Здоров’я",
    "icon": "🩺",
-   "group": "Люди й спілкування"
+   "group": "Люди й спілкування",
+   "da": "Sundhed"
   },
   {
    "name": "Продукти",
    "icon": "🥖",
-   "group": "Щоденне життя"
+   "group": "Щоденне життя",
+   "da": "Madvarer"
   },
   {
    "name": "Напої й кухня",
    "icon": "☕",
-   "group": "Щоденне життя"
+   "group": "Щоденне життя",
+   "da": "Drikkevarer og køkken"
   },
   {
    "name": "Ресторан",
    "icon": "🍽️",
-   "group": "Щоденне життя"
+   "group": "Щоденне життя",
+   "da": "På restaurant"
   },
   {
    "name": "Покупки й гроші",
    "icon": "🛒",
-   "group": "Щоденне життя"
+   "group": "Щоденне життя",
+   "da": "Indkøb og penge"
   },
   {
    "name": "Дім і побут",
    "icon": "🛋️",
-   "group": "Щоденне життя"
+   "group": "Щоденне життя",
+   "da": "Hjem og hverdag"
   },
   {
    "name": "Одяг",
    "icon": "👕",
-   "group": "Щоденне життя"
+   "group": "Щоденне життя",
+   "da": "Tøj"
   },
   {
    "name": "Місто",
    "icon": "🏙️",
-   "group": "Місто й подорожі"
+   "group": "Місто й подорожі",
+   "da": "Byen"
   },
   {
    "name": "Транспорт",
    "icon": "🚌",
-   "group": "Місто й подорожі"
+   "group": "Місто й подорожі",
+   "da": "Transport"
   },
   {
    "name": "Подорожі",
    "icon": "✈️",
-   "group": "Місто й подорожі"
+   "group": "Місто й подорожі",
+   "da": "Rejser"
   },
   {
    "name": "Банк і пошта",
    "icon": "🏦",
-   "group": "Місто й подорожі"
+   "group": "Місто й подорожі",
+   "da": "Bank og post"
   },
   {
    "name": "Робота й навчання",
    "icon": "💼",
-   "group": "Робота й суспільство"
+   "group": "Робота й суспільство",
+   "da": "Arbejde og uddannelse"
   },
   {
    "name": "Професії",
    "icon": "👷",
-   "group": "Робота й суспільство"
+   "group": "Робота й суспільство",
+   "da": "Erhverv"
   },
   {
    "name": "Освіта",
    "icon": "🎓",
-   "group": "Робота й суспільство"
+   "group": "Робота й суспільство",
+   "da": "Uddannelse"
   },
   {
    "name": "Суспільство й держава",
    "icon": "🏛️",
-   "group": "Робота й суспільство"
+   "group": "Робота й суспільство",
+   "da": "Samfund og stat"
   },
   {
    "name": "Техніка й інтернет",
    "icon": "💻",
-   "group": "Робота й суспільство"
+   "group": "Робота й суспільство",
+   "da": "Teknik og internet"
   },
   {
    "name": "Дні й дати",
    "icon": "📅",
-   "group": "Час і числа"
+   "group": "Час і числа",
+   "da": "Dage og datoer"
   },
   {
    "name": "Коли й як часто",
    "icon": "⏰",
-   "group": "Час і числа"
+   "group": "Час і числа",
+   "da": "Hvornår og hvor tit"
   },
   {
    "name": "Числа",
    "icon": "🔢",
-   "group": "Час і числа"
+   "group": "Час і числа",
+   "da": "Tal"
   },
   {
    "name": "Кольори",
    "icon": "🎨",
-   "group": "Час і числа"
+   "group": "Час і числа",
+   "da": "Farver"
   },
   {
    "name": "Погода",
    "icon": "🌤️",
-   "group": "Природа й вільний час"
+   "group": "Природа й вільний час",
+   "da": "Vejret"
   },
   {
    "name": "Природа й тварини",
    "icon": "🌳",
-   "group": "Природа й вільний час"
+   "group": "Природа й вільний час",
+   "da": "Natur og dyr"
   },
   {
    "name": "Дозвілля й спорт",
    "icon": "⚽",
-   "group": "Природа й вільний час"
+   "group": "Природа й вільний час",
+   "da": "Fritid og sport"
   },
   {
    "name": "Свята й традиції",
    "icon": "🎉",
-   "group": "Природа й вільний час"
+   "group": "Природа й вільний час",
+   "da": "Højtider og traditioner"
   },
   {
    "name": "Щоденні дії",
    "icon": "🏃",
-   "group": "Дієслова"
+   "group": "Дієслова",
+   "da": "Daglige handlinger"
   },
   {
    "name": "Мова й думки",
    "icon": "💭",
-   "group": "Дієслова"
+   "group": "Дієслова",
+   "da": "Sprog og tanker"
   },
   {
    "name": "Рух і дозвілля",
    "icon": "💃",
-   "group": "Дієслова"
+   "group": "Дієслова",
+   "da": "Bevægelse og fritid"
   },
   {
    "name": "Справи й рішення",
    "icon": "✅",
-   "group": "Дієслова"
+   "group": "Дієслова",
+   "da": "Gøremål og beslutninger"
   },
   {
    "name": "Життя й почуття",
    "icon": "❤️",
-   "group": "Дієслова"
+   "group": "Дієслова",
+   "da": "Liv og følelser"
   },
   {
    "name": "Розмір і форма",
    "icon": "📏",
-   "group": "Прикметники"
+   "group": "Прикметники",
+   "da": "Størrelse og form"
   },
   {
    "name": "Оцінка",
    "icon": "⭐",
-   "group": "Прикметники"
+   "group": "Прикметники",
+   "da": "Vurdering"
   },
   {
    "name": "Люди й настрій",
    "icon": "😊",
-   "group": "Прикметники"
+   "group": "Прикметники",
+   "da": "Mennesker og humør"
   },
   {
    "name": "Відчуття й якість",
    "icon": "✋",
-   "group": "Прикметники"
+   "group": "Прикметники",
+   "da": "Sanser og kvalitet"
   },
   {
    "name": "Особові займенники",
    "icon": "🙋",
-   "group": "Службові слова"
+   "group": "Службові слова",
+   "da": "Personlige stedord"
   },
   {
    "name": "Питання й займенники",
    "icon": "❓",
-   "group": "Службові слова"
+   "group": "Службові слова",
+   "da": "Spørgeord og stedord"
   },
   {
    "name": "Сполучники",
    "icon": "🔗",
-   "group": "Службові слова"
+   "group": "Службові слова",
+   "da": "Bindeord"
   },
   {
    "name": "Прислівники",
    "icon": "➰",
-   "group": "Службові слова"
+   "group": "Службові слова",
+   "da": "Biord"
   },
   {
    "name": "Місце й прийменники",
    "icon": "📍",
-   "group": "Службові слова"
+   "group": "Службові слова",
+   "da": "Sted og forholdsord"
   }
  ],
+ "groups": {
+  "Дієслова": "Udsagnsord",
+  "Корисні вирази": "Nyttige udtryk",
+  "Люди й спілкування": "Mennesker og kommunikation",
+  "Місто й подорожі": "By og rejser",
+  "Прикметники": "Tillægsord",
+  "Природа й вільний час": "Natur og fritid",
+  "Робота й суспільство": "Arbejde og samfund",
+  "Службові слова": "Småord",
+  "Час і числа": "Tid og tal",
+  "Щоденне життя": "Hverdagsliv"
+ },
  "words": [
   {
    "da": "bog",

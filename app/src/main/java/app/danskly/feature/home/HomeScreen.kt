@@ -55,14 +55,15 @@ import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.DanishLine
+import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.PrimaryButton
-import app.danskly.ui.components.Flame
 import app.danskly.ui.components.ProgressLine
-import app.danskly.ui.components.appear
-import app.danskly.ui.components.playIntro
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakButton
+import app.danskly.ui.components.appear
+import app.danskly.ui.components.playIntro
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import java.io.IOException
@@ -128,7 +129,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         if (!progress.settings.tipsSeen) GettingStarted { repo.updateSettings { it.copy(tipsSeen = true) } }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
-            WideTile("☀️", "Сьогодні", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
+            WideTile("☀️", "Сьогодні", "I dag", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
                 ProgressLine(log.actions / LearningRepository.DAILY_GOAL.toFloat(), TileColors.today.first, TileColors.today.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 if (log.actions >= LearningRepository.DAILY_GOAL) {
                     Text("🎉 Мету дня виконано!", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
@@ -144,7 +145,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 }
             }
             WordOfDay(repo.wordOfDay(), Modifier.appear(1, intro)) { open(Route.WordDetails(it.danish)) }
-            WideTile("📚", "Слова", "${repo.words.size} слів · ${repo.topics.size} тем", TileColors.words, Modifier.appear(2, intro), onClick = { open(Route.Topics) }) {
+            WideTile("📚", "Слова", "Ord", "${repo.words.size} слів · ${repo.topics.size} тем", TileColors.words, Modifier.appear(2, intro), onClick = { open(Route.Topics) }) {
                 ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
                 Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
             }
@@ -152,32 +153,32 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             TileRow(
                 3,
                 intro,
-                Tile("✏️", "Завдання", TileColors.exercises) { open(Route.Exercises) },
-                Tile("🎧", "Читання й слухання", TileColors.reading) { open(Route.ReadingList) },
+                Tile("✏️", "Завдання", "Opgaver", TileColors.exercises) { open(Route.Exercises) },
+                Tile("🎧", "Читання й слухання", "Læsning og lytning", TileColors.reading) { open(Route.ReadingList) },
             )
             TileRow(
                 5,
                 intro,
-                Tile("🧩", "Граматика", TileColors.grammar) { open(Route.Grammar) },
-                Tile("🔊", "Вимова", TileColors.pronunciation) { open(Route.Pronunciation) },
+                Tile("🧩", "Граматика", "Grammatik", TileColors.grammar) { open(Route.Grammar) },
+                Tile("🔊", "Вимова", "Udtale", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
                 7,
                 intro,
-                Tile("✍️", "Письмо", TileColors.writing) { open(Route.WritingList) },
-                Tile("⚡", "Бліц", TileColors.quiz) { open(Route.Quiz(null)) },
+                Tile("✍️", "Письмо", "Skrivning", TileColors.writing) { open(Route.WritingList) },
+                Tile("⚡", "Бліц", "Lynquiz", TileColors.quiz) { open(Route.Quiz(null)) },
             )
             TileRow(
                 9,
                 intro,
-                Tile("✨", "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
-                Tile("📊", "Мій прогрес", TileColors.stats) { open(Route.Stats) },
+                Tile("✨", "ШІ-тренер", "AI-træner", TileColors.tutor) { open(Route.Tutor) },
+                Tile("📊", "Мій прогрес", "Mine fremskridt", TileColors.stats) { open(Route.Stats) },
             )
         }
     }
 }
 
-private data class Tile(val icon: String, val title: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
+private data class Tile(val icon: String, val title: String, val danish: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
 
 @Composable
 private fun TileRow(first: Int, intro: Boolean, left: Tile, right: Tile) {
@@ -198,6 +199,7 @@ private fun TileRow(first: Int, intro: Boolean, left: Tile, right: Tile) {
                             textAlign = TextAlign.Center,
                             color = LocalPalette.current.ink,
                         )
+                        DanishLine(t.danish, Modifier.padding(top = 2.dp))
                     }
                 }
             }
@@ -206,12 +208,13 @@ private fun TileRow(first: Int, intro: Boolean, left: Tile, right: Tile) {
 }
 
 @Composable
-private fun WideTile(icon: String, title: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
+private fun WideTile(icon: String, title: String, danish: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
     TileCard(title, colors, wide = true, onClick = onClick, modifier = modifier) { pressed ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             TileIcon(icon, colors, pressed, size = 74)
             Column(Modifier.padding(start = 16.dp).weight(1f)) {
                 Text(title, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = LocalPalette.current.ink)
+                DanishLine(danish)
                 Text(subtitle, color = LocalPalette.current.muted, fontSize = 13.sp)
                 extra()
             }

@@ -52,11 +52,13 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.R
@@ -154,9 +156,31 @@ fun Subtitle(text: String, modifier: Modifier = Modifier, center: Boolean = fals
 }
 
 @Composable
-fun SectionTitle(text: String) {
-    Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
+fun SectionTitle(text: String, danish: String = "") {
+    if (danish.isEmpty()) {
+        Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
+    } else {
+        Column(Modifier.padding(top = 18.dp, bottom = 8.dp)) {
+            Text(text, fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
+            DanishLine(danish)
+        }
+    }
 }
+
+/** A heading's name in Danish, in small italics under the Ukrainian one. */
+@Composable
+fun DanishLine(text: String, modifier: Modifier = Modifier, fontSize: TextUnit = 13.sp) {
+    Text(
+        "🇩🇰 $text",
+        modifier.testTag("da:$text"),
+        color = LocalPalette.current.accent,
+        fontSize = fontSize,
+        lineHeight = fontSize * DANISH_LINE_HEIGHT,
+        fontStyle = FontStyle.Italic,
+    )
+}
+
+private const val DANISH_LINE_HEIGHT = 1.3f
 
 @Composable
 fun Note(text: String, modifier: Modifier = Modifier) {
@@ -169,7 +193,7 @@ fun Note(text: String, modifier: Modifier = Modifier) {
 
 /** A row in a grouped list: coloured icon, title, optional subtitle and a chevron. */
 @Composable
-fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF5E5CE6), trailing: String = "›", onClick: () -> Unit) {
+fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF5E5CE6), trailing: String = "›", danish: String = "", onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -185,6 +209,7 @@ fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color 
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, color = p.ink)
+            if (danish.isNotEmpty()) DanishLine(danish)
             if (subtitle != null) Text(subtitle, color = p.muted, fontSize = 13.sp)
         }
         Text(trailing, color = p.muted, fontSize = 22.sp)

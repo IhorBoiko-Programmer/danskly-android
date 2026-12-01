@@ -25,6 +25,7 @@ import app.danskly.AppGraph
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.VoiceSelector
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -43,9 +44,10 @@ fun GrammarScreen(graph: AppGraph) {
     val sections = graph.repository.content.grammar
     ScreenColumn {
         LargeTitle("Граматика")
+        DanishLine("Grammatik", fontSize = 16.sp)
         Subtitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
-            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
+            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first, danish = s.danish) { graph.navigator.open(Route.GrammarSection(i)) }
         }
     }
 }
@@ -56,9 +58,11 @@ fun GrammarSectionScreen(graph: AppGraph, index: Int) {
     val p = LocalPalette.current
     ScreenColumn {
         LargeTitle(section.title)
+        DanishLine(section.danish, Modifier.padding(bottom = 12.dp), fontSize = 16.sp)
         section.rules.forEach { rule ->
             Glass(Modifier.padding(bottom = 12.dp), padding = 16.dp) {
                 Text(rule.title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = p.ink)
+                DanishLine(rule.danish)
                 HighlightedText(rule.body, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
                 rule.examples.forEach { ExampleRow(it.danish, it.ukrainian) }
             }
@@ -78,6 +82,7 @@ fun PronunciationScreen(graph: AppGraph) {
     val voice = VoiceSelector.choose(voices, progress.settings)
     ScreenColumn {
         LargeTitle("Вимова")
+        DanishLine("Udtale", fontSize = 16.sp)
         Subtitle(
             when {
                 !available -> "На цьому телефоні не працює синтез мовлення. Перевір налаштування системи."

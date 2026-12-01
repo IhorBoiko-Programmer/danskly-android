@@ -20,11 +20,11 @@ import app.danskly.core.model.WordDetails
 import app.danskly.core.progress.ProgressCodec
 import app.danskly.core.progress.ProgressStore
 import app.danskly.core.time.Clock
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 
 sealed interface AddWordResult {
     data class Added(val word: Word) : AddWordResult
@@ -69,7 +69,7 @@ class LearningRepository(
 
     /** Grouped topics in the order of the content file. */
     val topicGroups: List<TopicGroup>
-        get() = topics.filter { it.group.isNotEmpty() }.groupBy { it.group }.map { (name, list) -> TopicGroup(name, list) }
+        get() = topics.filter { it.group.isNotEmpty() }.groupBy { it.group }.map { (name, list) -> TopicGroup(name, list, list.first().groupDanish) }
 
     fun wordsIn(topic: String?): List<Word> = when (topic) {
         null -> words

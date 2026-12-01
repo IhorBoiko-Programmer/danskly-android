@@ -30,17 +30,18 @@ data class Word(
 }
 
 /** A word topic. Topics with the same [group] are shown together; an empty group means "show on top". */
-data class Topic(val name: String, val icon: String, val group: String = "")
+/** A word topic; [danish] and [groupDanish] are its name and its group's name in Danish. */
+data class Topic(val name: String, val icon: String, val group: String = "", val danish: String = "", val groupDanish: String = "")
 
 /** A heading on the words screen with its topics, e.g. "Дієслова" → Щоденні дії, Мова й думки… */
-data class TopicGroup(val name: String, val topics: List<Topic>)
+data class TopicGroup(val name: String, val topics: List<Topic>, val danish: String = "")
 
 /** A Danish sentence with its translation. In grammar, [wrong] holds hand-picked wrong words for the gap exercise. */
 data class Example(val danish: String, val ukrainian: String, val wrong: List<String> = emptyList())
 
-data class GrammarRule(val title: String, val body: String, val examples: List<Example>)
+data class GrammarRule(val title: String, val body: String, val examples: List<Example>, val danish: String = "")
 
-data class GrammarSection(val title: String, val icon: String, val rules: List<GrammarRule>)
+data class GrammarSection(val title: String, val icon: String, val rules: List<GrammarRule>, val danish: String = "")
 
 data class WritingTask(
     val title: String,
@@ -50,6 +51,8 @@ data class WritingTask(
     val icon: String = "📝",
     /** 1 = A1–A2, 2 = A2–B1, 3 = B2+ (see [Level]). */
     val level: Int = Level.DEFAULT.number,
+    /** The title in Danish, shown under the Ukrainian one. */
+    val titleDanish: String = "",
 )
 
 /** A comprehension question; the first option is always the correct one. */
@@ -64,6 +67,8 @@ data class ReadingText(
     val questions: List<ReadingQuestion>,
     /** 1 = A1–A2, 2 = A2–B1, 3 = B2+ (see [Level]). */
     val level: Int = Level.DEFAULT.number,
+    /** The title in Danish, shown under the Ukrainian one. */
+    val titleDanish: String = "",
 )
 
 /** Verified forms of a verb. `auxiliary` is "har", "er" or "har/er". */
