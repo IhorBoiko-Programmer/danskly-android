@@ -39,7 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.Role as SemanticsRole
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -386,7 +386,7 @@ private fun AccentPicker(chosen: AccentColor, onPick: (AccentColor) -> Unit) {
                     .clip(CircleShape)
                     .background(color)
                     .border(if (selected) 3.dp else 0.dp, if (selected) p.ink else Color.Transparent, CircleShape)
-                    .clickable(onClickLabel = accent.title, role = Role.RadioButton) { onPick(accent) }
+                    .clickable(onClickLabel = accent.title, role = SemanticsRole.RadioButton) { onPick(accent) }
                     .semantics { this.selected = selected }
                     .testTag("accent:${accent.name}"),
                 contentAlignment = Alignment.Center,
