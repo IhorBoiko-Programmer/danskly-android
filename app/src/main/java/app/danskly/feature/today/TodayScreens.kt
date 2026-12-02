@@ -97,7 +97,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                 GoalRing(log.actions, goal, TileColors.today.first, p.ok, size = 72.dp)
                 Column(Modifier.padding(start = 16.dp).weight(1f)) {
                     Text(
-                        if (log.actions >= goal) "Денну мету виконано!" else "дій до денної мети",
+                        if (log.actions >= goal) "Денну мету виконано!" else "Ще ${goal - log.actions} дій до денної мети",
                         color = if (log.actions >= goal) p.ok else p.ink,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
