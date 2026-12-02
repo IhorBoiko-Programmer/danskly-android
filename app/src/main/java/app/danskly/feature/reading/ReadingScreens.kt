@@ -175,7 +175,7 @@ private fun ReadingToolbar(size: Float, onChange: (Float) -> Unit) {
             }
             // The size control: [ A | 100 % | A ] in one rounded pill.
             Row(
-                Modifier.clip(RoundedCornerShape(50)).background(p.line.copy(alpha = PILL_ALPHA)),
+                Modifier.clip(RoundedCornerShape(50)).background(p.ink.copy(alpha = PILL_ALPHA)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SizeButton("A", 13.sp, "Менший текст", at > 0, Modifier.testTag("text-smaller")) { onChange(sizes[at - 1]) }
@@ -204,5 +204,5 @@ private fun SizeButton(letter: String, fontSize: TextUnit, label: String, enable
 private const val SIZE_EPSILON = 0.01f
 private const val PERCENT = 100
 private const val HINT_ALPHA = 0.16f
-private const val PILL_ALPHA = 0.6f
+private const val PILL_ALPHA = 0.07f
 private const val DISABLED_ALPHA = 0.5f
