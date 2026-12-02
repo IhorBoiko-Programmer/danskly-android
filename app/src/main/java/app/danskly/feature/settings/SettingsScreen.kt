@@ -224,7 +224,7 @@ fun SettingsScreen(graph: AppGraph) {
                 }
             }
         }
-        Note(reminderNote ?: REMINDER_HELP, Modifier.padding(top = 10.dp))
+        reminderNote?.let { Note(it, Modifier.padding(top = 10.dp)) }
         backupNote?.let { Note(it, Modifier.padding(top = 10.dp).testTag("backup-note")) }
 
         SectionTitle("Про застосунок", "Om appen")
@@ -332,7 +332,6 @@ private const val RATE_EPSILON = 0.01f
 private fun hasPermission(context: Context, permission: String): Boolean =
     ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 
-const val REMINDER_HELP = "Нагадування не приходить, якщо мету дня вже виконано."
 const val NO_NOTIFICATIONS = "Сповіщення вимкнені. Дозволь їх для Danskly в налаштуваннях телефону, інакше нагадування не з’являться."
 const val BACKUP_SAVED = "✓ Прогрес збережено у файл. Відкрий його на новому телефоні через «Відновити прогрес з файлу»."
 const val BACKUP_RESTORED = "✓ Прогрес відновлено з файлу."
