@@ -109,7 +109,6 @@ object AiTasks {
 
     fun translatePrompt(text: String): String = "Переклади українською, без коментарів:\n\n$text"
 
-    const val PING_PROMPT = "Напиши одне данське слово-привітання, без пояснень."
 
     private const val MAX_FORMS = 12
     private const val MAX_EXAMPLES = 10

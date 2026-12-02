@@ -157,16 +157,6 @@ class MotionTest : UiTest() {
     }
 
     @Test
-    fun connectionCheckShowsDots() {
-        launch(Route.Settings, testGraph(ai = slow))
-        click("Перевірити з’єднання")
-        assertTrue(exists("Перевіряю"))
-        release()
-        assertFalse(exists("Перевіряю"))
-        assertTrue(exists("✓ Працює", substring = true))
-    }
-
-    @Test
     fun photoWordsShowDotsWhileFixingAndTranslating() {
         val misread = FakeTextReader.SAMPLE.replace("æ", "ae").replace("å", "a")
         launch(Route.PhotoWords, testGraph(ai = slow, textReader = FakeTextReader(text = misread)))

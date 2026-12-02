@@ -78,7 +78,6 @@ class AiTasksTest {
         assertTrue(AiTasks.checkWritingPrompt(WritingTask("t", "Skriv", "s", "tips"), "Min tekst").contains("Min tekst"))
         assertTrue(AiTasks.translatePrompt("Hej").endsWith("Hej"))
         assertEquals(4, AiTasks.chatStarters.size)
-        assertTrue(AiTasks.PING_PROMPT.isNotBlank())
     }
 
     @Test

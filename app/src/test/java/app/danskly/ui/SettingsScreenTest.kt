@@ -3,12 +3,9 @@ package app.danskly.ui
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
-import app.danskly.core.ai.AiErrorKind
-import app.danskly.core.ai.ServerHealth
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.Voice
 import app.danskly.core.speech.VoiceSelector
-import app.danskly.support.FakeAiClient
 import app.danskly.support.FakeSpeaker
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
@@ -74,33 +71,6 @@ class SettingsScreenTest : UiTest() {
     }
 
     @Test
-    fun aiSettingsAndConnectionCheck() {
-        launch(Route.Settings)
-        tag("server-url").performTextInput("https://my.server")
-        tag("access-code").performTextInput("kode")
-        assertEquals("https://my.server", settings.serverUrl)
-        assertEquals("kode", settings.accessCode)
-        click("Перевірити з’єднання")
-        assertTrue(exists("✓ Працює. Ключів: 2. Модель deepseek-v4.1-flash", substring = true))
-    }
-
-    @Test
-    fun connectionCheckReportsMissingKeysAndErrors() {
-        val fake = FakeAiClient(health = ServerHealth(0, emptyList(), false))
-        launch(Route.Settings, testGraph(ai = fake))
-        click("Перевірити з’єднання")
-        assertTrue(exists("ключі ще не додані", substring = true))
-        fake.error = AiErrorKind.NETWORK
-        click("Перевірити з’єднання")
-        assertTrue(exists("✗ ${AiErrorKind.NETWORK.message}"))
-        fake.error = null
-        fake.health = ServerHealth(1, listOf("m"), false)
-        fake.model = null
-        click("Перевірити з’єднання")
-        assertTrue(exists("Модель ? відповіла", substring = true))
-    }
-
-    @Test
     fun learningOptionsAndResetWithConfirmation() {
         val g = testGraph()
         g.repository.grade(g.repository.findWord("bog")!!, true)
@@ -115,13 +85,6 @@ class SettingsScreenTest : UiTest() {
         click("Скинути прогрес")
         click("Скинути")
         assertTrue(graph.repository.progress.value.cards.isEmpty())
-    }
-
-    @Test
-    fun placeholderUsesBuiltInServer() {
-        launch(Route.Settings, testGraph(serverUrl = ""))
-        clickTag("server-url") // Material 3 shows the placeholder once the field is focused
-        assertTrue(exists("https://danskly.….workers.dev"))
     }
 
     private val reminders get() = graph.reminders as app.danskly.support.FakeReminderAlarm

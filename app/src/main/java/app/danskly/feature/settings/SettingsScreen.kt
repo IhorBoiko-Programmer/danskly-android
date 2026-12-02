@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -30,7 +29,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,15 +41,10 @@ import androidx.compose.ui.semantics.Role as SemanticsRole
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import app.danskly.AppGraph
-import app.danskly.core.ai.AiException
-import app.danskly.core.ai.AiTasks
-import app.danskly.core.ai.ChatMessage
-import app.danskly.core.ai.Role
 import app.danskly.core.model.AccentColor
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
@@ -70,14 +63,11 @@ import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.RowDivider
-import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Segmented
-import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
 import java.io.IOException
 import java.util.Locale
-import kotlinx.coroutines.launch
 
 const val VOICE_HELP =
     "Щоб додати голос: налаштування телефону → Мова → Синтез мовлення → Google → встанови данську мову. " +
@@ -93,11 +83,8 @@ fun SettingsScreen(graph: AppGraph) {
     val voices by graph.speaker.voices.collectAsState()
     val speaker = LocalSpeaker.current
     val p = LocalPalette.current
-    val scope = rememberCoroutineScope()
     val s = progress.settings
     val chosen = VoiceSelector.choose(voices, s)
-    var aiStatus by remember { mutableStateOf<String?>(null) }
-    var checking by remember { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
     val context = LocalContext.current
     var reminderNote by remember { mutableStateOf<String?>(null) }
@@ -242,48 +229,6 @@ fun SettingsScreen(graph: AppGraph) {
         Note(reminderNote ?: REMINDER_HELP, Modifier.padding(top = 10.dp))
         backupNote?.let { Note(it, Modifier.padding(top = 10.dp).testTag("backup-note")) }
 
-        SectionTitle("Сервер (для адміністратора)", "Server")
-        if (graph.builtInServerUrl.isNotBlank()) Note("Тут нічого не треба змінювати: застосунок уже підключений до сервера Danskly.", Modifier.padding(bottom = 10.dp))
-        Glass(padding = 16.dp) {
-            OutlinedTextField(
-                value = s.serverUrl,
-                onValueChange = { v -> repo.updateSettings { it.copy(serverUrl = v.trim()) } },
-                label = { Text("Адреса сервера ШІ") },
-                placeholder = { Text(graph.builtInServerUrl.ifBlank { "https://danskly.….workers.dev" }) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("server-url"),
-            )
-            OutlinedTextField(
-                value = s.accessCode,
-                onValueChange = { v -> repo.updateSettings { it.copy(accessCode = v.trim()) } },
-                label = { Text("Код доступу") },
-                placeholder = { Text("Якщо адміністратор задав код") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("access-code"),
-            )
-            SecondaryButton("Перевірити з’єднання", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = !checking) {
-                aiStatus = null
-                checking = true
-                scope.launch {
-                    aiStatus = try {
-                        val health = graph.ai.health()
-                        if (health.keys == 0) {
-                            "Сервер працює, але ключі ще не додані (секрет OPENCODE_KEYS)."
-                        } else {
-                            val reply = graph.ai.complete(listOf(ChatMessage(Role.USER, AiTasks.PING_PROMPT)))
-                            "✓ Працює. Ключів: ${health.keys}. Модель ${graph.ai.lastModel ?: "?"} відповіла: «${reply.text.trim().take(PING_PREVIEW)}»."
-                        }
-                    } catch (e: AiException) {
-                        "✗ ${e.message}"
-                    }
-                    checking = false
-                }
-            }
-            if (checking) Thinking("Перевіряю", Modifier.padding(top = 8.dp))
-            aiStatus?.let { Text(it, color = p.ink, modifier = Modifier.padding(top = 8.dp).testTag("ai-status")) }
-        }
-
         SectionTitle("Про застосунок", "Om appen")
         Glass(padding = 16.dp) {
             LabeledValue("Версія", graph.updates.appVersion)
@@ -359,7 +304,6 @@ private fun LabeledValue(label: String, value: String, modifier: Modifier = Modi
 
 private const val HIGH_QUALITY = 10
 private const val RATE_EPSILON = 0.01f
-private const val PING_PREVIEW = 40
 
 private fun hasPermission(context: Context, permission: String): Boolean =
     ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
