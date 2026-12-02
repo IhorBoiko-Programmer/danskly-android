@@ -34,7 +34,7 @@ data class Settings(
     val reminderMinutes: Int? = null,
     /** True once the learner closed the "З чого почати" card on the home screen. */
     val tipsSeen: Boolean = false,
-    /** Light, dark, or as the phone is set. */
+    /** Light or dark; dark by default. */
     val theme: ThemeMode = ThemeMode.DARK,
     /** The colour of buttons, links and Danish names. */
     val accent: AccentColor = AccentColor.RED,
@@ -48,7 +48,7 @@ data class Settings(
     }
 }
 
-/** Light or dark look; [SYSTEM] follows the phone. */
+/** The app's look, chosen in Settings. */
 enum class ThemeMode(val title: String) {
     LIGHT("Світла"),
     DARK("Темна"),

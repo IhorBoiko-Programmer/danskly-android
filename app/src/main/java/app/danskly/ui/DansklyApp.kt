@@ -1,5 +1,6 @@
 package app.danskly.ui
 
+import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
@@ -25,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +39,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import app.danskly.AppGraph
 import app.danskly.core.learning.Milestones
 import app.danskly.core.learning.Seasons
@@ -113,6 +117,16 @@ fun DansklyApp(graph: AppGraph, dark: Boolean? = null, showIntro: Boolean = fals
     // The look chosen in Settings; [dark] fixes it for screenshots.
     val settings = progress.settings
     val isDark = dark ?: (settings.theme == ThemeMode.DARK)
+    // The clock and battery icons follow the app's theme, not the phone's, so they stay visible.
+    val view = LocalView.current
+    SideEffect {
+        (view.context as? Activity)?.window?.let { window ->
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !isDark
+                isAppearanceLightNavigationBars = !isDark
+            }
+        }
+    }
     DansklyTheme(dark = isDark, accent = settings.accent) {
         // With haptics off in Settings every buzz in the app goes quiet.
         val haptics = if (settings.haptics) LocalHapticFeedback.current else NoHaptics

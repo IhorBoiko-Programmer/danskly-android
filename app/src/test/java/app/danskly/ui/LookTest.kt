@@ -22,6 +22,11 @@ class LookTest : UiTest() {
 
     private val settings get() = graph.repository.progress.value.settings
 
+    private fun lightStatusBar(): Boolean {
+        val activity = (compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity as android.app.Activity
+        return androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView).isAppearanceLightStatusBars
+    }
+
     @Test
     fun themeAndAccentAreChosenInSettings() {
         launch(Route.Settings, dark = null)
@@ -34,10 +39,13 @@ class LookTest : UiTest() {
         assertTrue(exists("Колір акценту: синій"))
         click("Світла")
         assertEquals(ThemeMode.LIGHT, settings.theme)
+        // Dark clock and battery icons on the light look.
+        assertTrue(lightStatusBar())
         clickTag("accent:PURPLE")
         assertEquals(AccentColor.PURPLE, settings.accent)
         click("Темна")
         assertEquals(ThemeMode.DARK, settings.theme)
+        assertFalse(lightStatusBar())
     }
 
     @Test
