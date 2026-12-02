@@ -59,7 +59,7 @@ data class Tap(val line: Int, val piece: Int, val word: String)
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TappableText(text: String, tapped: Tap?, onTap: (Tap) -> Unit, card: @Composable (Tap) -> Unit) {
+fun TappableText(text: String, tapped: Tap?, onTap: (Tap) -> Unit, scale: Float = 1f, card: @Composable (Tap) -> Unit) {
     val lines = remember(text) { text.split('\n').map { WordLookup.pieces(it) } }
     Column(Modifier.fillMaxWidth().testTag("reading-text")) {
         lines.forEachIndexed { li, pieces ->
@@ -67,7 +67,7 @@ fun TappableText(text: String, tapped: Tap?, onTap: (Tap) -> Unit, card: @Compos
                 Spacer(Modifier.height(10.dp))
             } else {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    pieces.forEachIndexed { pi, piece -> PieceText(piece, tapped?.line == li && tapped.piece == pi, Modifier.testTag("w:$li:$pi")) { onTap(Tap(li, pi, it)) } }
+                    pieces.forEachIndexed { pi, piece -> PieceText(piece, tapped?.line == li && tapped.piece == pi, scale, Modifier.testTag("w:$li:$pi")) { onTap(Tap(li, pi, it)) } }
                 }
             }
             tapped?.takeIf { it.line == li }?.let { card(it) }
@@ -76,7 +76,7 @@ fun TappableText(text: String, tapped: Tap?, onTap: (Tap) -> Unit, card: @Compos
 }
 
 @Composable
-private fun PieceText(piece: TextPiece, selected: Boolean, modifier: Modifier, onTap: (String) -> Unit) {
+private fun PieceText(piece: TextPiece, selected: Boolean, scale: Float, modifier: Modifier, onTap: (String) -> Unit) {
     val p = LocalPalette.current
     val word = piece.word
     // A name or a number takes its own taps, so they do not open the word next to it (a tap counts for any
@@ -90,8 +90,8 @@ private fun PieceText(piece: TextPiece, selected: Boolean, modifier: Modifier, o
             .then(tappable)
             .padding(horizontal = 1.dp),
         color = p.ink,
-        fontSize = 17.sp,
-        lineHeight = 26.sp,
+        fontSize = 17.sp * scale,
+        lineHeight = 26.sp * scale,
         fontWeight = if (piece.isSpeaker) FontWeight.Bold else FontWeight.Normal,
     )
 }

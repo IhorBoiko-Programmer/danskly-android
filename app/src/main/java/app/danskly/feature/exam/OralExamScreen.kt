@@ -281,7 +281,7 @@ private fun FeedbackCard(graph: AppGraph, feedback: String?, done: Boolean) {
     Glass(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("oral-feedback"), padding = 16.dp) {
         Text("Відгук екзаменатора", color = p.ink, fontWeight = FontWeight.Bold, fontSize = 18.sp)
         if (feedback.isNullOrEmpty()) {
-            Thinking("Оцінюю відповіді", Modifier.padding(top = 8.dp))
+            Thinking("Оцінюю відповіді", Modifier.padding(top = 8.dp), lines = 4)
         } else {
             Text(feedback, color = p.ink, lineHeight = 22.sp, modifier = Modifier.padding(top = 8.dp))
             if (done) ReportAi(feedback, graph.ai)

@@ -273,6 +273,18 @@ class ScreenshotTest : UiTest() {
     @Test fun search() = shoot("25_search", Route.Search) {
         compose.onNodeWithTag("search-field").performTextInput("bog")
     }
+    @Test fun settingsLook() = shoot("23c_settings_look", Route.Settings, dark = true) {
+        clickTag("accent:BLUE")
+        tag("accent:BLUE").scrollIfPossible()
+    }
+    @Test fun homeDecember() {
+        val december = app.danskly.core.time.FixedClock(java.time.LocalDate.of(2026, 12, 2).toEpochDay() * app.danskly.core.time.FixedClock.DAY_MILLIS)
+        launch(null, testGraph(clock = december), dark = true)
+        repeat(7) { graph.repository.recordAction() }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/dark/01b_home_december.png")
+    }
+    @Test fun emptyTopic() = shoot("05c_empty_topic", Route.Topic(app.danskly.core.learning.LearningRepository.MY_WORDS))
     @Test fun settings() = shoot("23_settings", Route.Settings)
     @Test fun settingsVoices() = shoot("23b_settings_voices", Route.Settings) { click("Magnus (Enhanced)") }
     @Test fun settingsDark() = shoot("23_settings", Route.Settings, dark = true)

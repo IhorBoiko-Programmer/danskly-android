@@ -76,6 +76,8 @@ import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.popIn
+import app.danskly.ui.components.shakeOn
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 
@@ -324,12 +326,19 @@ private fun Feedback(v: Verdict, q: Question) {
     LaunchedEffect(v) { if (!(q is TypingQuestion && q.audio != null)) speaker.speak(q.speak) }
     val color = if (v.correct) p.ok else p.bad
     val shape = RoundedCornerShape(16.dp)
+    // Typed and built answers get the same reaction as the options: a buzz, and the card pops in when right
+    // or shakes when wrong. The options buzz and move themselves.
+    val haptic = LocalHapticFeedback.current
+    val reacts = q !is ChoiceQuestion
+    LaunchedEffect(v) { if (reacts) haptic.performHapticFeedback(if (v.correct) HapticFeedbackType.Confirm else HapticFeedbackType.Reject) }
+    val motion = if (!reacts) Modifier else if (v.correct) Modifier.popIn() else Modifier.shakeOn(1, from = 0)
     Column(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 12.dp)
+            .then(motion)
             .clip(shape)
-            .background(p.glass)
+            .background(if (reacts) color.copy(alpha = FLASH) else p.glass)
             .border(1.5.dp, color, shape)
             .padding(14.dp)
             .testTag("feedback"),
@@ -375,6 +384,7 @@ private fun Results(session: SessionState, againText: String, onAgain: () -> Uni
 }
 
 private const val BOUNCE = 1.05f
+private const val FLASH = 0.12f
 private const val BOUNCE_MS = 120
 private const val SHAKE = 10f
 private const val SHAKE_MS = 380

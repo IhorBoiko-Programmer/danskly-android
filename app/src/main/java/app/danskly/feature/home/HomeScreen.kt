@@ -52,23 +52,43 @@ import app.danskly.R
 import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.Season
+import app.danskly.core.learning.Seasons
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
+import app.danskly.ui.components.GoalRing
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.appear
 import app.danskly.ui.components.playIntro
+import app.danskly.ui.components.popIn
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import java.io.IOException
 import java.time.LocalTime
 import kotlinx.coroutines.launch
+
+/** A Danish holiday greeting with its translation, to hear and to learn. */
+@Composable
+private fun SeasonCard(season: Season) {
+    val p = LocalPalette.current
+    Glass(Modifier.fillMaxWidth().padding(bottom = 12.dp).popIn().testTag("season"), padding = 14.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(season.emoji, fontSize = 30.sp)
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(season.danish, color = p.ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                Text(season.ukrainian, color = p.muted, fontSize = 14.sp)
+            }
+            SpeakButton(season.danish)
+        }
+    }
+}
 
 /** Greeting in Danish and Ukrainian for the time of day. */
 fun greetingFor(hour: Int): Pair<String, String> = when {
@@ -124,23 +144,29 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 .clickable(onClickLabel = "Змінити рівень") { open(Route.Settings) }
                 .testTag("my-level"),
         )
+        Seasons.of(repo.today())?.let { SeasonCard(it) }
         val newApp by graph.updates.newApp.collectAsState()
         newApp?.let { release -> NewVersionCard(release, graph.installer, onLater = graph.updates::dismissNewApp) }
         if (!progress.settings.tipsSeen) GettingStarted { repo.updateSettings { it.copy(tipsSeen = true) } }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
             WideTile("☀️", "Сьогодні", "I dag", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
-                ProgressLine(log.actions / LearningRepository.DAILY_GOAL.toFloat(), TileColors.today.first, TileColors.today.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
-                if (log.actions >= LearningRepository.DAILY_GOAL) {
-                    Text("🎉 Мету дня виконано!", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                } else {
-                    Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
-                }
-                // The streak on its own line, so it never squeezes into a narrow corner of the tile.
-                if (streak > 0) {
-                    Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Flame(streak, 14.sp)
-                        Text(" серія ${streak} дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
+                // The ring fills with every exercise and closes with a pulse when the daily goal is reached.
+                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    GoalRing(log.actions, LearningRepository.DAILY_GOAL, TileColors.today.first, p.ok, size = 56.dp)
+                    Column(Modifier.padding(start = 12.dp)) {
+                        if (log.actions >= LearningRepository.DAILY_GOAL) {
+                            Text("🎉 Мету дня виконано!", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        } else {
+                            Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
+                        }
+                        // The streak on its own line, so it never squeezes into a narrow corner of the tile.
+                        if (streak > 0) {
+                            Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Flame(streak, 14.sp)
+                                Text(" серія ${streak} дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
+                            }
+                        }
                     }
                 }
             }

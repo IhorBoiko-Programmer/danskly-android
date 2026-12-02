@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,7 @@ import app.danskly.AppGraph
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.DailyTask
+import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.feature.words.topicColor
@@ -64,6 +66,8 @@ import app.danskly.ui.theme.TileColors
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.sin
 
 private data class TodayItem(val task: DailyTask, val icon: String, val title: String, val subtitle: String, val route: Route)
 
@@ -158,7 +162,7 @@ fun ReviewScreen(graph: AppGraph) {
         if (autoSpeak && !flipped) LaunchedEffect(word, done) { speaker.speak(word.display) }
         ProgressLine(done / total.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
         Subtitle("$done з $total" + if (word.danish !in repo.progress.value.cards) " · нове слово" else "", Modifier.padding(top = 6.dp), center = true)
-        FlipCard(word, flipped, topicColor(repo, word.topic)) { flipped = !flipped }
+        FlipCard(word, flipped, topicColor(repo, word.topic), repo.content.details[word.danish]?.examples?.firstOrNull()) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
         if (flipped) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
@@ -186,7 +190,7 @@ fun ReviewScreen(graph: AppGraph) {
  * The card has the colour of the word's topic group: lighter on the front, deeper on the back.
  */
 @Composable
-fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
+fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample? = null, onFlip: () -> Unit) {
     val turn by animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
     // Past the middle of the turn the back is showing; it is mirrored once more so its text reads normally.
     val backShowing = turn > HALF_TURN / 2
@@ -202,6 +206,10 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
             .graphicsLayer {
                 rotationY = turn
                 cameraDistance = CAMERA_DISTANCE * density
+                // The card lifts a little towards the learner in the middle of the turn.
+                val lift = 1f + LIFT * sin(turn / HALF_TURN * PI.toFloat())
+                scaleX = lift
+                scaleY = lift
             }
             .clip(shape)
             .background(Brush.linearGradient(colors))
@@ -215,6 +223,10 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, onFlip: () -> Unit) {
             if (backShowing) {
                 Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
                 Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+                example?.let {
+                    Text(it.danish, color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
+                    Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
+                }
             } else {
                 Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
                 Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
@@ -247,6 +259,7 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
 private const val MAX_DUE = 30
 
 private const val HALF_TURN = 180f
+private const val LIFT = 0.06f
 private const val FLIP_MS = 420
 private const val CAMERA_DISTANCE = 14f
 private const val FRONT_WASH = 0.22f

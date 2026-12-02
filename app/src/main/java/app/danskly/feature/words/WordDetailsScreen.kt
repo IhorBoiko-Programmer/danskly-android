@@ -94,7 +94,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         when {
             details != null -> AiDetails(details)
-            loading -> Thinking("Готую пояснення й приклади")
+            loading -> Thinking("Готую пояснення й приклади", lines = 5)
             error != null -> Note(error.orEmpty())
             !graph.isAiConfigured -> Note("Приклади від ШІ з’являться, коли в Налаштуваннях буде вказано сервер ШІ.")
         }

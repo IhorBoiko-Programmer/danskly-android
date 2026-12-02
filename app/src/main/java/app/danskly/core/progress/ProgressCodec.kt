@@ -18,6 +18,7 @@ import app.danskly.core.json.obj
 import app.danskly.core.json.str
 import app.danskly.core.json.strOrNull
 import app.danskly.core.json.strings
+import app.danskly.core.model.AccentColor
 import app.danskly.core.model.Article
 import app.danskly.core.model.CardState
 import app.danskly.core.model.DailyPlan
@@ -26,10 +27,11 @@ import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.LearningGoal
-import app.danskly.core.model.MistakeEntry
 import app.danskly.core.model.Level
+import app.danskly.core.model.MistakeEntry
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
+import app.danskly.core.model.ThemeMode
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 
@@ -75,6 +77,10 @@ object ProgressCodec {
                     "onboarded" to it.onboarded,
                     "reminder" to it.reminderMinutes,
                     "tips" to it.tipsSeen,
+                    "theme" to it.theme.name,
+                    "accent" to it.accent.name,
+                    "haptics" to it.haptics,
+                    "textSize" to it.readingSize,
                 )
             },
         ),
@@ -143,6 +149,10 @@ object ProgressCodec {
                     onboarded = s.bool("onboarded"),
                     reminderMinutes = s.int("reminder", -1).takeIf { it >= 0 },
                     tipsSeen = s.bool("tips"),
+                    theme = ThemeMode.entries.firstOrNull { it.name == s.strOrNull("theme") } ?: ThemeMode.SYSTEM,
+                    accent = AccentColor.entries.firstOrNull { it.name == s.strOrNull("accent") } ?: AccentColor.RED,
+                    haptics = s.bool("haptics", true),
+                    readingSize = s.double("textSize", 1.0).toFloat(),
                 )
             } ?: Settings(),
         )

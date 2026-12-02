@@ -41,6 +41,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -260,6 +262,7 @@ private fun AppButton(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.96f else 1f, label = "press")
+    val haptic = LocalHapticFeedback.current
     Box(
         modifier
             .scale(scale)
@@ -267,7 +270,11 @@ private fun AppButton(
             // A tinted button is see-through like the home tiles: a light wash and an edge of its colour.
             .background(if (primary) fill ?: p.accent else if (tint != null) tint.copy(alpha = TINT_FILL) else p.glass)
             .border(1.dp, if (primary) fill ?: p.accent else tint?.copy(alpha = TINT_EDGE) ?: p.line, shape)
-            .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
+                // A light tick under the finger (quiet when haptics are off in Settings).
+                haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                onClick()
+            }
             .padding(14.dp)
             .semantics { contentDescription = text },
         contentAlignment = Alignment.Center,
@@ -286,13 +293,17 @@ private fun AppButton(
 fun Chip(text: String, selected: Boolean = false, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(50)
+    val haptic = LocalHapticFeedback.current
     Text(
         text,
         modifier
             .clip(shape)
             .background(if (selected) p.ink else p.glass)
             .border(1.dp, if (selected) p.ink else p.line, shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button) {
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                onClick()
+            }
             .semantics { this.selected = selected }
             .padding(horizontal = 14.dp, vertical = 8.dp),
         color = if (selected) p.background else p.muted,

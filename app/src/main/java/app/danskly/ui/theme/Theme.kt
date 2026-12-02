@@ -9,6 +9,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import app.danskly.core.model.AccentColor
 
 /** Danskly's colours. Surfaces are translucent to give the frosted-glass look. */
 @Immutable
@@ -75,8 +76,9 @@ object TileColors {
 }
 
 @Composable
-fun DansklyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val palette = if (dark) DarkPalette else LightPalette
+fun DansklyTheme(dark: Boolean = isSystemInDarkTheme(), accent: AccentColor = AccentColor.RED, content: @Composable () -> Unit) {
+    val base = if (dark) DarkPalette else LightPalette
+    val palette = base.copy(accent = Color(if (dark) accent.dark else accent.light))
     val scheme = if (dark) {
         darkColorScheme(primary = palette.accent, background = palette.background, surface = palette.background, onSurface = palette.ink, onBackground = palette.ink)
     } else {

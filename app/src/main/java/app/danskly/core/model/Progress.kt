@@ -34,7 +34,35 @@ data class Settings(
     val reminderMinutes: Int? = null,
     /** True once the learner closed the "З чого почати" card on the home screen. */
     val tipsSeen: Boolean = false,
-)
+    /** Light, dark, or as the phone is set. */
+    val theme: ThemeMode = ThemeMode.SYSTEM,
+    /** The colour of buttons, links and Danish names. */
+    val accent: AccentColor = AccentColor.RED,
+    /** A light buzz on taps and answers. */
+    val haptics: Boolean = true,
+    /** Text size of reading texts: one of [READING_SIZES], 1 = normal. */
+    val readingSize: Float = 1f,
+) {
+    companion object {
+        val READING_SIZES = listOf(0.85f, 1f, 1.15f, 1.3f, 1.5f)
+    }
+}
+
+/** Light or dark look; [SYSTEM] follows the phone. */
+enum class ThemeMode(val title: String) {
+    SYSTEM("Як у телефоні"),
+    LIGHT("Світла"),
+    DARK("Темна"),
+}
+
+/** Accent colours to choose from, as 0xAARRGGBB for the light and the dark look. */
+enum class AccentColor(val title: String, val light: Long, val dark: Long) {
+    RED("Червоний", 0xFFC8102E, 0xFFFF6B81),
+    BLUE("Синій", 0xFF0A63D6, 0xFF64A8FF),
+    GREEN("Зелений", 0xFF1E8E3E, 0xFF4CD97B),
+    PURPLE("Фіолетовий", 0xFF7B3FE4, 0xFFB78CFF),
+    ORANGE("Помаранчевий", 0xFFC2510A, 0xFFFF9F43),
+}
 
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)
 

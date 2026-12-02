@@ -28,7 +28,7 @@ class MistakesScreenTest : UiTest() {
         assertTrue(exists("Тут збираються неправильні відповіді"))
         click("Мої помилки")
         assertEquals(Route.Mistakes, graph.navigator.current)
-        assertTrue(exists("Поки що помилок немає 🎉 Вони з’являться тут після вправ і тестів тем."))
+        assertTrue(exists("Поки що помилок немає 🎉"))
     }
 
     @Test

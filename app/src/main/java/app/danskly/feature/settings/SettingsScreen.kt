@@ -6,13 +6,19 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -26,9 +32,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -39,8 +52,10 @@ import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
+import app.danskly.core.model.AccentColor
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
+import app.danskly.core.model.ThemeMode
 import app.danskly.core.model.VoiceGender
 import app.danskly.core.reminder.Reminders
 import app.danskly.core.speech.Voice
@@ -132,6 +147,16 @@ fun SettingsScreen(graph: AppGraph) {
         SectionTitle("Для чого вчу данську", "Hvorfor lærer jeg dansk")
         GroupedList(LearningGoal.entries) { g ->
             ListRow(g.emoji, g.title, null, trailing = if (s.goal == g) "✓" else "") { repo.setGoal(g) }
+        }
+
+        SectionTitle("Вигляд", "Udseende")
+        Segmented(ThemeMode.entries.map { it to it.title }, s.theme) { mode -> repo.updateSettings { it.copy(theme = mode) } }
+        Text("Колір акценту: ${s.accent.title.lowercase()}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
+        AccentPicker(s.accent) { color -> repo.updateSettings { it.copy(accent = color) } }
+        GroupedList(listOf(0)) {
+            ListRow("📳", "Вібрація при натисканні", if (s.haptics) "Увімкнено" else "Вимкнено", trailing = if (s.haptics) "✓" else "") {
+                repo.updateSettings { it.copy(haptics = !it.haptics) }
+            }
         }
 
         SectionTitle("Голос", "Stemme")
@@ -345,3 +370,31 @@ const val BACKUP_SAVED = "✓ Прогрес збережено у файл. В�
 const val BACKUP_RESTORED = "✓ Прогрес відновлено з файлу."
 const val NOT_A_BACKUP = "Це не файл прогресу Danskly. Нічого не змінено."
 const val BACKUP_FAILED = "Не вдалося прочитати або записати файл. Спробуй ще раз."
+
+/** The accent colours as round swatches; the chosen one has a ring and a tick. */
+@Composable
+private fun AccentPicker(chosen: AccentColor, onPick: (AccentColor) -> Unit) {
+    val p = LocalPalette.current
+    val dark = p.background.luminance() < HALF
+    Row(Modifier.padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        AccentColor.entries.forEach { accent ->
+            val color = Color(if (dark) accent.dark else accent.light)
+            val selected = accent == chosen
+            Box(
+                Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(color)
+                    .border(if (selected) 3.dp else 0.dp, if (selected) p.ink else Color.Transparent, CircleShape)
+                    .clickable(onClickLabel = accent.title, role = Role.RadioButton) { onPick(accent) }
+                    .semantics { this.selected = selected }
+                    .testTag("accent:${accent.name}"),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (selected) Text("✓", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+private const val HALF = 0.5f

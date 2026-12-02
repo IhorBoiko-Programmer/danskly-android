@@ -35,12 +35,12 @@ import app.danskly.core.learning.Badges
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.EmptyState
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
-import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SectionTitle
@@ -106,7 +106,7 @@ fun StatsScreen(graph: AppGraph) {
 
         SectionTitle("Важкі слова", "Svære ord")
         if (hard.isEmpty()) {
-            Note("Поки що важких слів немає. Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
+            EmptyState("🌱", "Поки що важких слів немає", "Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
         } else {
             PrimaryButton("Повторити важкі слова (${hard.size})", Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                 graph.navigator.open(Route.Cards(LearningRepository.HARD_WORDS))

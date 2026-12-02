@@ -18,10 +18,10 @@ import app.danskly.core.exercise.Question
 import app.danskly.core.learning.LearningRepository
 import app.danskly.feature.exercises.ExerciseRun
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.EmptyState
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
-import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
@@ -54,7 +54,7 @@ fun MistakesScreen(graph: AppGraph) {
         LargeTitle("Мої помилки", danish = "Mine fejl")
         Subtitle("Неправильні відповіді з вправ і тестів повертаються через 1, 3 і 7 днів. Три правильні відповіді поспіль — і помилка зникає.")
         if (all.isEmpty()) {
-            Note("Поки що помилок немає 🎉 Вони з’являться тут після вправ і тестів тем.", Modifier.padding(top = 12.dp))
+            EmptyState("🎯", "Поки що помилок немає 🎉", "Вони з’являться тут після вправ і тестів тем.")
         } else {
             PrimaryButton(
                 if (due.isEmpty()) "На сьогодні все повторено ✓" else "Повторити на сьогодні (${due.size})",

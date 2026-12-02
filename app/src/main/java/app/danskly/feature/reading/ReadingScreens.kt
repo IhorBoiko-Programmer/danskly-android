@@ -23,11 +23,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.model.Level
+import app.danskly.core.model.Settings
 import app.danskly.core.navigation.Route
 import app.danskly.core.text.TextTools
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -40,6 +42,7 @@ import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
+import kotlin.math.roundToInt
 
 @Composable
 fun ReadingListScreen(graph: AppGraph) {
@@ -67,6 +70,7 @@ fun ReadingListScreen(graph: AppGraph) {
 fun ReadingScreen(graph: AppGraph, index: Int) {
     val repo = graph.repository
     val text = repo.content.reading[index]
+    val progress by repo.progress.collectAsState()
     val p = LocalPalette.current
     val spoken = remember(index) { TextTools.withoutSpeakerNames(text.danish) }
     var translated by remember { mutableStateOf(false) }
@@ -82,11 +86,13 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
         DanishLine(text.titleDanish, fontSize = 16.sp)
         Subtitle(text.kind)
         Text("👆 Натисни на слово, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+        val size = progress.settings.readingSize
+        TextSizeRow(size) { next -> graph.repository.updateSettings { it.copy(readingSize = next) } }
         Glass(Modifier.padding(vertical = 8.dp), padding = 16.dp) {
             if (translated) {
-                Text(text.ukrainian, color = p.ink, lineHeight = 24.sp, modifier = Modifier.testTag("reading-translation"))
+                Text(text.ukrainian, color = p.ink, fontSize = 16.sp * size, lineHeight = 24.sp * size, modifier = Modifier.testTag("reading-translation"))
             } else {
-                TappableText(text.danish, tapped, onTap = { tapped = if (tapped == it) null else it }) { tap ->
+                TappableText(text.danish, tapped, onTap = { tapped = if (tapped == it) null else it }, scale = size) { tap ->
                     WordCard(graph, tap, spoken) { tapped = null }
                 }
             }
@@ -139,3 +145,20 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
         }
     }
 }
+
+/** Smaller and bigger text for the reading text, remembered for every text. */
+@Composable
+private fun TextSizeRow(size: Float, onChange: (Float) -> Unit) {
+    val p = LocalPalette.current
+    val sizes = Settings.READING_SIZES
+    val at = sizes.indexOfFirst { it >= size - SIZE_EPSILON }.coerceAtLeast(0)
+    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Розмір тексту", color = p.muted, fontSize = 13.sp)
+        Chip("A−", modifier = Modifier.testTag("text-smaller")) { onChange(sizes[(at - 1).coerceAtLeast(0)]) }
+        Text("${(size * PERCENT).roundToInt()} %", color = p.ink, fontSize = 13.sp, modifier = Modifier.testTag("text-size"))
+        Chip("A+", modifier = Modifier.testTag("text-bigger")) { onChange(sizes[(at + 1).coerceAtMost(sizes.lastIndex)]) }
+    }
+}
+
+private const val SIZE_EPSILON = 0.01f
+private const val PERCENT = 100

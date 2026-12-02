@@ -75,6 +75,7 @@ import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLetters
 import app.danskly.ui.components.DanishLine
+import app.danskly.ui.components.EmptyState
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
@@ -282,6 +283,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             if (loading) Thinking("Підбираю нові слова", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
         }
+        if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова кнопкою «➕ Додати своє слово» — вони з’являться тут.") }
         items(words, key = { it.danish }) { word ->
             WordRow(word, progress) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
@@ -342,7 +344,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     if (auto && !flipped) LaunchedEffect(word) { speaker.speak(word.display) }
 
     ScreenColumn {
-        FlipCard(word, flipped, color) { flipped = !flipped }
+        FlipCard(word, flipped, color, repo.content.details[word.danish]?.examples?.firstOrNull()) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             SpeakPair(word.display, big = true)
             Chip("Автоозвучення", selected = auto) {
@@ -531,7 +533,7 @@ fun SearchScreen(graph: AppGraph) {
             when {
                 query.trim().length < WordSearch.MIN_LENGTH -> Note(SEARCH_HELP)
                 results.isEmpty() -> {
-                    Note("Нічого не знайдено. Це слово можна додати самому.")
+                    EmptyState("🔍", "Нічого не знайдено", "Це слово можна додати самому: «Слова» → «Додати своє слово».")
                     SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.AddWord(null)) }
                 }
             }

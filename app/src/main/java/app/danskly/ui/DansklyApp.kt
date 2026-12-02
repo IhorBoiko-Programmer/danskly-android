@@ -5,12 +5,14 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -31,9 +33,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import app.danskly.AppGraph
 import app.danskly.core.learning.Milestones
+import app.danskly.core.learning.Seasons
+import app.danskly.core.model.ThemeMode
 import app.danskly.core.navigation.Route
 import app.danskly.feature.exam.ExamScreen
 import app.danskly.feature.exam.MockExamScreen
@@ -45,9 +54,9 @@ import app.danskly.feature.grammar.GrammarSectionScreen
 import app.danskly.feature.grammar.PronunciationScreen
 import app.danskly.feature.home.HomeScreen
 import app.danskly.feature.intro.IntroScreen
-import app.danskly.feature.onboarding.OnboardingScreen
 import app.danskly.feature.mistakes.MistakesScreen
 import app.danskly.feature.numbers.NumbersScreen
+import app.danskly.feature.onboarding.OnboardingScreen
 import app.danskly.feature.photo.PhotoWordsScreen
 import app.danskly.feature.quiz.BlitzScreen
 import app.danskly.feature.quiz.QuizScreen
@@ -71,9 +80,11 @@ import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.Celebration
 import app.danskly.ui.components.LocalSpeaker
+import app.danskly.ui.components.Snowfall
 import app.danskly.ui.components.TopBar
 import app.danskly.ui.components.animationsOn
 import app.danskly.ui.theme.DansklyTheme
+import app.danskly.ui.theme.LocalPalette
 
 /** The whole app: welcome screen, theme, top bar, back handling and the current screen. */
 @Composable
@@ -100,12 +111,27 @@ fun DansklyApp(graph: AppGraph, dark: Boolean? = null, showIntro: Boolean = fals
             }
         }
     }
-    if (dark == null) DansklyTheme(content = content) else DansklyTheme(dark = dark, content = content)
+    // The look chosen in Settings; [dark] fixes it for screenshots.
+    val settings = progress.settings
+    val phoneDark = isSystemInDarkTheme()
+    val isDark = dark ?: (settings.theme == ThemeMode.DARK || settings.theme == ThemeMode.SYSTEM && phoneDark)
+    DansklyTheme(dark = isDark, accent = settings.accent) {
+        // With haptics off in Settings every buzz in the app goes quiet.
+        val haptics = if (settings.haptics) LocalHapticFeedback.current else NoHaptics
+        CompositionLocalProvider(LocalHapticFeedback provides haptics, content = content)
+    }
+}
+
+/** Haptic feedback that does nothing, for when the learner turned haptics off. */
+private object NoHaptics : HapticFeedback {
+    override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
 }
 
 private enum class Stage { INTRO, ONBOARDING, APP }
 
 private const val INTRO_FADE_MS = 450
+private const val HALF = 0.5f
+private val SNOW_ON_LIGHT = Color(0xFF8DB8EA)
 
 @Composable
 private fun MainScreen(graph: AppGraph) {
@@ -123,6 +149,9 @@ private fun MainScreen(graph: AppGraph) {
             seen = achieved
         }
         AppBackground {
+            // Snow drifts behind the home screen through the winter holidays.
+            val season = remember(progress) { Seasons.of(graph.repository.today()) }
+            if (route == Route.Home && season?.snow == true) Snowfall(color = if (LocalPalette.current.background.luminance() < HALF) Color.White else SNOW_ON_LIGHT)
             Column(Modifier.fillMaxSize()) {
                 TopBar(
                     title = titleOf(route, graph),
@@ -144,8 +173,9 @@ private fun MainScreen(graph: AppGraph) {
 private data class Shown(val depth: Int, val route: Route)
 
 /**
- * Going into a section, the new screen glides in from the right as it fades in; going back, the
- * movement is mirrored. With animations turned off on the phone the screens just switch.
+ * Going into a section, the new screen opens out of the middle like a tile growing into a page, while the
+ * old one sinks back a little; going back, it is the other way round. With animations turned off on the
+ * phone the screens just switch.
  */
 @Composable
 private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Route) -> Unit) {
@@ -153,10 +183,12 @@ private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Rou
     AnimatedContent(
         targetState = Shown(depth, route),
         transitionSpec = {
-            val side = if (targetState.depth >= initialState.depth) 1 else -1
+            val deeper = targetState.depth >= initialState.depth
             if (moving) {
-                (slideInHorizontally(tween(SCREEN_MS)) { side * it / SLIDE_IN } + fadeIn(tween(SCREEN_MS))) togetherWith
-                    (slideOutHorizontally(tween(SCREEN_MS)) { -side * it / SLIDE_OUT } + fadeOut(tween(SCREEN_MS / 2)))
+                val enterFrom = if (deeper) ZOOM_SMALL else ZOOM_BIG
+                val exitTo = if (deeper) ZOOM_BIG else ZOOM_SMALL
+                (scaleIn(tween(SCREEN_MS, easing = FastOutSlowInEasing), initialScale = enterFrom) + fadeIn(tween(SCREEN_MS))) togetherWith
+                    (scaleOut(tween(SCREEN_MS, easing = FastOutSlowInEasing), targetScale = exitTo) + fadeOut(tween(SCREEN_MS / 2)))
             } else {
                 EnterTransition.None togetherWith ExitTransition.None
             }
@@ -165,9 +197,9 @@ private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Rou
     ) { shown -> content(shown.route) }
 }
 
-private const val SCREEN_MS = 280
-private const val SLIDE_IN = 4
-private const val SLIDE_OUT = 8
+private const val SCREEN_MS = 300
+private const val ZOOM_SMALL = 0.9f
+private const val ZOOM_BIG = 1.06f
 
 @Composable
 private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {

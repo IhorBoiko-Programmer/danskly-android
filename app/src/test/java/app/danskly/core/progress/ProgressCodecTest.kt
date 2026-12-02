@@ -2,6 +2,7 @@ package app.danskly.core.progress
 
 import app.danskly.core.json.Json
 import app.danskly.core.json.obj
+import app.danskly.core.model.AccentColor
 import app.danskly.core.model.Article
 import app.danskly.core.model.CardState
 import app.danskly.core.model.DailyPlan
@@ -13,6 +14,7 @@ import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
+import app.danskly.core.model.ThemeMode
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 import org.junit.Assert.assertEquals
@@ -33,7 +35,7 @@ class ProgressCodecTest {
         customWords = listOf(Word("skraldespand", "смітник", "Мої слова", Article.EN, true), Word("at støvsuge", "пилососити", "Мої слова", null, true)),
         wordDetails = mapOf("bog" to WordDetails("іменник", "часто", listOf("Множина" to "bøger"), listOf(LabeledExample("Дім", "Jeg læser.", "Я читаю.")), listOf(Example("en god bog", "добра книга")))),
         exampleSentences = mapOf("hus" to Example("Huset er stort.", "Будинок великий.")),
-        settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example", Level.ADVANCED, LearningGoal.WORK, onboarded = true, reminderMinutes = 1170, tipsSeen = true),
+        settings = Settings("Sara", 0.7f, 0.5f, true, "kode", "https://danskly.example", Level.ADVANCED, LearningGoal.WORK, onboarded = true, reminderMinutes = 1170, tipsSeen = true, theme = ThemeMode.DARK, accent = AccentColor.GREEN, haptics = false, readingSize = 1.3f),
         history = mapOf("2026-11-28" to 12, "2026-11-29" to 3),
         mistakes = mapOf("bog" to 2),
         freezes = 1,
@@ -47,6 +49,9 @@ class ProgressCodecTest {
     fun roundTripsEverything() {
         assertEquals(full, ProgressCodec.decode(ProgressCodec.encode(full)))
         assertEquals(Progress(), ProgressCodec.decode(ProgressCodec.encode(Progress())))
+        // Settings saved before the look could be chosen: as the phone, red, with haptics, normal text.
+        val old = ProgressCodec.decode("""{"version":1,"settings":{"theme":"PINK"}}""").settings
+        assertEquals(listOf<Any>(ThemeMode.SYSTEM, AccentColor.RED, true, 1f), listOf(old.theme, old.accent, old.haptics, old.readingSize))
         // Progress saved before the best streak was kept takes the current streak as the best.
         assertEquals(4, ProgressCodec.decode("""{"version":1,"streak":4}""").bestStreak)
         // Scores saved before PD2 came were PD3's, by part name.

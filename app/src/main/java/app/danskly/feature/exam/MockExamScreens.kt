@@ -423,7 +423,7 @@ private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWri
             }
         }
     }
-    if (busy && feedback == null) Thinking("Екзаменатор читає", Modifier.padding(top = 8.dp))
+    if (busy && feedback == null) Thinking("Екзаменатор читає", lines = 4, modifier = Modifier.padding(top = 8.dp))
     error?.let { Note(it, Modifier.padding(top = 8.dp)) }
     feedback?.let {
         Glass(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("feedback:$name"), padding = 14.dp) {

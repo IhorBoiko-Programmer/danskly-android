@@ -144,7 +144,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
             }
         }
         // Dots until the first words of the AI's review arrive.
-        if (busy && review == null) Thinking("Перевіряю текст", Modifier.padding(top = 12.dp))
+        if (busy && review == null) Thinking("Перевіряю текст", lines = 4, modifier = Modifier.padding(top = 12.dp))
         review?.let {
             Glass(Modifier.padding(top = 12.dp), padding = 16.dp) {
                 Text(it, color = p.ink, fontWeight = FontWeight.Normal, modifier = Modifier.testTag("review"))

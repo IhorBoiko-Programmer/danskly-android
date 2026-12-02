@@ -15,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -117,11 +118,14 @@ fun Modifier.popIn(): Modifier {
     }
 }
 
-/** A short shake, played each time [key] changes after the first time; for a lost life. */
+/**
+ * A short shake, played each time [key] changes after the first time (for a lost life), or right away when
+ * [from] is given and differs from [key] (for a wrong answer as it shows).
+ */
 @Composable
-fun Modifier.shakeOn(key: Int): Modifier {
+fun Modifier.shakeOn(key: Int, from: Int? = null): Modifier {
     val moving = animationsOn()
-    val first = remember { key }
+    val first = remember { from ?: key }
     val shift = remember { Animatable(0f) }
     LaunchedEffect(key) {
         if (moving && key != first) {
@@ -217,13 +221,19 @@ fun ListeningMic(color: Color, modifier: Modifier = Modifier) {
 /** How high a dot is at [phase] of its loop: one quick hop at the start, then a rest. */
 internal fun hopAt(phase: Float): Float = if (phase < HOP_PART) sin(phase / HOP_PART * PI.toFloat()) else 0f
 
-/** [text] followed by typing dots: what the app is busy with while it waits for the AI. */
+/**
+ * [text] followed by typing dots: what the app is busy with while it waits for the AI. With [lines], shimmering
+ * grey lines show where the answer will appear.
+ */
 @Composable
-fun Thinking(text: String, modifier: Modifier = Modifier) {
+fun Thinking(text: String, modifier: Modifier = Modifier, lines: Int = 0) {
     val p = LocalPalette.current
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(text, color = p.muted, fontSize = 15.sp)
-        TypingDots(text)
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(text, color = p.muted, fontSize = 15.sp)
+            TypingDots(text)
+        }
+        if (lines > 0) Skeleton(lines)
     }
 }
 

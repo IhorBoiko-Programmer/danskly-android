@@ -193,6 +193,9 @@ class LearningRepository(
 
     // ---------- today ----------
 
+    /** Today's date by the app's clock. */
+    fun today(): LocalDate = clock.today()
+
     fun todayLog(): DayLog = current.todayLog(clock.today().toString())
 
     fun dueWords(): List<Word> {

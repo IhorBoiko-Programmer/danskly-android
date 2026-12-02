@@ -1,0 +1,115 @@
+package app.danskly.ui
+
+import androidx.compose.ui.test.hasTestTag
+import app.danskly.core.learning.LearningRepository
+import app.danskly.core.model.AccentColor
+import app.danskly.core.model.ThemeMode
+import app.danskly.core.navigation.Route
+import app.danskly.core.time.FixedClock
+import app.danskly.support.UiTest
+import app.danskly.support.testGraph
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The look: theme, accent colour, haptics, text size, the goal ring, holidays, empty screens and flip cards. */
+class LookTest : UiTest() {
+
+    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    private val settings get() = graph.repository.progress.value.settings
+
+    @Test
+    fun themeAndAccentAreChosenInSettings() {
+        launch(Route.Settings, dark = null)
+        assertEquals(ThemeMode.SYSTEM, settings.theme)
+        click("Темна")
+        assertEquals(ThemeMode.DARK, settings.theme)
+        assertTrue(exists("Колір акценту: червоний"))
+        clickTag("accent:BLUE")
+        assertEquals(AccentColor.BLUE, settings.accent)
+        assertTrue(exists("Колір акценту: синій"))
+        click("Світла")
+        assertEquals(ThemeMode.LIGHT, settings.theme)
+        clickTag("accent:PURPLE")
+        assertEquals(AccentColor.PURPLE, settings.accent)
+        click("Як у телефоні")
+        assertEquals(ThemeMode.SYSTEM, settings.theme)
+    }
+
+    @Test
+    fun hapticsCanBeTurnedOff() {
+        launch(Route.Settings)
+        assertTrue(settings.haptics)
+        click("Вібрація при натисканні")
+        assertFalse(settings.haptics)
+        // Buttons still work, just without the buzz.
+        click("Перевірити голос")
+        assertTrue(speaker.spoken.isNotEmpty())
+        click("Вібрація при натисканні")
+        assertTrue(settings.haptics)
+    }
+
+    @Test
+    fun readingTextSize() {
+        launch(Route.Reading(0))
+        assertTrue(exists("100 %"))
+        clickTag("text-bigger")
+        assertTrue(exists("115 %"))
+        assertEquals(1.15f, settings.readingSize)
+        repeat(4) { clickTag("text-bigger") }
+        assertTrue(exists("150 %"))
+        repeat(5) { clickTag("text-smaller") }
+        assertTrue(exists("85 %"))
+        clickTag("translate-toggle")
+        assertTrue(has("reading-translation"))
+    }
+
+    @Test
+    fun theGoalRingCloses() {
+        launch()
+        assertTrue(has("goal-ring"))
+        assertTrue(exists("0/20"))
+        repeat(LearningRepository.DAILY_GOAL) { graph.repository.recordAction() }
+        compose.waitForIdle()
+        assertTrue(exists("✓"))
+        assertTrue(exists("🎉 Мету дня виконано!"))
+    }
+
+    @Test
+    fun aDanishHolidayGreetingWithSnow() {
+        val december = FixedClock(LocalDate.of(2026, 12, 2).toEpochDay() * FixedClock.DAY_MILLIS)
+        launch(g = testGraph(clock = december), dark = true)
+        assertTrue(has("season"))
+        assertTrue(exists("Snart er det jul."))
+        assertTrue(exists("Скоро Різдво."))
+        assertTrue(has("snow"))
+        // Snow falls on the home screen only.
+        click("Граматика")
+        assertFalse(has("snow"))
+    }
+
+    @Test
+    fun noGreetingOnAnOrdinaryDay() {
+        launch()
+        assertFalse(has("season"))
+        assertFalse(has("snow"))
+    }
+
+    @Test
+    fun anEmptyTopicSaysWhatToDo() {
+        launch(Route.Topic(LearningRepository.MY_WORDS))
+        assertTrue(has("empty-state"))
+        assertTrue(exists("Тут поки порожньо"))
+    }
+
+    @Test
+    fun theBackOfACardHasAnExample() {
+        launch(Route.Cards("Подорожі"))
+        clickTag("flip-card")
+        compose.waitForIdle()
+        assertTrue(has("card-example"))
+    }
+}
