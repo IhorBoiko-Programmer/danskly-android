@@ -2,6 +2,7 @@ package app.danskly
 
 import android.app.Application
 import android.os.Bundle
+import app.danskly.data.AndroidSpeaker
 import app.danskly.data.DansklyWidget
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,6 +26,12 @@ class MainActivity : ComponentActivity() {
         // The welcome screen shows on a fresh start, not when the screen rotates.
         val fresh = savedInstanceState == null
         setContent { DansklyApp(graph, showIntro = fresh) }
+    }
+
+    /** Back in the app: the voice engine reconnects if it lost its voices, and new voices show up. */
+    override fun onResume() {
+        super.onResume()
+        ((application as DansklyApplication).graph().speaker as? AndroidSpeaker)?.wake()
     }
 
     /** Leaving the app: the home-screen widget shows what was just done. */

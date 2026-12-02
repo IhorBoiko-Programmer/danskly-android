@@ -87,12 +87,14 @@ fun AppBackground(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit) {
+fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit, plain: Boolean = false) {
     val p = LocalPalette.current
+    // On the home screen the bar has no background: only the settings button, pinned in the corner.
     Row(
         Modifier
             .fillMaxWidth()
-            .background(p.glass)
+            .background(if (plain) Color.Transparent else p.glass)
+            .testTag(if (plain) "top-bar-plain" else "top-bar")
             .statusBarsPadding()
             .height(52.dp)
             .padding(horizontal = 8.dp),

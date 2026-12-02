@@ -159,6 +159,7 @@ private fun MainScreen(graph: AppGraph) {
                     onBack = { graph.navigator.back() },
                     showSettings = route != Route.Settings,
                     onSettings = { graph.navigator.open(Route.Settings) },
+                    plain = route == Route.Home,
                 )
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     ScreenTransition(stack.size, route) { RouteScreen(it, graph) }

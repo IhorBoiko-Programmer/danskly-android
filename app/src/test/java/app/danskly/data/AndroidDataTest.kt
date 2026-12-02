@@ -71,13 +71,65 @@ class AndroidSpeakerTest {
     private var settings = Settings()
     private lateinit var engine: RecordingEngine
 
+    private val listeners = mutableListOf<TextToSpeech.OnInitListener>()
+
     private fun speaker(voices: Set<Voice> = setOf(sara, premium, english), initNow: Int? = null): AndroidSpeaker =
         AndroidSpeaker(context, { settings }) { c, l ->
+            listeners += l
             RecordingEngine(c, l, voices).also {
                 engine = it
                 initNow?.let(l::onInit)
             }
         }
+
+    @Test
+    fun speechAskedForBeforeTheEngineIsReadyIsSaidOnceItIs() {
+        val s = speaker()
+        s.speak("Hej")
+        assertTrue(engine.spoken.isEmpty())
+        listeners.last().onInit(TextToSpeech.SUCCESS)
+        assertEquals(listOf("Hej"), engine.spoken.map { it.first })
+    }
+
+    @Test
+    fun aFailedEngineStartsAgainWhenAskedToSpeak() {
+        val s = speaker()
+        s.onInit(TextToSpeech.ERROR)
+        assertFalse(s.isAvailable.value)
+        s.speak("Hej")
+        assertEquals(2, listeners.size)
+        assertTrue(s.isAvailable.value)
+        listeners.last().onInit(TextToSpeech.SUCCESS)
+        assertEquals(listOf("Hej"), engine.spoken.map { it.first })
+    }
+
+    @Test
+    fun wakingUpRestartsAnEngineWithoutVoicesAndIgnoresTheOldOne() {
+        val s = speaker()
+        val first = engine
+        // Started in the background, it never answered.
+        s.wake()
+        assertEquals(2, listeners.size)
+        assertTrue(first.shut)
+        // A late answer from the old engine changes nothing.
+        listeners.first().onInit(TextToSpeech.SUCCESS)
+        assertTrue(s.voices.value.isEmpty())
+        listeners.last().onInit(TextToSpeech.SUCCESS)
+        assertEquals(2, s.voices.value.size)
+        // Ready with voices: waking up only reads the voices again.
+        s.wake()
+        assertEquals(2, listeners.size)
+        assertEquals(2, s.voices.value.size)
+    }
+
+    @Test
+    fun readyWithoutDanishVoicesTriesAgainOnWakingUp() {
+        val s = speaker(voices = setOf(english))
+        s.onInit(TextToSpeech.SUCCESS)
+        assertTrue(s.voices.value.isEmpty())
+        s.wake()
+        assertEquals(2, listeners.size)
+    }
 
     @Test
     fun listsDanishVoicesBestFirstAfterInit() {

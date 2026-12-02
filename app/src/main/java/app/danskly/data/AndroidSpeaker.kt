@@ -16,8 +16,10 @@ import java.util.Locale
 class AndroidSpeaker(
     context: Context,
     private val settings: () -> Settings,
-    engineFactory: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = { c, l -> TextToSpeech(c, l) },
+    private val engineFactory: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = { c, l -> TextToSpeech(c, l) },
 ) : Speaker {
+
+    private val appContext: Context = context.applicationContext
 
     private val voiceList = MutableStateFlow<List<Voice>>(emptyList())
     override val voices: StateFlow<List<Voice>> = voiceList.asStateFlow()
@@ -26,17 +28,33 @@ class AndroidSpeaker(
     override val isAvailable: StateFlow<Boolean> = available.asStateFlow()
 
     private var ready = false
+    private var constructing = false
     private var pendingStatus: Int? = null
+    /** Which engine is current; a late answer from an engine that was replaced is ignored. */
+    private var generation = 0
+    /** Asked to speak before the engine was ready: said as soon as it is. */
+    private var waiting: Pair<String, Boolean>? = null
     private lateinit var engine: TextToSpeech
 
     init {
-        engine = engineFactory(context.applicationContext) { status -> onInit(status) }
-        pendingStatus?.let(::onInit)
+        start()
+    }
+
+    private fun start() {
+        val mine = ++generation
+        ready = false
+        constructing = true
+        engine = engineFactory(appContext) { status -> if (mine == generation) onInit(status) }
+        constructing = false
+        // Some engines report readiness while still being constructed.
+        pendingStatus?.let {
+            pendingStatus = null
+            onInit(it)
+        }
     }
 
     internal fun onInit(status: Int) {
-        if (!this::engine.isInitialized) {
-            // Some engines report readiness while still being constructed.
+        if (constructing) {
             pendingStatus = status
             return
         }
@@ -45,7 +63,26 @@ class AndroidSpeaker(
             return
         }
         ready = true
+        available.value = true
         refreshVoices()
+        waiting?.let { (text, slow) ->
+            waiting = null
+            speak(text, slow)
+        }
+    }
+
+    /**
+     * The app comes to the front. The engine may have been started in the background (for the widget or the
+     * reminder) and never connected, or lost its voices: then it is started again. Otherwise the voices are
+     * read again, so a voice the learner just installed shows up.
+     */
+    fun wake() {
+        if (ready && voiceList.value.isNotEmpty()) refreshVoices() else restart()
+    }
+
+    private fun restart() {
+        runCatching { engine.shutdown() }
+        start()
     }
 
     /** Re-reads the installed voices, e.g. after the learner downloads a new one. */
@@ -62,7 +99,12 @@ class AndroidSpeaker(
     }
 
     override fun speak(text: String, slow: Boolean) {
-        if (!ready) return
+        if (!ready) {
+            // Not connected (yet): say it once the engine is ready, and start it again if it gave up.
+            waiting = text to slow
+            if (!available.value) restart()
+            return
+        }
         val s = settings()
         val chosen = VoiceSelector.choose(voiceList.value, s)
         val native = chosen?.let { c -> engine.voices.orEmpty().firstOrNull { it.name == c.name } }

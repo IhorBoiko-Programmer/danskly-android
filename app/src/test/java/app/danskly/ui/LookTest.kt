@@ -92,6 +92,15 @@ class LookTest : UiTest() {
     }
 
     @Test
+    fun homeHasOnlyThePinnedSettingsButton() {
+        launch()
+        assertTrue(has("top-bar-plain"))
+        assertTrue(has("settings"))
+        click("Граматика")
+        assertTrue(has("top-bar"))
+    }
+
+    @Test
     fun noGreetingOnAnOrdinaryDay() {
         launch()
         assertFalse(has("season"))
