@@ -1,5 +1,6 @@
 package app.danskly.ui
 
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.AccentColor
@@ -55,14 +56,16 @@ class LookTest : UiTest() {
     @Test
     fun readingTextSize() {
         launch(Route.Reading(0))
-        assertTrue(exists("100 %"))
+        assertTrue(exists("100%"))
         clickTag("text-bigger")
-        assertTrue(exists("115 %"))
+        assertTrue(exists("115%"))
         assertEquals(1.15f, settings.readingSize)
         repeat(4) { clickTag("text-bigger") }
-        assertTrue(exists("150 %"))
+        assertTrue(exists("150%"))
+        tag("text-bigger").assertIsNotEnabled()
         repeat(5) { clickTag("text-smaller") }
-        assertTrue(exists("85 %"))
+        assertTrue(exists("85%"))
+        tag("text-smaller").assertIsNotEnabled()
         clickTag("translate-toggle")
         assertTrue(has("reading-translation"))
     }

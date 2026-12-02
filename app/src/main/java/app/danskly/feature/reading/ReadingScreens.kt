@@ -1,11 +1,17 @@
 package app.danskly.feature.reading
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -16,9 +22,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
@@ -29,7 +40,6 @@ import app.danskly.core.text.TextTools
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -85,9 +95,8 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
         LargeTitle(text.title)
         DanishLine(text.titleDanish, fontSize = 16.sp)
         Subtitle(text.kind)
-        Text("👆 Натисни на слово, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
         val size = progress.settings.readingSize
-        TextSizeRow(size) { next -> graph.repository.updateSettings { it.copy(readingSize = next) } }
+        ReadingToolbar(size) { next -> graph.repository.updateSettings { it.copy(readingSize = next) } }
         Glass(Modifier.padding(vertical = 8.dp), padding = 16.dp) {
             if (translated) {
                 Text(text.ukrainian, color = p.ink, fontSize = 16.sp * size, lineHeight = 24.sp * size, modifier = Modifier.testTag("reading-translation"))
@@ -146,19 +155,54 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
     }
 }
 
-/** Smaller and bigger text for the reading text, remembered for every text. */
+/**
+ * One frosted bar above the text: the hint to tap a word on the left, and the text size on the right —
+ * a small and a big "A" around the current size, like the controls in a reading app.
+ */
 @Composable
-private fun TextSizeRow(size: Float, onChange: (Float) -> Unit) {
+private fun ReadingToolbar(size: Float, onChange: (Float) -> Unit) {
     val p = LocalPalette.current
     val sizes = Settings.READING_SIZES
     val at = sizes.indexOfFirst { it >= size - SIZE_EPSILON }.coerceAtLeast(0)
-    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Розмір тексту", color = p.muted, fontSize = 13.sp)
-        Chip("A−", modifier = Modifier.testTag("text-smaller")) { onChange(sizes[(at - 1).coerceAtLeast(0)]) }
-        Text("${(size * PERCENT).roundToInt()} %", color = p.ink, fontSize = 13.sp, modifier = Modifier.testTag("text-size"))
-        Chip("A+", modifier = Modifier.testTag("text-bigger")) { onChange(sizes[(at + 1).coerceAtMost(sizes.lastIndex)]) }
+    Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 10.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(36.dp).clip(CircleShape).background(p.accent.copy(alpha = HINT_ALPHA)), contentAlignment = Alignment.Center) {
+                Text("👆", fontSize = 18.sp)
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                Text("Натисни на слово", color = p.ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("і побачиш переклад", color = p.muted, fontSize = 12.sp)
+            }
+            // The size control: [ A | 100 % | A ] in one rounded pill.
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(p.line.copy(alpha = PILL_ALPHA)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SizeButton("A", 13.sp, "Менший текст", at > 0, Modifier.testTag("text-smaller")) { onChange(sizes[at - 1]) }
+                Text("${(size * PERCENT).roundToInt()}%", color = p.ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(42.dp).testTag("text-size"), textAlign = TextAlign.Center)
+                SizeButton("A", 20.sp, "Більший текст", at < sizes.lastIndex, Modifier.testTag("text-bigger")) { onChange(sizes[at + 1]) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SizeButton(letter: String, fontSize: TextUnit, label: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Box(
+        modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .clickable(enabled = enabled, onClickLabel = label, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(letter, color = if (enabled) p.accent else p.muted.copy(alpha = DISABLED_ALPHA), fontSize = fontSize, fontWeight = FontWeight.Bold)
     }
 }
 
 private const val SIZE_EPSILON = 0.01f
 private const val PERCENT = 100
+private const val HINT_ALPHA = 0.16f
+private const val PILL_ALPHA = 0.6f
+private const val DISABLED_ALPHA = 0.5f

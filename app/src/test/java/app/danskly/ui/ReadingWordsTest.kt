@@ -40,7 +40,8 @@ class ReadingWordsTest : UiTest() {
     @Test
     fun aKnownWordShowsItsTranslationAndOpensItsPage() {
         launch(Route.Reading(0))
-        assertTrue(exists("👆 Натисни на слово, щоб побачити переклад"))
+        assertTrue(exists("Натисни на слово"))
+        assertTrue(exists("і побачиш переклад"))
         val (tag, word) = wordTag(0, known = true)
         tapWord(tag)
         val found = graph.lookup.find(word)!!
