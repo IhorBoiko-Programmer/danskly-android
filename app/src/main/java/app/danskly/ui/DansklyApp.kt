@@ -12,7 +12,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -113,8 +112,7 @@ fun DansklyApp(graph: AppGraph, dark: Boolean? = null, showIntro: Boolean = fals
     }
     // The look chosen in Settings; [dark] fixes it for screenshots.
     val settings = progress.settings
-    val phoneDark = isSystemInDarkTheme()
-    val isDark = dark ?: (settings.theme == ThemeMode.DARK || settings.theme == ThemeMode.SYSTEM && phoneDark)
+    val isDark = dark ?: (settings.theme == ThemeMode.DARK)
     DansklyTheme(dark = isDark, accent = settings.accent) {
         // With haptics off in Settings every buzz in the app goes quiet.
         val haptics = if (settings.haptics) LocalHapticFeedback.current else NoHaptics

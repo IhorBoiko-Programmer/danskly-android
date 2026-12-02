@@ -156,9 +156,9 @@ class HomeScreenTest : UiTest() {
     }
 }
 
-class SystemThemeTest : UiTest() {
+class SettingsThemeTest : UiTest() {
     @Test
-    fun followsSystemTheme() {
+    fun followsTheThemeFromSettings() {
         launch(dark = null)
         tag("tile:Слова").assertExists()
     }

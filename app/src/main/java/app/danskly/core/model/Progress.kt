@@ -35,7 +35,7 @@ data class Settings(
     /** True once the learner closed the "З чого почати" card on the home screen. */
     val tipsSeen: Boolean = false,
     /** Light, dark, or as the phone is set. */
-    val theme: ThemeMode = ThemeMode.SYSTEM,
+    val theme: ThemeMode = ThemeMode.DARK,
     /** The colour of buttons, links and Danish names. */
     val accent: AccentColor = AccentColor.RED,
     /** A light buzz on taps and answers. */
@@ -49,10 +49,9 @@ data class Settings(
 }
 
 /** Light or dark look; [SYSTEM] follows the phone. */
-enum class ThemeMode(val title: String, val emoji: String) {
-    SYSTEM("Як у телефоні", "📱"),
-    LIGHT("Світла", "☀️"),
-    DARK("Темна", "🌙"),
+enum class ThemeMode(val title: String) {
+    LIGHT("Світла"),
+    DARK("Темна"),
 }
 
 /** Accent colours to choose from, as 0xAARRGGBB for the light and the dark look. */

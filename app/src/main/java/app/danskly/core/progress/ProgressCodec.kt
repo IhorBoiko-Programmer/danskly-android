@@ -149,7 +149,7 @@ object ProgressCodec {
                     onboarded = s.bool("onboarded"),
                     reminderMinutes = s.int("reminder", -1).takeIf { it >= 0 },
                     tipsSeen = s.bool("tips"),
-                    theme = ThemeMode.entries.firstOrNull { it.name == s.strOrNull("theme") } ?: ThemeMode.SYSTEM,
+                    theme = ThemeMode.entries.firstOrNull { it.name == s.strOrNull("theme") } ?: ThemeMode.DARK,
                     accent = AccentColor.entries.firstOrNull { it.name == s.strOrNull("accent") } ?: AccentColor.RED,
                     haptics = s.bool("haptics", true),
                     readingSize = s.double("textSize", 1.0).toFloat(),

@@ -51,7 +51,7 @@ class ProgressCodecTest {
         assertEquals(Progress(), ProgressCodec.decode(ProgressCodec.encode(Progress())))
         // Settings saved before the look could be chosen: as the phone, red, with haptics, normal text.
         val old = ProgressCodec.decode("""{"version":1,"settings":{"theme":"PINK"}}""").settings
-        assertEquals(listOf<Any>(ThemeMode.SYSTEM, AccentColor.RED, true, 1f), listOf(old.theme, old.accent, old.haptics, old.readingSize))
+        assertEquals(listOf<Any>(ThemeMode.DARK, AccentColor.RED, true, 1f), listOf(old.theme, old.accent, old.haptics, old.readingSize))
         // Progress saved before the best streak was kept takes the current streak as the best.
         assertEquals(4, ProgressCodec.decode("""{"version":1,"streak":4}""").bestStreak)
         // Scores saved before PD2 came were PD3's, by part name.

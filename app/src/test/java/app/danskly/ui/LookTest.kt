@@ -25,22 +25,19 @@ class LookTest : UiTest() {
     @Test
     fun themeAndAccentAreChosenInSettings() {
         launch(Route.Settings, dark = null)
-        assertEquals(ThemeMode.SYSTEM, settings.theme)
-        clickTag("picker:theme")
-        clickTag("option:theme:Темна")
+        // Dark by default; the phone's setting is no longer an option.
         assertEquals(ThemeMode.DARK, settings.theme)
+        assertFalse(exists("Як у телефоні"))
         assertTrue(exists("Колір акценту: червоний"))
         clickTag("accent:BLUE")
         assertEquals(AccentColor.BLUE, settings.accent)
         assertTrue(exists("Колір акценту: синій"))
-        clickTag("picker:theme")
-        clickTag("option:theme:Світла")
+        click("Світла")
         assertEquals(ThemeMode.LIGHT, settings.theme)
         clickTag("accent:PURPLE")
         assertEquals(AccentColor.PURPLE, settings.accent)
-        clickTag("picker:theme")
-        clickTag("option:theme:Як у телефоні")
-        assertEquals(ThemeMode.SYSTEM, settings.theme)
+        click("Темна")
+        assertEquals(ThemeMode.DARK, settings.theme)
     }
 
     @Test

@@ -135,7 +135,7 @@ fun SettingsScreen(graph: AppGraph) {
         Picker("goal", LearningGoal.entries.map { Option(it, it.emoji, it.title) }, s.goal, "Слова й теми підбираються під мету") { repo.setGoal(it) }
 
         SectionTitle("Вигляд", "Udseende")
-        Picker("theme", ThemeMode.entries.map { Option(it, it.emoji, it.title) }, s.theme, "Тема оформлення") { mode -> repo.updateSettings { it.copy(theme = mode) } }
+        Segmented(ThemeMode.entries.map { it to it.title }, s.theme) { mode -> repo.updateSettings { it.copy(theme = mode) } }
         Text("Колір акценту: ${s.accent.title.lowercase()}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
         AccentPicker(s.accent) { color -> repo.updateSettings { it.copy(accent = color) } }
         GroupedList(listOf(0)) {
