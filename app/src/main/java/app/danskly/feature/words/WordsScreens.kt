@@ -177,27 +177,26 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             .testTag("topic:${topic.name}"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Icon and names centred in the space above the count; the counts line up across a row.
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Box {
-                Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(iconBrush(if (learned) p.ok else color)), contentAlignment = Alignment.Center) {
-                    Text(topic.icon, fontSize = 26.sp)
-                }
-                if (learned) {
-                    // The tick jumps onto the tile when the topic shows as passed.
-                    Box(
-                        Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).popIn().size(22.dp)
-                            .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
-                            .testTag("learned:${topic.name}"),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("✓", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    }
+        // The icons line up across a row, the names are centred under them and the counts line up at the bottom.
+        Box {
+            Box(Modifier.size(60.dp).clip(RoundedCornerShape(16.dp)).background(iconBrush(if (learned) p.ok else color)), contentAlignment = Alignment.Center) {
+                Text(topic.icon, fontSize = 30.sp)
+            }
+            if (learned) {
+                // The tick jumps onto the tile when the topic shows as passed.
+                Box(
+                    Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).popIn().size(22.dp)
+                        .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
+                        .testTag("learned:${topic.name}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("✓", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
+        }
+        Column(Modifier.weight(1f).padding(top = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Text(
                 topic.name,
-                Modifier.padding(top = 6.dp),
                 color = p.ink,
                 // Large phone fonts grow the name only a little, so long names never break inside a word.
                 fontSize = 13.sp * nameScale,
