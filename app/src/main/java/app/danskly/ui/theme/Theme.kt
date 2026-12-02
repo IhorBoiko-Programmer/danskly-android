@@ -26,17 +26,18 @@ data class Palette(
     val blobCool: Color,
 )
 
+/** The light look, toned down: a soft grey background and frosted cards that do not glare. */
 val LightPalette = Palette(
-    background = Color(0xFFF2F2F7),
-    glass = Color(0xA8FFFFFF),
+    background = Color(0xFFDDDFE5),
+    glass = Color(0xB8EEEFF3),
     ink = Color(0xFF1C1C1E),
-    muted = Color(0xFF6C6C70),
-    line = Color(0x293C3C43),
+    muted = Color(0xFF5C5C62),
+    line = Color(0x333C3C43),
     accent = Color(0xFFC8102E),
-    ok = Color(0xFF248A3D),
-    bad = Color(0xFFD70015),
-    blobWarm = Color(0xFFFFD9DE),
-    blobCool = Color(0xFFD2E5FF),
+    ok = Color(0xFF1F7A36),
+    bad = Color(0xFFC40012),
+    blobWarm = Color(0xFFE9C6CC),
+    blobCool = Color(0xFFC3D2E8),
 )
 
 val DarkPalette = Palette(
