@@ -351,7 +351,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     if (auto && !flipped) LaunchedEffect(word) { speaker.speak(word.display) }
 
     ScreenColumn {
-        FlipCard(word, flipped, color, repo.content.details[word.danish]?.examples?.firstOrNull()) { flipped = !flipped }
+        val cardExample = repo.content.details[word.danish]?.examples?.firstOrNull()
+        FlipCard(word, flipped, color, cardExample) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             SpeakPair(word.display, big = true)
             Chip("Автоозвучення", selected = auto) {
@@ -362,6 +363,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         if (flipped) {
             val example = progress.exampleSentences[word.danish]
             when {
+                // The card already shows an example: no second one, and no button to make one.
+                cardExample != null -> Unit
                 example != null -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(example.danish, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())

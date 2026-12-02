@@ -127,7 +127,8 @@ class MotionTest : UiTest() {
         assertTrue(exists("Додано слів: 2"))
 
         slow.gate = CompletableDeferred()
-        graph.navigator.open(Route.Cards("Подорожі"))
+        graph.repository.addCustomWord(app.danskly.core.model.Word("en pude", "подушка", "Пробна тема"))
+        graph.navigator.open(Route.Cards("Пробна тема"))
         compose.waitForIdle()
         clickTag("flip-card")
         click("Показати приклад")

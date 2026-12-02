@@ -167,9 +167,21 @@ class TopicScreenTest : UiTest() {
 
 class CardsScreenTest : UiTest() {
 
+    /** A word of the learner's own has no ready example, so the card offers to make one. */
+    private fun ownWord(g: app.danskly.AppGraph = testGraph()) = g.also {
+        it.repository.addCustomWord(app.danskly.core.model.Word("en pude", "подушка", OWN))
+        it.repository.addCustomWord(app.danskly.core.model.Word("et viskestykke", "рушник для посуду", OWN))
+    }
+
+    private val own = Route.Cards(OWN)
+
+    private companion object {
+        const val OWN = "Пробна тема"
+    }
+
     @Test
     fun flipGradeSpeakAndExample() {
-        launch(Route.Cards("Подорожі"))
+        launch(own, ownWord())
         assertTrue(exists("торкнись, щоб побачити переклад"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
         clickTag("flip-card")
@@ -185,6 +197,14 @@ class CardsScreenTest : UiTest() {
     }
 
     @Test
+    fun aCardWithItsOwnExampleOffersNoOther() {
+        launch(Route.Cards("Подорожі"))
+        clickTag("flip-card")
+        assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("card-example"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        assertFalse(exists("Показати приклад"))
+    }
+
+    @Test
     fun autoSpeakToggle() {
         launch(Route.Cards(null))
         click("Автоозвучення")
@@ -196,7 +216,7 @@ class CardsScreenTest : UiTest() {
 
     @Test
     fun opensDetailsAndShowsExampleErrors() {
-        launch(Route.Cards("Подорожі"), testGraph(ai = FakeAiClient(error = AiErrorKind.NETWORK)))
+        launch(own, ownWord(testGraph(ai = FakeAiClient(error = AiErrorKind.NETWORK))))
         clickTag("flip-card")
         click("Показати приклад")
         assertTrue(exists(AiErrorKind.NETWORK.message))
@@ -206,7 +226,7 @@ class CardsScreenTest : UiTest() {
 
     @Test
     fun noExampleButtonWithoutServer() {
-        launch(Route.Cards("Подорожі"), testGraph(serverUrl = ""))
+        launch(own, ownWord(testGraph(serverUrl = "")))
         clickTag("flip-card")
         assertFalse(exists("Показати приклад"))
     }
