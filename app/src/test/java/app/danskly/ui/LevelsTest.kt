@@ -61,8 +61,12 @@ class LevelsScreensTest : UiTest() {
         click("3 · B2+")
         assertEquals(Level.ADVANCED, settings.level)
         assertTrue(exists(Level.ADVANCED.description))
-        click("Подорожі й відпочинок")
+        clickTag("picker:goal")
+        clickTag("option:goal:Подорожі й відпочинок")
         assertEquals(LearningGoal.TRAVEL, settings.goal)
+        // The list closes again and the row shows the new goal.
+        assertFalse(exists("Робота"))
+        assertTrue(exists("Подорожі й відпочинок"))
     }
 
     @Test

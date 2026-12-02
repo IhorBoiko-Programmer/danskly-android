@@ -45,7 +45,7 @@ object Reminders {
                 fresh > 0 -> add("$fresh нових ${words(fresh)} на сьогодні")
                 else -> add("Кілька хвилин практики — і мета дня виконана")
             }
-            if (streak > 1 && done == 0) add("не перерви серію: $streak дн. 🔥")
+            if (streak > 1 && !repo.dayComplete()) add("зроби завдання дня, щоб не перервати серію: $streak дн. 🔥")
         }
         return ReminderMessage("Час для данської 🇩🇰", parts.joinToString(" · "))
     }

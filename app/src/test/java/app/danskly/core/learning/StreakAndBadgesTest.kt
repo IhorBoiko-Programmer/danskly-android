@@ -18,7 +18,7 @@ class StreakAndBadgesTest {
     private val p get() = repo.progress.value
 
     private fun days(n: Int) = repeat(n) {
-        repo.recordAction()
+        repo.finishDay()
         clock.advanceDays(1)
     }
 
@@ -40,7 +40,7 @@ class StreakAndBadgesTest {
         assertEquals(7, repo.currentStreak())
         assertEquals(1, repo.daysToFreeze())
         assertFalse(repo.freezeSavedToday())
-        repo.recordAction()
+        repo.finishDay()
         assertEquals(8, p.streak)
         assertEquals(0, p.freezes)
         assertTrue(repo.freezeSavedToday())
@@ -56,7 +56,7 @@ class StreakAndBadgesTest {
         // Two days missed and only one freeze.
         assertEquals(0, repo.currentStreak())
         assertEquals(0, repo.daysToFreeze())
-        repo.recordAction()
+        repo.finishDay()
         assertEquals(1, p.streak)
         assertEquals(1, p.freezes)
         assertEquals(7, p.bestStreak)
@@ -70,7 +70,7 @@ class StreakAndBadgesTest {
         clock.advanceDays(2)
         assertEquals(28, repo.currentStreak())
         assertEquals(2, repo.daysToFreeze())
-        repo.recordAction()
+        repo.finishDay()
         assertEquals(29, p.streak)
         assertEquals(0, p.freezes)
     }
@@ -116,7 +116,7 @@ class StreakAndBadgesTest {
     fun aNewBadgeIsCelebrated() {
         days(2)
         val before = Milestones.of(repo)
-        repo.recordAction()
+        repo.finishDay()
         val now = Milestones.of(repo)
         assertEquals("🏅 Нова нагорода: 🔥 3 дні поспіль", Milestones.celebrate(before, now))
     }
@@ -135,6 +135,7 @@ class WidgetTextTest {
         assertEquals("Слово дня: ${repo.wordOfDay().danish}", fresh.next)
         repeat(7) {
             repo.grade(repo.words[it], true)
+            repo.finishDay()
             clock.advanceDays(1)
         }
         val week = WidgetText.of(repo)

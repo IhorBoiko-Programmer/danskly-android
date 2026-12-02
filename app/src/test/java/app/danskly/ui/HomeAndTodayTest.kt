@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import app.danskly.core.exercise.ExerciseType
+import app.danskly.core.learning.finishDay
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.feature.home.greetingFor
@@ -85,6 +86,12 @@ class HomeScreenTest : UiTest() {
         repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL) { g.repository.recordAction() }
         launch(g = g)
         assertTrue(exists("🎉 Мету дня виконано!"))
+        // The goal alone does not grow the streak: the day's tasks do.
+        assertFalse(exists(" серія 1 дн."))
+        assertTrue(exists("Завдання дня: 0 з 4"))
+        g.repository.finishDay()
+        compose.waitForIdle()
+        assertTrue(exists("✅ Завдання дня виконано"))
         assertTrue(exists(" серія 1 дн."))
     }
 
@@ -113,6 +120,7 @@ class HomeScreenTest : UiTest() {
         assertTrue(exists("0 з 20 дій"))
         graph.repository.recordAction()
         graph.repository.grade(graph.repository.findWord("bog")!!, true)
+        graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("серія 1 дн.", substring = true))
         assertTrue(exists("Вивчено 0"))
@@ -193,6 +201,14 @@ class TodayScreenTest : UiTest() {
         g.repository.newWordsToday().forEach { g.repository.grade(it, true) }
         launch(Route.Today, g)
         assertTrue(exists("Денну мету виконано!", substring = true))
+        // Nothing to review counts as done; three tasks are still to go before the day joins the streak.
+        assertTrue(exists("🔥 Виконай усі завдання дня, щоб продовжити серію. Залишилось: 3 з 4."))
+        assertFalse(exists(" серія 1 дн."))
+        g.repository.markDone(app.danskly.core.model.DailyTask.RULE)
+        g.repository.markDone(app.danskly.core.model.DailyTask.EXERCISE)
+        g.repository.markDone(app.danskly.core.model.DailyTask.READING)
+        compose.waitForIdle()
+        assertTrue(exists("🔥 Усі завдання дня виконано — день зараховано в серію!"))
         assertTrue(exists(" серія 1 дн."))
         assertTrue(exists("На сьогодні все повторено"))
     }

@@ -2,6 +2,7 @@ package app.danskly.core.reminder
 
 import app.danskly.core.TestContent
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.finishDay
 import app.danskly.core.progress.InMemoryProgressStore
 import app.danskly.core.time.FixedClock
 import java.time.ZoneId
@@ -45,14 +46,18 @@ class RemindersTest {
     fun dueWordsComeFirstAndAStreakIsMentionedUntilTheLearnerStarts() {
         val words = repo.words.take(3)
         words.forEach { repo.grade(it, true) }
+        repo.finishDay()
         clock.advanceDays(1)
-        repeat(1) { repo.recordAction() }
+        repo.finishDay()
         clock.advanceDays(1)
         // A two-day streak that today has not continued yet.
         val m = Reminders.message(repo)!!
         assertTrue(m.text, m.text.startsWith("3 слова чекають на повторення"))
-        assertTrue(m.text, m.text.contains("не перерви серію: 2 дн."))
+        assertTrue(m.text, m.text.contains("зроби завдання дня, щоб не перервати серію: 2 дн."))
+        // Practice alone keeps the hint; finishing the day's tasks removes it.
         repo.grade(words[0], true)
+        assertTrue(Reminders.message(repo)!!.text.contains("серію"))
+        repo.finishDay()
         assertEquals(false, Reminders.message(repo)!!.text.contains("серію"))
         // A lost streak is not mentioned.
         clock.advanceDays(5)

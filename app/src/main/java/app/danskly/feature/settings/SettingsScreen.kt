@@ -132,12 +132,10 @@ fun SettingsScreen(graph: AppGraph) {
         Text(s.level.description, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
 
         SectionTitle("Для чого вчу данську", "Hvorfor lærer jeg dansk")
-        GroupedList(LearningGoal.entries) { g ->
-            ListRow(g.emoji, g.title, null, trailing = if (s.goal == g) "✓" else "") { repo.setGoal(g) }
-        }
+        Picker("goal", LearningGoal.entries.map { Option(it, it.emoji, it.title) }, s.goal, "Слова й теми підбираються під мету") { repo.setGoal(it) }
 
         SectionTitle("Вигляд", "Udseende")
-        Segmented(ThemeMode.entries.map { it to it.title }, s.theme) { mode -> repo.updateSettings { it.copy(theme = mode) } }
+        Picker("theme", ThemeMode.entries.map { Option(it, it.emoji, it.title) }, s.theme, "Тема оформлення") { mode -> repo.updateSettings { it.copy(theme = mode) } }
         Text("Колір акценту: ${s.accent.title.lowercase()}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
         AccentPicker(s.accent) { color -> repo.updateSettings { it.copy(accent = color) } }
         GroupedList(listOf(0)) {
@@ -276,6 +274,32 @@ private fun VoicePicker(voices: List<Voice>, chosen: Voice?, automatic: Boolean,
                 ListRow("🔈", v.name, describe(v), trailing = if (!automatic && v == chosen) "✓" else "") {
                     open = false
                     onPick(v.name)
+                }
+            }
+        }
+    }
+}
+
+/** One choice in a [Picker]. */
+private class Option<T>(val value: T, val icon: String, val title: String)
+
+/** The chosen option in one row; a tap opens all options in a column below it, like the voice picker. */
+@Composable
+private fun <T> Picker(name: String, options: List<Option<T>>, chosen: T?, hint: String, onPick: (T) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val current = options.firstOrNull { it.value == chosen }
+    Glass {
+        Box(Modifier.testTag("picker:$name")) {
+            ListRow(current?.icon ?: "🎯", current?.title ?: "Не вибрано", hint, trailing = if (open) "▴" else "▾") { open = !open }
+        }
+        if (open) {
+            options.forEach { o ->
+                RowDivider()
+                Box(Modifier.testTag("option:$name:${o.title}")) {
+                    ListRow(o.icon, o.title, null, trailing = if (o.value == chosen) "✓" else "") {
+                        open = false
+                        onPick(o.value)
+                    }
                 }
             }
         }

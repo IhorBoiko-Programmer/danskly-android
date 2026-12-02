@@ -51,18 +51,43 @@ class LearningRepositoryTest {
 
     @Test
     fun streakGrowsOnConsecutiveDaysAndResetsAfterAGap() {
+        // Practice alone does not count: the day joins the streak once all of today's tasks are done.
         repo.recordAction()
         repo.recordAction()
-        assertEquals(1, repo.progress.value.streak)
+        assertEquals(0, repo.progress.value.streak)
         assertEquals(2, repo.todayLog().actions)
-        clock.advanceDays(1)
-        repo.recordAction()
-        assertEquals(2, repo.progress.value.streak)
-        assertEquals(1, repo.todayLog().actions)
-        clock.advanceDays(3)
+        assertEquals(DailyTask.entries, repo.tasksLeft())
+        repo.recordAction(DailyTask.RULE)
+        repo.markDone(DailyTask.EXERCISE)
+        repo.markDone(DailyTask.READING)
+        assertEquals(listOf(DailyTask.REVIEW), repo.tasksLeft())
+        assertFalse(repo.dayComplete())
+        assertEquals(0, repo.progress.value.streak)
+        repo.markDone(DailyTask.REVIEW)
+        assertTrue(repo.dayComplete())
+        assertEquals(1, repo.progress.value.streak)
+        // Doing more the same day does not count twice.
         repo.recordAction(DailyTask.RULE)
         assertEquals(1, repo.progress.value.streak)
-        assertEquals(setOf(DailyTask.RULE), repo.todayLog().done)
+        clock.advanceDays(1)
+        repo.recordAction()
+        assertEquals(1, repo.todayLog().actions)
+        repo.finishDay()
+        assertEquals(2, repo.progress.value.streak)
+        clock.advanceDays(3)
+        repo.finishDay()
+        assertEquals(1, repo.progress.value.streak)
+    }
+
+    @Test
+    fun withNothingToReviewTheReviewCountsAsDone() {
+        repo.newWordsToday().forEach { repo.grade(it, true) }
+        assertEquals(listOf(DailyTask.RULE, DailyTask.EXERCISE, DailyTask.READING), repo.tasksLeft())
+        repo.markDone(DailyTask.RULE)
+        repo.markDone(DailyTask.EXERCISE)
+        repo.recordAction(DailyTask.READING)
+        assertTrue(repo.dayComplete())
+        assertEquals(1, repo.progress.value.streak)
     }
 
     @Test

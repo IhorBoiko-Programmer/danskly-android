@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextInput
+import app.danskly.core.learning.finishDay
 import app.danskly.core.navigation.Route
 import app.danskly.feature.photo.FIXED
 import app.danskly.support.FakeAiClient
@@ -48,7 +49,7 @@ class MotionTest : UiTest() {
         val g = testGraph()
         launch(g = g)
         assertFalse(has("flame"))
-        g.repository.recordAction()
+        g.repository.finishDay()
         compose.waitForIdle()
         assertTrue(has("flame"))
         assertTrue(exists(" серія 1 дн."))

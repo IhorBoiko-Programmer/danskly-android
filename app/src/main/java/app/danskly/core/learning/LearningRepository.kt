@@ -135,20 +135,43 @@ class LearningRepository(
         recordAction()
     }
 
-    /** Counts one learning action for today's goal and the streak; optionally ticks a daily task. */
-    fun recordAction(task: DailyTask? = null) = update { p ->
-        val today = clock.today().toString()
-        val log = p.todayLog(today)
-        val history = (p.history + (today to (p.history[today] ?: 0) + 1)).toSortedMap().entries.toList()
-            .takeLast(Progress.HISTORY_DAYS).associate { it.key to it.value }
-        p.withStreak(today).copy(day = log.copy(actions = log.actions + 1, done = log.done + listOfNotNull(task)), history = history)
+    /** Counts one learning action for today's goal; optionally ticks a daily task (which may complete the day). */
+    fun recordAction(task: DailyTask? = null) {
+        val free = nothingToReview()
+        update { p ->
+            val today = clock.today().toString()
+            val log = p.todayLog(today)
+            val history = (p.history + (today to (p.history[today] ?: 0) + 1)).toSortedMap().entries.toList()
+                .takeLast(Progress.HISTORY_DAYS).associate { it.key to it.value }
+            p.copy(day = log.copy(actions = log.actions + 1, done = log.done + listOfNotNull(task)), history = history).counted(today, free)
+        }
     }
 
     /** Ticks a daily task without counting an extra action. */
-    fun markDone(task: DailyTask) = update { p ->
-        val today = clock.today().toString()
-        val log = p.todayLog(today)
-        p.copy(day = log.copy(done = log.done + task))
+    fun markDone(task: DailyTask) {
+        val free = nothingToReview()
+        update { p ->
+            val today = clock.today().toString()
+            val log = p.todayLog(today)
+            p.copy(day = log.copy(done = log.done + task)).counted(today, free)
+        }
+    }
+
+    /** Today's tasks still to do for the streak; the review counts as done when there is nothing to review. */
+    fun tasksLeft(): List<DailyTask> {
+        val done = todayLog().done
+        return DailyTask.entries.filter { it !in done && !(it == DailyTask.REVIEW && nothingToReview()) }
+    }
+
+    /** True once every task of "Сьогодні" is done today, so the day counts for the streak. */
+    fun dayComplete(): Boolean = tasksLeft().isEmpty()
+
+    private fun nothingToReview(): Boolean = dueWords().isEmpty() && newWordsToday().isEmpty()
+
+    /** The day joins the streak once all of today's tasks are done. */
+    private fun Progress.counted(today: String, nothingToReview: Boolean): Progress {
+        val needed = DailyTask.entries.filter { !(it == DailyTask.REVIEW && nothingToReview) }
+        return if (todayLog(today).done.containsAll(needed)) withStreak(today) else this
     }
 
     fun recordQuizAnswer(correct: Boolean) {
@@ -279,7 +302,7 @@ class LearningRepository(
     private fun Progress.todayLog(today: String): DayLog = day?.takeIf { it.date == today } ?: DayLog(today)
 
     /**
-     * Today's first action: the streak grows if the learner was here yesterday, or if freezes cover the days
+     * The day all tasks are done: the streak grows if yesterday was done too, or if freezes cover the days
      * missed in between. Every 7 days in a row earn a freeze (at most [MAX_FREEZES]).
      */
     private fun Progress.withStreak(today: String): Progress {

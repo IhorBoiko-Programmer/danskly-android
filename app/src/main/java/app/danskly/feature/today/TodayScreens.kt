@@ -55,6 +55,7 @@ import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
+import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
@@ -108,8 +109,14 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
             }
         }
         FreezeNote(repo, progress)
+        // The day joins the streak once all four tasks below are done.
+        val left = remember(progress) { repo.tasksLeft() }
+        Note(
+            if (left.isEmpty()) "🔥 Усі завдання дня виконано — день зараховано в серію!" else "🔥 Виконай усі завдання дня, щоб продовжити серію. Залишилось: ${left.size} з ${items.size}.",
+            Modifier.padding(bottom = 12.dp).testTag("streak-rule"),
+        )
         GroupedList(items) { item ->
-            val done = item.task in log.done
+            val done = item.task !in left
             ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else TileColors.today.first) { graph.navigator.open(item.route) }
         }
         // Yesterday's mistakes, when there are some to go over today.

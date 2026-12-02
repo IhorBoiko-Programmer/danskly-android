@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import app.danskly.DansklyApplication
 import app.danskly.R
+import app.danskly.core.learning.finishDay
 import app.danskly.support.testGraph
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -38,6 +39,7 @@ class DansklyWidgetTest {
         assertEquals("Сьогодні: 0 з 20", line(id, R.id.widget_goal))
         assertEquals("Слово дня: ${g.repository.wordOfDay().danish}", line(id, R.id.widget_next))
         g.repository.recordAction()
+        g.repository.finishDay()
         DansklyWidget.refresh(app)
         assertEquals("🔥 1 дн.", line(id, R.id.widget_streak))
         assertEquals("Сьогодні: 1 з 20", line(id, R.id.widget_goal))

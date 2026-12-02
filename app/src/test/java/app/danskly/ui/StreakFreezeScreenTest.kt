@@ -2,6 +2,7 @@ package app.danskly.ui
 
 import androidx.compose.ui.test.hasTestTag
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.finishDay
 import app.danskly.core.navigation.Route
 import app.danskly.core.time.FixedClock
 import app.danskly.support.UiTest
@@ -19,7 +20,7 @@ class StreakFreezeScreenTest : UiTest() {
     /** A learner with a week in a row behind them (and so one freeze), who then skipped [skipped] days. */
     private fun weekThenSkip(skipped: Long) = testGraph(clock = clock).also { g ->
         repeat(7) {
-            g.repository.recordAction()
+            g.repository.finishDay()
             clock.advanceDays(1)
         }
         clock.advanceDays(skipped)
@@ -30,7 +31,7 @@ class StreakFreezeScreenTest : UiTest() {
         launch(Route.Today, weekThenSkip(1))
         assertTrue(exists("🧊 Ти пропустив 1 дн. Зроби сьогодні хоч одну вправу — і заморозка збереже серію."))
         assertTrue(exists(" серія 7 дн. · 🧊 1"))
-        graph.repository.recordAction()
+        graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("🧊 Заморозка врятувала твою серію! Нова — за кожні 7 днів поспіль."))
         assertTrue(exists(" серія 8 дн."))
@@ -62,12 +63,12 @@ class StreakFreezeScreenTest : UiTest() {
     fun aNewBadgeIsCelebrated() {
         val g = testGraph(clock = clock)
         repeat(2) {
-            g.repository.recordAction()
+            g.repository.finishDay()
             clock.advanceDays(1)
         }
         launch(Route.Today, g)
         compose.mainClock.autoAdvance = false
-        g.repository.recordAction()
+        g.repository.finishDay()
         compose.mainClock.advanceTimeBy(500)
         assertTrue(exists("🏅 Нова нагорода: 🔥 3 дні поспіль"))
     }

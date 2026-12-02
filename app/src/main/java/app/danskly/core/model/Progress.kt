@@ -49,10 +49,10 @@ data class Settings(
 }
 
 /** Light or dark look; [SYSTEM] follows the phone. */
-enum class ThemeMode(val title: String) {
-    SYSTEM("Як у телефоні"),
-    LIGHT("Світла"),
-    DARK("Темна"),
+enum class ThemeMode(val title: String, val emoji: String) {
+    SYSTEM("Як у телефоні", "📱"),
+    LIGHT("Світла", "☀️"),
+    DARK("Темна", "🌙"),
 }
 
 /** Accent colours to choose from, as 0xAARRGGBB for the light and the dark look. */

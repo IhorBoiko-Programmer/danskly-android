@@ -54,6 +54,7 @@ import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.Season
 import app.danskly.core.learning.Seasons
+import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
@@ -160,6 +161,15 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                         } else {
                             Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
                         }
+                        // The streak grows only on days when every task of "Сьогодні" is done.
+                        val left = remember(progress) { repo.tasksLeft().size }
+                        val tasks = DailyTask.entries.size
+                        Text(
+                            if (left == 0) "✅ Завдання дня виконано" else "Завдання дня: ${tasks - left} з $tasks",
+                            color = if (left == 0) p.ok else p.muted,
+                            fontSize = 13.sp,
+                            modifier = Modifier.padding(top = 2.dp).testTag("tasks-done"),
+                        )
                         // The streak on its own line, so it never squeezes into a narrow corner of the tile.
                         if (streak > 0) {
                             Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {

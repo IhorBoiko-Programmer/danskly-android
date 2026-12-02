@@ -1,13 +1,14 @@
 package app.danskly.ui
 
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.performScrollToNode
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ExerciseType
+import app.danskly.core.learning.finishDay
 import app.danskly.core.navigation.Route
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
@@ -170,7 +171,7 @@ class ScreenshotTest : UiTest() {
         val clock = app.danskly.core.time.FixedClock(20_000 * app.danskly.core.time.FixedClock.DAY_MILLIS)
         val g = testGraph(clock = clock)
         repeat(8) {
-            g.repository.recordAction()
+            g.repository.finishDay()
             clock.advanceDays(1)
         }
         g.repository.passTopic("Тіло")
