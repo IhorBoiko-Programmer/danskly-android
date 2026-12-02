@@ -247,7 +247,14 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), contentPadding = PaddingValues(16.dp)) {
         item {
             LargeTitle(topic ?: "Усі слова")
-            DanishLine(repo.topics.firstOrNull { it.name == topic }?.danish ?: "Alle ord", fontSize = 16.sp)
+            DanishLine(
+                when (topic) {
+                    null -> "Alle ord"
+                    LearningRepository.MY_WORDS -> "Mine ord"
+                    else -> repo.topics.firstOrNull { it.name == topic }?.danish.orEmpty()
+                },
+                fontSize = 16.sp,
+            )
             Subtitle("${words.size} слів · вивчено ${words.count { progress.isKnown(it) }} · ${repo.level.label}")
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }

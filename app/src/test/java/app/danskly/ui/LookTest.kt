@@ -103,6 +103,7 @@ class LookTest : UiTest() {
         launch(Route.Topic(LearningRepository.MY_WORDS))
         assertTrue(has("empty-state"))
         assertTrue(exists("Тут поки порожньо"))
+        assertTrue(has("da:Mine ord"))
     }
 
     @Test
