@@ -202,13 +202,13 @@ class TodayScreenTest : UiTest() {
         launch(Route.Today, g)
         assertTrue(exists("Денну мету виконано!", substring = true))
         // Nothing to review counts as done; three tasks are still to go before the day joins the streak.
-        assertTrue(exists("🔥 Виконай усі завдання дня, щоб продовжити серію. Залишилось: 3 з 4."))
+        assertTrue(exists("Завдання дня: 1 з 4 · виконай усі, і серія зросте"))
         assertFalse(exists(" серія 1 дн."))
         g.repository.markDone(app.danskly.core.model.DailyTask.RULE)
         g.repository.markDone(app.danskly.core.model.DailyTask.EXERCISE)
         g.repository.markDone(app.danskly.core.model.DailyTask.READING)
         compose.waitForIdle()
-        assertTrue(exists("🔥 Усі завдання дня виконано — день зараховано в серію!"))
+        assertTrue(exists("🔥 Усі завдання виконано — день зараховано в серію!"))
         assertTrue(exists(" серія 1 дн."))
         assertTrue(exists("На сьогодні все повторено"))
     }

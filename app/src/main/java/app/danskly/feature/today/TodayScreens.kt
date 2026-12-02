@@ -2,7 +2,6 @@ package app.danskly.feature.today
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,12 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontStyle
@@ -50,12 +46,12 @@ import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
+import app.danskly.ui.components.GoalRing
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
-import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
@@ -94,27 +90,47 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
     ScreenColumn {
         LargeTitle("Сьогодні", danish = "I dag")
         Subtitle(date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("uk"))))
-        Row(Modifier.padding(bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            GoalRing(log.actions / goal.toFloat())
-            Column(Modifier.padding(start = 16.dp)) {
-                Text("${log.actions} з $goal", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = p.ink)
-                Text(if (log.actions >= goal) "Денну мету виконано!" else "дій до денної мети", color = p.muted)
-                // The streak only once there is one, on its own line with the flame.
-                if (streak > 0) {
-                    Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Flame(streak, 15.sp)
-                        Text(" серія $streak дн.${if (progress.freezes > 0) " · 🧊 ${progress.freezes}" else ""}", color = p.muted, maxLines = 1)
+        // One card for the day: the goal ring, the streak and a bar for each of the four tasks.
+        val left = remember(progress) { repo.tasksLeft() }
+        Glass(Modifier.padding(bottom = 12.dp).testTag("today-summary"), padding = 18.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                GoalRing(log.actions, goal, TileColors.today.first, p.ok, size = 72.dp)
+                Column(Modifier.padding(start = 16.dp).weight(1f)) {
+                    Text(
+                        if (log.actions >= goal) "Денну мету виконано!" else "дій до денної мети",
+                        color = if (log.actions >= goal) p.ok else p.ink,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    // The streak only once there is one, with the flame.
+                    if (streak > 0) {
+                        Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Flame(streak, 15.sp)
+                            Text(" серія $streak дн.${if (progress.freezes > 0) " · 🧊 ${progress.freezes}" else ""}", color = p.muted, maxLines = 1)
+                        }
                     }
                 }
             }
+            // The day joins the streak once all four tasks are done.
+            Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items.forEach { item ->
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(if (item.task in left) p.line else p.ok),
+                    )
+                }
+            }
+            Text(
+                if (left.isEmpty()) "🔥 Усі завдання виконано — день зараховано в серію!" else "Завдання дня: ${items.size - left.size} з ${items.size} · виконай усі, і серія зросте",
+                color = if (left.isEmpty()) p.ok else p.muted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(top = 8.dp).testTag("streak-rule"),
+            )
         }
         FreezeNote(repo, progress)
-        // The day joins the streak once all four tasks below are done.
-        val left = remember(progress) { repo.tasksLeft() }
-        Note(
-            if (left.isEmpty()) "🔥 Усі завдання дня виконано — день зараховано в серію!" else "🔥 Виконай усі завдання дня, щоб продовжити серію. Залишилось: ${left.size} з ${items.size}.",
-            Modifier.padding(bottom = 12.dp).testTag("streak-rule"),
-        )
         GroupedList(items) { item ->
             val done = item.task !in left
             ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else TileColors.today.first) { graph.navigator.open(item.route) }
@@ -127,19 +143,6 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                 ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first, danish = "Mine fejl") { graph.navigator.open(Route.Mistakes) }
             }
         }
-    }
-}
-
-/** Ring that fills up as the learner approaches the daily goal. */
-@Composable
-fun GoalRing(fraction: Float) {
-    val p = LocalPalette.current
-    Canvas(Modifier.size(64.dp).testTag("goal-ring")) {
-        val stroke = 7.dp.toPx()
-        val inset = stroke / 2
-        val arcSize = Size(size.width - stroke, size.height - stroke)
-        drawArc(p.line, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
-        drawArc(p.accent, -90f, 360f * fraction.coerceIn(0f, 1f), false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
     }
 }
 
@@ -279,7 +282,7 @@ private fun FreezeNote(repo: app.danskly.core.learning.LearningRepository, progr
     val (saved, risk) = remember(progress) { repo.freezeSavedToday() to repo.daysToFreeze() }
     val text = when {
         saved -> "🧊 Заморозка врятувала твою серію! Нова — за кожні 7 днів поспіль."
-        risk > 0 -> "🧊 Ти пропустив $risk дн. Зроби сьогодні хоч одну вправу — і заморозка збереже серію."
+        risk > 0 -> "🧊 Ти пропустив $risk дн. Виконай сьогодні всі завдання дня — і заморозка збереже серію."
         else -> null
     }
     text?.let { app.danskly.ui.components.Note(it, Modifier.padding(bottom = 12.dp).testTag("freeze-note")) }

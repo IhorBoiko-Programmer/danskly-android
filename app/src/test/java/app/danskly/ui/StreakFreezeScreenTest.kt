@@ -29,7 +29,7 @@ class StreakFreezeScreenTest : UiTest() {
     @Test
     fun aFreezeWillSaveTheStreakAndThenSaysItDid() {
         launch(Route.Today, weekThenSkip(1))
-        assertTrue(exists("🧊 Ти пропустив 1 дн. Зроби сьогодні хоч одну вправу — і заморозка збереже серію."))
+        assertTrue(exists("🧊 Ти пропустив 1 дн. Виконай сьогодні всі завдання дня — і заморозка збереже серію."))
         assertTrue(exists(" серія 7 дн. · 🧊 1"))
         graph.repository.finishDay()
         compose.waitForIdle()
