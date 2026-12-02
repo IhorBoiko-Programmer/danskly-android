@@ -191,7 +191,7 @@ class TodayScreenTest : UiTest() {
     fun noStreakYetShowsNoStreakLine() {
         launch(Route.Today)
         assertTrue(exists("дій до денної мети"))
-        assertFalse(exists("серія", substring = true))
+        assertFalse(exists(" дн.", substring = true))
     }
 
     @Test
