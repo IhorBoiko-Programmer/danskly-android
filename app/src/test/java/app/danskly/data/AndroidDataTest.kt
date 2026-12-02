@@ -98,8 +98,8 @@ class AndroidSpeakerTest {
         assertFalse(s.isAvailable.value)
         s.speak("Hej")
         assertEquals(2, listeners.size)
-        assertTrue(s.isAvailable.value)
         listeners.last().onInit(TextToSpeech.SUCCESS)
+        assertTrue(s.isAvailable.value)
         assertEquals(listOf("Hej"), engine.spoken.map { it.first })
     }
 
