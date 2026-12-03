@@ -107,6 +107,6 @@ class UpdatesTest : UiTest() {
     fun settingsShowBundledContent() {
         launch(Route.Settings)
         assertTrue(exists("вбудовані"))
-        assertTrue(exists("Нові слова, правила й тексти завантажуються автоматично", substring = true))
+        assertFalse(exists("Нові слова, правила й тексти завантажуються автоматично", substring = true))
     }
 }
