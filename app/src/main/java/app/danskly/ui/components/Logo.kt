@@ -12,4 +12,4 @@ fun logo(season: Season?): Int = if (season?.snow == true) R.drawable.ic_launche
 fun logoScale(season: Season?): Float = if (season?.snow == true) HAT_SCALE else LOGO_SCALE
 
 private const val LOGO_SCALE = 1.75f
-private const val HAT_SCALE = 1.55f
+private const val HAT_SCALE = 1.4f
