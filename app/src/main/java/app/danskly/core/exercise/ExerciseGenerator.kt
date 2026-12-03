@@ -117,11 +117,9 @@ class ExerciseGenerator(
     }
 
     private fun verb(): ChoiceQuestion {
-        val candidates = content.verbs.values.filter { v ->
-            v.infinitive !in WordFormsBuilder.MODALS &&
-                !(v.infinitive.endsWith("s") && v.present == v.infinitive) &&
-                words().any { it.danish == "at ${v.infinitive}" }
-        }
+        val usable = content.verbs.values.filter { v -> v.infinitive !in WordFormsBuilder.MODALS && !(v.infinitive.endsWith("s") && v.present == v.infinitive) }
+        // Verbs from the learner's words; level 3 has almost none of the everyday verbs, so then any verb with forms.
+        val candidates = usable.filter { v -> words().any { it.danish == "at ${v.infinitive}" } }.ifEmpty { usable }
         val v = candidates.random(random)
         val inf = v.infinitive
         val endsE = inf.endsWith("e")
@@ -141,7 +139,7 @@ class ExerciseGenerator(
         return ChoiceQuestion(
             tag = ExerciseType.VERB.title,
             prompt = "at $inf → $name",
-            hint = words().firstOrNull { it.danish == "at $inf" }?.ukrainian,
+            hint = (words() + content.words).firstOrNull { it.danish == "at $inf" }?.ukrainian,
             options = options,
             answer = answer,
             speak = answer,

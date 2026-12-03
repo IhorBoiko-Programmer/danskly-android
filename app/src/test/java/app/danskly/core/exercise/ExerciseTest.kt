@@ -6,6 +6,7 @@ import app.danskly.core.model.Word
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
@@ -123,6 +124,24 @@ class ExerciseGeneratorTest {
         val only = listOf(Word("stol", "стілець", "T", Article.EN))
         val g = ExerciseGenerator(content, { only }, { false }, Random(1))
         repeat(10) { assertEquals("Рід іменника", g.next(ExerciseType.NOUN).tag) }
+    }
+
+    @Test
+    fun everyExerciseWorksAtEveryLevel() {
+        // The app gives the generator only the words of the learner's level; none of the types may run dry.
+        (1..3).forEach { level ->
+            val g = ExerciseGenerator(content, { content.words.filter { it.level == level } }, { true }, Random(level), true)
+            ExerciseType.entries.forEach { type -> repeat(25) { assertNotNull("$type at level $level", g.next(type)) } }
+        }
+    }
+
+    @Test
+    fun levelThreeVerbsComeFromTheFormsTable() {
+        val g = ExerciseGenerator(content, { content.words.filter { it.level == 3 } }, { false }, Random(4), true)
+        val q = g.next(ExerciseType.VERB) as ChoiceQuestion
+        assertTrue(q.prompt, q.prompt.startsWith("at "))
+        assertTrue(q.answer in q.options)
+        assertNotNull(q.hint)
     }
 
     @Test
