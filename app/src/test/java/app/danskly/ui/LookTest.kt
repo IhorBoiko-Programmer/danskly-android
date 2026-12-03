@@ -106,16 +106,16 @@ class LookTest : UiTest() {
     }
 
     @Test
-    fun homeSettingsButtonScrollsAwayWithThePage() {
+    fun homeSettingsButtonSitsBesideTheGreeting() {
         launch()
-        assertTrue(has("top-bar-plain"))
+        // No bar over the home screen: the gear is in the greeting's row and scrolls away with the page.
         assertFalse(has("top-bar"))
-        // The button sits at the top of the page, inside the scrolling content, not in a bar pinned above it.
-        val button = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot.top
+        val gear = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot
+        val greeting = compose.onNodeWithText("! · ", substring = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("$gear vs $greeting", gear.top < greeting.bottom && gear.bottom > greeting.top)
         compose.onNodeWithText("Мій прогрес").performScrollTo()
         compose.waitForIdle()
-        val scrolled = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot.top
-        assertTrue("$button → $scrolled", scrolled < button)
+        assertTrue(compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot.top < gear.top)
         compose.onNodeWithTag("settings").performScrollTo()
         compose.waitForIdle()
         clickTag("settings")

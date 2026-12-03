@@ -48,7 +48,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -94,14 +93,13 @@ fun AppBackground(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit, plain: Boolean = false, modifier: Modifier = Modifier) {
+fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit) {
     val p = LocalPalette.current
-    // On the home screen the bar has no background: only the settings button, and it scrolls away with the page.
     Row(
-        modifier
+        Modifier
             .fillMaxWidth()
-            .background(if (plain) Color.Transparent else p.glass)
-            .testTag(if (plain) "top-bar-plain" else "top-bar")
+            .background(p.glass)
+            .testTag("top-bar")
             // The status bar is hidden; the bar still keeps clear of the camera cut-out.
             .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top))
             .height(52.dp)
@@ -124,19 +122,7 @@ fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: B
         }
         Text(title, Modifier.weight(1f).testTag("title"), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = p.ink)
         Box(Modifier.width(96.dp), contentAlignment = Alignment.CenterEnd) {
-            if (showSettings) {
-                Icon(
-                    painterResource(R.drawable.ic_settings),
-                    contentDescription = "Налаштування",
-                    tint = p.accent,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button, onClick = onSettings)
-                        .padding(8.dp)
-                        .size(24.dp)
-                        .testTag("settings"),
-                )
-            }
+            if (showSettings) SettingsButton(onSettings)
         }
     }
 }
@@ -446,9 +432,18 @@ private const val PROGRESS_MS = 700
 private const val TINT_FILL = 0.16f
 private const val TINT_EDGE = 0.5f
 
-/** Stretches a child [by] past each side of its padded column, so a bar inside the page still reaches the screen's edges. */
-fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
-    val extra = by.roundToPx()
-    val placeable = measurable.measure(constraints.copy(minWidth = constraints.minWidth + 2 * extra, maxWidth = constraints.maxWidth + 2 * extra))
-    layout(placeable.width - 2 * extra, placeable.height) { placeable.place(-extra, 0) }
+/** The gear that opens Settings: in the top bar, and on the home screen next to the greeting. */
+@Composable
+fun SettingsButton(onClick: () -> Unit) {
+    Icon(
+        painterResource(R.drawable.ic_settings),
+        contentDescription = "Налаштування",
+        tint = LocalPalette.current.accent,
+        modifier = Modifier
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(8.dp)
+            .size(24.dp)
+            .testTag("settings"),
+    )
 }

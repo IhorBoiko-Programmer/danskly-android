@@ -14,12 +14,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,10 +69,9 @@ import app.danskly.ui.components.GoalRing
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.SettingsButton
 import app.danskly.ui.components.SpeakButton
-import app.danskly.ui.components.TopBar
 import app.danskly.ui.components.appear
-import app.danskly.ui.components.bleed
 import app.danskly.ui.components.logo
 import app.danskly.ui.components.logoScale
 import app.danskly.ui.components.playIntro
@@ -119,13 +123,17 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
 
     ScreenColumn {
         // Only the settings button, at the top of the page: it scrolls away with everything else.
-        TopBar("", showBack = false, onBack = {}, showSettings = true, onSettings = { open(Route.Settings) }, plain = true, modifier = Modifier.bleed(16.dp))
-        Text(
-            buildAnnotatedString {
-                withStyle(SpanStyle(color = p.accent, fontWeight = FontWeight.SemiBold)) { append("$da! ") }
-                withStyle(SpanStyle(color = p.muted)) { append("· $uk") }
-            },
-        )
+        // The greeting with the settings gear beside it: no bar over the home screen, and it scrolls away with the page.
+        Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top)), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(color = p.accent, fontWeight = FontWeight.SemiBold)) { append("$da! ") }
+                    withStyle(SpanStyle(color = p.muted)) { append("· $uk") }
+                },
+                Modifier.weight(1f),
+            )
+            SettingsButton { open(Route.Settings) }
+        }
         Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(Color(0xFFFF6B81), p.accent, Color(0xFF96061F))))) {
                 val season = Seasons.of(repo.today())
