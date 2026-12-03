@@ -5,6 +5,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import app.danskly.core.navigation.Route
@@ -39,6 +41,13 @@ class MainActivityTest {
             scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             compose.waitForIdle()
             assertEquals(Route.Home, graph.navigator.current)
+            // The status bar stays hidden; a swipe from the top shows it for a moment.
+            scenario.onActivity {
+                it.onWindowFocusChanged(false)
+                it.onWindowFocusChanged(true)
+                val bars = WindowCompat.getInsetsController(it.window, it.window.decorView)
+                assertEquals(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE, bars.systemBarsBehavior)
+            }
         }
     }
 

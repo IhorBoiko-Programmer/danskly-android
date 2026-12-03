@@ -2,12 +2,15 @@ package app.danskly
 
 import android.app.Application
 import android.os.Bundle
-import app.danskly.data.AndroidSpeaker
-import app.danskly.data.DansklyWidget
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import app.danskly.data.AndroidSpeaker
+import app.danskly.data.DansklyWidget
 import app.danskly.ui.DansklyApp
 
 class DansklyApplication : Application() {
@@ -22,6 +25,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        hideStatusBar()
         val graph = (application as DansklyApplication).graph()
         // The welcome screen shows on a fresh start, not when the screen rotates.
         val fresh = savedInstanceState == null
@@ -32,6 +36,18 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         ((application as DansklyApplication).graph().speaker as? AndroidSpeaker)?.wake()
+    }
+
+    /** Back from another app or a system dialog: the status bar hides again. */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideStatusBar()
+    }
+
+    /** No clock and battery over the app; a swipe from the top shows them for a moment. */
+    private fun hideStatusBar() = WindowCompat.getInsetsController(window, window.decorView).run {
+        systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        hide(WindowInsetsCompat.Type.statusBars())
     }
 
     /** Leaving the app: the home-screen widget shows what was just done. */
