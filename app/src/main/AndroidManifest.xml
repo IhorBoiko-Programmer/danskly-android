@@ -27,15 +27,34 @@
         android:theme="@style/Theme.Danskly">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".DansklyActivity"
             android:exported="true"
             android:theme="@style/Theme.Danskly.Splash"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- The icon in the phone's app list. ".MainActivity" keeps the name older versions used, so an icon
+             already on the home screen keeps working. In the winter holidays the app swaps it for the one with a hat. -->
+        <activity-alias
+            android:name=".MainActivity"
+            android:exported="true"
+            android:targetActivity=".DansklyActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias
+            android:name=".HolidayLauncher"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_holiday"
+            android:roundIcon="@mipmap/ic_launcher_holiday"
+            android:targetActivity=".DansklyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <receiver
             android:name=".data.ReminderReceiver"

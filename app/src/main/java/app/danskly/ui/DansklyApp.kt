@@ -106,7 +106,7 @@ fun DansklyApp(graph: AppGraph, dark: Boolean? = null, showIntro: Boolean = fals
         Crossfade(stage, animationSpec = tween(INTRO_FADE_MS), label = "stage") { s ->
             // if/else rather than `when`: no generated fallback branch that could never run.
             if (s == Stage.INTRO) {
-                IntroScreen(onDone = { intro = false })
+                IntroScreen(Seasons.of(graph.repository.today()), onDone = { intro = false })
             } else if (s == Stage.ONBOARDING) {
                 OnboardingScreen(graph.repository)
             } else {

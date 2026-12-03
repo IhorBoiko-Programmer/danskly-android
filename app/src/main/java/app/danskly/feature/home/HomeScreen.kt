@@ -48,7 +48,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
-import app.danskly.R
 import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.LearningRepository
@@ -62,11 +61,13 @@ import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GoalRing
+import app.danskly.ui.components.LOGO_SCALE
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.appear
+import app.danskly.ui.components.logo
 import app.danskly.ui.components.playIntro
 import app.danskly.ui.components.popIn
 import app.danskly.ui.theme.LocalPalette
@@ -123,7 +124,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         )
         Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(Color(0xFFFF6B81), p.accent, Color(0xFF96061F))))) {
-                Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(48.dp).scale(1.5f))
+                Image(painterResource(logo(Seasons.of(repo.today()))), contentDescription = null, modifier = Modifier.size(48.dp).scale(LOGO_SCALE).testTag("logo"))
             }
             Text(
                 buildAnnotatedString {

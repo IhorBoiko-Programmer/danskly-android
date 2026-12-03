@@ -34,7 +34,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.danskly.R
+import app.danskly.core.learning.Season
+import app.danskly.ui.components.LOGO_SCALE
+import app.danskly.ui.components.logo as logoDrawable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 
@@ -43,7 +45,7 @@ import kotlinx.coroutines.delay
  * and after a short moment the app opens. A tap anywhere skips it.
  */
 @Composable
-fun IntroScreen(onDone: () -> Unit) {
+fun IntroScreen(season: Season? = null, onDone: () -> Unit) {
     val logo = remember { Animatable(0.6f) }
     val text = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -71,7 +73,7 @@ fun IntroScreen(onDone: () -> Unit) {
                     .background(Color.White.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(LOGO).scale(1.5f))
+                Image(painterResource(logoDrawable(season)), contentDescription = null, modifier = Modifier.size(LOGO).scale(LOGO_SCALE))
             }
             Text(
                 "Danskly",

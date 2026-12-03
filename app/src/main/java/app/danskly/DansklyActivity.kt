@@ -9,8 +9,10 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import app.danskly.core.learning.Seasons
 import app.danskly.data.AndroidSpeaker
 import app.danskly.data.DansklyWidget
+import app.danskly.data.LauncherIcon
 import app.danskly.ui.DansklyApp
 
 class DansklyApplication : Application() {
@@ -20,7 +22,7 @@ class DansklyApplication : Application() {
     fun graph(): AppGraph = graph ?: AppGraph.create(this).also { graph = it }
 }
 
-class MainActivity : ComponentActivity() {
+class DansklyActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -54,5 +56,12 @@ class MainActivity : ComponentActivity() {
     override fun onPause() {
         super.onPause()
         DansklyWidget.refresh(this)
+    }
+
+    /** Out of sight: the icon in the app list gets its hat in the winter holidays, or loses it after them. */
+    override fun onStop() {
+        super.onStop()
+        val graph = (application as DansklyApplication).graph()
+        LauncherIcon.apply(this, Seasons.of(graph.repository.today())?.snow == true)
     }
 }

@@ -8,8 +8,8 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import app.danskly.DansklyActivity
 import app.danskly.DansklyApplication
-import app.danskly.MainActivity
 import app.danskly.R
 import app.danskly.core.reminder.ReminderAlarm
 import app.danskly.core.reminder.ReminderMessage
@@ -58,7 +58,7 @@ class ReminderReceiver : BroadcastReceiver() {
         val open = PendingIntent.getActivity(
             context,
             0,
-            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            Intent(context, DansklyActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = Notification.Builder(context, CHANNEL)
