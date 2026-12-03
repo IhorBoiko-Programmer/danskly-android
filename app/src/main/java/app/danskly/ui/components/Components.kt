@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -93,11 +94,11 @@ fun AppBackground(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit, plain: Boolean = false) {
+fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit, plain: Boolean = false, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
-    // On the home screen the bar has no background: only the settings button, pinned in the corner.
+    // On the home screen the bar has no background: only the settings button, and it scrolls away with the page.
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .background(if (plain) Color.Transparent else p.glass)
             .testTag(if (plain) "top-bar-plain" else "top-bar")
@@ -444,3 +445,10 @@ fun iconBrush(color: Color): Brush = Brush.linearGradient(listOf(lerp(color, Col
 private const val PROGRESS_MS = 700
 private const val TINT_FILL = 0.16f
 private const val TINT_EDGE = 0.5f
+
+/** Stretches a child [by] past each side of its padded column, so a bar inside the page still reaches the screen's edges. */
+fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
+    val extra = by.roundToPx()
+    val placeable = measurable.measure(constraints.copy(minWidth = constraints.minWidth + 2 * extra, maxWidth = constraints.maxWidth + 2 * extra))
+    layout(placeable.width - 2 * extra, placeable.height) { placeable.place(-extra, 0) }
+}

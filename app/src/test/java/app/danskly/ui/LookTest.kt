@@ -2,6 +2,9 @@ package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.AccentColor
 import app.danskly.core.model.ThemeMode
@@ -103,11 +106,19 @@ class LookTest : UiTest() {
     }
 
     @Test
-    fun homeHasOnlyThePinnedSettingsButton() {
+    fun homeSettingsButtonScrollsAwayWithThePage() {
         launch()
         assertTrue(has("top-bar-plain"))
-        assertTrue(has("settings"))
-        click("Граматика")
+        assertFalse(has("top-bar"))
+        // The button sits at the top of the page, inside the scrolling content, not in a bar pinned above it.
+        val button = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot.top
+        compose.onNodeWithText("Мій прогрес").performScrollTo()
+        compose.waitForIdle()
+        val scrolled = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot.top
+        assertTrue("$button → $scrolled", scrolled < button)
+        compose.onNodeWithTag("settings").performScrollTo()
+        compose.waitForIdle()
+        clickTag("settings")
         assertTrue(has("top-bar"))
     }
 

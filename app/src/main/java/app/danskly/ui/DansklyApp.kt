@@ -165,14 +165,16 @@ private fun MainScreen(graph: AppGraph) {
             val season = remember(progress) { Seasons.of(graph.repository.today()) }
             if (route == Route.Home && season?.snow == true) Snowfall(color = if (LocalPalette.current.background.luminance() < HALF) Color.White else SNOW_ON_LIGHT)
             Column(Modifier.fillMaxSize()) {
-                TopBar(
-                    title = titleOf(route, graph),
-                    showBack = stack.size > 1,
-                    onBack = { graph.navigator.back() },
-                    showSettings = route != Route.Settings,
-                    onSettings = { graph.navigator.open(Route.Settings) },
-                    plain = route == Route.Home,
-                )
+                // The home screen draws its own settings button at the top of the page, so it scrolls away.
+                if (route != Route.Home) {
+                    TopBar(
+                        title = titleOf(route, graph),
+                        showBack = stack.size > 1,
+                        onBack = { graph.navigator.back() },
+                        showSettings = route != Route.Settings,
+                        onSettings = { graph.navigator.open(Route.Settings) },
+                    )
+                }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     ScreenTransition(stack.size, route) { RouteScreen(it, graph) }
                 }
