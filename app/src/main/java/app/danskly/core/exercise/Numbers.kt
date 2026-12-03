@@ -148,7 +148,8 @@ class NumberDrill(private val random: Random) {
          */
         fun isRight(item: NumberItem, typed: String): Boolean {
             val parts = Regex("\\d+").findAll(typed).map { it.value }.toList()
-            val numbers = parts.map { it.toInt() }
+            // A run of digits too long for a number (a phone number typed with a slip) is just a wrong number.
+            val numbers = parts.map { it.toIntOrNull() ?: -1 }
             return when (item.kind) {
                 NumberKind.NUMBER, NumberKind.YEAR -> numbers == item.numbers
                 NumberKind.PRICE -> numbers == item.numbers || (item.numbers.size == 1 && numbers == item.numbers + 0)

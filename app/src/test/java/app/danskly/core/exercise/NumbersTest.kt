@@ -107,4 +107,13 @@ class NumbersTest {
         assertTrue(NumberDrill.isRight(year, "1995"))
         assertFalse(NumberDrill.isRight(year, "95"))
     }
+
+    @Test
+    fun aVeryLongRunOfDigitsIsJustWrong() {
+        // Typed without spaces and with a slip: longer than any number, so it must not crash the check.
+        NumberKind.entries.forEach { kind ->
+            val item = NumberDrill(kotlin.random.Random(1)).next(kind)
+            assertFalse(item.toString(), NumberDrill.isRight(item, "123456789012345"))
+        }
+    }
 }
