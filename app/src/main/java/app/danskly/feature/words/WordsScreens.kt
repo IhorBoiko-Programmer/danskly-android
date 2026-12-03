@@ -51,7 +51,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
@@ -90,6 +89,7 @@ import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
+import app.danskly.ui.components.WholeWordsText
 import app.danskly.ui.components.iconBrush
 import app.danskly.ui.components.popIn
 import app.danskly.ui.theme.LocalPalette
@@ -196,29 +196,10 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             }
         }
         Column(Modifier.weight(1f).padding(top = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text(
-                topic.name,
-                color = p.ink,
-                // Large phone fonts grow the name only a little, so long names never break inside a word.
-                fontSize = 13.sp * nameScale,
-                lineHeight = 15.sp * nameScale,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            // Large phone fonts grow the names only a little, and a word too long for the tile shrinks instead of breaking.
+            WholeWordsText(topic.name, 13.sp * nameScale, p.ink, fontWeight = FontWeight.SemiBold)
             if (topic.danish.isNotEmpty()) {
-                Text(
-                    topic.danish,
-                    Modifier.testTag("da:${topic.danish}"),
-                    color = p.accent,
-                    fontSize = 11.sp * nameScale,
-                    lineHeight = 13.sp * nameScale,
-                    fontStyle = FontStyle.Italic,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                WholeWordsText(topic.danish, 11.sp * nameScale, p.accent, Modifier.testTag("da:${topic.danish}"), fontStyle = FontStyle.Italic)
             }
         }
         Text(

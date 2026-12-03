@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
@@ -447,3 +449,35 @@ fun SettingsButton(onClick: () -> Unit) {
             .testTag("settings"),
     )
 }
+
+/**
+ * Centred text of up to two lines that never breaks inside a word: when the longest word is wider than the space,
+ * the text gets smaller until it fits (but not below [MIN_FIT_SP]).
+ */
+@Composable
+fun WholeWordsText(text: String, fontSize: TextUnit, color: Color, modifier: Modifier = Modifier, fontWeight: FontWeight? = null, fontStyle: FontStyle? = null) {
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        val width = constraints.maxWidth
+        val words = text.split(' ')
+        fun widest(size: Float) = words.maxOf { measurer.measure(it, TextStyle(fontSize = size.sp, fontWeight = fontWeight, fontStyle = fontStyle), maxLines = 1).size.width }
+        var size = fontSize.value
+        while (size > MIN_FIT_SP && widest(size) > width) size -= FIT_STEP_SP
+        Text(
+            text,
+            color = color,
+            fontSize = size.sp,
+            lineHeight = (size * FIT_LINE_HEIGHT).sp,
+            fontWeight = fontWeight,
+            fontStyle = fontStyle,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+private const val MIN_FIT_SP = 8f
+private const val FIT_STEP_SP = 0.5f
+private const val FIT_LINE_HEIGHT = 1.18f
+
