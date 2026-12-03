@@ -10,7 +10,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -49,6 +48,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -57,16 +57,20 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -452,28 +456,30 @@ fun SettingsButton(onClick: () -> Unit) {
 
 /**
  * Centred text of up to two lines that never breaks inside a word: when the longest word is wider than the space,
- * the text gets smaller until it fits (but not below [MIN_FIT_SP]).
+ * the text gets smaller until it fits (but not below [MIN_FIT_SP]). Measured and drawn by hand, so it also works
+ * inside rows that ask their children for intrinsic sizes.
  */
 @Composable
 fun WholeWordsText(text: String, fontSize: TextUnit, color: Color, modifier: Modifier = Modifier, fontWeight: FontWeight? = null, fontStyle: FontStyle? = null) {
     val measurer = rememberTextMeasurer()
-    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val width = constraints.maxWidth
-        val words = text.split(' ')
-        fun widest(size: Float) = words.maxOf { measurer.measure(it, TextStyle(fontSize = size.sp, fontWeight = fontWeight, fontStyle = fontStyle), maxLines = 1).size.width }
-        var size = fontSize.value
-        while (size > MIN_FIT_SP && widest(size) > width) size -= FIT_STEP_SP
-        Text(
-            text,
-            color = color,
-            fontSize = size.sp,
-            lineHeight = (size * FIT_LINE_HEIGHT).sp,
-            fontWeight = fontWeight,
-            fontStyle = fontStyle,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+    val laidOut = remember { arrayOfNulls<TextLayoutResult>(1) }
+    val words = text.split(' ')
+    Layout(
+        modifier
+            .semantics { this.text = AnnotatedString(text) }
+            .drawBehind { laidOut[0]?.let { drawText(it) } },
+    ) { _, constraints ->
+        fun style(size: Float) = TextStyle(
+            color = color, fontSize = size.sp, lineHeight = (size * FIT_LINE_HEIGHT).sp,
+            fontWeight = fontWeight, fontStyle = fontStyle, textAlign = TextAlign.Center,
         )
+        fun widest(size: Float) = words.maxOf { measurer.measure(it, style(size), maxLines = 1).size.width }
+        var size = fontSize.value
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else widest(size)
+        while (size > MIN_FIT_SP && widest(size) > width) size -= FIT_STEP_SP
+        val result = measurer.measure(text, style(size), TextOverflow.Ellipsis, maxLines = 2, constraints = Constraints.fixedWidth(width))
+        laidOut[0] = result
+        layout(width, result.size.height) {}
     }
 }
 
