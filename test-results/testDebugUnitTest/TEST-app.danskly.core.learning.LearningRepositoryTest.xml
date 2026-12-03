@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.LearningRepositoryTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:13.328Z" hostname="runnervm3lb7s" time="0.271">
+  <properties/>
+  <testcase name="somethingElseIsNotRestored" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.038"/>
+  <testcase name="gradingMovesWordsThroughBoxesAndSaves" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.03"/>
+  <testcase name="settingsCachesAndReset" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.016"/>
+  <testcase name="dueWordsAreThoseWhoseTimeHasCome" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.012"/>
+  <testcase name="newWordsAreStableForTheDayAndSkipSeenWords" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.024"/>
+  <testcase name="streakGrowsOnConsecutiveDaysAndResetsAfterAGap" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.048"/>
+  <testcase name="blitzKeepsTheBestScore" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.001"/>
+  <testcase name="deletingACustomWordForgetsEverythingAboutIt" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.014"/>
+  <testcase name="goalTopicsComeFirstForNewWords" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.01"/>
+  <testcase name="onboardingSetsGoalAndLevelAndRepicksToday" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.024"/>
+  <testcase name="customWordsAppearInMyWordsTopicFirst" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.004"/>
+  <testcase name="textOfTheDayIsAtTheLearnersLevel" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.001"/>
+  <testcase name="backupMovesAllProgressToAnotherPhone" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.008"/>
+  <testcase name="topicsSplitIntoTopListAndGroups" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.002"/>
+  <testcase name="learnerSeesOnlyTheirLevel" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.012"/>
+  <testcase name="loadsPreviouslySavedProgress" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.003"/>
+  <testcase name="newWordsComeOnlyFromTheLearnersLevel" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.005"/>
+  <testcase name="withNothingToReviewTheReviewCountsAsDone" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.009"/>
+  <testcase name="markDoneTicksWithoutCounting" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.002"/>
+  <testcase name="duplicateWordsAreRejected" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.001"/>
+  <testcase name="ruleAndTextOfDayChangeDaily" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.0"/>
+  <testcase name="quizAndReadingScoresAreKept" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.003"/>
+  <testcase name="aTopicIsDoneWhenItsTestIsPassedUntilANewWordComes" classname="app.danskly.core.learning.LearningRepositoryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

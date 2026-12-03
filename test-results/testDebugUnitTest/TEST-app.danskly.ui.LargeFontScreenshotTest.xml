@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.LargeFontScreenshotTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:57.996Z" hostname="runnervm3lb7s" time="13.336">
+  <properties/>
+  <testcase name="speaking" classname="app.danskly.ui.LargeFontScreenshotTest" time="5.954"/>
+  <testcase name="search" classname="app.danskly.ui.LargeFontScreenshotTest" time="1.11"/>
+  <testcase name="topics" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.953"/>
+  <testcase name="longPhrase" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.373"/>
+  <testcase name="photoWords" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.602"/>
+  <testcase name="gap" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.3"/>
+  <testcase name="home" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.66"/>
+  <testcase name="quiz" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.271"/>
+  <testcase name="onboarding" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.313"/>
+  <testcase name="stats" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.616"/>
+  <testcase name="today" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.296"/>
+  <testcase name="topic" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.297"/>
+  <testcase name="quizQuestion" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.391"/>
+  <testcase name="pronunciationRules" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.71"/>
+  <testcase name="settings" classname="app.danskly.ui.LargeFontScreenshotTest" time="0.389"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.reminder.RemindersTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:14.706Z" hostname="runnervm3lb7s" time="0.026">
+  <properties/>
+  <testcase name="withNothingDueOrNewItStillEncourages" classname="app.danskly.core.reminder.RemindersTest" time="0.006"/>
+  <testcase name="nextReminderIsTodayIfTheTimeIsStillAheadElseTomorrow" classname="app.danskly.core.reminder.RemindersTest" time="0.0"/>
+  <testcase name="ukrainianPlurals" classname="app.danskly.core.reminder.RemindersTest" time="0.005"/>
+  <testcase name="aFreshLearnerIsToldAboutNewWords" classname="app.danskly.core.reminder.RemindersTest" time="0.002"/>
+  <testcase name="labelsTimes" classname="app.danskly.core.reminder.RemindersTest" time="0.001"/>
+  <testcase name="noReminderOnceTodaysGoalIsReached" classname="app.danskly.core.reminder.RemindersTest" time="0.004"/>
+  <testcase name="dueWordsComeFirstAndAStreakIsMentionedUntilTheLearnerStarts" classname="app.danskly.core.reminder.RemindersTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

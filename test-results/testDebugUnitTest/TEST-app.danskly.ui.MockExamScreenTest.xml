@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.MockExamScreenTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:13:18.967Z" hostname="runnervm3lb7s" time="1.425">
+  <properties/>
+  <testcase name="theExamPageOpensEveryPart" classname="app.danskly.ui.MockExamScreenTest" time="0.08"/>
+  <testcase name="pd2WritingHasAChoiceFirstAndAnEmailOfAHundredWords" classname="app.danskly.ui.MockExamScreenTest" time="0.129"/>
+  <testcase name="readingTwoWithParagraphsAndWords" classname="app.danskly.ui.MockExamScreenTest" time="0.112"/>
+  <testcase name="bothExamsAreUnderExercises" classname="app.danskly.ui.MockExamScreenTest" time="0.073"/>
+  <testcase name="writingWithoutAServer" classname="app.danskly.ui.MockExamScreenTest" time="0.065"/>
+  <testcase name="readingOneAllRight" classname="app.danskly.ui.MockExamScreenTest" time="0.128"/>
+  <testcase name="readingOneIsHandedInWhenTimeRunsOut" classname="app.danskly.ui.MockExamScreenTest" time="0.417"/>
+  <testcase name="pd2ReadingOneWithAdsAndWordLists" classname="app.danskly.ui.MockExamScreenTest" time="0.085"/>
+  <testcase name="pd2ReadingTwoWithAWordBankSentencesAndPeople" classname="app.danskly.ui.MockExamScreenTest" time="0.111"/>
+  <testcase name="theExaminerReadsThenAnErrorCanBeRetried" classname="app.danskly.ui.MockExamScreenTest" time="0.101"/>
+  <testcase name="writingIsGradedByTheAi" classname="app.danskly.ui.MockExamScreenTest" time="0.117"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

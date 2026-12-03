@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.data.AppGraphTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:15.394Z" hostname="runnervm3lb7s" time="0.183">
+  <properties/>
+  <testcase name="createsTheRealGraph" classname="app.danskly.data.AppGraphTest" time="0.132"/>
+  <testcase name="serverAddressFromSettingsWinsOverBuiltIn" classname="app.danskly.data.AppGraphTest" time="0.019"/>
+  <testcase name="exercisesHideDictationWithoutSpeech" classname="app.danskly.data.AppGraphTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.ReadingScreensTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:13:26.028Z" hostname="runnervm3lb7s" time="0.409">
+  <properties/>
+  <testcase name="readTranslateAnswerAndScore" classname="app.danskly.ui.ReadingScreensTest" time="0.077"/>
+  <testcase name="textIsReadAloudWithoutSpeakerNames" classname="app.danskly.ui.ReadingScreensTest" time="0.081"/>
+  <testcase name="textsAreGroupedByLevelWithTheLearnersFirst" classname="app.danskly.ui.ReadingScreensTest" time="0.062"/>
+  <testcase name="listOpensTexts" classname="app.danskly.ui.ReadingScreensTest" time="0.052"/>
+  <testcase name="scoresAppearInTheList" classname="app.danskly.ui.ReadingScreensTest" time="0.037"/>
+  <testcase name="lastTextWrapsToTheFirst" classname="app.danskly.ui.ReadingScreensTest" time="0.092"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

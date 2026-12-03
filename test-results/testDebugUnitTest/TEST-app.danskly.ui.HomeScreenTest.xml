@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.HomeScreenTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:56.596Z" hostname="runnervm3lb7s" time="1.167">
+  <properties/>
+  <testcase name="settingsGearOpensSettingsAndHidesThere" classname="app.danskly.ui.HomeScreenTest" time="0.092"/>
+  <testcase name="reachedGoalIsCelebrated" classname="app.danskly.ui.HomeScreenTest" time="0.074"/>
+  <testcase name="saysWhenTodaysRevisionIsDone" classname="app.danskly.ui.HomeScreenTest" time="0.053"/>
+  <testcase name="withAnimationsOffOnlyTheMessageShows" classname="app.danskly.ui.HomeScreenTest" time="0.105"/>
+  <testcase name="greetingDependsOnTimeOfDay" classname="app.danskly.ui.HomeScreenTest" time="0.033"/>
+  <testcase name="wordOfTheDayOpensItsEntry" classname="app.danskly.ui.HomeScreenTest" time="0.087"/>
+  <testcase name="everyTileOpensItsSection" classname="app.danskly.ui.HomeScreenTest" time="0.398"/>
+  <testcase name="gettingStartedCardCanBeClosed" classname="app.danskly.ui.HomeScreenTest" time="0.064"/>
+  <testcase name="showsBrandGreetingAndDailyProgress" classname="app.danskly.ui.HomeScreenTest" time="0.06"/>
+  <testcase name="darkThemeAndSystemThemeBothRender" classname="app.danskly.ui.HomeScreenTest" time="0.057"/>
+  <testcase name="confettiWhenTheDailyGoalIsReached" classname="app.danskly.ui.HomeScreenTest" time="0.064"/>
+  <testcase name="confettiForALearnedTopicGoesAwayByItself" classname="app.danskly.ui.HomeScreenTest" time="0.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

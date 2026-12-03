@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.LookTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:13:17.759Z" hostname="runnervm3lb7s" time="0.739">
+  <properties/>
+  <testcase name="theBackOfACardHasAnExample" classname="app.danskly.ui.LookTest" time="0.072"/>
+  <testcase name="hapticsCanBeTurnedOff" classname="app.danskly.ui.LookTest" time="0.079"/>
+  <testcase name="themeAndAccentAreChosenInSettings" classname="app.danskly.ui.LookTest" time="0.092"/>
+  <testcase name="aDanishHolidayGreetingWithSnow" classname="app.danskly.ui.LookTest" time="0.069"/>
+  <testcase name="homeSettingsButtonSitsBesideTheGreeting" classname="app.danskly.ui.LookTest" time="0.085"/>
+  <testcase name="theGoalRingCloses" classname="app.danskly.ui.LookTest" time="0.085"/>
+  <testcase name="readingTextSize" classname="app.danskly.ui.LookTest" time="0.143"/>
+  <testcase name="anEmptyTopicSaysWhatToDo" classname="app.danskly.ui.LookTest" time="0.05"/>
+  <testcase name="noGreetingOnAnOrdinaryDay" classname="app.danskly.ui.LookTest" time="0.058"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

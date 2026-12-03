@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.MistakesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:13.634Z" hostname="runnervm3lb7s" time="0.135">
+  <properties/>
+  <testcase name="theSameQuestionIsKeptOnceAndStartsAgain" classname="app.danskly.core.learning.MistakesTest" time="0.002"/>
+  <testcase name="reviewingAQuestionThatIsNotKeptChangesNothing" classname="app.danskly.core.learning.MistakesTest" time="0.0"/>
+  <testcase name="aMistakeComesBackTomorrowThenAfterThreeAndSevenDaysAndIsThenGone" classname="app.danskly.core.learning.MistakesTest" time="0.001"/>
+  <testcase name="aWrongReviewStartsAgainFromOneDay" classname="app.danskly.core.learning.MistakesTest" time="0.001"/>
+  <testcase name="aDictationIsListedByItsTaskNotItsSentence" classname="app.danskly.core.learning.MistakesTest" time="0.0"/>
+  <testcase name="onlyTheNewestMistakesAreKept" classname="app.danskly.core.learning.MistakesTest" time="0.127"/>
+  <testcase name="aListOfMistakesFeedsASessionInTurn" classname="app.danskly.core.learning.MistakesTest" time="0.001"/>
+  <testcase name="everyKindOfQuestionIsSavedAndLoaded" classname="app.danskly.core.learning.MistakesTest" time="0.001"/>
+  <testcase name="aTopicTestQuestionBecomesAnExercise" classname="app.danskly.core.learning.MistakesTest" time="0.001"/>
+  <testcase name="dueMistakesComeOldestFirst" classname="app.danskly.core.learning.MistakesTest" time="0.001"/>
+  <testcase name="damagedOrUnknownSavedQuestionsAreSkipped" classname="app.danskly.core.learning.MistakesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

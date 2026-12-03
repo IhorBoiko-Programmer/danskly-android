@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.StatsAndSearchTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:13.780Z" hostname="runnervm3lb7s" time="0.259">
+  <properties/>
+  <testcase name="onlyTheLastSixtyDaysAreKept" classname="app.danskly.core.learning.StatsAndSearchTest" time="0.122"/>
+  <testcase name="searchFindsDanishFormsAndUkrainian" classname="app.danskly.core.learning.StatsAndSearchTest" time="0.109"/>
+  <testcase name="searchCoversEveryLevelAndOwnWords" classname="app.danskly.core.learning.StatsAndSearchTest" time="0.012"/>
+  <testcase name="wrongAnswersMakeAWordHardUntilItIsLearned" classname="app.danskly.core.learning.StatsAndSearchTest" time="0.009"/>
+  <testcase name="wordOfTheDayIsAtTheLearnersLevelAndChangesDaily" classname="app.danskly.core.learning.StatsAndSearchTest" time="0.002"/>
+  <testcase name="everyActionIsCountedPerDay" classname="app.danskly.core.learning.StatsAndSearchTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

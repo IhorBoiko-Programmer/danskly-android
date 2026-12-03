@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.StreakAndBadgesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:14.042Z" hostname="runnervm3lb7s" time="0.26">
+  <properties/>
+  <testcase name="aWeekInARowEarnsAFreezeThatSavesAMissedDay" classname="app.danskly.core.learning.StreakAndBadgesTest" time="0.023"/>
+  <testcase name="freezesAreCappedAtTwo" classname="app.danskly.core.learning.StreakAndBadgesTest" time="0.114"/>
+  <testcase name="badgesFollowProgress" classname="app.danskly.core.learning.StreakAndBadgesTest" time="0.081"/>
+  <testcase name="aNewBadgeIsCelebrated" classname="app.danskly.core.learning.StreakAndBadgesTest" time="0.015"/>
+  <testcase name="tooManyMissedDaysLoseTheStreak" classname="app.danskly.core.learning.StreakAndBadgesTest" time="0.024"/>
+  <testcase name="aFixedMistakeIsCounted" classname="app.danskly.core.learning.StreakAndBadgesTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

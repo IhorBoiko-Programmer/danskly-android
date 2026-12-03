@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.ScreenshotTest" tests="67" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:13:28.316Z" hostname="runnervm3lb7s" time="20.303">
+  <properties/>
+  <testcase name="speaking" classname="app.danskly.ui.ScreenshotTest" time="0.372"/>
+  <testcase name="statsDark" classname="app.danskly.ui.ScreenshotTest" time="0.371"/>
+  <testcase name="celebration" classname="app.danskly.ui.ScreenshotTest" time="0.359"/>
+  <testcase name="numbers" classname="app.danskly.ui.ScreenshotTest" time="0.247"/>
+  <testcase name="onboardingGoal" classname="app.danskly.ui.ScreenshotTest" time="0.335"/>
+  <testcase name="reviewBack" classname="app.danskly.ui.ScreenshotTest" time="0.506"/>
+  <testcase name="settingsVoices" classname="app.danskly.ui.ScreenshotTest" time="0.356"/>
+  <testcase name="homeReturningDark" classname="app.danskly.ui.ScreenshotTest" time="0.323"/>
+  <testcase name="grammarSection" classname="app.danskly.ui.ScreenshotTest" time="0.423"/>
+  <testcase name="mockReading" classname="app.danskly.ui.ScreenshotTest" time="0.426"/>
+  <testcase name="addWord" classname="app.danskly.ui.ScreenshotTest" time="0.277"/>
+  <testcase name="emptyTopic" classname="app.danskly.ui.ScreenshotTest" time="0.226"/>
+  <testcase name="learnedTopic" classname="app.danskly.ui.ScreenshotTest" time="0.399"/>
+  <testcase name="dictation" classname="app.danskly.ui.ScreenshotTest" time="0.234"/>
+  <testcase name="review" classname="app.danskly.ui.ScreenshotTest" time="0.244"/>
+  <testcase name="search" classname="app.danskly.ui.ScreenshotTest" time="0.304"/>
+  <testcase name="topics" classname="app.danskly.ui.ScreenshotTest" time="0.384"/>
+  <testcase name="topicsDark" classname="app.danskly.ui.ScreenshotTest" time="0.351"/>
+  <testcase name="onboardingLevel" classname="app.danskly.ui.ScreenshotTest" time="0.382"/>
+  <testcase name="longPhrase" classname="app.danskly.ui.ScreenshotTest" time="0.222"/>
+  <testcase name="mockWriting" classname="app.danskly.ui.ScreenshotTest" time="0.299"/>
+  <testcase name="exercises" classname="app.danskly.ui.ScreenshotTest" time="0.238"/>
+  <testcase name="pronunciation" classname="app.danskly.ui.ScreenshotTest" time="0.362"/>
+  <testcase name="photoWords" classname="app.danskly.ui.ScreenshotTest" time="0.296"/>
+  <testcase name="mockReadingResult" classname="app.danskly.ui.ScreenshotTest" time="0.365"/>
+  <testcase name="homeDark" classname="app.danskly.ui.ScreenshotTest" time="0.312"/>
+  <testcase name="readingList" classname="app.danskly.ui.ScreenshotTest" time="0.246"/>
+  <testcase name="readingWord" classname="app.danskly.ui.ScreenshotTest" time="0.326"/>
+  <testcase name="blitzPlaying" classname="app.danskly.ui.ScreenshotTest" time="0.25"/>
+  <testcase name="blitzLastSeconds" classname="app.danskly.ui.ScreenshotTest" time="0.873"/>
+  <testcase name="quizResult" classname="app.danskly.ui.ScreenshotTest" time="0.524"/>
+  <testcase name="gap" classname="app.danskly.ui.ScreenshotTest" time="0.205"/>
+  <testcase name="exam" classname="app.danskly.ui.ScreenshotTest" time="0.226"/>
+  <testcase name="home" classname="app.danskly.ui.ScreenshotTest" time="0.324"/>
+  <testcase name="quiz" classname="app.danskly.ui.ScreenshotTest" time="0.212"/>
+  <testcase name="wordDark" classname="app.danskly.ui.ScreenshotTest" time="0.278"/>
+  <testcase name="wordNoun" classname="app.danskly.ui.ScreenshotTest" time="0.222"/>
+  <testcase name="wordVerb" classname="app.danskly.ui.ScreenshotTest" time="0.248"/>
+  <testcase name="blitz" classname="app.danskly.ui.ScreenshotTest" time="0.22"/>
+  <testcase name="build" classname="app.danskly.ui.ScreenshotTest" time="0.244"/>
+  <testcase name="cards" classname="app.danskly.ui.ScreenshotTest" time="0.485"/>
+  <testcase name="intro" classname="app.danskly.ui.ScreenshotTest" time="0.199"/>
+  <testcase name="stats" classname="app.danskly.ui.ScreenshotTest" time="0.27"/>
+  <testcase name="today" classname="app.danskly.ui.ScreenshotTest" time="0.213"/>
+  <testcase name="topic" classname="app.danskly.ui.ScreenshotTest" time="0.213"/>
+  <testcase name="tutor" classname="app.danskly.ui.ScreenshotTest" time="0.265"/>
+  <testcase name="write" classname="app.danskly.ui.ScreenshotTest" time="0.215"/>
+  <testcase name="quizQuestion" classname="app.danskly.ui.ScreenshotTest" time="0.207"/>
+  <testcase name="statsBadges" classname="app.danskly.ui.ScreenshotTest" time="0.29"/>
+  <testcase name="grammar" classname="app.danskly.ui.ScreenshotTest" time="0.26"/>
+  <testcase name="topicsVerbs" classname="app.danskly.ui.ScreenshotTest" time="0.299"/>
+  <testcase name="photoWordsDark" classname="app.danskly.ui.ScreenshotTest" time="0.304"/>
+  <testcase name="settingsDark" classname="app.danskly.ui.ScreenshotTest" time="0.27"/>
+  <testcase name="settingsLook" classname="app.danskly.ui.ScreenshotTest" time="0.282"/>
+  <testcase name="pronunciationRules" classname="app.danskly.ui.ScreenshotTest" time="0.348"/>
+  <testcase name="pronunciationRulesEnd" classname="app.danskly.ui.ScreenshotTest" time="0.326"/>
+  <testcase name="speakingListening" classname="app.danskly.ui.ScreenshotTest" time="0.238"/>
+  <testcase name="reading" classname="app.danskly.ui.ScreenshotTest" time="0.276"/>
+  <testcase name="homeReturning" classname="app.danskly.ui.ScreenshotTest" time="0.315"/>
+  <testcase name="oralMenu" classname="app.danskly.ui.ScreenshotTest" time="0.261"/>
+  <testcase name="oralTalk" classname="app.danskly.ui.ScreenshotTest" time="0.275"/>
+  <testcase name="grammarExam" classname="app.danskly.ui.ScreenshotTest" time="0.221"/>
+  <testcase name="writingList" classname="app.danskly.ui.ScreenshotTest" time="0.226"/>
+  <testcase name="settings" classname="app.danskly.ui.ScreenshotTest" time="0.232"/>
+  <testcase name="homeDecember" classname="app.danskly.ui.ScreenshotTest" time="0.295"/>
+  <testcase name="numbersAnswered" classname="app.danskly.ui.ScreenshotTest" time="0.277"/>
+  <testcase name="writing" classname="app.danskly.ui.ScreenshotTest" time="0.212"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

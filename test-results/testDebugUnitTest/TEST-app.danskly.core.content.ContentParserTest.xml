@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.content.ContentParserTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:08.718Z" hostname="runnervm3lb7s" time="0.294">
+  <properties/>
+  <testcase name="loadsEverything" classname="app.danskly.core.content.ContentParserTest" time="0.243"/>
+  <testcase name="topicsAreSmallAndGrouped" classname="app.danskly.core.content.ContentParserTest" time="0.038"/>
+  <testcase name="usefulPhrasesHaveAtLeastTenAtEveryLevel" classname="app.danskly.core.content.ContentParserTest" time="0.007"/>
+  <testcase name="readingQuestionsHaveThreeOptions" classname="app.danskly.core.content.ContentParserTest" time="0.0"/>
+  <testcase name="formTablesAreConsistent" classname="app.danskly.core.content.ContentParserTest" time="0.002"/>
+  <testcase name="wordsAreClean" classname="app.danskly.core.content.ContentParserTest" time="0.002"/>
+  <testcase name="everyExampleHasATranslation" classname="app.danskly.core.content.ContentParserTest" time="0.001"/>
+  <testcase name="everyWordHasALevelAndEveryLevelHasWords" classname="app.danskly.core.content.ContentParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

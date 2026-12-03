@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.LongTextLayoutTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:13:11.612Z" hostname="runnervm3lb7s" time="6.141">
+  <properties/>
+  <testcase name="normalFont" classname="app.danskly.ui.LongTextLayoutTest" time="3.436"/>
+  <testcase name="largeFont" classname="app.danskly.ui.LongTextLayoutTest" time="2.702"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

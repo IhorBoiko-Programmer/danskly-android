@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.exercise.QuizGeneratorTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:13.195Z" hostname="runnervm3lb7s" time="0.112">
+  <properties/>
+  <testcase name="roundCountsAnswersAndMistakes" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.009"/>
+  <testcase name="needsTwoWords" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="roundHasTheChosenLengthWithoutRepeats" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.045"/>
+  <testcase name="passingNeedsEightyPercent" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <testcase name="everyModeGivesSolvableQuestions" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.05"/>
+  <testcase name="articleModeNeedsNouns" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="needsAtLeastOneQuestion" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <testcase name="blitzAsksBothWaysAndCountsLives" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.003"/>
+  <testcase name="reverseShowsUkrainianAndAsksDanish" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.002"/>
+  <testcase name="heartsShowTheLifeJustLostAsBroken" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <testcase name="articleRoundsAskOnlyNouns" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="smallTopicsRepeatOnlyAfterEveryWordWasAsked" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

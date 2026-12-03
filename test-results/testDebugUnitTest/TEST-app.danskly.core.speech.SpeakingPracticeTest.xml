@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.speech.SpeakingPracticeTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:14.738Z" hostname="runnervm3lb7s" time="0.004">
+  <properties/>
+  <testcase name="theBestOfTheGuessesCounts" classname="app.danskly.core.speech.SpeakingPracticeTest" time="0.003"/>
+  <testcase name="normalizesWhatPeopleLeaveOut" classname="app.danskly.core.speech.SpeakingPracticeTest" time="0.0"/>
+  <testcase name="startedWordsComeFirst" classname="app.danskly.core.speech.SpeakingPracticeTest" time="0.0"/>
+  <testcase name="nearlyAndWrong" classname="app.danskly.core.speech.SpeakingPracticeTest" time="0.0"/>
+  <testcase name="similarityOfEmptyTexts" classname="app.danskly.core.speech.SpeakingPracticeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

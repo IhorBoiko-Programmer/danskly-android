@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.MotionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:13:20.399Z" hostname="runnervm3lb7s" time="0.83">
+  <properties/>
+  <testcase name="progressNumbersCountUpFromZero" classname="app.danskly.ui.MotionTest" time="0.126"/>
+  <testcase name="theMicSpreadsRingsWhileThePhoneListens" classname="app.danskly.ui.MotionTest" time="0.065"/>
+  <testcase name="theStreakFlameShowsOnHomeAndInProgress" classname="app.danskly.ui.MotionTest" time="0.097"/>
+  <testcase name="tutorTypesDotsUntilTheAnswerComes" classname="app.danskly.ui.MotionTest" time="0.057"/>
+  <testcase name="blitzShowsTheLostLifeAsABrokenHeartAndHurriesAtTheEnd" classname="app.danskly.ui.MotionTest" time="0.193"/>
+  <testcase name="photoWordsShowDotsWhileFixingAndTranslating" classname="app.danskly.ui.MotionTest" time="0.082"/>
+  <testcase name="aDotHopsOnceAtTheStartOfItsLoopThenRests" classname="app.danskly.ui.MotionTest" time="0.025"/>
+  <testcase name="newWordsAndExamplesShowDotsWhileTheAiThinks" classname="app.danskly.ui.MotionTest" time="0.09"/>
+  <testcase name="writingShowsDotsWhileTranslatingAndChecking" classname="app.danskly.ui.MotionTest" time="0.089"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

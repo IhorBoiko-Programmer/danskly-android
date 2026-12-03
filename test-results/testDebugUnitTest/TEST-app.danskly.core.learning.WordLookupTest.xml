@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.WordLookupTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:12:14.340Z" hostname="runnervm3lb7s" time="0.309">
+  <properties/>
+  <testcase name="almostEveryWordInTheReadingTextsIsFound" classname="app.danskly.core.learning.WordLookupTest" time="0.118"/>
+  <testcase name="aWordTheLearnerAddsIsFoundAfterwards" classname="app.danskly.core.learning.WordLookupTest" time="0.084"/>
+  <testcase name="formsWithHelpersAndAlternativesGiveSingleWords" classname="app.danskly.core.learning.WordLookupTest" time="0.001"/>
+  <testcase name="shortEverydayWordsAreInTheDictionary" classname="app.danskly.core.learning.WordLookupTest" time="0.037"/>
+  <testcase name="aLineSplitsIntoTappableWordsSpeakersAndNumbers" classname="app.danskly.core.learning.WordLookupTest" time="0.003"/>
+  <testcase name="findsBaseFormsAndInflectedForms" classname="app.danskly.core.learning.WordLookupTest" time="0.027"/>
+  <testcase name="formsMissingFromTheTablesAreFoundByTheirEnding" classname="app.danskly.core.learning.WordLookupTest" time="0.019"/>
+  <testcase name="unknownWordsAndEmptyTokensFindNothing" classname="app.danskly.core.learning.WordLookupTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
