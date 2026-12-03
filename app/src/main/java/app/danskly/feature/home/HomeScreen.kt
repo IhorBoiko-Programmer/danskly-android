@@ -61,13 +61,13 @@ import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GoalRing
-import app.danskly.ui.components.LOGO_SCALE
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.appear
 import app.danskly.ui.components.logo
+import app.danskly.ui.components.logoScale
 import app.danskly.ui.components.playIntro
 import app.danskly.ui.components.popIn
 import app.danskly.ui.theme.LocalPalette
@@ -124,7 +124,8 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         )
         Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(Color(0xFFFF6B81), p.accent, Color(0xFF96061F))))) {
-                Image(painterResource(logo(Seasons.of(repo.today()))), contentDescription = null, modifier = Modifier.size(48.dp).scale(LOGO_SCALE).testTag("logo"))
+                val season = Seasons.of(repo.today())
+                Image(painterResource(logo(season)), contentDescription = null, modifier = Modifier.size(48.dp).scale(logoScale(season)).testTag("logo"))
             }
             Text(
                 buildAnnotatedString {

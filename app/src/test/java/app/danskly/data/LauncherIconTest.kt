@@ -7,6 +7,7 @@ import app.danskly.DansklyApplication
 import app.danskly.R
 import app.danskly.core.learning.Season
 import app.danskly.ui.components.logo
+import app.danskly.ui.components.logoScale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -46,5 +47,7 @@ class LauncherIconTest {
         assertEquals(R.drawable.ic_launcher_foreground, logo(null))
         assertEquals(R.drawable.ic_launcher_foreground, logo(Season("🐣", "God påske!", "", snow = false)))
         assertEquals(R.drawable.ic_launcher_foreground_holiday, logo(Season("🎄", "Glædelig jul!", "", snow = true)))
+        // The hat needs a bit more room in the tile.
+        assertTrue(logoScale(Season("🎄", "Glædelig jul!", "", snow = true)) < logoScale(null))
     }
 }

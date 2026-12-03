@@ -35,8 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.core.learning.Season
-import app.danskly.ui.components.LOGO_SCALE
 import app.danskly.ui.components.logo as logoDrawable
+import app.danskly.ui.components.logoScale
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 
@@ -73,7 +73,7 @@ fun IntroScreen(season: Season? = null, onDone: () -> Unit) {
                     .background(Color.White.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Image(painterResource(logoDrawable(season)), contentDescription = null, modifier = Modifier.size(LOGO).scale(LOGO_SCALE))
+                Image(painterResource(logoDrawable(season)), contentDescription = null, modifier = Modifier.size(LOGO).scale(logoScale(season)))
             }
             Text(
                 "Danskly",
