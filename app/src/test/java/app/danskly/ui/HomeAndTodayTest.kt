@@ -119,8 +119,8 @@ class HomeScreenTest : UiTest() {
     fun everyTileOpensItsSection() {
         launch()
         val expected = listOf(
-            "Сьогодні" to Route.Today, "Слова" to Route.Topics, "Завдання" to Route.Exercises,
-            "Читання й слухання" to Route.ReadingList, "Граматика" to Route.Grammar, "Вимова" to Route.Pronunciation,
+            "Сьогодні" to Route.Today,
+            "Читання" to Route.ReadingList, "Граматика" to Route.Grammar, "Вимова" to Route.Pronunciation,
             "Письмо" to Route.WritingList, "Бліц" to Route.Quiz(null), "ШІ-тренер" to Route.Tutor,
         )
         for ((title, route) in expected) {
@@ -148,7 +148,9 @@ class HomeScreenTest : UiTest() {
         graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("серія 1 дн.", substring = true))
-        assertTrue(exists("Вивчено 0"))
+        // Слова, Завдання and Прогрес live in the tab bar, not as tiles.
+        assertFalse(has("tile:Слова"))
+        assertTrue(has("tab:Слова"))
     }
 
     @Test
@@ -170,7 +172,7 @@ class HomeScreenTest : UiTest() {
     @Test
     fun darkThemeAndSystemThemeBothRender() {
         launch(dark = true)
-        tag("tile:Слова").assertExists()
+        tag("tile:Граматика").assertExists()
     }
 
     @Test
@@ -185,7 +187,7 @@ class SettingsThemeTest : UiTest() {
     @Test
     fun followsTheThemeFromSettings() {
         launch(dark = null)
-        tag("tile:Слова").assertExists()
+        tag("tile:Граматика").assertExists()
     }
 }
 

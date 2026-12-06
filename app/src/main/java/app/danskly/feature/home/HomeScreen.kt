@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -70,6 +71,7 @@ import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SettingsButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.appear
@@ -114,7 +116,6 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
     val streak = remember(progress) { repo.currentStreak() }
     val p = LocalPalette.current
     val content = repo.content
-    val known = repo.words.count { progress.isKnown(it) }
     val log = repo.todayLog()
     val due = repo.dueWords().size
     val fresh = repo.newWordsToday().size
@@ -192,34 +193,21 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 }
             }
             WordOfDay(repo.wordOfDay(), Modifier.appear(1, intro)) { open(Route.WordDetails(it.danish)) }
-            WideTile("📚", "Слова", "Ord", "${repo.words.size} слів · ${repo.topics.size} тем", TileColors.words, Modifier.appear(2, intro), onClick = { open(Route.Topics) }) {
-                ProgressLine(known / repo.words.size.toFloat(), TileColors.words.first, TileColors.words.second, Modifier.padding(top = 8.dp, bottom = 4.dp))
-                Text("Вивчено $known", color = p.muted, fontSize = 13.sp)
-            }
-            // The small tiles come in one by one, left then right, row after row.
+            // The sections that are not in the tab bar, as a calm grid of three: icons carry the colour, not the outlines.
+            SectionTitle("Розділи", "Afsnit")
             TileRow(
-                3,
+                2,
                 intro,
-                Tile("✏️", "Завдання", "Opgaver", TileColors.exercises) { open(Route.Exercises) },
-                Tile("🎧", "Читання й слухання", "Læsning og lytning", TileColors.reading) { open(Route.ReadingList) },
-            )
-            TileRow(
-                5,
-                intro,
+                Tile("🎧", "Читання", "Læsning", TileColors.reading) { open(Route.ReadingList) },
                 Tile("🧩", "Граматика", "Grammatik", TileColors.grammar) { open(Route.Grammar) },
                 Tile("🔊", "Вимова", "Udtale", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
-                7,
+                5,
                 intro,
                 Tile("✍️", "Письмо", "Skrivning", TileColors.writing) { open(Route.WritingList) },
                 Tile("⚡", "Бліц", "Lynquiz", TileColors.quiz) { open(Route.Quiz(null)) },
-            )
-            TileRow(
-                9,
-                intro,
                 Tile("✨", "ШІ-тренер", "AI-træner", TileColors.tutor) { open(Route.Tutor) },
-                Tile("📊", "Мій прогрес", "Mine fremskridt", TileColors.stats) { open(Route.Stats) },
             )
         }
     }
@@ -228,25 +216,25 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
 private data class Tile(val icon: String, val title: String, val danish: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
 
 @Composable
-private fun TileRow(first: Int, intro: Boolean, left: Tile, right: Tile) {
-    // Both tiles take the height of the taller one, so the row lines up even when a title wraps.
-    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        listOf(left, right).forEachIndexed { i, t ->
+private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
+    // The tiles of a row take the height of the tallest, so the row lines up even when a name wraps.
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        tiles.forEachIndexed { i, t ->
             Box(Modifier.weight(1f).fillMaxHeight().appear(first + i, intro)) {
                 TileCard(t.title, t.colors, wide = false, onClick = t.onClick, modifier = Modifier.fillMaxHeight()) { pressed ->
-                    // Icon and title centred; every tile in a row has the same height.
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        TileIcon(t.icon, t.colors, pressed, size = 64)
+                        TileIcon(t.icon, t.colors, pressed, size = 48)
                         Text(
                             t.title,
-                            Modifier.padding(top = 12.dp),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 17.sp,
-                            lineHeight = 21.sp,
+                            Modifier.padding(top = 8.dp),
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp,
+                            lineHeight = 18.sp,
                             textAlign = TextAlign.Center,
                             color = LocalPalette.current.ink,
+                            maxLines = 1,
                         )
-                        DanishLine(t.danish, Modifier.padding(top = 2.dp))
+                        DanishLine(t.danish, Modifier.padding(top = 1.dp), fontSize = 11.sp)
                     }
                 }
             }
@@ -280,7 +268,7 @@ private fun GettingStarted(onClose: () -> Unit) {
             .padding(bottom = 12.dp)
             .clip(shape)
             .background(p.glass)
-            .border(1.5.dp, TileColors.exercises.first.copy(alpha = TILE_OUTLINE), shape)
+            .border(1.dp, p.line, shape)
             .padding(18.dp)
             .testTag("getting-started"),
     ) {
@@ -323,7 +311,7 @@ private fun WordOfDay(word: Word, modifier: Modifier, onOpen: (Word) -> Unit) {
             .clip(shape)
             // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
             .background(p.glass)
-            .border(1.5.dp, colors.first.copy(alpha = TILE_OUTLINE), shape)
+            .border(1.dp, p.line, shape)
             .clickable(role = Role.Button, onClickLabel = "Слово дня: ${word.display}") { onOpen(word) }
             .padding(18.dp)
             .testTag("word-of-day"),
@@ -355,18 +343,18 @@ private fun TileCard(
     val scale by animateFloatAsState(if (pressed) 0.95f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "tile")
     // Under the finger the outline lights up in the tile's colour.
     val glow by animateFloatAsState(if (pressed) 1f else 0f, tween(GLOW_MS), label = "glow")
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(if (wide) 26.dp else 22.dp)
     Box(
         modifier
             .fillMaxWidth()
-            .heightIn(min = if (wide) 0.dp else 136.dp)
+            .heightIn(min = if (wide) 0.dp else 104.dp)
             .scale(scale)
             .clip(shape)
             // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
             .background(p.glass)
-            .border((1.5f + glow).dp, colors.first.copy(alpha = TILE_OUTLINE + (1f - TILE_OUTLINE) * glow), shape)
+            .border((1f + glow).dp, lerp(p.line, colors.first, glow), shape)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onClick)
-            .padding(16.dp)
+            .padding(if (wide) 16.dp else 12.dp)
             .testTag("tile:$label"),
     ) { content(pressed) }
 }
@@ -427,7 +415,6 @@ private fun NewVersionCard(release: AppRelease, installer: AppInstaller?, onLate
     }
 }
 
-private const val TILE_OUTLINE = 0.45f
 private const val GLOW_MS = 120
 
 /** The app icon's red, light to dark, behind the logo. */

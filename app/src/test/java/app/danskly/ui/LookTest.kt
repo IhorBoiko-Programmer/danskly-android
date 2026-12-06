@@ -112,7 +112,7 @@ class LookTest : UiTest() {
         val gear = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot
         val greeting = compose.onNodeWithText("! · ", substring = true).fetchSemanticsNode().boundsInRoot
         assertTrue("$gear vs $greeting", gear.top < greeting.bottom && gear.bottom > greeting.top)
-        compose.onNodeWithText("Мій прогрес").performScrollTo()
+        compose.onNodeWithTag("tile:ШІ-тренер").performScrollTo()
         compose.waitForIdle()
         assertTrue(compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot.top < gear.top)
         compose.onNodeWithTag("settings").performScrollTo()

@@ -49,7 +49,7 @@ class StatsAndSearchScreensTest : UiTest() {
     @Test
     fun freshLearner() {
         launch()
-        clickTag("tile:Мій прогрес")
+        clickTag("tab:Прогрес")
         assertEquals(Route.Stats, graph.navigator.current)
         assertTrue(exists("Поки що важких слів немає", substring = true))
         assertTrue(exists("—"))
