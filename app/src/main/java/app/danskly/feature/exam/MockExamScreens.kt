@@ -235,8 +235,9 @@ private fun GapTaskView(task: GapTask, questions: List<SheetQuestion>, sheet: Ex
             if (handedIn) Text(gaps.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         }
         questions.forEachIndexed { i, q ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("${i + 1}.", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.width(28.dp))
+            // The number stays level with the first line of options, even when they wrap onto a second line.
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.Top) {
+                Text("${i + 1}.", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.width(28.dp).padding(top = 14.dp))
                 Options(q, q.question.options, sheet, handedIn, onPick)
             }
         }

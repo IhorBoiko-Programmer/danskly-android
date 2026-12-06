@@ -224,7 +224,9 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample
                     Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
                 }
             } else {
-                Text(word.display, fontSize = 36.sp, lineHeight = 45.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
+                // A long phrase gets a smaller size, so it fits on two lines instead of four.
+                val size = if (word.display.length > LONG_PHRASE) 28 else 36
+                Text(word.display, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
                 Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
@@ -259,6 +261,7 @@ private const val LIFT = 0.06f
 private const val FLIP_MS = 420
 private const val CAMERA_DISTANCE = 14f
 private const val EDGE = 0.45f
+private const val LONG_PHRASE = 16
 
 /** Says when a streak freeze saved the streak today, or will save it once the learner does something today. */
 @Composable

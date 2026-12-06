@@ -1,11 +1,10 @@
 package app.danskly.feature.numbers
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -44,6 +43,7 @@ import app.danskly.ui.theme.TileColors
  * «Числа на слух»: the app says a number, price, time, date, phone number or year in Danish and the
  * learner types it in digits. Ten in a round.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NumbersScreen(graph: AppGraph) {
     val p = LocalPalette.current
@@ -82,7 +82,8 @@ fun NumbersScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Числа на слух", danish = "Tal på dansk")
         Subtitle("Слухай і пиши цифрами. Данці рахують двадцятками: halvtreds — 50, firs — 80.")
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // All kinds visible at once, wrapping onto a second line on narrow screens.
+        FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip("Усе", selected = kind == null, modifier = Modifier.testTag("kind:all")) { newRound(null) }
             NumberKind.entries.forEach { k -> Chip(k.title, selected = kind == k, modifier = Modifier.testTag("kind:${k.name}")) { newRound(k) } }
         }

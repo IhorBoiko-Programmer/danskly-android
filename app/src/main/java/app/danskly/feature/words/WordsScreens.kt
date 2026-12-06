@@ -294,7 +294,6 @@ private fun WordRow(word: Word, progress: Progress, onOpen: () -> Unit) {
                 Text(word.display, fontWeight = FontWeight.SemiBold, color = if (progress.isKnown(word)) p.ok else p.ink)
                 Text(word.ukrainian, color = p.muted, fontSize = 14.sp, lineHeight = 18.sp)
             }
-            Text("›", color = p.muted, fontSize = 20.sp)
         }
         SpeakButton(word.display)
     }
