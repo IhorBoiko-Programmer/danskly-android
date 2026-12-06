@@ -52,7 +52,7 @@ object VoiceSelector {
 
     /** Speech rate for normal or slow (turtle) playback. */
     fun rate(settings: Settings, slow: Boolean): Float =
-        if (slow) maxOf(MIN_RATE, Math.round(settings.speechRate * SLOW_FACTOR * 100) / 100f) else settings.speechRate
+        if (slow) maxOf(SLOW_MIN_RATE, Math.round(settings.speechRate * SLOW_FACTOR * 100) / 100f) else settings.speechRate
 
     /**
      * The pieces of a sentence for slow (turtle) playback: a few words each, so a short pause can go
@@ -66,11 +66,14 @@ object VoiceSelector {
 
     const val MIN_RATE = 0.4f
     const val MAX_RATE = 1.6f
-    private const val SLOW_FACTOR = 0.5f
+    private const val SLOW_FACTOR = 0.38f
+
+    /** The slowest the turtle speaks; lower than this most voices start to sound broken. */
+    const val SLOW_MIN_RATE = 0.3f
     private const val SLOW_WORDS = 2
 
     /** The pause between the pieces of a slow sentence. */
-    const val SLOW_PAUSE_MS = 220L
+    const val SLOW_PAUSE_MS = 350L
 
     const val SAMPLE = "Hej! Velkommen. Jeg hjælper dig med at lære dansk."
     const val PREVIEW = "Hej! Hvordan går det?"
