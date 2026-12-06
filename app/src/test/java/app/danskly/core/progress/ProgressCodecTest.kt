@@ -45,6 +45,7 @@ class ProgressCodecTest {
         examBest = mapOf("pd3:0" to 12, "pd2:1" to 9),
         goalDays = setOf("2026-12-05", "2026-12-06"),
         removedWords = setOf("bog"),
+        passedWords = mapOf("Подорожі" to setOf("bog", "kuffert")),
     )
 
     @Test

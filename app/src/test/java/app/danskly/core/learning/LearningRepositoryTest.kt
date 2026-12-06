@@ -302,7 +302,27 @@ class LearningRepositoryTest {
         assertFalse(repo.progress.value.hasPassed(topic, emptyList()))
         repo.addCustomWord(app.danskly.core.model.Word("paraply", "парасолька", topic))
         assertFalse(repo.isTopicDone(topic))
-        assertEquals(mapOf(topic to 1), app.danskly.core.progress.ProgressCodec.decode(app.danskly.core.progress.ProgressCodec.encode(repo.progress.value)).passedTopics)
+        assertEquals(
+            mapOf(topic to setOf("kuffertrem")),
+            app.danskly.core.progress.ProgressCodec.decode(app.danskly.core.progress.ProgressCodec.encode(repo.progress.value)).passedWords,
+        )
+    }
+
+    @Test
+    fun aTopicPassedAtAnotherLevelIsOpenAgain() {
+        val topic = repo.topics.first { it.group.isNotEmpty() }.name
+        repo.setLevel(Level.ADVANCED)
+        repo.passTopic(topic)
+        assertTrue(repo.isTopicDone(topic))
+        repo.setLevel(Level.BEGINNER)
+        assertFalse(repo.isTopicDone(topic))
+    }
+
+    @Test
+    fun topicsPassedBeforeWordListsWereKeptCountExactly() {
+        val words = listOf(bog)
+        assertTrue(app.danskly.core.model.Progress(passedTopics = mapOf("T" to 1)).hasPassed("T", words))
+        assertFalse(app.danskly.core.model.Progress(passedTopics = mapOf("T" to 2)).hasPassed("T", words))
     }
 
     @Test

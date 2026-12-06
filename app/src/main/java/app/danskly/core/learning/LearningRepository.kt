@@ -81,7 +81,7 @@ class LearningRepository(
     }
 
     /** Marks [topic] as done: its test was passed with all the words it has now. */
-    fun passTopic(topic: String) = update { it.copy(passedTopics = it.passedTopics + (topic to wordsIn(topic).size)) }
+    fun passTopic(topic: String) = update { it.copy(passedWords = it.passedWords + (topic to wordsIn(topic).map { w -> w.danish }.toSet())) }
 
     fun isTopicDone(topic: String): Boolean = current.hasPassed(topic, wordsIn(topic))
 
