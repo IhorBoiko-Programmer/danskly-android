@@ -63,15 +63,20 @@ object AiTasks {
             "наприклад [\"en bil|автомобіль\",\"at køre|їхати\",\"Hvor ligger stationen?|Де вокзал?\"].$JSON_ONLY"
 
     /** Parses "en bil|автомобіль" entries, skipping anything malformed. */
-    fun parseNewWords(reply: String, topic: String): List<Word> {
+    /**
+     * Words as "danish|ukrainian", or "danish|ukrainian|topic" when the AI was asked to pick one of [topics]:
+     * a topic it names from that list is kept, anything else falls back to [topic].
+     */
+    fun parseNewWords(reply: String, topic: String, topics: Collection<String> = emptyList()): List<Word> {
         val items = (AiText.parseJsonLoose(reply) as? JsonValue.Arr)?.items ?: throw AiException(AiErrorKind.BAD_RESPONSE)
         return items.mapNotNull { item ->
             val text = (item as? JsonValue.Str)?.value ?: return@mapNotNull null
             val parts = text.split("|").map { it.trim() }
-            if (parts.size != 2 || parts.any { it.isEmpty() }) return@mapNotNull null
+            if (parts.size !in 2..3 || parts[0].isEmpty() || parts[1].isEmpty()) return@mapNotNull null
             val match = Regex("^(en|et) (.+)$").find(parts[0])
             val danish = match?.groupValues?.get(2) ?: parts[0]
-            Word(danish, parts[1], topic, Article.fromText(match?.groupValues?.get(1)), isCustom = true)
+            val picked = parts.getOrNull(2)?.takeIf { it in topics } ?: topic
+            Word(danish, parts[1], picked, Article.fromText(match?.groupValues?.get(1)), isCustom = true)
         }
     }
 
@@ -83,12 +88,20 @@ object AiTasks {
             text.take(MAX_PHOTO_TEXT * 2)
 
     /** Dictionary forms and translations for words the learner picked from a photographed text. Parse with [parseNewWords]. */
-    fun photoWordsPrompt(words: List<String>, text: String): String =
-        "$TEACHER\nСтудент сфотографував данський текст і вибрав із нього слова: ${words.joinToString(", ")}. " +
+    fun photoWordsPrompt(words: List<String>, text: String, topics: List<String> = emptyList()): String {
+        // With topics, the AI also says where each word belongs, so it lands among words like it.
+        val format = if (topics.isEmpty()) {
+            "\"словникова форма|переклад українською\" у тому ж порядку, наприклад [\"en bil|автомобіль\",\"at køre|їхати\"]."
+        } else {
+            "\"словникова форма|переклад українською|тема\" у тому ж порядку, де тема — точна назва з цього списку, " +
+                "до якої слово найкраще підходить, або порожньо, якщо жодна не підходить: ${topics.joinToString("; ")}. " +
+                "Наприклад [\"en bil|автомобіль|Транспорт\",\"en plast|пластик|Дім і побут\",\"at tænke|думати|\"]."
+        }
+        return "$TEACHER\nСтудент вибрав із данського тексту слова: ${words.joinToString(", ")}. " +
             "Для кожного слова дай словникову форму (іменник в однині з en або et, дієслово в інфінітиві з at, прикметник у базовій формі) " +
             "і переклад українською в тому значенні, в якому слово вжито в тексті. " +
-            "Поверни ЛИШЕ JSON-масив рядків у форматі \"словникова форма|переклад українською\" у тому ж порядку, " +
-            "наприклад [\"en bil|автомобіль\",\"at køre|їхати\"].\n\nТекст:\n${text.take(MAX_PHOTO_TEXT)}$JSON_ONLY"
+            "Поверни ЛИШЕ JSON-масив рядків у форматі $format\n\nТекст:\n${text.take(MAX_PHOTO_TEXT)}$JSON_ONLY"
+    }
 
     fun examplePrompt(word: Word): String =
         "Склади одне коротке речення данською (рівень A2–B1) зі словом «${word.display}» і дай його переклад українською. " +

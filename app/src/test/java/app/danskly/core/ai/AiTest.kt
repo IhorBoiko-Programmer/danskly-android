@@ -103,7 +103,7 @@ class AiTasksTest {
 
     @Test
     fun parsesNewWordsSkippingJunk() {
-        val words = AiTasks.parseNewWords("""Ось: ["en pas|паспорт","at rejse|подорожувати","hurtig|швидкий","bad",42,"|x","a|b|c"]""", "Подорожі")
+        val words = AiTasks.parseNewWords("""Ось: ["en pas|паспорт","at rejse|подорожувати","hurtig|швидкий","bad",42,"|x","a|b|c|d"]""", "Подорожі")
         assertEquals(
             listOf(
                 Word("pas", "паспорт", "Подорожі", Article.EN, true),

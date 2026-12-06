@@ -136,6 +136,9 @@ class LearningRepository(
 
     private val topicGuess = TopicGuess({ content.topics }, { activeWords })
 
+    /** The names of the built-in word topics a new word can go to. */
+    fun wordTopics(): List<String> = content.topics.map { it.name }
+
     /** The topic a new word most likely belongs to, or «Мої слова» when none fits clearly. */
     fun suggestTopic(danish: String, ukrainian: String): String = topicGuess.guess(danish, ukrainian) ?: MY_WORDS
 

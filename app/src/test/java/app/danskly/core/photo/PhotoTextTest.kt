@@ -65,6 +65,18 @@ class PhotoTextTest {
     }
 
     @Test
+    fun theAiCanPutEachWordInATopic() {
+        val prompt = AiTasks.photoWordsPrompt(listOf("plast"), "Sorter plast og glas.", listOf("Дім і побут", "Транспорт"))
+        assertTrue(prompt.contains("Дім і побут; Транспорт"))
+        val words = AiTasks.parseNewWords(
+            """["en plast|пластик|Дім і побут","en bus|автобус|Космос","at tænke|думати|","x|y|z|w"]""",
+            "Мої слова",
+            listOf("Дім і побут", "Транспорт"),
+        )
+        assertEquals(listOf("Дім і побут", "Мої слова", "Мої слова"), words.map { it.topic })
+    }
+
+    @Test
     fun recognizerLettersBecomeDanishOnes() {
         assertEquals("tår, øl, æble à 20 kr", PhotoText.clean("tàr, öl, äble à 20 kr"))
     }

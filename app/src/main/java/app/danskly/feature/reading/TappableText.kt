@@ -152,7 +152,7 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
             busy -> Thinking("Перекладаю", Modifier.padding(top = 10.dp))
             found != null -> {
                 // The word is offered to the topic it fits; «Мої слова» stays one tap away.
-                val fits = repo.suggestTopic(found.danish, found.ukrainian)
+                val fits = if (found.topic != LearningRepository.MY_WORDS) found.topic else repo.suggestTopic(found.danish, found.ukrainian)
                 val add = { topicName: String ->
                     added = true
                     message = when (val r = repo.addCustomWord(found.copy(topic = topicName))) {
@@ -176,8 +176,9 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
                 message = null
                 scope.launch {
                     message = try {
-                        val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.photoWordsPrompt(listOf(tapped.word), context))), json = true)
-                        proposal = AiTasks.parseNewWords(reply.text, LearningRepository.MY_WORDS).firstOrNull()
+                        val topics = repo.wordTopics()
+                        val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.photoWordsPrompt(listOf(tapped.word), context, topics))), json = true)
+                        proposal = AiTasks.parseNewWords(reply.text, LearningRepository.MY_WORDS, topics).firstOrNull()
                         if (proposal == null) NOTHING_FOUND else null
                     } catch (e: AiException) {
                         e.message

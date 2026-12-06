@@ -178,9 +178,12 @@ fun PhotoWordsScreen(graph: AppGraph) {
                 added = 0
                 scope.launch {
                     message = try {
-                        val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.photoWordsPrompt(chosen, text))), json = true)
+                        val topics = repo.wordTopics()
+                        val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.photoWordsPrompt(chosen, text, topics))), json = true)
                         // Each word goes to the topic it fits, or to «Мої слова».
-                        proposals = AiTasks.parseNewWords(reply.text, LearningRepository.MY_WORDS).map { it.copy(topic = repo.suggestTopic(it.danish, it.ukrainian)) }
+                        proposals = AiTasks.parseNewWords(reply.text, LearningRepository.MY_WORDS, topics).map {
+                            if (it.topic != LearningRepository.MY_WORDS) it else it.copy(topic = repo.suggestTopic(it.danish, it.ukrainian))
+                        }
                         if (proposals.isEmpty()) NOTHING_BACK else null
                     } catch (e: AiException) {
                         e.message
