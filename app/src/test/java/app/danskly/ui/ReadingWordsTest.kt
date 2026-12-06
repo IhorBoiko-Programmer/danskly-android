@@ -112,8 +112,8 @@ class ReadingWordsTest : UiTest() {
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
         click("✨ Перекласти з ШІ")
-        assertTrue(exists("В «${LearningRepository.MY_WORDS}»"))
-        click("➕ В «Здоров’я»")
+        assertTrue(exists("Або в «${LearningRepository.MY_WORDS}»"))
+        click("➕ Додати в «Здоров’я»")
         assertTrue(exists("Додано в «Здоров’я» ✓"))
         assertEquals("Здоров’я", graph.repository.findWord("hospitalsseng")!!.topic)
     }
@@ -126,7 +126,7 @@ class ReadingWordsTest : UiTest() {
         tapWord(tag)
         click("✨ Перекласти з ШІ")
         assertTrue(fake.requests.last().last().content.contains("Дім і побут"))
-        click("➕ В «Дім і побут»")
+        click("➕ Додати в «Дім і побут»")
         assertEquals("Дім і побут", graph.repository.findWord("plast")!!.topic)
     }
 
@@ -136,7 +136,7 @@ class ReadingWordsTest : UiTest() {
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
         click("✨ Перекласти з ШІ")
-        click("В «${LearningRepository.MY_WORDS}»")
+        click("Або в «${LearningRepository.MY_WORDS}»")
         assertEquals(LearningRepository.MY_WORDS, graph.repository.findWord("hospitalsseng")!!.topic)
     }
 
