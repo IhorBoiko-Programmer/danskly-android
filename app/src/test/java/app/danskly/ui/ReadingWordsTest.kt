@@ -119,6 +119,18 @@ class ReadingWordsTest : UiTest() {
     }
 
     @Test
+    fun theAiNamesTheTopicForANewWord() {
+        val fake = FakeAiClient(reply = { """["en plast|пластик|Дім і побут"]""" })
+        launch(Route.Reading(0), testGraph(ai = fake))
+        val (tag, _) = wordTag(0, known = false)
+        tapWord(tag)
+        click("✨ Перекласти з ШІ")
+        assertTrue(fake.requests.last().last().content.contains("Дім і побут"))
+        click("➕ В «Дім і побут»")
+        assertEquals("Дім і побут", graph.repository.findWord("plast")!!.topic)
+    }
+
+    @Test
     fun aFittingWordCanStillGoToMyWords() {
         launch(Route.Reading(0), testGraph(ai = FakeAiClient(reply = { """["en hospitalsseng|лікарняне ліжко"]""" })))
         val (tag, _) = wordTag(0, known = false)
