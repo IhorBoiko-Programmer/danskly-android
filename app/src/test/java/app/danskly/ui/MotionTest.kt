@@ -44,6 +44,29 @@ class MotionTest : UiTest() {
     }
 
     @Test
+    fun theOldPageLeavesQuicklyAndTheNewOneSlidesIn() {
+        launch()
+        graph.navigator.switchTab(Route.Topics)
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        graph.navigator.open(Route.Topic("Подорожі"))
+        compose.mainClock.advanceTimeBy(48)
+        // A moment in, both pages are there: the old one fading out, the new one on its way.
+        assertTrue(has("topic:Подорожі") && has("word-list"))
+        compose.mainClock.advanceTimeBy(400)
+        assertFalse(has("topic:Подорожі"))
+        assertTrue(has("word-list"))
+        // Back, and between the tab bar's sections, the same: the page before is gone once the move ends.
+        graph.navigator.back()
+        compose.mainClock.advanceTimeBy(400)
+        assertFalse(has("word-list"))
+        graph.navigator.switchTab(Route.Stats)
+        compose.mainClock.advanceTimeBy(400)
+        assertFalse(has("topic:Подорожі"))
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
     fun theStreakFlameShowsOnHomeAndInProgress() {
         val g = testGraph()
         launch(g = g)

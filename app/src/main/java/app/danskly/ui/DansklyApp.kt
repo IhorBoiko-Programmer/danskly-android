@@ -6,11 +6,12 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,6 +57,7 @@ import app.danskly.core.learning.Moment
 import app.danskly.core.learning.Seasons
 import app.danskly.core.model.ThemeMode
 import app.danskly.core.navigation.Route
+import app.danskly.core.navigation.TABS
 import app.danskly.feature.exam.ExamScreen
 import app.danskly.feature.exam.MockExamScreen
 import app.danskly.feature.exam.OralExamScreen
@@ -232,14 +234,17 @@ private fun ScreenTransition(stack: List<Route>, route: Route, content: @Composa
     AnimatedContent(
         targetState = Shown(depth, route),
         transitionSpec = {
-            val deeper = targetState.depth >= initialState.depth
-            if (moving) {
-                val enterFrom = if (deeper) shift else -shift
-                (fadeIn(tween(SCREEN_MS)) + slideInVertically(tween(SCREEN_MS, easing = FastOutSlowInEasing)) { enterFrom }) togetherWith
-                    fadeOut(tween(SCREEN_MS / 2))
-            } else {
-                EnterTransition.None togetherWith ExitTransition.None
-            }
+            // The pages are see-through over one background, so the old page is gone before the new one is clear:
+            // it fades out quickly while the new one comes in a moment later. Going deeper it slides in from the
+            // right, going back from the left; between the sections of the tab bar it only fades.
+            val sideways = TABS.contains(initialState.route) && TABS.contains(targetState.route)
+            val way = if (targetState.depth >= initialState.depth) 1 else -1
+            when {
+                !moving -> EnterTransition.None togetherWith ExitTransition.None
+                sideways -> fadeIn(tween(SCREEN_MS, delayMillis = OUT_MS / 2)) togetherWith fadeOut(tween(OUT_MS))
+                else -> (fadeIn(tween(SCREEN_MS, delayMillis = OUT_MS / 2)) + slideInHorizontally(tween(SLIDE_MS, easing = EaseOutCubic)) { way * shift }) togetherWith
+                    (fadeOut(tween(OUT_MS)) + slideOutHorizontally(tween(SLIDE_MS, easing = EaseOutCubic)) { -way * shift / 2 })
+            }.using(null)
         },
         label = "screen",
     ) { shown ->
@@ -247,8 +252,10 @@ private fun ScreenTransition(stack: List<Route>, route: Route, content: @Composa
     }
 }
 
-private const val SCREEN_MS = 220
-private const val SCREEN_SHIFT = 24
+private const val SCREEN_MS = 200
+private const val OUT_MS = 100
+private const val SLIDE_MS = 280
+private const val SCREEN_SHIFT = 40
 private const val TITLE_SCROLL = 56
 
 @Composable
