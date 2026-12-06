@@ -59,18 +59,21 @@ val DarkPalette = Palette(
 
 val LocalPalette = staticCompositionLocalOf { LightPalette }
 
-/** Colours of the home-screen tiles: (main, light). */
+/**
+ * Colours of the home-screen tiles: (main, light). Every section has its own hue, matching its icon,
+ * so no two outlines on the home screen look alike.
+ */
 object TileColors {
     val today = Color(0xFFFF9500) to Color(0xFFFFD60A)
     val words = Color(0xFF0A84FF) to Color(0xFF64D2FF)
     val exercises = Color(0xFF5E5CE6) to Color(0xFF7DD3FC)
     val reading = Color(0xFF00A8A0) to Color(0xFF7EE8DF)
-    val grammar = Color(0xFFFF9500) to Color(0xFFFFD60A)
+    val grammar = Color(0xFFE6B800) to Color(0xFFFFE34D)
     val pronunciation = Color(0xFFFF2D55) to Color(0xFFFF8FA3)
-    val writing = Color(0xFF28CD41) to Color(0xFFA3F0A0)
-    val quiz = Color(0xFFFF3B30) to Color(0xFFFF9F0A)
-    val tutor = Color(0xFFAF52DE) to Color(0xFF5E5CE6)
-    val stats = Color(0xFF30D158) to Color(0xFF64D2FF)
+    val writing = Color(0xFF34C759) to Color(0xFFA3F0A0)
+    val quiz = Color(0xFFFF5E1A) to Color(0xFFFFA24D)
+    val tutor = Color(0xFFAF52DE) to Color(0xFF7D7AFF)
+    val stats = Color(0xFF32ADE6) to Color(0xFF8BE8D4)
     val exam = Color(0xFF3634A3) to Color(0xFF32ADE6)
 
     /** Rotating colours for list icons. */
