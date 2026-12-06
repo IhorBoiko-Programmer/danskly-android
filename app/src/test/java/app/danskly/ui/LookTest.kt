@@ -1,5 +1,7 @@
 package app.danskly.ui
 
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -151,12 +153,13 @@ class LookTest : UiTest() {
         clickTag("back")
         compose.waitForIdle()
         assertEquals(before, compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top, 1f)
+        compose.onNodeWithText("темах", substring = true).assertIsNotDisplayed()
         // Leaving the section forgets the place: it opens at the top next time.
         graph.navigator.switchTab(Route.Stats)
         compose.waitForIdle()
         graph.navigator.switchTab(Route.Topics)
         compose.waitForIdle()
-        assertTrue(compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top > before)
+        compose.onNodeWithText("темах", substring = true).assertIsDisplayed()
     }
 
     @Test
