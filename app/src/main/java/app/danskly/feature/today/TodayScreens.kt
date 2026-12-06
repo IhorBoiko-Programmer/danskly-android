@@ -153,7 +153,15 @@ fun ReviewScreen(graph: AppGraph) {
         if (word == null) {
             if (total > 0) LaunchedEffect(Unit) { repo.markDone(DailyTask.REVIEW) }
             Text("🎉", Modifier.fillMaxWidth().padding(top = 24.dp), fontSize = 64.sp, textAlign = TextAlign.Center)
-            LargeTitle(if (total > 0) "Готово!" else "Усе повторено", Modifier.fillMaxWidth())
+            Text(
+                if (total > 0) "Готово!" else "Усе повторено",
+                Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
+                fontSize = 32.sp,
+                lineHeight = 38.sp,
+                fontWeight = FontWeight.Bold,
+                color = LocalPalette.current.ink,
+                textAlign = TextAlign.Center,
+            )
             Subtitle(if (total > 0) "Ти пройшов $total слів. Наступні повторення з’являться завтра." else "Слів на повторення немає. Можеш узяти нову тему в розділі «Слова».", center = true)
             PrimaryButton("Зробити вправу дня", Modifier.fillMaxWidth()) { graph.navigator.open(Route.Exercise(ExerciseType.MIX)) }
             return@ScreenColumn

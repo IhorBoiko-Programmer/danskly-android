@@ -16,13 +16,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -86,6 +92,7 @@ import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.BottomBar
+import app.danskly.ui.components.LocalOpenSettings
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.QuietToast
@@ -175,20 +182,25 @@ private fun MainScreen(graph: AppGraph) {
             // One title state per screen: the top bar shows its small title once the large one has scrolled away.
             val titles = remember(route) { TitleState() }
             val tab = graph.navigator.isTab(route)
-            CompositionLocalProvider(LocalTitleState provides titles) {
+            val openSettings = { graph.navigator.open(Route.Settings) }
+            CompositionLocalProvider(LocalTitleState provides titles, LocalOpenSettings provides openSettings.takeIf { route != Route.Settings }) {
                 Column(Modifier.fillMaxSize()) {
-                    // The home screen draws its own settings button at the top of the page, so it scrolls away.
-                    // The sections of the tab bar are roots of their own: no «Назад» there.
-                    if (route != Route.Home) {
+                    // The home screen and the other sections of the tab bar have no bar on top: like the home greeting,
+                    // each page's large title carries the settings gear. Other pages keep «Назад» above their title.
+                    if (!tab) {
                         TopBar(
                             title = titleOf(route, graph),
-                            showBack = stack.size > 1 && !tab,
+                            showBack = stack.size > 1,
                             onBack = { graph.navigator.back() },
                             showSettings = route != Route.Settings,
-                            onSettings = { graph.navigator.open(Route.Settings) },
+                            onSettings = openSettings,
                         )
                     }
-                    Box(Modifier.weight(1f).fillMaxWidth().then(if (tab) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+                    val tabInsets = Modifier
+                        .consumeWindowInsets(WindowInsets.navigationBars)
+                        // Without a bar above, the page itself keeps clear of the camera cut-out (the home page does so in its greeting).
+                        .then(if (route == Route.Home) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top)))
+                    Box(Modifier.weight(1f).fillMaxWidth().then(if (tab) tabInsets else Modifier)) {
                         ScreenTransition(stack.size, route) { RouteScreen(it, graph) }
                     }
                     if (tab) BottomBar(route) { graph.navigator.switchTab(it) }

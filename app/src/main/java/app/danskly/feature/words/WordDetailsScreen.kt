@@ -37,7 +37,6 @@ import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
-import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
 import kotlinx.coroutines.launch
@@ -75,12 +74,10 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
     if (details == null && graph.isAiConfigured) LaunchedEffect(word.danish) { load() }
 
     ScreenColumn {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                LargeTitle(word.display)
-                Subtitle("${word.ukrainian} · ${word.topic}")
-            }
-            SpeakPair(word.display, big = true)
+        LargeTitle(word.display)
+        Row(Modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("${word.ukrainian} · ${word.topic}", Modifier.weight(1f).padding(end = 8.dp), color = LocalPalette.current.muted)
+            SpeakPair(word.display)
         }
         when {
             forms != null -> {

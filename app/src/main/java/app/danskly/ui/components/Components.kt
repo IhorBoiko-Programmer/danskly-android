@@ -121,6 +121,9 @@ class TitleState {
 
 val LocalTitleState = staticCompositionLocalOf { TitleState() }
 
+/** Opens Settings from a page's large title; null on the Settings page itself. */
+val LocalOpenSettings = staticCompositionLocalOf<(() -> Unit)?> { null }
+
 @Composable
 fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit) {
     val p = LocalPalette.current
@@ -153,8 +156,9 @@ fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: B
             }
         }
         Text(title, Modifier.weight(1f).graphicsLayer { alpha = titleAlpha }.testTag("title"), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = p.ink)
+        // While the large title is in view, the gear sits beside it; it moves up here once the page scrolls.
         Box(Modifier.width(96.dp), contentAlignment = Alignment.CenterEnd) {
-            if (showSettings) SettingsButton(onSettings)
+            if (showSettings && titles.showSmall) SettingsButton(onSettings)
         }
     }
 }
@@ -183,7 +187,11 @@ fun LargeTitle(text: String, modifier: Modifier = Modifier, danish: String = "")
         titles.large++
         onDispose { titles.large-- }
     }
-    Text(text, modifier.padding(top = 8.dp, bottom = 4.dp), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
+    // The settings gear sits level with the title, as on the home page.
+    Row(modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, Modifier.weight(1f), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
+        LocalOpenSettings.current?.let { SettingsButton(it) }
+    }
     if (danish.isNotEmpty()) DanishLine(danish, Modifier.padding(bottom = 6.dp), fontSize = 16.sp)
 }
 

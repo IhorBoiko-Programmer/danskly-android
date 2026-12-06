@@ -1,6 +1,7 @@
 package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -119,6 +120,24 @@ class LookTest : UiTest() {
         compose.waitForIdle()
         clickTag("settings")
         assertTrue(has("top-bar"))
+    }
+
+    @Test
+    fun everyPageCarriesTheGearLevelWithItsTitle() {
+        launch(Route.Topics)
+        // A section of the tab bar has no bar on top, like the home page.
+        assertFalse(has("top-bar"))
+        val gear = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot
+        val title = compose.onAllNodesWithText("Слова")[0].fetchSemanticsNode().boundsInRoot
+        assertTrue("$gear vs $title", gear.top < title.bottom && gear.bottom > title.top)
+        // A page further in keeps «Назад» above; the gear sits by its title until the page scrolls.
+        graph.navigator.open(Route.Grammar)
+        compose.waitForIdle()
+        assertTrue(has("top-bar"))
+        assertEquals(1, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Сполучники").performScrollTo()
+        compose.waitForIdle()
+        assertEquals(2, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().size)
     }
 
     @Test
