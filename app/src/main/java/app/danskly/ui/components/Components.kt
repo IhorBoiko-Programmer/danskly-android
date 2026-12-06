@@ -83,7 +83,7 @@ import app.danskly.ui.theme.LocalPalette
 /** The speaker used by every "listen" button. Provided once at the top of the app. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker> { error("Speaker not provided") }
 
-/** Soft coloured blobs behind the frosted-glass surfaces. */
+/** The aurora: soft pink, blue and violet glows behind the frosted-glass surfaces. */
 @Composable
 fun AppBackground(content: @Composable () -> Unit) {
     val p = LocalPalette.current
@@ -94,6 +94,8 @@ fun AppBackground(content: @Composable () -> Unit) {
             .drawBehind {
                 drawCircle(Brush.radialGradient(listOf(p.blobWarm, Color.Transparent), Offset(size.width * 0.1f, 0f), size.width * 0.9f), size.width * 0.9f, Offset(size.width * 0.1f, 0f))
                 drawCircle(Brush.radialGradient(listOf(p.blobCool, Color.Transparent), Offset(size.width, size.height * 0.3f), size.width), size.width, Offset(size.width, size.height * 0.3f))
+                val violet = Offset(size.width * 0.4f, size.height)
+                drawCircle(Brush.radialGradient(listOf(p.blobViolet, Color.Transparent), violet, size.width * 1.1f), size.width * 1.1f, violet)
             },
     ) { content() }
 }

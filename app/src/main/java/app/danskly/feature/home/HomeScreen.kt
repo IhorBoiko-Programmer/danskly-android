@@ -316,8 +316,9 @@ private fun WordOfDay(word: Word, modifier: Modifier, onOpen: (Word) -> Unit) {
         modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.linearGradient(listOf(colors.second.copy(alpha = 0.10f), p.glass, colors.first.copy(alpha = 0.22f))))
-            .border(1.dp, colors.first.copy(alpha = 0.28f), shape)
+            // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
+            .background(p.glass)
+            .border(1.5.dp, colors.first.copy(alpha = TILE_OUTLINE), shape)
             .clickable(role = Role.Button, onClickLabel = "Слово дня: ${word.display}") { onOpen(word) }
             .padding(18.dp)
             .testTag("word-of-day"),
@@ -354,8 +355,9 @@ private fun TileCard(
             .heightIn(min = if (wide) 0.dp else 136.dp)
             .scale(scale)
             .clip(shape)
-            .background(Brush.linearGradient(listOf(colors.second.copy(alpha = 0.10f), p.glass, colors.first.copy(alpha = 0.22f))))
-            .border(1.dp, colors.first.copy(alpha = 0.28f), shape)
+            // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
+            .background(p.glass)
+            .border(1.5.dp, colors.first.copy(alpha = TILE_OUTLINE), shape)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onClick)
             .padding(16.dp)
             .testTag("tile:$label"),
@@ -417,3 +419,5 @@ private fun NewVersionCard(release: AppRelease, installer: AppInstaller?, onLate
         }
     }
 }
+
+private const val TILE_OUTLINE = 0.45f
