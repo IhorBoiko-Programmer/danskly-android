@@ -1,6 +1,5 @@
 package app.danskly.ui
 
-import androidx.compose.ui.test.hasTestTag
 import app.danskly.core.navigation.Route
 import app.danskly.support.UiTest
 import org.junit.Assert.assertTrue
@@ -9,7 +8,6 @@ import org.junit.Test
 /** Danish names under the Ukrainian headings. */
 class DanishTitlesScreenTest : UiTest() {
 
-    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     @Test
     fun homeTilesAndMainScreens() {

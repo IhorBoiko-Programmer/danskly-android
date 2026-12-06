@@ -24,7 +24,6 @@ import org.junit.Test
 /** The small animations: what shows while they play and where they end up. */
 class MotionTest : UiTest() {
 
-    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     private fun texts(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
         .flatMap { it.config.getOrElse(SemanticsProperties.Text) { emptyList() } }.map { it.text }

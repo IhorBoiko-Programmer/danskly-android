@@ -1,7 +1,6 @@
 package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -22,7 +21,6 @@ import org.junit.Test
 /** The look: theme, accent colour, haptics, text size, the goal ring, holidays, empty screens and flip cards. */
 class LookTest : UiTest() {
 
-    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     private val settings get() = graph.repository.progress.value.settings
 

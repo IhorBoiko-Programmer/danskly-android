@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -94,6 +95,9 @@ abstract class UiTest {
     fun tagStartsWith(prefix: String) = androidx.compose.ui.test.SemanticsMatcher("testTag starts with $prefix") {
         it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith(prefix) == true
     }
+
+    /** True when a node with [tag] is on screen (unmerged, so tags inside clickable rows count). */
+    fun has(tag: String): Boolean = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     fun exists(value: String, substring: Boolean = false): Boolean =
         compose.onAllNodes(androidx.compose.ui.test.hasText(value, substring = substring)).fetchSemanticsNodes().isNotEmpty()

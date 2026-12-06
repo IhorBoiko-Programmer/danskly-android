@@ -7,7 +7,6 @@ import androidx.activity.result.ActivityResult
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.exam.ExamLevel
@@ -24,7 +23,6 @@ import org.junit.Test
 
 class OralExamScreenTest : UiTest() {
 
-    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     private fun heard(text: String) {
         activityResults.answer = { ActivityResult(Activity.RESULT_OK, Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf(text))) }

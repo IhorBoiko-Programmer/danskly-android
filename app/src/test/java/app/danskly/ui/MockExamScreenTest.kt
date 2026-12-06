@@ -3,7 +3,6 @@ package app.danskly.ui
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performSemanticsAction
@@ -39,7 +38,6 @@ class MockExamScreenTest : UiTest() {
     private fun answer(part: ReadingPart, skip: Set<String> = emptySet()) =
         part.sheet().filter { it.key !in skip }.forEach { tap("opt:${it.key}:${it.question.answer}") }
 
-    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     private fun count(value: String) = compose.onAllNodes(androidx.compose.ui.test.hasText(value)).fetchSemanticsNodes().size
 

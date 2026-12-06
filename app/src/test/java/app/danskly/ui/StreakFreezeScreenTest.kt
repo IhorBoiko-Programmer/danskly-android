@@ -1,6 +1,5 @@
 package app.danskly.ui
 
-import androidx.compose.ui.test.hasTestTag
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.finishDay
 import app.danskly.core.navigation.Route
@@ -15,7 +14,6 @@ class StreakFreezeScreenTest : UiTest() {
 
     private val clock = FixedClock(20_000 * FixedClock.DAY_MILLIS)
 
-    private fun has(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     /** A learner with a week in a row behind them (and so one freeze), who then skipped [skipped] days. */
     private fun weekThenSkip(skipped: Long) = testGraph(clock = clock).also { g ->
