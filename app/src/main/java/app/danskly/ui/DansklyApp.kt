@@ -6,14 +6,11 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,8 +86,6 @@ import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.BottomBar
-import app.danskly.ui.components.LocalScreenScope
-import app.danskly.ui.components.LocalSharedScope
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.QuietToast
@@ -99,7 +94,6 @@ import app.danskly.ui.components.TitleState
 import app.danskly.ui.components.TopBar
 import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.animationsOn
-import app.danskly.ui.components.growsInto
 import app.danskly.ui.theme.DansklyTheme
 import app.danskly.ui.theme.LocalPalette
 
@@ -210,42 +204,33 @@ private fun MainScreen(graph: AppGraph) {
 private data class Shown(val depth: Int, val route: Route)
 
 /**
- * Going into a section, the new screen opens out of the middle like a tile growing into a page, while the
- * old one sinks back a little; going back, it is the other way round. With animations turned off on the
- * phone the screens just switch.
+ * Going into a section, the new screen fades in while sliding a little up from below; going back, the
+ * old one fades out sliding down. Only fades and small moves, so long screens stay smooth on the phone.
+ * With animations turned off on the phone the screens just switch.
  */
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Route) -> Unit) {
     val moving = animationsOn()
-    // A tile on the page grows into the screen it opens (see growsInto); other screens zoom as before.
-    SharedTransitionLayout {
-        AnimatedContent(
-            targetState = Shown(depth, route),
-            transitionSpec = {
-                val deeper = targetState.depth >= initialState.depth
-                if (moving) {
-                    val enterFrom = if (deeper) ZOOM_SMALL else ZOOM_BIG
-                    val exitTo = if (deeper) ZOOM_BIG else ZOOM_SMALL
-                    (scaleIn(tween(SCREEN_MS, easing = FastOutSlowInEasing), initialScale = enterFrom) + fadeIn(tween(SCREEN_MS))) togetherWith
-                        (scaleOut(tween(SCREEN_MS, easing = FastOutSlowInEasing), targetScale = exitTo) + fadeOut(tween(SCREEN_MS / 2)))
-                } else {
-                    EnterTransition.None togetherWith ExitTransition.None
-                }
-            },
-            label = "screen",
-        ) { shown ->
-            CompositionLocalProvider(LocalSharedScope provides this@SharedTransitionLayout, LocalScreenScope provides this) {
-                Box(Modifier.fillMaxSize().growsInto(shown.route)) { content(shown.route) }
+    val shift = with(LocalDensity.current) { SCREEN_SHIFT.dp.roundToPx() }
+    AnimatedContent(
+        targetState = Shown(depth, route),
+        transitionSpec = {
+            val deeper = targetState.depth >= initialState.depth
+            if (moving) {
+                val enterFrom = if (deeper) shift else -shift
+                (fadeIn(tween(SCREEN_MS)) + slideInVertically(tween(SCREEN_MS, easing = FastOutSlowInEasing)) { enterFrom }) togetherWith
+                    fadeOut(tween(SCREEN_MS / 2))
+            } else {
+                EnterTransition.None togetherWith ExitTransition.None
             }
-        }
-    }
+        },
+        label = "screen",
+    ) { shown -> content(shown.route) }
 }
 
-private const val SCREEN_MS = 300
+private const val SCREEN_MS = 220
+private const val SCREEN_SHIFT = 24
 private const val TITLE_SCROLL = 56
-private const val ZOOM_SMALL = 0.9f
-private const val ZOOM_BIG = 1.06f
 
 @Composable
 private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
