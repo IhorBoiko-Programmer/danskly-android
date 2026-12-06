@@ -120,11 +120,11 @@ class MotionTest : UiTest() {
     @Test
     fun newWordsAndExamplesShowDotsWhileTheAiThinks() {
         launch(Route.Topic("Подорожі"), testGraph(ai = slow))
-        click("✨ Підібрати нові слова")
-        assertTrue(exists("Підбираю нові слова"))
+        click("✨ Підібрати слова й вирази")
+        assertTrue(exists("Підбираю слова й вирази"))
         release()
-        assertFalse(exists("Підбираю нові слова"))
-        assertTrue(exists("Додано слів: 2"))
+        assertFalse(exists("Підбираю слова й вирази"))
+        assertTrue(exists("Додано нових слів і виразів: 2"))
 
         slow.gate = CompletableDeferred()
         graph.repository.addCustomWord(app.danskly.core.model.Word("en pude", "подушка", "Пробна тема"))

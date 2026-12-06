@@ -256,14 +256,14 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             }
             SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(bottom = 10.dp)) { graph.navigator.open(Route.AddWord(topic)) }
             if (topic != null && graph.isAiConfigured) {
-                SecondaryButton("✨ Підібрати нові слова", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {
+                SecondaryButton("✨ Підібрати слова й вирази", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {
                     loading = true
                     message = null
                     scope.launch {
                         message = try {
                             val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.newWordsPrompt(topic, words))), json = true)
                             val added = AiTasks.parseNewWords(reply.text, topic).count { repo.addCustomWord(it) is AddWordResult.Added }
-                            if (added > 0) "Додано слів: $added" else "Нових слів не знайшлося, спробуй ще раз."
+                            if (added > 0) "Додано нових слів і виразів: $added" else "Нового не знайшлося, спробуй ще раз."
                         } catch (e: AiException) {
                             e.message
                         }
@@ -271,7 +271,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                     }
                 }
             }
-            if (loading) Thinking("Підбираю нові слова", Modifier.padding(bottom = 10.dp))
+            if (loading) Thinking("Підбираю слова й вирази", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
         }
         if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова кнопкою «➕ Додати своє слово» — вони з’являться тут.") }

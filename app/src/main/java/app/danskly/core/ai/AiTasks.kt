@@ -56,10 +56,11 @@ object AiTasks {
     }
 
     fun newWordsPrompt(topic: String, existing: List<Word>): String =
-        "$TEACHER\nДай 12 нових данських слів рівня A2–B1 на тему «$topic», яких немає в цьому списку: " +
+        "$TEACHER\nДай 8 нових данських слів і 4 корисні вирази рівня A2–B1 на тему «$topic», яких немає в цьому списку: " +
             existing.joinToString(", ") { it.display } +
-            ". Для іменників став en або et. Поверни ЛИШЕ JSON-масив рядків у форматі \"данське|переклад українською\", " +
-            "наприклад [\"en bil|автомобіль\",\"at køre|їхати\"].$JSON_ONLY"
+            ". Вирази — короткі готові фрази чи речення, які справді кажуть у такій ситуації (наприклад «Kan jeg få en kvittering?»). " +
+            "Для іменників став en або et. Поверни ЛИШЕ JSON-масив рядків у форматі \"данське|переклад українською\", " +
+            "наприклад [\"en bil|автомобіль\",\"at køre|їхати\",\"Hvor ligger stationen?|Де вокзал?\"].$JSON_ONLY"
 
     /** Parses "en bil|автомобіль" entries, skipping anything malformed. */
     fun parseNewWords(reply: String, topic: String): List<Word> {
