@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -189,21 +192,22 @@ fun ReviewScreen(graph: AppGraph) {
  */
 @Composable
 fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample? = null, onFlip: () -> Unit) {
-    val turn by animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
-    // Past the middle of the turn the back is showing; it is mirrored once more so its text reads normally.
-    val backShowing = turn > HALF_TURN / 2
+    val turn = animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
+    // Past the middle of the turn the back is showing. Read once per side, not on every frame of the turn.
+    val backShowing by remember { derivedStateOf { turn.value > HALF_TURN / 2 } }
     val p = LocalPalette.current
     val shape = RoundedCornerShape(24.dp)
-    // Plain glass like the home tiles, with an outline in the topic's colour.
+    // Plain glass like the home tiles, with an outline in the topic's colour. Both sides are laid out at once,
+    // so the card keeps one height through the turn and nothing below it jumps; the angle is only drawn.
     Box(
         Modifier
             .padding(top = 4.dp)
             .fillMaxWidth()
             .graphicsLayer {
-                rotationY = turn
+                rotationY = turn.value
                 cameraDistance = CAMERA_DISTANCE * density
                 // The card lifts a little towards the learner in the middle of the turn.
-                val lift = 1f + LIFT * sin(turn / HALF_TURN * PI.toFloat())
+                val lift = 1f + LIFT * sin(turn.value / HALF_TURN * PI.toFloat())
                 scaleX = lift
                 scaleY = lift
             }
@@ -215,22 +219,38 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample
             .testTag("flip-card"),
         contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.graphicsLayer { rotationY = if (backShowing) HALF_TURN else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
-            if (backShowing) {
-                Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
-                Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
-                example?.let {
-                    Text(it.danish, color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
-                    Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
-                }
-            } else {
-                // A long phrase gets a smaller size, so it fits on two lines instead of four.
-                val size = if (word.display.length > LONG_PHRASE) 28 else 36
-                Text(word.display, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
-                Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+        CardSide(visible = !backShowing, Modifier.graphicsLayer { alpha = if (turn.value > HALF_TURN / 2) 0f else 1f }) {
+            // A long phrase gets a smaller size, so it fits on two lines instead of four.
+            val size = if (word.display.length > LONG_PHRASE) 28 else 36
+            Text(word.display, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
+            Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+        }
+        // The back is mirrored once more, so its text reads normally.
+        CardSide(
+            visible = backShowing,
+            Modifier.graphicsLayer {
+                rotationY = HALF_TURN
+                alpha = if (turn.value > HALF_TURN / 2) 1f else 0f
+            },
+        ) {
+            Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
+            Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+            example?.let {
+                Text(it.danish, color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
+                Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
             }
         }
     }
+}
+
+/** One side of [FlipCard]: always laid out, but only the side facing the learner can be read out or found. */
+@Composable
+private fun CardSide(visible: Boolean, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier.then(if (visible) Modifier else Modifier.clearAndSetSemantics {}),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content,
+    )
 }
 
 /** One grammar rule, e.g. the rule of the day. */
