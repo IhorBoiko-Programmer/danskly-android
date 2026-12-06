@@ -136,7 +136,7 @@ private fun RowScope.StatBox(icon: @Composable () -> Unit, value: Int?, unit: St
 @Composable
 private fun WeekChart(week: List<Pair<LocalDate, Int>>, goalDays: Set<String>) {
     val p = LocalPalette.current
-    val top = maxOf(goal, week.maxOf { it.second })
+    val top = maxOf(MIN_TOP, week.maxOf { it.second })
     // The bars grow from the bottom when the screen opens.
     val grow = remember { Animatable(0f) }
     LaunchedEffect(Unit) { grow.animateTo(1f, tween(GROW_MS)) }
