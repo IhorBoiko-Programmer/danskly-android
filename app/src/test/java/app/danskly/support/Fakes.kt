@@ -98,7 +98,7 @@ class FakeAiClient(
                 prompt.contains("словникову статтю") -> DETAILS_JSON
                 prompt.contains("розпізнаний з фото") -> FakeTextReader.SAMPLE
                 prompt.contains("сфотографував") -> """["en beboer|мешканець","en ulejlighed|незручність","at lukke|закривати"]"""
-                prompt.contains("12 нових") -> """["en billetautomat|квитковий автомат","et gate|вихід на посадку"]"""
+                prompt.contains("8 нових данських слів і 4 корисні вирази") -> """["en billetautomat|квитковий автомат","Hvor ligger gaten?|Де вихід на посадку?"]"""
                 prompt.contains("одне коротке речення") -> """{"da":"Jeg læser en bog.","uk":"Я читаю книгу."}"""
                 prompt.contains("Переклади українською") -> "Шановні слухачі курсів"
                 else -> "Hej! Jeg er din dansklærer."
