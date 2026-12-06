@@ -1,5 +1,6 @@
 package app.danskly.ui.components
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -121,11 +122,8 @@ class TitleState {
 
 val LocalTitleState = staticCompositionLocalOf { TitleState() }
 
-/** Opens Settings from a page's large title; null on the Settings page itself. */
-val LocalOpenSettings = staticCompositionLocalOf<(() -> Unit)?> { null }
-
 @Composable
-fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit) {
+fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit) {
     val p = LocalPalette.current
     val titles = LocalTitleState.current
     val titleAlpha by animateFloatAsState(if (titles.showSmall) 1f else 0f, tween(TITLE_FADE_MS), label = "title")
@@ -156,10 +154,8 @@ fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: B
             }
         }
         Text(title, Modifier.weight(1f).graphicsLayer { alpha = titleAlpha }.testTag("title"), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = p.ink)
-        // While the large title is in view, the gear sits beside it; it moves up here once the page scrolls.
-        Box(Modifier.width(96.dp), contentAlignment = Alignment.CenterEnd) {
-            if (showSettings && titles.showSmall) SettingsButton(onSettings)
-        }
+        // Settings open only from the home page; this keeps the small title centred.
+        Spacer(Modifier.width(96.dp))
     }
 }
 
@@ -187,11 +183,7 @@ fun LargeTitle(text: String, modifier: Modifier = Modifier, danish: String = "")
         titles.large++
         onDispose { titles.large-- }
     }
-    // The settings gear sits level with the title, as on the home page.
-    Row(modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, Modifier.weight(1f), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
-        LocalOpenSettings.current?.let { SettingsButton(it) }
-    }
+    Text(text, modifier.padding(top = 8.dp, bottom = 4.dp), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
     if (danish.isNotEmpty()) DanishLine(danish, Modifier.padding(bottom = 6.dp), fontSize = 16.sp)
 }
 

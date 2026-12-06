@@ -75,10 +75,11 @@ fun StatsScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Мій прогрес", danish = "Mine fremskridt")
         Subtitle(repo.level.label)
-        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatBox({ Flame(streak, 22.sp) }, streak, "", "дн. поспіль")
-            StatBox({ Text("📚", fontSize = 22.sp) }, known, "", "слів вивчено")
-            StatBox({ Text("🎯", fontSize = 22.sp) }, quiz, "%", "правильно в тестах")
+        // The three tiles are one height; in each the icon, the number and its label stand centred, one above the other.
+        Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatBox({ Flame(streak, 20.sp) }, streak, "", "дн. поспіль")
+            StatBox({ Text("📚", fontSize = 20.sp, lineHeight = 24.sp) }, known, "", "слів вивчено")
+            StatBox({ Text("🎯", fontSize = 20.sp, lineHeight = 24.sp) }, quiz, "%", "правильно в тестах")
         }
 
         SectionTitle("Останні 7 днів", "De sidste 7 dage")
@@ -130,11 +131,16 @@ fun StatsScreen(graph: AppGraph) {
 @Composable
 private fun RowScope.StatBox(icon: @Composable () -> Unit, value: Int?, unit: String, label: String) {
     val p = LocalPalette.current
-    Glass(Modifier.weight(1f).testTag("stat:$label"), padding = 12.dp) {
-        icon()
-        // The number counts up from zero when the screen opens.
-        Text(value?.let { "${countUp(it)}$unit" } ?: "—", color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text(label, color = p.muted, fontSize = 12.sp, lineHeight = 15.sp)
+    Glass(Modifier.weight(1f).fillMaxHeight().testTag("stat:$label"), padding = 12.dp) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            // The same circle as the badges below, so every icon sits at one size and place.
+            Box(Modifier.size(BADGE_ICON.dp).clip(CircleShape).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+                icon()
+            }
+            // The number counts up from zero when the screen opens.
+            Text(value?.let { "${countUp(it)}$unit" } ?: "—", Modifier.padding(top = 6.dp), color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(label, color = p.muted, fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
+        }
     }
 }
 

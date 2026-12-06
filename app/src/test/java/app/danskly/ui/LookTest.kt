@@ -1,11 +1,9 @@
 package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToIndex
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.finishDay
 import app.danskly.core.model.AccentColor
@@ -124,24 +122,21 @@ class LookTest : UiTest() {
     }
 
     @Test
-    fun everyPageCarriesTheGearLevelWithItsTitle() {
-        launch(Route.Topics)
-        // A section of the tab bar has no bar on top, like the home page.
+    fun onlyTheHomePageHasTheSettingsGear() {
+        launch()
+        assertTrue(has("settings"))
+        for (route in listOf(Route.Topics, Route.Exercises, Route.Stats, Route.Topic(null), Route.Grammar)) {
+            graph.navigator.open(route)
+            compose.waitForIdle()
+            assertFalse("$route", has("settings"))
+        }
+        // A section of the tab bar has no bar on top; a page further in keeps «Назад».
+        graph.navigator.switchTab(Route.Topics)
+        compose.waitForIdle()
         assertFalse(has("top-bar"))
-        val gear = compose.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot
-        val title = compose.onAllNodesWithText("Слова")[0].fetchSemanticsNode().boundsInRoot
-        assertTrue("$gear vs $title", gear.top < title.bottom && gear.bottom > title.top)
-        // A page further in keeps «Назад» above; the gear sits by its title until the page scrolls.
-        graph.navigator.open(Route.Topic(null))
+        graph.navigator.open(Route.Grammar)
         compose.waitForIdle()
         assertTrue(has("top-bar"))
-        assertEquals(1, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().size)
-        compose.onNodeWithTag("word-list").performScrollToIndex(40)
-        compose.waitForIdle()
-        // Scrolled: the gear is up in the bar, so it is still at hand.
-        val bar = compose.onNodeWithTag("top-bar").fetchSemanticsNode().boundsInRoot
-        val gears = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().map { it.boundsInRoot }
-        assertTrue("$gears in $bar", gears.any { it.top >= bar.top && it.bottom <= bar.bottom })
     }
 
     @Test

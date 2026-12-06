@@ -92,7 +92,6 @@ import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.BottomBar
-import app.danskly.ui.components.LocalOpenSettings
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.QuietToast
@@ -182,8 +181,7 @@ private fun MainScreen(graph: AppGraph) {
             // One title state per screen: the top bar shows its small title once the large one has scrolled away.
             val titles = remember(route) { TitleState() }
             val tab = graph.navigator.isTab(route)
-            val openSettings = { graph.navigator.open(Route.Settings) }
-            CompositionLocalProvider(LocalTitleState provides titles, LocalOpenSettings provides openSettings.takeIf { route != Route.Settings }) {
+            CompositionLocalProvider(LocalTitleState provides titles) {
                 Column(Modifier.fillMaxSize()) {
                     // The home screen and the other sections of the tab bar have no bar on top: like the home greeting,
                     // each page's large title carries the settings gear. Other pages keep «Назад» above their title.
@@ -192,8 +190,6 @@ private fun MainScreen(graph: AppGraph) {
                             title = titleOf(route, graph),
                             showBack = stack.size > 1,
                             onBack = { graph.navigator.back() },
-                            showSettings = route != Route.Settings,
-                            onSettings = openSettings,
                         )
                     }
                     val tabInsets = Modifier
