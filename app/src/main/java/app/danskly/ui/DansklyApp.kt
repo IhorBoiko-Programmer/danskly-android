@@ -87,7 +87,6 @@ import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.BottomBar
-import app.danskly.ui.components.Celebration
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.QuietToast
@@ -196,10 +195,8 @@ private fun MainScreen(graph: AppGraph) {
                     if (tab) BottomBar(route) { graph.navigator.switchTab(it) }
                 }
             }
-            // A passed topic gets a quiet note at the top; the daily goal and badges get confetti.
-            party?.let { moment ->
-                if (moment.quiet) QuietToast(moment.text) { party = null } else Celebration(moment.text) { party = null }
-            }
+            // Moments worth marking get a quiet note at the top, never confetti over the screen.
+            party?.let { moment -> QuietToast(moment.text, moment.emoji) { party = null } }
         }
     }
 }

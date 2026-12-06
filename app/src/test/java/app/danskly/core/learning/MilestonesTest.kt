@@ -19,7 +19,7 @@ class MilestonesTest {
         assertFalse(start.goalReached)
         repo.finishDay()
         val now = Milestones.of(repo)
-        assertEquals(Moment("🎉 Мету дня виконано!"), Milestones.celebrate(start, now))
+        assertEquals(Moment("Мету дня виконано"), Milestones.celebrate(start, now))
         assertNull(Milestones.celebrate(now, now))
     }
 
@@ -30,7 +30,6 @@ class MilestonesTest {
         val now = Milestones.of(repo)
         assertFalse(now.goalReached)
         assertTrue("Тіло" in now.learnedTopics)
-        // A passed topic is marked quietly, without confetti.
-        assertEquals(Moment("Тему «Тіло» пройдено", quiet = true), Milestones.celebrate(start, now))
+        assertEquals(Moment("Тему «Тіло» пройдено"), Milestones.celebrate(start, now))
     }
 }

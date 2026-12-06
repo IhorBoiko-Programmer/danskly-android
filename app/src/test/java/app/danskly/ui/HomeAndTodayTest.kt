@@ -19,23 +19,21 @@ import org.junit.Test
 
 class HomeScreenTest : UiTest() {
 
-    private fun celebrating() = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("celebration")).fetchSemanticsNodes().isNotEmpty()
-
     @Test
-    fun confettiWhenTheDailyGoalIsReached() {
+    fun aQuietNoteWhenTheDailyGoalIsReached() {
         val g = testGraph()
         // Three of the four tasks: the goal is reached with the last one.
         listOf(DailyTask.REVIEW, DailyTask.RULE, DailyTask.EXERCISE).forEach { g.repository.markDone(it) }
         launch(g = g)
-        assertFalse(celebrating())
+        assertFalse(has("toast"))
         compose.mainClock.autoAdvance = false
         g.repository.markDone(DailyTask.READING)
         compose.mainClock.advanceTimeBy(500)
-        assertTrue(celebrating())
-        assertTrue(exists("🎉 Мету дня виконано!"))
-        clickTag("celebration")
+        assertTrue(has("toast"))
+        assertTrue(exists("Мету дня виконано"))
+        clickTag("toast")
         compose.mainClock.advanceTimeBy(100)
-        assertFalse(celebrating())
+        assertFalse(has("toast"))
     }
 
     @Test
@@ -46,7 +44,6 @@ class HomeScreenTest : UiTest() {
         g.repository.passTopic("Тіло")
         compose.mainClock.advanceTimeBy(600)
         // No confetti over the screen: a small note at the top.
-        assertFalse(celebrating())
         assertTrue(has("toast"))
         assertTrue(exists("Тему «Тіло» пройдено"))
         compose.mainClock.advanceTimeBy(3000)

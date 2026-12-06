@@ -68,6 +68,9 @@ class StreakFreezeScreenTest : UiTest() {
         compose.mainClock.autoAdvance = false
         g.repository.finishDay()
         compose.mainClock.advanceTimeBy(500)
-        assertTrue(exists("🏅 Нова нагорода: 🔥 3 дні поспіль"))
+        // A quiet note with a medal, no confetti.
+        assertTrue(exists("Нова нагорода: 🔥 3 дні поспіль"))
+        assertTrue(exists("🏅"))
+        assertTrue(has("toast"))
     }
 }

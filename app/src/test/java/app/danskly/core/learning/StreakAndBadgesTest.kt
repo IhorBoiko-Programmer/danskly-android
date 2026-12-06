@@ -118,7 +118,7 @@ class StreakAndBadgesTest {
         val before = Milestones.of(repo)
         repo.finishDay()
         val now = Milestones.of(repo)
-        assertEquals(Moment("🏅 Нова нагорода: 🔥 3 дні поспіль"), Milestones.celebrate(before, now))
+        assertEquals(Moment("Нова нагорода: 🔥 3 дні поспіль", emoji = "🏅"), Milestones.celebrate(before, now))
     }
 }
 
