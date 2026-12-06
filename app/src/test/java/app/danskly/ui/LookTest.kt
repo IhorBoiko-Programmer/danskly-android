@@ -137,7 +137,10 @@ class LookTest : UiTest() {
         assertEquals(1, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().size)
         compose.onNodeWithText("Сполучники").performScrollTo()
         compose.waitForIdle()
-        assertEquals(2, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().size)
+        // Scrolled: the gear is up in the bar, so it is still at hand.
+        val bar = compose.onNodeWithTag("top-bar").fetchSemanticsNode().boundsInRoot
+        val gears = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().map { it.boundsInRoot }
+        assertTrue("$gears in $bar", gears.any { it.top >= bar.top && it.bottom <= bar.bottom })
     }
 
     @Test

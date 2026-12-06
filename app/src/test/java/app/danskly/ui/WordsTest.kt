@@ -181,6 +181,7 @@ class TopicScreenTest : UiTest() {
         // The new words show in the list at once, without leaving the topic.
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:billetautomat"))
         assertTrue(has("word:billetautomat"))
+        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasText("✨ Підібрати слова й вирази"))
         click("✨ Підібрати слова й вирази")
         assertTrue(exists("Нового не знайшлося, спробуй ще раз."))
     }
