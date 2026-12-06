@@ -1442,6 +1442,181 @@
    "plural": "røde",
    "comparative": "rødere",
    "superlative": "rødest"
+  },
+  {
+   "base": "rund",
+   "neuter": "rundt",
+   "plural": "runde",
+   "comparative": "rundere",
+   "superlative": "rundest"
+  },
+  {
+   "base": "flad",
+   "neuter": "fladt",
+   "plural": "flade",
+   "comparative": "fladere",
+   "superlative": "fladest"
+  },
+  {
+   "base": "dyb",
+   "neuter": "dybt",
+   "plural": "dybe",
+   "comparative": "dybere",
+   "superlative": "dybest"
+  },
+  {
+   "base": "stejl",
+   "neuter": "stejlt",
+   "plural": "stejle",
+   "comparative": "stejlere",
+   "superlative": "stejlest"
+  },
+  {
+   "base": "spids",
+   "neuter": "spidst",
+   "plural": "spidse",
+   "comparative": "spidsere",
+   "superlative": "spidsest"
+  },
+  {
+   "base": "vældig",
+   "neuter": "vældigt",
+   "plural": "vældige",
+   "comparative": "vældigere",
+   "superlative": "vældigst"
+  },
+  {
+   "base": "trang",
+   "neuter": "trangt",
+   "plural": "trange",
+   "comparative": "trangere",
+   "superlative": "trangest"
+  },
+  {
+   "base": "skæv",
+   "neuter": "skævt",
+   "plural": "skæve",
+   "comparative": "skævere",
+   "superlative": "skævest"
+  },
+  {
+   "base": "fyldig",
+   "neuter": "fyldigt",
+   "plural": "fyldige",
+   "comparative": "fyldigere",
+   "superlative": "fyldigst"
+  },
+  {
+   "base": "elendig",
+   "neuter": "elendigt",
+   "plural": "elendige",
+   "comparative": "elendigere",
+   "superlative": "elendigst"
+  },
+  {
+   "base": "skøn",
+   "neuter": "skønt",
+   "plural": "skønne",
+   "comparative": "skønnere",
+   "superlative": "skønnest"
+  },
+  {
+   "base": "fornuftig",
+   "neuter": "fornuftigt",
+   "plural": "fornuftige",
+   "comparative": "fornuftigere",
+   "superlative": "fornuftigst"
+  },
+  {
+   "base": "rimelig",
+   "neuter": "rimeligt",
+   "plural": "rimelige",
+   "comparative": "rimeligere",
+   "superlative": "rimeligst"
+  },
+  {
+   "base": "enkel",
+   "neuter": "enkelt",
+   "plural": "enkle",
+   "comparative": "enklere",
+   "superlative": "enklest"
+  },
+  {
+   "base": "rask",
+   "neuter": "raskt",
+   "plural": "raske",
+   "comparative": "raskere",
+   "superlative": "raskest"
+  },
+  {
+   "base": "flink",
+   "neuter": "flinkt",
+   "plural": "flinke",
+   "comparative": "flinkere",
+   "superlative": "flinkest"
+  },
+  {
+   "base": "lun",
+   "neuter": "lunt",
+   "plural": "lune",
+   "comparative": "lunere",
+   "superlative": "lunest"
+  },
+  {
+   "base": "kølig",
+   "neuter": "køligt",
+   "plural": "kølige",
+   "comparative": "køligere",
+   "superlative": "køligst"
+  },
+  {
+   "base": "fed",
+   "neuter": "fedt",
+   "plural": "fede",
+   "comparative": "federe",
+   "superlative": "fedest"
+  },
+  {
+   "base": "mager",
+   "neuter": "magert",
+   "plural": "magre",
+   "comparative": "magrere",
+   "superlative": "magrest"
+  },
+  {
+   "base": "sprød",
+   "neuter": "sprødt",
+   "plural": "sprøde",
+   "comparative": "sprødere",
+   "superlative": "sprødest"
+  },
+  {
+   "base": "saftig",
+   "neuter": "saftigt",
+   "plural": "saftige",
+   "comparative": "saftigere",
+   "superlative": "saftigst"
+  },
+  {
+   "base": "klam",
+   "neuter": "klamt",
+   "plural": "klamme",
+   "comparative": "klammere",
+   "superlative": "klammest"
+  },
+  {
+   "base": "blank",
+   "neuter": "blankt",
+   "plural": "blanke",
+   "comparative": "blankere",
+   "superlative": "blankest"
+  },
+  {
+   "base": "mat",
+   "neuter": "mat",
+   "plural": "matte",
+   "comparative": "mattere",
+   "superlative": "mattest"
   }
  ]
 }
