@@ -34,8 +34,8 @@ object Badges {
             Badge("blitz10", "⚡", "Бліц: 10", "Набери 10 у Бліці", p.blitzBest, 10),
             Badge("blitz20", "⚡", "Бліц: 20", "Набери 20 у Бліці", p.blitzBest, 20),
             Badge("blitz30", "⚡", "Бліц: 30", "Набери 30 у Бліці", p.blitzBest, 30),
-            Badge("fixed10", "🩹", "10 виправлених помилок", "Виправ 10 помилок у «Мої помилки»", p.mistakesFixed, 10),
-            Badge("fixed50", "🩹", "50 виправлених помилок", "Виправ 50 помилок у «Мої помилки»", p.mistakesFixed, 50),
+            Badge("fixed10", "🩹", "10 виправлень", "Виправ 10 помилок у «Мої помилки»", p.mistakesFixed, 10),
+            Badge("fixed50", "🩹", "50 виправлень", "Виправ 50 помилок у «Мої помилки»", p.mistakesFixed, 50),
             Badge("exam", "🎓", "Перший пробний іспит", "Здай будь-яку частину пробного читання", p.examBest.size, 1),
         ) + ExamLevel.entries.flatMap { level ->
             // A badge for every reading part answered without a mistake.

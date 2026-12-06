@@ -87,6 +87,19 @@ class SettingsScreenTest : UiTest() {
         assertTrue(graph.repository.progress.value.cards.isEmpty())
     }
 
+    @Test
+    fun deletedWordsCanBeBroughtBack() {
+        val g = testGraph()
+        launch(Route.Settings, g)
+        assertFalse(exists("Повернути видалені слова"))
+        g.repository.deleteWord(g.repository.findWord("bog")!!)
+        compose.waitForIdle()
+        assertTrue(exists("Видалено слів: 1"))
+        click("Повернути видалені слова")
+        assertTrue(graph.repository.progress.value.removedWords.isEmpty())
+        assertFalse(exists("Повернути видалені слова"))
+    }
+
     private val reminders get() = graph.reminders as app.danskly.support.FakeReminderAlarm
 
     @Test

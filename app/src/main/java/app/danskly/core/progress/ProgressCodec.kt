@@ -65,6 +65,7 @@ object ProgressCodec {
             "fixed" to p.mistakesFixed,
             "exam" to p.examBest,
             "goalDays" to p.goalDays.sorted(),
+            "removed" to p.removedWords.sorted(),
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -138,6 +139,7 @@ object ProgressCodec {
             // Scores saved before PD2 was added were PD3's, kept by part name.
             examBest = counts(o.child("exam")).mapKeys { (k, _) -> LEGACY_EXAM_KEYS[k] ?: k },
             goalDays = o.strings("goalDays").toSet(),
+            removedWords = o.strings("removed").toSet(),
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),

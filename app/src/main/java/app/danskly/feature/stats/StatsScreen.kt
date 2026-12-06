@@ -6,11 +6,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +44,7 @@ import app.danskly.ui.components.EmptyState
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
+import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.PrimaryButton
@@ -179,13 +185,21 @@ private fun BadgeGrid(badges: List<Badge>) {
     val p = LocalPalette.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         badges.chunked(BADGES_PER_ROW).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Every tile in a row is as tall as the tallest one, and its lines sit at the same heights.
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { b ->
-                    Glass(Modifier.weight(1f).alpha(if (b.earned) 1f else LOCKED_ALPHA).testTag("badge:${b.id}"), padding = 10.dp) {
-                        Text(b.icon, fontSize = 26.sp)
-                        Text(b.title, color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp)
-                        Text(if (b.earned) "✓ Отримано" else "${minOf(b.value, b.target)} / ${b.target}", color = if (b.earned) p.ok else p.muted, fontSize = 12.sp)
-                        Text(b.description, color = p.muted, fontSize = 11.sp, lineHeight = 14.sp)
+                    Glass(Modifier.weight(1f).fillMaxHeight().alpha(if (b.earned) 1f else LOCKED_ALPHA).testTag("badge:${b.id}"), padding = 10.dp) {
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(Modifier.size(BADGE_ICON.dp).clip(CircleShape).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+                                Text(b.icon, fontSize = 20.sp, lineHeight = 24.sp, textAlign = TextAlign.Center)
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(b.title, color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp, textAlign = TextAlign.Center, minLines = 2, maxLines = 2)
+                            Spacer(Modifier.height(4.dp))
+                            Text(if (b.earned) "✓ Отримано" else "${minOf(b.value, b.target)} / ${b.target}", color = if (b.earned) p.ok else p.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
+                            Spacer(Modifier.height(4.dp))
+                            Text(b.description, color = p.muted, fontSize = 11.sp, lineHeight = 14.sp, textAlign = TextAlign.Center)
+                        }
                     }
                 }
                 // Keeps the last row's badges as wide as the others.
@@ -196,4 +210,5 @@ private fun BadgeGrid(badges: List<Badge>) {
 }
 
 private const val BADGES_PER_ROW = 3
+private const val BADGE_ICON = 40
 private const val LOCKED_ALPHA = 0.55f

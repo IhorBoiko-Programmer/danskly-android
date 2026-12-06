@@ -51,8 +51,11 @@ class LearningRepository(
     /** Every word, of every level: for looking a word up. */
     val allWords: List<Word> get() = content.words + current.customWords
 
+    /** Every word the learner has not deleted. */
+    val activeWords: List<Word> get() = allWords.filter { it.danish !in current.removedWords }
+
     /** The words the learner sees: their level only, plus their own words. */
-    val words: List<Word> get() = allWords.filter { it.isCustom || it.level == level.number }
+    val words: List<Word> get() = activeWords.filter { it.isCustom || it.level == level.number }
 
     /** Content topics that have words at the learner's level, with "My words" first if the learner added any. */
     val topics: List<Topic>
@@ -91,12 +94,12 @@ class LearningRepository(
 
     /** A word of the learner's level for today; a different one every day. */
     fun wordOfDay(): Word {
-        val pool = content.words.filter { it.level == level.number }.ifEmpty { content.words }
+        val pool = content.words.filter { it.level == level.number && it.danish !in current.removedWords }.ifEmpty { content.words }
         return pool[Math.floorMod(clock.today().toEpochDay() * WORD_OF_DAY_STEP, pool.size.toLong()).toInt()]
     }
 
     /** Words answered wrong that are not learned yet, the most often missed first (any level). */
-    fun hardWords(): List<Word> = allWords
+    fun hardWords(): List<Word> = activeWords
         .filter { (current.mistakes[it.danish] ?: 0) > 0 && !current.isKnown(it) }
         .sortedByDescending { current.mistakes[it.danish] }
 
@@ -109,7 +112,11 @@ class LearningRepository(
     fun findWord(danish: String): Word? = allWords.firstOrNull { it.danish == danish }
 
     fun addCustomWord(word: Word): AddWordResult {
-        allWords.firstOrNull { it.danish.equals(word.danish, ignoreCase = true) }?.let { return AddWordResult.Duplicate(it) }
+        allWords.firstOrNull { it.danish.equals(word.danish, ignoreCase = true) }?.let { found ->
+            // Adding a word the learner deleted earlier brings it back.
+            update { it.copy(removedWords = it.removedWords - found.danish) }
+            return AddWordResult.Duplicate(found)
+        }
         val added = word.copy(isCustom = true)
         update { it.copy(customWords = it.customWords + added) }
         return AddWordResult.Added(added)
@@ -123,6 +130,12 @@ class LearningRepository(
             exampleSentences = it.exampleSentences - word.danish,
         )
     }
+
+    /** Deletes a word from the learner's lists: their own word for good, a built-in one until restored. */
+    fun deleteWord(word: Word) = if (word.isCustom) deleteCustomWord(word) else update { it.copy(removedWords = it.removedWords + word.danish) }
+
+    /** Brings back every deleted built-in word. */
+    fun restoreWords() = update { it.copy(removedWords = emptySet()) }
 
     // ---------- learning actions ----------
 
@@ -225,7 +238,7 @@ class LearningRepository(
 
     fun dueWords(): List<Word> {
         val now = clock.nowMillis()
-        return allWords.filter { w -> current.cards[w.danish]?.let { srs.isDue(it, now) } ?: false }
+        return activeWords.filter { w -> current.cards[w.danish]?.let { srs.isDue(it, now) } ?: false }
     }
 
     // ---------- level and goal ----------
@@ -255,7 +268,7 @@ class LearningRepository(
             val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }
             DailyPlan(today, unseen.take(limit).map { it.danish }).also { p -> update { it.copy(plan = p) } }
         }
-        return plan.newWords.mapNotNull { findWord(it) }.filter { it.danish !in current.cards }
+        return plan.newWords.mapNotNull { findWord(it) }.filter { it.danish !in current.cards && it.danish !in current.removedWords }
     }
 
     /** Index (section, rule) of today's grammar rule; changes every day. */
@@ -292,7 +305,7 @@ class LearningRepository(
     }
 
     fun resetProgress() = update {
-        Progress(customWords = it.customWords, wordDetails = it.wordDetails, exampleSentences = it.exampleSentences, settings = it.settings)
+        Progress(customWords = it.customWords, removedWords = it.removedWords, wordDetails = it.wordDetails, exampleSentences = it.exampleSentences, settings = it.settings)
     }
 
     private fun update(change: (Progress) -> Progress) {

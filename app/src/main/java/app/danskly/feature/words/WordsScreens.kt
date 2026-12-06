@@ -27,10 +27,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -45,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +61,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
@@ -217,6 +222,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     var message by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
     val words = repo.wordsIn(topic)
+    var toDelete by remember { mutableStateOf<Word?>(null) }
 
     val list = rememberLazyListState()
     // The large title is the first item: once it has scrolled away, the top bar shows the small one.
@@ -269,14 +275,41 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
         }
         if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова кнопкою «➕ Додати своє слово» — вони з’являться тут.") }
         items(words, key = { it.danish }) { word ->
-            WordRow(word, progress) { graph.navigator.open(Route.WordDetails(word.danish)) }
+            WordRow(word, progress, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
+        }
+    }
+    toDelete?.let { word ->
+        DeleteWordDialog(word, onDismiss = { toDelete = null }) {
+            repo.deleteWord(word)
+            toDelete = null
         }
     }
 }
 
+/** Asks before a word leaves the lists; a built-in word can be brought back in Settings, the learner's own cannot. */
 @Composable
-private fun WordRow(word: Word, progress: Progress, onOpen: () -> Unit) {
+internal fun DeleteWordDialog(word: Word, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    val p = LocalPalette.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Видалити «${word.display}»?") },
+        text = {
+            Text(
+                if (word.isCustom) {
+                    "Це твоє слово — його буде видалено назавжди разом із прогресом."
+                } else {
+                    "Слово зникне зі списків, карток і повторень. Повернути його можна в Налаштуваннях."
+                },
+            )
+        },
+        confirmButton = { TextButton(onClick = onConfirm, modifier = Modifier.testTag("confirm-delete")) { Text("Видалити", color = p.bad) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Скасувати") } },
+    )
+}
+
+@Composable
+private fun WordRow(word: Word, progress: Progress, onDelete: (() -> Unit)? = null, onOpen: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -301,6 +334,25 @@ private fun WordRow(word: Word, progress: Progress, onOpen: () -> Unit) {
             }
         }
         SpeakButton(word.display)
+        onDelete?.let { DeleteButton(word, it) }
+    }
+}
+
+/** A quiet bin next to the listen button: deleting is there when needed but does not draw the eye. */
+@Composable
+private fun DeleteButton(word: Word, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Box(
+        Modifier
+            .padding(start = 4.dp)
+            .size(36.dp)
+            .clip(CircleShape)
+            .clickable(onClickLabel = "Видалити", role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = "Видалити: ${word.display}" }
+            .testTag("delete:${word.danish}"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(R.drawable.ic_delete), contentDescription = null, tint = p.muted, modifier = Modifier.size(20.dp))
     }
 }
 

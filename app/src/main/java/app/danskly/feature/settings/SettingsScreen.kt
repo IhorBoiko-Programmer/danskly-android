@@ -183,7 +183,8 @@ fun SettingsScreen(graph: AppGraph) {
         PrimaryButton("Перевірити голос", Modifier.fillMaxWidth().padding(top = 12.dp)) { speaker.speak(VoiceSelector.SAMPLE) }
 
         SectionTitle("Навчання", "Læring")
-        GroupedList(listOf(0, 3, 4, 1, 2)) { row ->
+        val removed = progress.removedWords.size
+        GroupedList(listOfNotNull(0, 3, 4, 1, 5.takeIf { removed > 0 }, 2)) { row ->
             when (row) {
                 3 -> ListRow("💾", "Зберегти прогрес у файл", "Щоб перенести на інший телефон чи зберегти про запас", trailing = "") {
                     saveBackup.launch("danskly-${repo.todayLog().date}.json")
@@ -194,6 +195,7 @@ fun SettingsScreen(graph: AppGraph) {
                 0 -> ListRow("🔁", "Автоозвучення в картках", if (s.autoSpeak) "Увімкнено" else "Вимкнено", trailing = if (s.autoSpeak) "✓" else "") {
                     repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                 }
+                5 -> ListRow("↩️", "Повернути видалені слова", "Видалено слів: $removed", trailing = "") { repo.restoreWords() }
                 1 -> ListRow("🧹", "Очистити збережені приклади", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
                 else -> ListRow("⚠️", "Скинути прогрес", "Рівні слів, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
             }

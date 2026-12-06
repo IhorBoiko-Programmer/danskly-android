@@ -116,6 +116,8 @@ data class Progress(
     val examBest: Map<String, Int> = emptyMap(),
     /** Days ("2026-12-06") when all four tasks of «Сьогодні» were done: the daily goal. The last [HISTORY_DAYS]. */
     val goalDays: Set<String> = emptySet(),
+    /** Words the learner deleted from their lists (by Danish form); «Повернути видалені слова» brings them back. */
+    val removedWords: Set<String> = emptySet(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX

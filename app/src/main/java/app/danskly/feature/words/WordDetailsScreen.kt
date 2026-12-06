@@ -53,6 +53,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
     val progress by repo.progress.collectAsState()
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     // The learner's own (re)generated entry wins; otherwise the ready-made one shipped with the content.
     val details = progress.wordDetails[word.danish] ?: repo.content.details[word.danish]
@@ -106,11 +107,13 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
             SectionTitle("Приклади з граматики", "Eksempler fra grammatikken")
             Glass(padding = 12.dp) { local.forEach { ExampleRow(it.example.danish, it.example.ukrainian, tag = it.section) } }
         }
-        if (word.isCustom) {
-            SecondaryButton("Видалити це слово", Modifier.fillMaxWidth().padding(top = 16.dp), color = LocalPalette.current.bad) {
-                repo.deleteCustomWord(word)
-                graph.navigator.back()
-            }
+        SecondaryButton("Видалити це слово", Modifier.fillMaxWidth().padding(top = 16.dp), color = LocalPalette.current.bad) { confirmDelete = true }
+    }
+    if (confirmDelete) {
+        DeleteWordDialog(word, onDismiss = { confirmDelete = false }) {
+            confirmDelete = false
+            repo.deleteWord(word)
+            graph.navigator.back()
         }
     }
 }

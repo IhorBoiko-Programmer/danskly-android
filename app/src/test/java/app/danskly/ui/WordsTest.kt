@@ -124,6 +124,21 @@ class TopicScreenTest : UiTest() {
     }
 
     @Test
+    fun wordsCanBeDeletedFromTheListAfterAsking() {
+        launch(Route.Topic("Подорожі"), testGraph(level = Level.BEGINNER))
+        compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("delete:tog"))
+        clickTag("delete:tog")
+        assertTrue(exists("Видалити «et tog»?"))
+        assertTrue(exists("Повернути його можна в Налаштуваннях", substring = true))
+        click("Скасувати")
+        assertTrue(has("word:tog"))
+        clickTag("delete:tog")
+        clickTag("confirm-delete")
+        assertFalse(has("word:tog"))
+        assertEquals(setOf("tog"), graph.repository.progress.value.removedWords)
+    }
+
+    @Test
     fun speaksWordsAndMarksKnownOnes() {
         val g = testGraph(level = Level.BEGINNER)
         val w = g.repository.findWord("tog")!!
@@ -367,7 +382,21 @@ class WordDetailsScreenTest : UiTest() {
         g.repository.addCustomWord(Word("ord-x", "слово", LearningRepository.MY_WORDS))
         launch(Route.WordDetails("ord-x"), g)
         click("Видалити це слово")
+        assertTrue(exists("назавжди", substring = true))
+        clickTag("confirm-delete")
         assertNull(graph.repository.findWord("ord-x"))
+        assertEquals(Route.Home, graph.navigator.current)
+    }
+
+    @Test
+    fun builtInWordsCanBeDeletedToo() {
+        launch(Route.WordDetails("bog"))
+        click("Видалити це слово")
+        click("Скасувати")
+        assertEquals(Route.WordDetails("bog"), graph.navigator.current)
+        click("Видалити це слово")
+        clickTag("confirm-delete")
+        assertTrue("bog" in graph.repository.progress.value.removedWords)
         assertEquals(Route.Home, graph.navigator.current)
     }
 

@@ -220,6 +220,43 @@ class LearningRepositoryTest {
     }
 
     @Test
+    fun deletedBuiltInWordsLeaveEveryListUntilRestored() {
+        repo.grade(bog, false)
+        clock.advanceDays(10)
+        assertTrue(bog in repo.dueWords() && bog in repo.hardWords())
+        repo.deleteWord(bog)
+        assertFalse(bog in repo.words || bog in repo.activeWords || bog in repo.dueWords() || bog in repo.hardWords())
+        assertFalse(bog in repo.newWordsToday() || bog == repo.wordOfDay())
+        assertNotNull(repo.findWord("bog"))
+        repo.resetProgress()
+        assertEquals(setOf("bog"), repo.progress.value.removedWords)
+        repo.restoreWords()
+        assertTrue(bog in repo.activeWords)
+    }
+
+    @Test
+    fun deletedWordsLeaveTodaysNewWords() {
+        val first = repo.newWordsToday().first()
+        repo.deleteWord(first)
+        assertFalse(first in repo.newWordsToday())
+    }
+
+    @Test
+    fun addingADeletedWordAgainBringsItBack() {
+        repo.deleteWord(bog)
+        assertEquals(AddWordResult.Duplicate(bog), repo.addCustomWord(Word("bog", "книга", LearningRepository.MY_WORDS)))
+        assertTrue(bog in repo.activeWords)
+    }
+
+    @Test
+    fun deletingTheLearnersOwnWordRemovesItForGood() {
+        val w = (repo.addCustomWord(Word("ord2", "слово", LearningRepository.MY_WORDS)) as AddWordResult.Added).word
+        repo.deleteWord(w)
+        assertNull(repo.findWord("ord2"))
+        assertTrue(repo.progress.value.removedWords.isEmpty())
+    }
+
+    @Test
     fun quizAndReadingScoresAreKept() {
         repo.recordQuizAnswer(true)
         repo.recordQuizAnswer(false)
