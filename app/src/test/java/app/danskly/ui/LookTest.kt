@@ -141,7 +141,9 @@ class LookTest : UiTest() {
 
     @Test
     fun backFromATopicLandsWhereThatTopicWas() {
-        launch(Route.Topics)
+        launch()
+        graph.navigator.switchTab(Route.Topics)
+        compose.waitForIdle()
         compose.onNodeWithTag("topic:Прийменники").performScrollTo()
         val before = compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top
         clickTag("topic:Прийменники")

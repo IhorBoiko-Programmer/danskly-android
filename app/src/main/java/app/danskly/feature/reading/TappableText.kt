@@ -161,9 +161,12 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
                     }
                     proposal = null
                 }
-                PrimaryButton("➕ Додати в «$fits»", Modifier.fillMaxWidth().padding(top = 10.dp), fill = TileColors.reading.first) { add(fits) }
-                if (fits != LearningRepository.MY_WORDS) {
-                    SecondaryButton("Або в «${LearningRepository.MY_WORDS}»", Modifier.fillMaxWidth().padding(top = 8.dp)) { add(LearningRepository.MY_WORDS) }
+                // Side by side, so the card stays as short as before and both choices are in view.
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PrimaryButton(if (fits == LearningRepository.MY_WORDS) "➕ Додати в «$fits»" else "➕ В «$fits»", Modifier.weight(1f), fill = TileColors.reading.first) { add(fits) }
+                    if (fits != LearningRepository.MY_WORDS) {
+                        SecondaryButton("В «${LearningRepository.MY_WORDS}»", Modifier.weight(1f)) { add(LearningRepository.MY_WORDS) }
+                    }
                 }
             }
             added -> Unit
