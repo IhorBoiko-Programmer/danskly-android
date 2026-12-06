@@ -134,7 +134,8 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             SettingsButton { open(Route.Settings) }
         }
         Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(Color(0xFFFF6B81), p.accent, Color(0xFF96061F))))) {
+            // The logo keeps the app icon's own Danish red whatever accent colour is chosen, so the hat always stands out.
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(LOGO_REDS))) {
                 val season = Seasons.of(repo.today())
                 Image(painterResource(logo(season)), contentDescription = null, modifier = Modifier.size(48.dp).scale(logoScale(season)).testTag("logo"))
             }
@@ -421,3 +422,6 @@ private fun NewVersionCard(release: AppRelease, installer: AppInstaller?, onLate
 }
 
 private const val TILE_OUTLINE = 0.45f
+
+/** The app icon's red, light to dark, behind the logo. */
+private val LOGO_REDS = listOf(Color(0xFFFF6B81), Color(0xFFC8102E), Color(0xFF8E0B20))
