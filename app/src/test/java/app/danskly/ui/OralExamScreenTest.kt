@@ -37,7 +37,7 @@ class OralExamScreenTest : UiTest() {
     fun theExamIsUnderExercisesNotOnTheHomeScreen() {
         launch()
         assertTrue(!exists("Іспит PD3"))
-        click("Завдання")
+        clickTag("tile:Завдання")
         assertEquals(Route.Exercises, graph.navigator.current)
         click("Іспит PD3")
         assertEquals(Route.Exam(ExamLevel.PD3), graph.navigator.current)
