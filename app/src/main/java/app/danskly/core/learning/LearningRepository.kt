@@ -134,6 +134,11 @@ class LearningRepository(
         )
     }
 
+    private val topicGuess = TopicGuess({ content.topics }, { activeWords })
+
+    /** The topic a new word most likely belongs to, or «Мої слова» when none fits clearly. */
+    fun suggestTopic(danish: String, ukrainian: String): String = topicGuess.guess(danish, ukrainian) ?: MY_WORDS
+
     /** Deletes a word from the learner's lists: their own word for good, a built-in one until restored. */
     fun deleteWord(word: Word) = if (word.isCustom) deleteCustomWord(word) else update { it.copy(removedWords = it.removedWords + word.danish) }
 

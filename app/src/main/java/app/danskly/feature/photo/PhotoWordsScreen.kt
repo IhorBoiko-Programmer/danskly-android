@@ -75,6 +75,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
     var busy by remember { mutableStateOf(false) }
     var proposals by remember { mutableStateOf<List<Word>>(emptyList()) }
     var added by remember { mutableIntStateOf(0) }
+    var into by remember { mutableStateOf<List<String>>(emptyList()) }
     var photoUri by remember { mutableStateOf<Uri?>(null) }
     val photo = remember { PhotoText(repo.allWords, graph.forms) }
     val found = remember(text, repo.allWords.size) { photo.find(text) }
@@ -178,7 +179,8 @@ fun PhotoWordsScreen(graph: AppGraph) {
                 scope.launch {
                     message = try {
                         val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.photoWordsPrompt(chosen, text))), json = true)
-                        proposals = AiTasks.parseNewWords(reply.text, LearningRepository.MY_WORDS)
+                        // Each word goes to the topic it fits, or to «Мої слова».
+                        proposals = AiTasks.parseNewWords(reply.text, LearningRepository.MY_WORDS).map { it.copy(topic = repo.suggestTopic(it.danish, it.ukrainian)) }
                         if (proposals.isEmpty()) NOTHING_BACK else null
                     } catch (e: AiException) {
                         e.message
@@ -195,6 +197,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
                         Column(Modifier.weight(1f)) {
                             Text(w.display, fontWeight = FontWeight.SemiBold, color = p.ink)
                             Text(w.ukrainian, color = p.muted, fontSize = 14.sp)
+                            Text("→ ${w.topic}", color = p.accent, fontSize = 13.sp, modifier = Modifier.testTag("topic:${w.danish}"))
                         }
                         Text(
                             "✕",
@@ -204,8 +207,9 @@ fun PhotoWordsScreen(graph: AppGraph) {
                     }
                 }
             }
-            PrimaryButton("Додати в «${LearningRepository.MY_WORDS}» (${proposals.size})", Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            PrimaryButton("Додати слова (${proposals.size})", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 val results = proposals.map { repo.addCustomWord(it) }
+                into = results.filterIsInstance<AddWordResult.Added>().map { it.word.topic }.distinct()
                 added = results.count { it is AddWordResult.Added }
                 val already = results.size - added
                 message = listOfNotNull("Додано слів: $added".takeIf { added > 0 }, "Уже були в словнику: $already".takeIf { already > 0 }).joinToString(" · ")
@@ -214,9 +218,10 @@ fun PhotoWordsScreen(graph: AppGraph) {
             }
         }
         message?.let { if (it == TRANSLATING) Thinking(it.removeSuffix("…"), Modifier.padding(top = 10.dp)) else Note(it, Modifier.padding(top = 10.dp)) }
+        // A way into each topic the new words went to.
         if (added > 0) {
-            SecondaryButton("Відкрити «${LearningRepository.MY_WORDS}» ›", Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                graph.navigator.open(Route.Topic(LearningRepository.MY_WORDS))
+            into.forEach { t ->
+                SecondaryButton("Відкрити «$t» ›", Modifier.fillMaxWidth().padding(top = 8.dp)) { graph.navigator.open(Route.Topic(t)) }
             }
         }
     }

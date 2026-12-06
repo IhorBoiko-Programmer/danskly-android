@@ -150,13 +150,21 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
         val found = proposal
         when {
             busy -> Thinking("Перекладаю", Modifier.padding(top = 10.dp))
-            found != null -> PrimaryButton("➕ Додати в «${LearningRepository.MY_WORDS}»", Modifier.fillMaxWidth().padding(top = 10.dp), fill = TileColors.reading.first) {
-                added = true
-                message = when (val r = repo.addCustomWord(found)) {
-                    is AddWordResult.Added -> "Додано в «${LearningRepository.MY_WORDS}» ✓"
-                    is AddWordResult.Duplicate -> "Це слово вже є в словнику: ${r.existing.display}"
+            found != null -> {
+                // The word is offered to the topic it fits; «Мої слова» stays one tap away.
+                val fits = repo.suggestTopic(found.danish, found.ukrainian)
+                val add = { topicName: String ->
+                    added = true
+                    message = when (val r = repo.addCustomWord(found.copy(topic = topicName))) {
+                        is AddWordResult.Added -> "Додано в «$topicName» ✓"
+                        is AddWordResult.Duplicate -> "Це слово вже є в словнику: ${r.existing.display}"
+                    }
+                    proposal = null
                 }
-                proposal = null
+                PrimaryButton("➕ Додати в «$fits»", Modifier.fillMaxWidth().padding(top = 10.dp), fill = TileColors.reading.first) { add(fits) }
+                if (fits != LearningRepository.MY_WORDS) {
+                    SecondaryButton("Або в «${LearningRepository.MY_WORDS}»", Modifier.fillMaxWidth().padding(top = 8.dp)) { add(LearningRepository.MY_WORDS) }
+                }
             }
             added -> Unit
             !graph.isAiConfigured -> Text("Щоб перекласти незнайоме слово, вкажи сервер ШІ в Налаштуваннях.", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))

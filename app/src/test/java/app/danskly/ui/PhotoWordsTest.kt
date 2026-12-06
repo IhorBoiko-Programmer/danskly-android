@@ -57,7 +57,8 @@ class PhotoWordsTest : UiTest() {
 
         clickTag("remove:ulejlighed")
         assertFalse(exists("незручність"))
-        click("Додати в «Мої слова» (2)")
+        assertTrue(hasTag("topic:beboer"))
+        click("Додати слова (2)")
         assertTrue(exists("Додано слів: 1 · Уже були в словнику: 1"))
         assertNotNull(graph.repository.findWord("beboer"))
         click("Відкрити «Мої слова» ›")

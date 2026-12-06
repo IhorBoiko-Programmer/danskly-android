@@ -188,7 +188,7 @@ private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onNe
             textAlign = TextAlign.Center,
         )
         // The topic turns green only when its words are learned too.
-        if (round.passed && toLearn > 0) Subtitle("Щоб тема стала зеленою, вивчи в картках решту слів: $toLearn", center = true)
+        if (round.passed && toLearn > 0) Subtitle("Щоб пройти тему, вивчи в картках решту слів: $toLearn", center = true)
         if (round.mistakes.isNotEmpty()) {
             SectionTitle("Повтори ці слова", "Gentag disse ord")
             Glass {

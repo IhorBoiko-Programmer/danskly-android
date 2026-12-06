@@ -88,14 +88,14 @@ class TopicsScreenTest : UiTest() {
         val g = testGraph()
         val repo = g.repository
         launch(Route.Topic("Тіло"), g)
-        assertTrue(exists("Вивчи всі слова в картках і склади тест на 80% — тоді тема стане зеленою ✓"))
+        assertTrue(exists("Вивчи всі слова в картках і склади тест на 80% — і тему буде пройдено ✓"))
         repo.passTopic("Тіло")
         compose.waitForIdle()
-        assertTrue(exists("Тест складено ✓ Залишилось вивчити в картках: ${repo.wordsIn("Тіло").size} — і тема стане зеленою"))
+        assertTrue(exists("Тест складено ✓ Залишилось вивчити в картках: ${repo.wordsIn("Тіло").size} — і тему пройдено"))
         repo.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
         repo.wordsIn("Тіло").forEach { w -> repeat(3) { repo.grade(w, true) } }
         compose.waitForIdle()
-        assertTrue(exists("Усі слова вивчено ✓ Склади тест на 80% — і тема стане зеленою"))
+        assertTrue(exists("Усі слова вивчено ✓ Склади тест на 80% — і тему пройдено"))
         repo.passTopic("Тіло")
         compose.waitForIdle()
         assertTrue(exists("✓ Тему пройдено: усі слова вивчено, тест складено"))
@@ -286,6 +286,28 @@ class AddWordScreenTest : UiTest() {
         val w = graph.repository.findWord("skraldespand")!!
         assertEquals(Article.EN, w.article)
         assertEquals(Route.Topic(LearningRepository.MY_WORDS), graph.navigator.current)
+    }
+
+    @Test
+    fun suggestsTheTopicAWordFitsUntilOneIsPicked() {
+        launch(Route.AddWord(null))
+        assertTrue(exists("${LearningRepository.MY_WORDS}  ▾"))
+        compose.onNodeWithTag("field-danish").performTextInput("sundhed")
+        assertTrue(exists("Здоров’я  ▾"))
+        assertTrue(exists("Пропоную тему за схожими словами — можна змінити"))
+        compose.onNodeWithTag("field-ukrainian").performTextInput("здоров’я")
+        click("Зберегти слово")
+        assertEquals("Здоров’я", graph.repository.findWord("sundhed")!!.topic)
+    }
+
+    @Test
+    fun aPickedTopicWinsOverTheSuggestion() {
+        launch(Route.AddWord(null))
+        clickTag("topic-picker")
+        click("Одяг")
+        compose.onNodeWithTag("field-danish").performTextInput("sundhed")
+        assertTrue(exists("Одяг  ▾"))
+        assertFalse(exists("Пропоную тему за схожими словами — можна змінити"))
     }
 
     @Test

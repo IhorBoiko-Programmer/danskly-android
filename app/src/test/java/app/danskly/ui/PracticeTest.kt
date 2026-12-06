@@ -79,7 +79,7 @@ class QuizScreenTest : UiTest() {
         play(round, right = round.size)
         assertTrue(exists("🏆"))
         assertTrue(exists("✓ Тест складено!"))
-        assertTrue(exists("Щоб тема стала зеленою, вивчи в картках решту слів", substring = true))
+        assertTrue(exists("Щоб пройти тему, вивчи в картках решту слів", substring = true))
         assertFalse(exists("Повтори ці слова"))
         assertTrue(graph.repository.isTopicPassed("Тіло"))
         assertFalse(graph.repository.isTopicDone("Тіло"))

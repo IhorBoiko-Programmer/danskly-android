@@ -250,9 +250,9 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 Text(
                     when {
                         done -> "✓ Тему пройдено: усі слова вивчено, тест складено"
-                        progress.hasPassed(topic, words) -> "Тест складено ✓ Залишилось вивчити в картках: $left — і тема стане зеленою"
-                        left == 0 -> "Усі слова вивчено ✓ Склади тест на $PASS_PERCENT% — і тема стане зеленою"
-                        else -> "Вивчи всі слова в картках і склади тест на $PASS_PERCENT% — тоді тема стане зеленою ✓"
+                        progress.hasPassed(topic, words) -> "Тест складено ✓ Залишилось вивчити в картках: $left — і тему пройдено"
+                        left == 0 -> "Усі слова вивчено ✓ Склади тест на $PASS_PERCENT% — і тему пройдено"
+                        else -> "Вивчи всі слова в картках і склади тест на $PASS_PERCENT% — і тему буде пройдено ✓"
                     },
                     Modifier.padding(bottom = 10.dp).testTag("topic-test-status"),
                     color = if (done) p.ok else p.muted,
@@ -481,6 +481,10 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
     var ukrainian by remember { mutableStateOf("") }
     var kind by remember { mutableStateOf(WordKind.OTHER) }
     var chosenTopic by remember { mutableStateOf(topic ?: LearningRepository.MY_WORDS) }
+    // Until the learner picks a topic, the word goes to the one it fits (from similar words), else «Мої слова».
+    var picked by remember { mutableStateOf(topic != null) }
+    val suggested = remember(danish.text, ukrainian) { repo.suggestTopic(danish.text, ukrainian) }
+    val target = if (picked) chosenTopic else suggested
     var menuOpen by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var duplicate by remember { mutableStateOf<Word?>(null) }
@@ -522,7 +526,7 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
         Text("Тема", fontWeight = FontWeight.SemiBold, color = p.ink, modifier = Modifier.padding(top = 12.dp))
         Box {
             Text(
-                "$chosenTopic  ▾",
+                "$target  ▾",
                 Modifier
                     .fillMaxWidth()
                     .padding(vertical = 6.dp)
@@ -538,16 +542,20 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
                 topics.forEach { t ->
                     DropdownMenuItem(text = { Text(t) }, onClick = {
                         chosenTopic = t
+                        picked = true
                         menuOpen = false
                     })
                 }
             }
         }
+        if (!picked && suggested != LearningRepository.MY_WORDS) {
+            Text("Пропоную тему за схожими словами — можна змінити", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
+        }
         message?.let { Note(it) }
         duplicate?.let { d -> SecondaryButton("Відкрити «${d.display}» ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(d.danish)) } }
         PrimaryButton("Зберегти слово", Modifier.fillMaxWidth().padding(top = 8.dp)) {
             duplicate = null
-            when (val created = CustomWordFactory.create(danish.text, ukrainian, kind, chosenTopic)) {
+            when (val created = CustomWordFactory.create(danish.text, ukrainian, kind, target)) {
                 NewWordResult.MissingFields -> message = "Заповни слово й переклад."
                 is NewWordResult.Ok -> when (val result = repo.addCustomWord(created.word)) {
                     is AddWordResult.Duplicate -> {
