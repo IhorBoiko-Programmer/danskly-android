@@ -129,7 +129,8 @@ fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: B
     Row(
         Modifier
             .fillMaxWidth()
-            .background(p.glass)
+            // Clear over a large title at the top of the page; frosted glass once the small title shows.
+            .background(p.glass.copy(alpha = p.glass.alpha * titleAlpha))
             .testTag("top-bar")
             // The status bar is hidden; the bar still keeps clear of the camera cut-out.
             .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top))
