@@ -168,6 +168,9 @@ private const val PERCENT = 100
 private const val MAX_HARD_SHOWN = 10
 private const val BAR_HEIGHT = 80
 private const val MIN_BAR = 3
+
+// The chart's scale starts at 20 actions, so a quiet day does not look like a full bar.
+private const val MIN_TOP = 20
 private const val GROW_MS = 800
 
 /** Badges three in a row: earned ones in colour, the rest faded with how far along the learner is. */
