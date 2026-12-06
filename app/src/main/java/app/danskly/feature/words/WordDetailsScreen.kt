@@ -90,7 +90,6 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
             details != null && details.forms.isNotEmpty() -> {
                 SectionTitle("Форми", "Former")
                 FormTable(details.forms.map { (label, form) -> FormRow(label, form, WordFormsBuilder.TENSE_HINTS[label]) })
-                Subtitle("Форми підготував ШІ — зрідка можливі неточності.", Modifier.padding(top = 6.dp))
             }
         }
         when {
@@ -149,5 +148,4 @@ private fun AiDetails(d: WordDetails) {
         SectionTitle("Сталі вирази", "Faste udtryk")
         Glass(padding = 12.dp) { d.phrases.forEach { ExampleRow(it.danish, it.ukrainian) } }
     }
-    Subtitle("Пояснення й приклади підготував ШІ.", Modifier.padding(top = 8.dp))
 }

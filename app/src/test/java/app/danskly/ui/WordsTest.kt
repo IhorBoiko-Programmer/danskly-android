@@ -343,7 +343,7 @@ class WordDetailsScreenTest : UiTest() {
     fun aiFormsAreUsedWhenNoTableExists() {
         launch(Route.WordDetails("kuffert"), aiGraph())
         assertTrue(exists("kufferter"))
-        assertTrue(exists("Форми підготував ШІ — зрідка можливі неточності."))
+        assertFalse(exists("підготував ШІ", substring = true))
         assertTrue(exists("pakke kufferten"))
     }
 
