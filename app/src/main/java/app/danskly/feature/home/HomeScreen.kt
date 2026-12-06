@@ -1,5 +1,6 @@
 package app.danskly.feature.home
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -55,6 +57,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.Season
@@ -75,6 +78,7 @@ import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SettingsButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.appear
+import app.danskly.ui.components.growsInto
 import app.danskly.ui.components.logo
 import app.danskly.ui.components.logoScale
 import app.danskly.ui.components.playIntro
@@ -168,7 +172,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         if (!progress.settings.tipsSeen) GettingStarted { repo.updateSettings { it.copy(tipsSeen = true) } }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
-            WideTile("☀️", "Сьогодні", "I dag", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
+            WideTile(R.drawable.ic_section_sun, "Сьогодні", "I dag", todaySubtitle, TileColors.today, Modifier.appear(0, intro).growsInto(Route.Today), onClick = { open(Route.Today) }) {
                 // The daily goal is the four tasks of «Сьогодні»: the ring fills with each and closes with a pulse.
                 val left = remember(progress) { repo.tasksLeft().size }
                 val tasks = DailyTask.entries.size
@@ -198,22 +202,22 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             TileRow(
                 2,
                 intro,
-                Tile("🎧", "Читання", "Læsning", TileColors.reading) { open(Route.ReadingList) },
-                Tile("🧩", "Граматика", "Grammatik", TileColors.grammar) { open(Route.Grammar) },
-                Tile("🔊", "Вимова", "Udtale", TileColors.pronunciation) { open(Route.Pronunciation) },
+                Tile(R.drawable.ic_section_reading, "Читання", "Læsning", TileColors.reading, Route.ReadingList) { open(Route.ReadingList) },
+                Tile(R.drawable.ic_section_grammar, "Граматика", "Grammatik", TileColors.grammar, Route.Grammar) { open(Route.Grammar) },
+                Tile(R.drawable.ic_section_pronunciation, "Вимова", "Udtale", TileColors.pronunciation, Route.Pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
                 5,
                 intro,
-                Tile("✍️", "Письмо", "Skrivning", TileColors.writing) { open(Route.WritingList) },
-                Tile("⚡", "Бліц", "Lynquiz", TileColors.quiz) { open(Route.Quiz(null)) },
-                Tile("✨", "ШІ-тренер", "AI-træner", TileColors.tutor) { open(Route.Tutor) },
+                Tile(R.drawable.ic_section_writing, "Письмо", "Skrivning", TileColors.writing, Route.WritingList) { open(Route.WritingList) },
+                Tile(R.drawable.ic_section_blitz, "Бліц", "Lynquiz", TileColors.quiz, Route.Quiz(null)) { open(Route.Quiz(null)) },
+                Tile(R.drawable.ic_section_tutor, "ШІ-тренер", "AI-træner", TileColors.tutor, Route.Tutor) { open(Route.Tutor) },
             )
         }
     }
 }
 
-private data class Tile(val icon: String, val title: String, val danish: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
+private data class Tile(@DrawableRes val icon: Int, val title: String, val danish: String, val colors: Pair<Color, Color>, val route: Route, val onClick: () -> Unit)
 
 @Composable
 private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
@@ -221,7 +225,7 @@ private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         tiles.forEachIndexed { i, t ->
             Box(Modifier.weight(1f).fillMaxHeight().appear(first + i, intro)) {
-                TileCard(t.title, t.colors, wide = false, onClick = t.onClick, modifier = Modifier.fillMaxHeight()) { pressed ->
+                TileCard(t.title, t.colors, wide = false, onClick = t.onClick, modifier = Modifier.fillMaxHeight().growsInto(t.route)) { pressed ->
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         TileIcon(t.icon, t.colors, pressed, size = 48)
                         Text(
@@ -243,7 +247,7 @@ private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
 }
 
 @Composable
-private fun WideTile(icon: String, title: String, danish: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
+private fun WideTile(@DrawableRes icon: Int, title: String, danish: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
     TileCard(title, colors, wide = true, onClick = onClick, modifier = modifier) { pressed ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             TileIcon(icon, colors, pressed, size = 74)
@@ -308,8 +312,10 @@ private fun WordOfDay(word: Word, modifier: Modifier, onOpen: (Word) -> Unit) {
     Row(
         modifier
             .fillMaxWidth()
+            // The card flies open into the word's own page.
+            .growsInto(Route.WordDetails(word.danish))
             .clip(shape)
-            // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
+            // Plain frosted glass with a calm outline.
             .background(p.glass)
             .border(1.dp, p.line, shape)
             .clickable(role = Role.Button, onClickLabel = "Слово дня: ${word.display}") { onOpen(word) }
@@ -359,9 +365,9 @@ private fun TileCard(
     ) { content(pressed) }
 }
 
-/** Gradient app-style icon that grows and tilts while its tile is pressed. */
+/** The section's line icon on a soft tint; it grows and tilts while its tile is pressed. */
 @Composable
-private fun TileIcon(icon: String, colors: Pair<Color, Color>, pressed: Boolean, size: Int) {
+private fun TileIcon(@DrawableRes icon: Int, colors: Pair<Color, Color>, pressed: Boolean, size: Int) {
     val scale by animateFloatAsState(if (pressed) 1.14f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "icon")
     val tilt by animateFloatAsState(if (pressed) -8f else 0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "tilt")
     Box(
@@ -373,7 +379,8 @@ private fun TileIcon(icon: String, colors: Pair<Color, Color>, pressed: Boolean,
             .background(colors.first.copy(alpha = ICON_TINT)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(icon, fontSize = (size * 0.48).sp)
+        // Danskly's own line icon in the section's colour, on a soft tint of it.
+        Icon(painterResource(icon), contentDescription = null, tint = colors.first, modifier = Modifier.size((size * ICON_SHARE).dp))
     }
 }
 
@@ -419,3 +426,6 @@ private const val GLOW_MS = 120
 
 /** The app icon's red, light to dark, behind the logo. */
 private val LOGO_REDS = listOf(Color(0xFFFF6B81), Color(0xFFC8102E), Color(0xFF8E0B20))
+
+/** How much of its tinted square a line icon fills. */
+private const val ICON_SHARE = 0.52f

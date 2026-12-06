@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Danskly's own line icon «tutor»: 24×24, 2 dp round strokes, tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M11,3 L12.9,8.6 L18.5,10.5 L12.9,12.4 L11,18 L9.1,12.4 L3.5,10.5 L9.1,8.6 Z M18,14.5 L18.8,16.7 L21,17.5 L18.8,18.3 L18,20.5 L17.2,18.3 L15,17.5 L17.2,16.7 Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

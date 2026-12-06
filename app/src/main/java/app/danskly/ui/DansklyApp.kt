@@ -6,6 +6,8 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -87,6 +89,8 @@ import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.BottomBar
+import app.danskly.ui.components.LocalScreenScope
+import app.danskly.ui.components.LocalSharedScope
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.QuietToast
@@ -95,6 +99,7 @@ import app.danskly.ui.components.TitleState
 import app.danskly.ui.components.TopBar
 import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.animationsOn
+import app.danskly.ui.components.growsInto
 import app.danskly.ui.theme.DansklyTheme
 import app.danskly.ui.theme.LocalPalette
 
@@ -209,24 +214,32 @@ private data class Shown(val depth: Int, val route: Route)
  * old one sinks back a little; going back, it is the other way round. With animations turned off on the
  * phone the screens just switch.
  */
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Route) -> Unit) {
     val moving = animationsOn()
-    AnimatedContent(
-        targetState = Shown(depth, route),
-        transitionSpec = {
-            val deeper = targetState.depth >= initialState.depth
-            if (moving) {
-                val enterFrom = if (deeper) ZOOM_SMALL else ZOOM_BIG
-                val exitTo = if (deeper) ZOOM_BIG else ZOOM_SMALL
-                (scaleIn(tween(SCREEN_MS, easing = FastOutSlowInEasing), initialScale = enterFrom) + fadeIn(tween(SCREEN_MS))) togetherWith
-                    (scaleOut(tween(SCREEN_MS, easing = FastOutSlowInEasing), targetScale = exitTo) + fadeOut(tween(SCREEN_MS / 2)))
-            } else {
-                EnterTransition.None togetherWith ExitTransition.None
+    // A tile on the page grows into the screen it opens (see growsInto); other screens zoom as before.
+    SharedTransitionLayout {
+        AnimatedContent(
+            targetState = Shown(depth, route),
+            transitionSpec = {
+                val deeper = targetState.depth >= initialState.depth
+                if (moving) {
+                    val enterFrom = if (deeper) ZOOM_SMALL else ZOOM_BIG
+                    val exitTo = if (deeper) ZOOM_BIG else ZOOM_SMALL
+                    (scaleIn(tween(SCREEN_MS, easing = FastOutSlowInEasing), initialScale = enterFrom) + fadeIn(tween(SCREEN_MS))) togetherWith
+                        (scaleOut(tween(SCREEN_MS, easing = FastOutSlowInEasing), targetScale = exitTo) + fadeOut(tween(SCREEN_MS / 2)))
+                } else {
+                    EnterTransition.None togetherWith ExitTransition.None
+                }
+            },
+            label = "screen",
+        ) { shown ->
+            CompositionLocalProvider(LocalSharedScope provides this@SharedTransitionLayout, LocalScreenScope provides this) {
+                Box(Modifier.fillMaxSize().growsInto(shown.route)) { content(shown.route) }
             }
-        },
-        label = "screen",
-    ) { shown -> content(shown.route) }
+        }
+    }
 }
 
 private const val SCREEN_MS = 300

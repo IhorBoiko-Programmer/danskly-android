@@ -12,7 +12,7 @@ class DanishTitlesScreenTest : UiTest() {
     @Test
     fun homeTilesAndMainScreens() {
         launch()
-        listOf("I dag", "Ord", "Opgaver", "Læsning og lytning", "Grammatik", "Udtale", "Skrivning", "Lynquiz", "AI-træner", "Mine fremskridt")
+        listOf("I dag", "Afsnit", "Læsning", "Grammatik", "Udtale", "Skrivning", "Lynquiz", "AI-træner")
             .forEach { assertTrue(it, has("da:$it")) }
         click("Граматика")
         assertTrue(has("da:Grammatik"))

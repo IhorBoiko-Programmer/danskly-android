@@ -555,7 +555,7 @@ fun BottomBar(current: Route, onTab: (Route) -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(Modifier.size(width = 54.dp, height = 30.dp).clip(RoundedCornerShape(15.dp)).background(pill), contentAlignment = Alignment.Center) {
-                    Text(icon, fontSize = 18.sp)
+                    Icon(painterResource(icon), contentDescription = null, tint = if (selected) p.accent else p.muted, modifier = Modifier.size(22.dp))
                 }
                 Text(
                     label,
@@ -571,11 +571,11 @@ fun BottomBar(current: Route, onTab: (Route) -> Unit) {
 }
 
 private val TAB_ITEMS = listOf(
-    Triple(Route.Home, "🏠", "Головна"),
-    Triple(Route.Today, "☀️", "Сьогодні"),
-    Triple(Route.Topics, "📚", "Слова"),
-    Triple(Route.Exercises, "✏️", "Завдання"),
-    Triple(Route.Stats, "📊", "Прогрес"),
+    Triple(Route.Home, R.drawable.ic_section_home, "Головна"),
+    Triple(Route.Today, R.drawable.ic_section_sun, "Сьогодні"),
+    Triple(Route.Topics, R.drawable.ic_section_words, "Слова"),
+    Triple(Route.Exercises, R.drawable.ic_section_tasks, "Завдання"),
+    Triple(Route.Stats, R.drawable.ic_section_progress, "Прогрес"),
 )
 private const val TAB_PILL = 0.16f
 private const val TITLE_FADE_MS = 180
