@@ -6,13 +6,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import app.danskly.core.TestContent
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.learnTopic
 import app.danskly.core.model.Article
 import app.danskly.core.model.Level
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
-import app.danskly.core.TestContent
 import app.danskly.support.FakeAiClient
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
@@ -61,7 +62,7 @@ class TopicsScreenTest : UiTest() {
     fun learnedTopicTurnsGreenUntilANewWordIsAdded() {
         val g = testGraph()
         val body = g.repository.wordsIn("Тіло")
-        g.repository.passTopic("Тіло")
+        g.repository.learnTopic("Тіло")
         launch(Route.Topics, g)
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         assertTrue(exists("✓ Пройдено"))
@@ -69,7 +70,7 @@ class TopicsScreenTest : UiTest() {
         g.repository.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
         compose.waitForIdle()
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasTestTag("learned:Тіло"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
-        assertTrue(exists("0/${body.size + 1}"))
+        assertTrue(exists("${body.size}/${body.size + 1}"))
     }
 
     @Test
@@ -77,19 +78,27 @@ class TopicsScreenTest : UiTest() {
         val g = testGraph()
         val trem = Word("kuffertrem", "ремінь для валізи", LearningRepository.MY_WORDS, null)
         g.repository.addCustomWord(trem)
-        g.repository.passTopic(LearningRepository.MY_WORDS)
+        g.repository.learnTopic(LearningRepository.MY_WORDS)
         launch(Route.Topics, g)
         assertTrue(exists("✓ Тему пройдено · 1 слів"))
     }
 
     @Test
-    fun topicScreenSaysWhetherTheTestIsPassed() {
+    fun topicScreenSaysWhatIsLeftBeforeTheTopicTurnsGreen() {
         val g = testGraph()
+        val repo = g.repository
         launch(Route.Topic("Тіло"), g)
-        assertTrue(exists("Склади тест теми на 80% — і тема стане зеленою ✓"))
-        g.repository.passTopic("Тіло")
+        assertTrue(exists("Вивчи всі слова в картках і склади тест на 80% — тоді тема стане зеленою ✓"))
+        repo.passTopic("Тіло")
         compose.waitForIdle()
-        assertTrue(exists("✓ Тему пройдено: тест складено"))
+        assertTrue(exists("Тест складено ✓ Залишилось вивчити в картках: ${repo.wordsIn("Тіло").size} — і тема стане зеленою"))
+        repo.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
+        repo.wordsIn("Тіло").forEach { w -> repeat(3) { repo.grade(w, true) } }
+        compose.waitForIdle()
+        assertTrue(exists("Усі слова вивчено ✓ Склади тест на 80% — і тема стане зеленою"))
+        repo.passTopic("Тіло")
+        compose.waitForIdle()
+        assertTrue(exists("✓ Тему пройдено: усі слова вивчено, тест складено"))
     }
 
     @Test

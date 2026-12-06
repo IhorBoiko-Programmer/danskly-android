@@ -140,7 +140,7 @@ fun TopicsScreen(graph: AppGraph) {
 }
 
 private fun topicProgress(topic: String, words: List<Word>, progress: Progress) =
-    if (progress.hasPassed(topic, words)) "✓ Тему пройдено · ${words.size} слів" else "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
+    if (progress.isTopicDone(topic, words)) "✓ Тему пройдено · ${words.size} слів" else "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
 
 /** One colour per group of topics, so the topics of a group (and their cards) belong together. */
 fun groupColor(group: Int): Color = TileColors.list[group % TileColors.list.size]
@@ -171,7 +171,7 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
     val nameScale = minOf(1f, MAX_NAME_SCALE / LocalDensity.current.fontScale)
     val shape = RoundedCornerShape(18.dp)
     // Test passed: only the outline turns green, drawing itself in smoothly, until a new word is added to the topic.
-    val learned = progress.hasPassed(topic.name, words)
+    val learned = progress.isTopicDone(topic.name, words)
     val outline by animateColorAsState(if (learned) p.ok else p.line, tween(OUTLINE_MS), label = "outline")
     val width by animateDpAsState(if (learned) 2.dp else 1.dp, tween(OUTLINE_MS), label = "width")
     Column(
@@ -245,9 +245,15 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
             }
             if (topic != null) {
-                val done = progress.hasPassed(topic, words)
+                val done = progress.isTopicDone(topic, words)
+                val left = words.count { !progress.isKnown(it) }
                 Text(
-                    if (done) "✓ Тему пройдено: тест складено" else "Склади тест теми на $PASS_PERCENT% — і тема стане зеленою ✓",
+                    when {
+                        done -> "✓ Тему пройдено: усі слова вивчено, тест складено"
+                        progress.hasPassed(topic, words) -> "Тест складено ✓ Залишилось вивчити в картках: $left — і тема стане зеленою"
+                        left == 0 -> "Усі слова вивчено ✓ Склади тест на $PASS_PERCENT% — і тема стане зеленою"
+                        else -> "Вивчи всі слова в картках і склади тест на $PASS_PERCENT% — тоді тема стане зеленою ✓"
+                    },
                     Modifier.padding(bottom = 10.dp).testTag("topic-test-status"),
                     color = if (done) p.ok else p.muted,
                     fontSize = 13.sp,

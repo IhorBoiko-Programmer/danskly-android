@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,7 +69,8 @@ fun QuizScreen(graph: AppGraph, topic: String) {
         current == null -> QuizSetup(topic, words.size, generator.modes(), mode, onMode = { mode = it }, onStart = start)
         current.isFinished -> {
             LaunchedEffect(current) { if (current.passed) repo.passTopic(topic) }
-            QuizResult(current, onAgain = start, onNew = { round = null })
+            val progress by repo.progress.collectAsState()
+            QuizResult(current, toLearn = words.count { !progress.isKnown(it) }, onAgain = start, onNew = { round = null })
         }
         else -> QuizQuestionView(
             current,
@@ -154,7 +156,7 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
 }
 
 @Composable
-private fun QuizResult(round: QuizRound, onAgain: () -> Unit, onNew: () -> Unit) {
+private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onNew: () -> Unit) {
     val p = LocalPalette.current
     val emoji = when {
         round.percent >= 90 -> "🏆"
@@ -174,13 +176,19 @@ private fun QuizResult(round: QuizRound, onAgain: () -> Unit, onNew: () -> Unit)
         )
         Subtitle("Правильно ${round.percent}%", center = true)
         Text(
-            if (round.passed) "✓ Тему пройдено!" else "Для проходження потрібно $PASS_PERCENT%. Повтори слова й спробуй ще раз.",
+            when {
+                !round.passed -> "Для проходження потрібно $PASS_PERCENT%. Повтори слова й спробуй ще раз."
+                toLearn == 0 -> "✓ Тему пройдено!"
+                else -> "✓ Тест складено!"
+            },
             Modifier.fillMaxWidth().padding(top = 8.dp).testTag("topic-result"),
             color = if (round.passed) p.ok else p.muted,
             fontWeight = if (round.passed) FontWeight.Bold else FontWeight.Normal,
             fontSize = if (round.passed) 20.sp else 15.sp,
             textAlign = TextAlign.Center,
         )
+        // The topic turns green only when its words are learned too.
+        if (round.passed && toLearn > 0) Subtitle("Щоб тема стала зеленою, вивчи в картках решту слів: $toLearn", center = true)
         if (round.mistakes.isNotEmpty()) {
             SectionTitle("Повтори ці слова", "Gentag disse ord")
             Glass {

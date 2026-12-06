@@ -33,8 +33,8 @@ class QuizScreenTest : UiTest() {
     private fun mirror(topic: String, mode: QuizMode) =
         QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, graph.repository.wordsIn(topic).size)
 
-    private fun start(topic: String, mode: QuizMode = QuizMode.TRANSLATE): QuizRound {
-        launch(Route.Quiz(topic))
+    private fun start(topic: String, mode: QuizMode = QuizMode.TRANSLATE, g: AppGraph = testGraph()): QuizRound {
+        launch(Route.Quiz(topic), g)
         val round = mirror(topic, mode)
         if (mode != QuizMode.TRANSLATE) click(mode.label)
         clickTag("start-test")
@@ -74,15 +74,28 @@ class QuizScreenTest : UiTest() {
     }
 
     @Test
-    fun passingMarksTheTopicDone() {
+    fun passingTheTestAloneLeavesWordsToLearn() {
         val round = start("Тіло")
         play(round, right = round.size)
         assertTrue(exists("🏆"))
-        assertTrue(exists("✓ Тему пройдено!"))
+        assertTrue(exists("✓ Тест складено!"))
+        assertTrue(exists("Щоб тема стала зеленою, вивчи в картках решту слів", substring = true))
         assertFalse(exists("Повтори ці слова"))
-        assertTrue(graph.repository.isTopicDone("Тіло"))
+        assertTrue(graph.repository.isTopicPassed("Тіло"))
+        assertFalse(graph.repository.isTopicDone("Тіло"))
         click("Змінити режим")
         assertTrue(exists("Почати тест"))
+    }
+
+    @Test
+    fun passingWithAllWordsLearnedMarksTheTopicDone() {
+        val g = testGraph()
+        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        val round = start("Тіло", g = g)
+        play(round, right = round.size)
+        assertTrue(exists("✓ Тему пройдено!"))
+        assertFalse(exists("вивчи в картках", substring = true))
+        assertTrue(graph.repository.isTopicDone("Тіло"))
     }
 
     @Test

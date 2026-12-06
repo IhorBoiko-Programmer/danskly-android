@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.finishDay
+import app.danskly.core.learning.learnTopic
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.feature.home.greetingFor
@@ -41,7 +42,7 @@ class HomeScreenTest : UiTest() {
         val g = testGraph()
         launch(g = g)
         compose.mainClock.autoAdvance = false
-        g.repository.passTopic("Тіло")
+        g.repository.learnTopic("Тіло")
         compose.mainClock.advanceTimeBy(600)
         // No confetti over the screen: a small note at the top.
         assertTrue(has("toast"))
@@ -55,7 +56,7 @@ class HomeScreenTest : UiTest() {
         val g = testGraph()
         launch(g = g)
         compose.mainClock.autoAdvance = false
-        g.repository.passTopic("Тіло")
+        g.repository.learnTopic("Тіло")
         compose.mainClock.advanceTimeBy(600)
         clickTag("toast")
         compose.mainClock.advanceTimeBy(100)
@@ -72,7 +73,7 @@ class HomeScreenTest : UiTest() {
         val g = testGraph()
         launch(g = g)
         compose.mainClock.autoAdvance = false
-        g.repository.passTopic("Тіло")
+        g.repository.learnTopic("Тіло")
         compose.mainClock.advanceTimeBy(500)
         assertTrue(exists("Тему «Тіло» пройдено"))
         // Screens switch without sliding too.

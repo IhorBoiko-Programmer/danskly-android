@@ -125,6 +125,9 @@ data class Progress(
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX
 
     /** A topic is done once its test was passed; a word added later makes it open again until the next test. */
+    /** A topic is done (green) once every word in it is learned and its test is passed. */
+    fun isTopicDone(topic: String, words: List<Word>): Boolean = hasPassed(topic, words) && words.all { isKnown(it) }
+
     fun hasPassed(topic: String, words: List<Word>): Boolean {
         if (words.isEmpty()) return false
         val passed = passedWords[topic] ?: return passedTopics[topic] == words.size

@@ -83,7 +83,10 @@ class LearningRepository(
     /** Marks [topic] as done: its test was passed with all the words it has now. */
     fun passTopic(topic: String) = update { it.copy(passedWords = it.passedWords + (topic to wordsIn(topic).map { w -> w.danish }.toSet())) }
 
-    fun isTopicDone(topic: String): Boolean = current.hasPassed(topic, wordsIn(topic))
+    fun isTopicDone(topic: String): Boolean = current.isTopicDone(topic, wordsIn(topic))
+
+    /** Whether the topic's test is passed with all its current words (the badges count these). */
+    fun isTopicPassed(topic: String): Boolean = current.hasPassed(topic, wordsIn(topic))
 
     /** Saves a Бліц score; true when it is a new record. */
     fun saveBlitz(score: Int): Boolean {

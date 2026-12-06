@@ -298,6 +298,10 @@ class LearningRepositoryTest {
         assertFalse(repo.isTopicDone(topic))
         repo.addCustomWord(app.danskly.core.model.Word("kuffertrem", "ремінь", topic))
         repo.passTopic(topic)
+        // The test alone is not enough: the words must be learned too.
+        assertTrue(repo.isTopicPassed(topic))
+        assertFalse(repo.isTopicDone(topic))
+        repo.learnTopic(topic)
         assertTrue(repo.isTopicDone(topic))
         assertFalse(repo.progress.value.hasPassed(topic, emptyList()))
         repo.addCustomWord(app.danskly.core.model.Word("paraply", "парасолька", topic))
@@ -312,7 +316,7 @@ class LearningRepositoryTest {
     fun aTopicPassedAtAnotherLevelIsOpenAgain() {
         val topic = repo.topics.first { it.group.isNotEmpty() }.name
         repo.setLevel(Level.ADVANCED)
-        repo.passTopic(topic)
+        repo.learnTopic(topic)
         assertTrue(repo.isTopicDone(topic))
         repo.setLevel(Level.BEGINNER)
         assertFalse(repo.isTopicDone(topic))

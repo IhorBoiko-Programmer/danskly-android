@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.finishDay
+import app.danskly.core.learning.learnTopic
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.support.UiTest
@@ -90,7 +91,7 @@ class ScreenshotTest : UiTest() {
     /** A learned topic: green with a tick. */
     @Test fun learnedTopic() {
         val g = testGraph()
-        g.repository.passTopic("Тіло")
+        g.repository.learnTopic("Тіло")
         launch(Route.Topics, g)
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("screenshots/light/04b_topics_learned.png")
@@ -175,7 +176,7 @@ class ScreenshotTest : UiTest() {
             g.repository.finishDay()
             clock.advanceDays(1)
         }
-        g.repository.passTopic("Тіло")
+        g.repository.learnTopic("Тіло")
         g.repository.saveBlitz(14)
         launch(Route.Stats, g)
         tag("freezes").scrollIfPossible()

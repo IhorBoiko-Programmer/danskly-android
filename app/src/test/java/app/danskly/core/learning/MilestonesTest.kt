@@ -26,7 +26,7 @@ class MilestonesTest {
     @Test
     fun aNewlyLearnedTopicComesFirst() {
         val start = Milestones.of(repo)
-        repo.passTopic("Тіло")
+        repo.learnTopic("Тіло")
         val now = Milestones.of(repo)
         assertFalse(now.goalReached)
         assertTrue("Тіло" in now.learnedTopics)

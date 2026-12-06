@@ -15,7 +15,7 @@ object Badges {
     fun of(repo: LearningRepository): List<Badge> {
         val p = repo.progress.value
         val known = repo.allWords.count { p.isKnown(it) }
-        val topics = repo.topics.count { repo.isTopicDone(it.name) }
+        val topics = repo.topics.count { repo.isTopicPassed(it.name) }
         return listOf(
             Badge("streak3", "🔥", "3 дні поспіль", "Займайся 3 дні поспіль", p.bestStreak, 3),
             Badge("streak7", "🔥", "Тиждень поспіль", "Займайся 7 днів поспіль", p.bestStreak, 7),
