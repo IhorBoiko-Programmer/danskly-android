@@ -192,7 +192,7 @@ class CardsScreenTest : UiTest() {
         click("✓ Знаю")
         assertEquals(1, graph.repository.progress.value.cards.size)
         clickTag("flip-card")
-        click("🔁 Ще раз")
+        click("✗ Не знаю")
         assertEquals(2, graph.repository.todayLog().actions)
     }
 

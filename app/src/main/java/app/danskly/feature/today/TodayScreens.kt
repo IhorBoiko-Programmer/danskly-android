@@ -165,11 +165,13 @@ fun ReviewScreen(graph: AppGraph) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) {
+            // Not known: the word goes back to the first box (it comes again soon) and the next word shows.
+            SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) {
                 repo.grade(word, correct = false)
-                queue.add(queue.removeAt(0))
+                queue.removeAt(0)
+                done++
                 flipped = false
-                current = queue.first()
+                current = queue.firstOrNull()
             }
             SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) {
                 repo.grade(word, correct = true)

@@ -370,7 +370,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 flipped = false
                 exampleError = null
             }
-            SecondaryButton("🔁 Ще раз", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) { next(false) }
+            SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) { next(false) }
             SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) { next(true) }
         }
         WordLevel(progress.boxOf(word), color)

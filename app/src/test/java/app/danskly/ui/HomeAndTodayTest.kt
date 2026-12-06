@@ -227,10 +227,12 @@ class ReviewScreenTest : UiTest() {
         assertTrue(exists("0 з 10 · нове слово"))
         tag("flip-card").assertExists()
         text("✓ Знаю").assertIsNotEnabled()
+        // «Не знаю» moves on to the next word; the word comes back in a later review.
         clickTag("flip-card")
-        click("🔁 Ще раз")
-        assertTrue(exists("0 з 10", substring = true))
-        repeat(10) {
+        click("✗ Не знаю")
+        assertTrue(exists("1 з 10", substring = true))
+        assertEquals(1, graph.repository.progress.value.mistakes.size)
+        repeat(9) {
             clickTag("flip-card")
             click("✓ Знаю")
         }
