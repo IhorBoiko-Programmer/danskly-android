@@ -74,7 +74,6 @@ import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
-import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SettingsButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.appear
@@ -197,8 +196,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 }
             }
             WordOfDay(repo.wordOfDay(), Modifier.appear(1, intro)) { open(Route.WordDetails(it.danish)) }
-            // The sections that are not in the tab bar, as a calm grid of three: icons carry the colour, not the outlines.
-            SectionTitle("Розділи", "Afsnit")
+            // The sections that are not in the tab bar, as a calm grid of three with no heading: icons carry the colour.
             TileRow(
                 2,
                 intro,
