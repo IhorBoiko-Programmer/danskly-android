@@ -41,6 +41,9 @@ sealed interface Route {
     data object Settings : Route
 }
 
+/** The sections in the bottom tab bar, in order. */
+val TABS: List<Route> = listOf(Route.Home, Route.Today, Route.Topics, Route.Exercises, Route.Stats)
+
 /** A simple back stack. The UI shows whatever is on top. */
 class Navigator(start: Route = Route.Home) {
     private val stack = MutableStateFlow(listOf(start))
@@ -57,6 +60,15 @@ class Navigator(start: Route = Route.Home) {
     fun replace(route: Route) {
         stack.value = stack.value.dropLast(1) + route
     }
+
+    /** Opens a tab of the bottom bar: the home screen with that section on top (or just home). */
+    fun switchTab(tab: Route) {
+        val home = stack.value.first()
+        stack.value = if (tab == home) listOf(home) else listOf(home, tab)
+    }
+
+    /** True when [route] is a section of the bottom tab bar, shown as its own root without «Назад». */
+    fun isTab(route: Route): Boolean = route in TABS
 
     /** Back to the home screen, closing everything opened on top of it. */
     fun home() {

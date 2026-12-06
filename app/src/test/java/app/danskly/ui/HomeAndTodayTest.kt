@@ -3,6 +3,8 @@ package app.danskly.ui
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.finishDay
 import app.danskly.core.model.DailyTask
@@ -109,7 +111,13 @@ class HomeScreenTest : UiTest() {
         for ((title, route) in expected) {
             clickTag("tile:$title")
             assertEquals(route, graph.navigator.current)
-            clickTag("back")
+            // Sections of the tab bar have no «Назад»: the «Головна» tab goes back instead.
+            if (graph.navigator.isTab(route)) {
+                assertFalse(has("back"))
+                clickTag("tab:Головна")
+            } else {
+                clickTag("back")
+            }
             assertEquals(Route.Home, graph.navigator.current)
         }
     }
@@ -284,5 +292,40 @@ class RuleScreenTest : UiTest() {
         clickTag("back")
         click("Усі правила розділу", substring = true)
         assertEquals(Route.GrammarSection(2), graph.navigator.current)
+    }
+}
+
+class TabBarTest : UiTest() {
+
+    @Test
+    fun theTabBarSwitchesSectionsOnTheirRoots() {
+        launch(Route.Today)
+        assertTrue(has("tab-bar"))
+        assertFalse(has("back"))
+        clickTag("tab:Слова")
+        assertEquals(listOf(Route.Home, Route.Topics), graph.navigator.backStack.value)
+        clickTag("tab:Завдання")
+        assertEquals(Route.Exercises, graph.navigator.current)
+        clickTag("tab:Прогрес")
+        assertEquals(Route.Stats, graph.navigator.current)
+        // Deeper screens keep «Назад» and have no tab bar.
+        graph.navigator.open(Route.Settings)
+        compose.waitForIdle()
+        assertTrue(has("back"))
+        assertFalse(has("tab-bar"))
+        clickTag("back")
+        clickTag("tab:Головна")
+        assertEquals(listOf(Route.Home), graph.navigator.backStack.value)
+        assertTrue(has("tab-bar"))
+    }
+
+    @Test
+    fun theSmallTitleShowsOnceTheLargeOneScrollsAway() {
+        launch(Route.Grammar)
+        val small = compose.onNodeWithTag("title")
+        small.assertTextEquals("Граматика")
+        compose.onNodeWithText("Сполучники").performScrollTo()
+        compose.waitForIdle()
+        small.assertTextEquals("Граматика")
     }
 }

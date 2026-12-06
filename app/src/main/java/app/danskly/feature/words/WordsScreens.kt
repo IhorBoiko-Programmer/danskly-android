@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -91,6 +92,7 @@ import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
+import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.WholeWordsText
 import app.danskly.ui.components.iconBrush
 import app.danskly.ui.theme.LocalPalette
@@ -216,7 +218,10 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     var loading by remember { mutableStateOf(false) }
     val words = repo.wordsIn(topic)
 
-    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), contentPadding = PaddingValues(16.dp)) {
+    val list = rememberLazyListState()
+    // The large title is the first item: once it has scrolled away, the top bar shows the small one.
+    TrackTitle { list.firstVisibleItemIndex > 0 }
+    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), state = list, contentPadding = PaddingValues(16.dp)) {
         item {
             LargeTitle(topic ?: "Усі слова")
             DanishLine(
@@ -501,7 +506,10 @@ fun SearchScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     var query by remember { mutableStateOf("") }
     val results = remember(query, progress.customWords.size) { graph.search.find(query) }
-    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("search-list"), contentPadding = PaddingValues(16.dp)) {
+    val list = rememberLazyListState()
+    // The large title is the first item: once it has scrolled away, the top bar shows the small one.
+    TrackTitle { list.firstVisibleItemIndex > 0 }
+    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("search-list"), state = list, contentPadding = PaddingValues(16.dp)) {
         item {
             LargeTitle("Пошук слова", danish = "Søg efter et ord")
             OutlinedTextField(

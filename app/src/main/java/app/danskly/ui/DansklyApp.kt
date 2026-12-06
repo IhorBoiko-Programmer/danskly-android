@@ -16,9 +16,12 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -38,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -81,10 +85,14 @@ import app.danskly.feature.words.WordDetailsScreen
 import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
+import app.danskly.ui.components.BottomBar
 import app.danskly.ui.components.Celebration
 import app.danskly.ui.components.LocalSpeaker
+import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.Snowfall
+import app.danskly.ui.components.TitleState
 import app.danskly.ui.components.TopBar
+import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.animationsOn
 import app.danskly.ui.theme.DansklyTheme
 import app.danskly.ui.theme.LocalPalette
@@ -164,19 +172,26 @@ private fun MainScreen(graph: AppGraph) {
             // Snow drifts behind the home screen through the winter holidays.
             val season = remember(progress) { Seasons.of(graph.repository.today()) }
             if (route == Route.Home && season?.snow == true) Snowfall(color = if (LocalPalette.current.background.luminance() < HALF) Color.White else SNOW_ON_LIGHT)
-            Column(Modifier.fillMaxSize()) {
-                // The home screen draws its own settings button at the top of the page, so it scrolls away.
-                if (route != Route.Home) {
-                    TopBar(
-                        title = titleOf(route, graph),
-                        showBack = stack.size > 1,
-                        onBack = { graph.navigator.back() },
-                        showSettings = route != Route.Settings,
-                        onSettings = { graph.navigator.open(Route.Settings) },
-                    )
-                }
-                Box(Modifier.weight(1f).fillMaxWidth()) {
-                    ScreenTransition(stack.size, route) { RouteScreen(it, graph) }
+            // One title state per screen: the top bar shows its small title once the large one has scrolled away.
+            val titles = remember(route) { TitleState() }
+            val tab = graph.navigator.isTab(route)
+            CompositionLocalProvider(LocalTitleState provides titles) {
+                Column(Modifier.fillMaxSize()) {
+                    // The home screen draws its own settings button at the top of the page, so it scrolls away.
+                    // The sections of the tab bar are roots of their own: no «Назад» there.
+                    if (route != Route.Home) {
+                        TopBar(
+                            title = titleOf(route, graph),
+                            showBack = stack.size > 1 && !tab,
+                            onBack = { graph.navigator.back() },
+                            showSettings = route != Route.Settings,
+                            onSettings = { graph.navigator.open(Route.Settings) },
+                        )
+                    }
+                    Box(Modifier.weight(1f).fillMaxWidth().then(if (tab) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+                        ScreenTransition(stack.size, route) { RouteScreen(it, graph) }
+                    }
+                    if (tab) BottomBar(route) { graph.navigator.switchTab(it) }
                 }
             }
             party?.let { Celebration(it) { party = null } }
@@ -213,6 +228,7 @@ private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Rou
 }
 
 private const val SCREEN_MS = 300
+private const val TITLE_SCROLL = 56
 private const val ZOOM_SMALL = 0.9f
 private const val ZOOM_BIG = 1.06f
 
@@ -290,10 +306,13 @@ fun titleOf(route: Route, graph: AppGraph): String {
 /** Standard scrollable screen body with comfortable margins. */
 @Composable
 fun ScreenColumn(content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    val past = with(LocalDensity.current) { TITLE_SCROLL.dp.toPx() }
+    TrackTitle { scroll.value > past }
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .imePadding()
             .navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp),

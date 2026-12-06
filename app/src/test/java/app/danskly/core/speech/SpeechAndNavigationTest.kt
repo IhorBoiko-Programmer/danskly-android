@@ -81,4 +81,20 @@ class NavigatorTest {
         assertTrue(n.canGoBack)
         assertEquals(Route.Today, Navigator(Route.Today).current)
     }
+
+    @Test
+    fun tabsReplaceTheStackAndHomeClearsIt() {
+        val n = Navigator()
+        n.open(Route.Topics)
+        n.open(Route.Topic("Подорожі"))
+        n.switchTab(Route.Exercises)
+        assertEquals(listOf(Route.Home, Route.Exercises), n.backStack.value)
+        assertTrue(n.isTab(Route.Exercises))
+        assertFalse(n.isTab(Route.Topic("Подорожі")))
+        n.switchTab(Route.Home)
+        assertEquals(listOf(Route.Home), n.backStack.value)
+        n.open(Route.Settings)
+        n.home()
+        assertEquals(listOf(Route.Home), n.backStack.value)
+    }
 }

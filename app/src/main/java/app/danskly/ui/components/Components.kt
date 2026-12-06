@@ -1,5 +1,6 @@
 package app.danskly.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,9 +36,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,7 +53,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -76,6 +84,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.R
+import app.danskly.core.navigation.Route
 import app.danskly.core.speech.Speaker
 import app.danskly.core.text.TextTools
 import app.danskly.ui.theme.LocalPalette
@@ -100,9 +109,23 @@ fun AppBackground(content: @Composable () -> Unit) {
     ) { content() }
 }
 
+/**
+ * Whether the screen shows a large title and whether that title has scrolled out of sight. The top bar shows
+ * its small title only then, so the name is never on screen twice. [large] counts the large titles composed.
+ */
+class TitleState {
+    var large by mutableStateOf(0)
+    var scrolled by mutableStateOf(false)
+    val showSmall: Boolean get() = large == 0 || scrolled
+}
+
+val LocalTitleState = staticCompositionLocalOf { TitleState() }
+
 @Composable
 fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: Boolean, onSettings: () -> Unit) {
     val p = LocalPalette.current
+    val titles = LocalTitleState.current
+    val titleAlpha by animateFloatAsState(if (titles.showSmall) 1f else 0f, tween(TITLE_FADE_MS), label = "title")
     Row(
         Modifier
             .fillMaxWidth()
@@ -128,7 +151,7 @@ fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit, showSettings: B
                 )
             }
         }
-        Text(title, Modifier.weight(1f).testTag("title"), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = p.ink)
+        Text(title, Modifier.weight(1f).graphicsLayer { alpha = titleAlpha }.testTag("title"), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, color = p.ink)
         Box(Modifier.width(96.dp), contentAlignment = Alignment.CenterEnd) {
             if (showSettings) SettingsButton(onSettings)
         }
@@ -153,6 +176,12 @@ fun Glass(modifier: Modifier = Modifier, radius: Dp = 18.dp, padding: Dp = 0.dp,
 
 @Composable
 fun LargeTitle(text: String, modifier: Modifier = Modifier, danish: String = "") {
+    // While the large title is in view, the top bar keeps its small title hidden.
+    val titles = LocalTitleState.current
+    DisposableEffect(titles) {
+        titles.large++
+        onDispose { titles.large-- }
+    }
     Text(text, modifier.padding(top = 8.dp, bottom = 4.dp), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
     if (danish.isNotEmpty()) DanishLine(danish, Modifier.padding(bottom = 6.dp), fontSize = 16.sp)
 }
@@ -434,8 +463,8 @@ fun DanishLetters(onLetter: (String) -> Unit) {
     }
 }
 
-/** The gradient behind a list or topic icon: a lighter shade of [color] at the top left to [color] itself. */
-fun iconBrush(color: Color): Brush = Brush.linearGradient(listOf(lerp(color, Color.White, 0.35f), color))
+/** The soft tint behind a list or topic icon: [color] at low strength, so the emoji stands out on glass. */
+fun iconBrush(color: Color): Brush = SolidColor(color.copy(alpha = ICON_TINT))
 
 private const val PROGRESS_MS = 700
 private const val TINT_FILL = 0.16f
@@ -490,3 +519,65 @@ private const val MIN_FIT_SP = 8f
 private const val FIT_STEP_SP = 0.5f
 private const val FIT_LINE_HEIGHT = 1.18f
 
+/** Tells the top bar once the large title has scrolled out of sight (about 56 dp down the page). */
+@Composable
+fun TrackTitle(scrolledPast: () -> Boolean) {
+    val titles = LocalTitleState.current
+    val past by remember { derivedStateOf(scrolledPast) }
+    SideEffect { titles.scrolled = past }
+}
+
+/** The tab bar at the bottom: the five main sections, the current one in the accent colour. */
+@Composable
+fun BottomBar(current: Route, onTab: (Route) -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(p.glass)
+            .drawBehind { drawLine(p.line, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
+            .navigationBarsPadding()
+            .padding(horizontal = 6.dp, vertical = 6.dp)
+            .testTag("tab-bar"),
+    ) {
+        TAB_ITEMS.forEach { (route, icon, label) ->
+            val selected = route == current
+            val pill by animateColorAsState(if (selected) p.accent.copy(alpha = TAB_PILL) else Color.Transparent, label = "tab")
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable(onClickLabel = label, role = Role.Tab) { onTab(route) }
+                    .padding(vertical = 4.dp)
+                    .semantics { this.selected = selected }
+                    .testTag("tab:$label"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(Modifier.size(width = 54.dp, height = 30.dp).clip(RoundedCornerShape(15.dp)).background(pill), contentAlignment = Alignment.Center) {
+                    Text(icon, fontSize = 18.sp)
+                }
+                Text(
+                    label,
+                    Modifier.padding(top = 2.dp),
+                    color = if (selected) p.accent else p.muted,
+                    fontSize = 11.sp,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+private val TAB_ITEMS = listOf(
+    Triple(Route.Home, "🏠", "Головна"),
+    Triple(Route.Today, "☀️", "Сьогодні"),
+    Triple(Route.Topics, "📚", "Слова"),
+    Triple(Route.Exercises, "✏️", "Завдання"),
+    Triple(Route.Stats, "📊", "Прогрес"),
+)
+private const val TAB_PILL = 0.16f
+private const val TITLE_FADE_MS = 180
+
+/** How strongly an icon's square is tinted with its colour: soft, so the emoji stands out. */
+const val ICON_TINT = 0.2f

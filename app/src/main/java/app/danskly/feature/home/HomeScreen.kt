@@ -3,6 +3,7 @@ package app.danskly.feature.home
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -65,6 +66,7 @@ import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GoalRing
+import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
@@ -351,6 +353,8 @@ private fun TileCard(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.95f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "tile")
+    // Under the finger the outline lights up in the tile's colour.
+    val glow by animateFloatAsState(if (pressed) 1f else 0f, tween(GLOW_MS), label = "glow")
     val shape = RoundedCornerShape(26.dp)
     Box(
         modifier
@@ -360,7 +364,7 @@ private fun TileCard(
             .clip(shape)
             // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
             .background(p.glass)
-            .border(1.5.dp, colors.first.copy(alpha = TILE_OUTLINE), shape)
+            .border((1.5f + glow).dp, colors.first.copy(alpha = TILE_OUTLINE + (1f - TILE_OUTLINE) * glow), shape)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onClick)
             .padding(16.dp)
             .testTag("tile:$label"),
@@ -378,7 +382,7 @@ private fun TileIcon(icon: String, colors: Pair<Color, Color>, pressed: Boolean,
             .scale(scale)
             .rotate(tilt)
             .clip(RoundedCornerShape((size * 0.29).dp))
-            .background(Brush.linearGradient(listOf(colors.second, colors.first))),
+            .background(colors.first.copy(alpha = ICON_TINT)),
         contentAlignment = Alignment.Center,
     ) {
         Text(icon, fontSize = (size * 0.48).sp)
@@ -424,6 +428,7 @@ private fun NewVersionCard(release: AppRelease, installer: AppInstaller?, onLate
 }
 
 private const val TILE_OUTLINE = 0.45f
+private const val GLOW_MS = 120
 
 /** The app icon's red, light to dark, behind the logo. */
 private val LOGO_REDS = listOf(Color(0xFFFF6B81), Color(0xFFC8102E), Color(0xFF8E0B20))
