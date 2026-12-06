@@ -24,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
@@ -195,9 +194,7 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample
     val backShowing = turn > HALF_TURN / 2
     val p = LocalPalette.current
     val shape = RoundedCornerShape(24.dp)
-    // See-through like the home tiles: the card's glass with a wash of the topic colour, a little stronger on the back.
-    val wash = if (backShowing) BACK_WASH else FRONT_WASH
-    val colors = listOf(color.copy(alpha = wash / 2), p.glass, color.copy(alpha = wash))
+    // Plain glass like the home tiles, with an outline in the topic's colour.
     Box(
         Modifier
             .padding(top = 4.dp)
@@ -211,8 +208,8 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample
                 scaleY = lift
             }
             .clip(shape)
-            .background(Brush.linearGradient(colors))
-            .border(1.dp, color.copy(alpha = EDGE), shape)
+            .background(p.glass)
+            .border(1.5.dp, color.copy(alpha = EDGE), shape)
             .clickable(onClickLabel = "Перевернути картку", onClick = onFlip)
             .padding(vertical = 48.dp, horizontal = 20.dp)
             .testTag("flip-card"),
@@ -261,9 +258,7 @@ private const val HALF_TURN = 180f
 private const val LIFT = 0.06f
 private const val FLIP_MS = 420
 private const val CAMERA_DISTANCE = 14f
-private const val FRONT_WASH = 0.22f
-private const val BACK_WASH = 0.34f
-private const val EDGE = 0.35f
+private const val EDGE = 0.45f
 
 /** Says when a streak freeze saved the streak today, or will save it once the learner does something today. */
 @Composable

@@ -270,17 +270,19 @@ private fun WideTile(icon: String, title: String, danish: String, subtitle: Stri
 /** For a new learner: what the main parts of the app are for. Closed for good with «Зрозуміло». */
 @Composable
 private fun GettingStarted(onClose: () -> Unit) {
+    val p = LocalPalette.current
     val shape = RoundedCornerShape(26.dp)
     Column(
         Modifier
             .fillMaxWidth()
             .padding(bottom = 12.dp)
             .clip(shape)
-            .background(Brush.linearGradient(listOf(Color(0xFF0A84FF), Color(0xFF5E5CE6), Color(0xFFAF52DE))))
+            .background(p.glass)
+            .border(1.5.dp, TileColors.exercises.first.copy(alpha = TILE_OUTLINE), shape)
             .padding(18.dp)
             .testTag("getting-started"),
     ) {
-        Text("👋 З чого почати", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text("👋 З чого почати", color = p.ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         listOf(
             "☀️" to "«Сьогодні» — щоденний план із 4 завдань: слова, правило, вправа й текст. Виконай усі — і мету дня досягнуто.",
             "📚" to "«Слова» — теми твого рівня. Склади тест теми — і вона стане зеленою.",
@@ -289,7 +291,7 @@ private fun GettingStarted(onClose: () -> Unit) {
         ).forEach { (icon, text) ->
             Row(Modifier.padding(top = 10.dp)) {
                 Text(icon, fontSize = 18.sp)
-                Text(text, Modifier.padding(start = 10.dp), color = Color.White, fontSize = 14.sp, lineHeight = 19.sp)
+                Text(text, Modifier.padding(start = 10.dp), color = p.ink, fontSize = 14.sp, lineHeight = 19.sp)
             }
         }
         Text(
@@ -297,10 +299,10 @@ private fun GettingStarted(onClose: () -> Unit) {
             Modifier
                 .padding(top = 14.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color.White.copy(alpha = 0.22f))
+                .background(p.accent.copy(alpha = 0.14f))
                 .clickable(role = Role.Button, onClick = onClose)
                 .padding(horizontal = 18.dp, vertical = 10.dp),
-            color = Color.White,
+            color = p.accent,
             fontWeight = FontWeight.Bold,
         )
     }
