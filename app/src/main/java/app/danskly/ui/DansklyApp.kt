@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -40,7 +39,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -93,14 +91,18 @@ import app.danskly.feature.writing.WritingListScreen
 import app.danskly.feature.writing.WritingScreen
 import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.BottomBar
+import app.danskly.ui.components.LocalPage
+import app.danskly.ui.components.LocalPageMemory
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
+import app.danskly.ui.components.PageMemory
 import app.danskly.ui.components.QuietToast
 import app.danskly.ui.components.Snowfall
 import app.danskly.ui.components.TitleState
 import app.danskly.ui.components.TopBar
 import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.animationsOn
+import app.danskly.ui.components.rememberKeptScroll
 import app.danskly.ui.theme.DansklyTheme
 import app.danskly.ui.theme.LocalPalette
 
@@ -223,14 +225,9 @@ private fun ScreenTransition(stack: List<Route>, route: Route, content: @Composa
     val moving = animationsOn()
     // Each page on the stack keeps its scroll position: back from a topic lands where that topic was in the list.
     // A page that leaves the stack forgets it, so opening it again starts at the top.
-    val saved = rememberSaveableStateHolder()
-    val kept = remember { mutableSetOf<String>() }
+    val memory = remember { PageMemory() }
     val alive = stack.map { it.toString() }.toSet()
-    LaunchedEffect(alive) {
-        (kept - alive).forEach { saved.removeState(it) }
-        kept.retainAll(alive)
-        kept.addAll(alive)
-    }
+    SideEffect { memory.keepOnly(alive) }
     val shift = with(LocalDensity.current) { SCREEN_SHIFT.dp.roundToPx() }
     AnimatedContent(
         targetState = Shown(depth, route),
@@ -245,7 +242,9 @@ private fun ScreenTransition(stack: List<Route>, route: Route, content: @Composa
             }
         },
         label = "screen",
-    ) { shown -> saved.SaveableStateProvider(shown.route.toString()) { content(shown.route) } }
+    ) { shown ->
+        CompositionLocalProvider(LocalPageMemory provides memory, LocalPage provides shown.route.toString()) { content(shown.route) }
+    }
 }
 
 private const val SCREEN_MS = 220
@@ -326,7 +325,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
 /** Standard scrollable screen body with comfortable margins. */
 @Composable
 fun ScreenColumn(content: @Composable ColumnScope.() -> Unit) {
-    val scroll = rememberScrollState()
+    val scroll = rememberKeptScroll()
     val past = with(LocalDensity.current) { TITLE_SCROLL.dp.toPx() }
     TrackTitle { scroll.value > past }
     Column(

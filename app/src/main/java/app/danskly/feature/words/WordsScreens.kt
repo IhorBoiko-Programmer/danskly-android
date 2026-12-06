@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -100,6 +99,7 @@ import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.WholeWordsText
 import app.danskly.ui.components.iconBrush
+import app.danskly.ui.components.rememberKeptList
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
@@ -225,7 +225,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     val words = remember(progress) { repo.wordsIn(topic) }
     var toDelete by remember { mutableStateOf<Word?>(null) }
 
-    val list = rememberLazyListState()
+    val list = rememberKeptList()
     // The large title is the first item: once it has scrolled away, the top bar shows the small one.
     TrackTitle { list.firstVisibleItemIndex > 0 }
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("word-list"), state = list, contentPadding = PaddingValues(16.dp)) {
@@ -580,7 +580,7 @@ fun SearchScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     var query by remember { mutableStateOf("") }
     val results = remember(query, progress.customWords.size, progress.removedWords.size) { graph.search.find(query) }
-    val list = rememberLazyListState()
+    val list = rememberKeptList()
     // The large title is the first item: once it has scrolled away, the top bar shows the small one.
     TrackTitle { list.firstVisibleItemIndex > 0 }
     LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().testTag("search-list"), state = list, contentPadding = PaddingValues(16.dp)) {
