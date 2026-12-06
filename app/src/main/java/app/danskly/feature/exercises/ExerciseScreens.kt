@@ -338,7 +338,7 @@ private fun Feedback(v: Verdict, q: Question) {
             .padding(vertical = 12.dp)
             .then(motion)
             .clip(shape)
-            .background(if (reacts) color.copy(alpha = FLASH) else p.glass)
+            .background(p.glass)
             .border(1.5.dp, color, shape)
             .padding(14.dp)
             .testTag("feedback"),
@@ -385,7 +385,6 @@ private fun Results(session: SessionState, againText: String, onAgain: () -> Uni
 }
 
 private const val BOUNCE = 1.05f
-private const val FLASH = 0.12f
 private const val BOUNCE_MS = 120
 private const val SHAKE = 10f
 private const val SHAKE_MS = 380

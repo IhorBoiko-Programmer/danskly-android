@@ -281,7 +281,7 @@ private fun OptionPill(q: SheetQuestion, i: Int, label: String, sheet: ExamSheet
         mark + label,
         modifier
             .clip(shape)
-            .background(if (picked) examColor.copy(alpha = 0.16f) else p.glass)
+            .background(p.glass)
             .border(1.5.dp, border, shape)
             .clickable(enabled = !handedIn, role = Role.Button) { onPick(q.key, i) }
             .testTag("opt:${q.key}:$i")

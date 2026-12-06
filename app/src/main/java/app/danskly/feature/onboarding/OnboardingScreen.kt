@@ -87,7 +87,7 @@ private fun Choice(icon: String, title: String, description: String?, color: Col
             .padding(top = 10.dp)
             .fillMaxWidth()
             .clip(shape)
-            .background(if (selected) p.accent.copy(alpha = 0.12f) else p.glass)
+            .background(p.glass)
             .border(if (selected) 2.dp else 1.dp, if (selected) p.accent else p.line, shape)
             .clickable(role = Role.RadioButton, onClickLabel = title, onClick = onClick)
             .padding(14.dp)
