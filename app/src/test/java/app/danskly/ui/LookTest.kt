@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.finishDay
 import app.danskly.core.model.AccentColor
@@ -131,11 +132,11 @@ class LookTest : UiTest() {
         val title = compose.onAllNodesWithText("Слова")[0].fetchSemanticsNode().boundsInRoot
         assertTrue("$gear vs $title", gear.top < title.bottom && gear.bottom > title.top)
         // A page further in keeps «Назад» above; the gear sits by its title until the page scrolls.
-        graph.navigator.open(Route.Grammar)
+        graph.navigator.open(Route.Topic(null))
         compose.waitForIdle()
         assertTrue(has("top-bar"))
         assertEquals(1, compose.onAllNodes(androidx.compose.ui.test.hasTestTag("settings")).fetchSemanticsNodes().size)
-        compose.onNodeWithText("Сполучники").performScrollTo()
+        compose.onNodeWithTag("word-list").performScrollToIndex(40)
         compose.waitForIdle()
         // Scrolled: the gear is up in the bar, so it is still at hand.
         val bar = compose.onNodeWithTag("top-bar").fetchSemanticsNode().boundsInRoot
