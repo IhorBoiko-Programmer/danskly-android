@@ -35,8 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.core.learning.Season
+import app.danskly.ui.components.AppBackground
 import app.danskly.ui.components.logo as logoDrawable
 import app.danskly.ui.components.logoScale
+import app.danskly.ui.theme.LocalPalette
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 
@@ -56,49 +58,52 @@ fun IntroScreen(season: Season? = null, onDone: () -> Unit) {
         delay(HOLD_MS)
         onDone()
     }
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFFE0243F), Color(0xFFC8102E), Color(0xFF7A0618))))
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Пропустити", onClick = onDone)
-            .testTag("intro"),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Box(
-                Modifier
-                    .size(LOGO)
-                    .scale(logo.value)
-                    .clip(RoundedCornerShape(32.dp))
-                    .background(Color.White.copy(alpha = 0.16f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(painterResource(logoDrawable(season)), contentDescription = null, modifier = Modifier.size(LOGO).scale(logoScale(season)))
+    val p = LocalPalette.current
+    // The same aurora as the rest of the app, with the red logo tile as the one strong colour.
+    AppBackground {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Пропустити", onClick = onDone)
+                .testTag("intro"),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Box(
+                    Modifier
+                        .size(LOGO)
+                        .scale(logo.value)
+                        .clip(RoundedCornerShape(32.dp))
+                        .background(Brush.linearGradient(listOf(Color(0xFFFF6B81), Color(0xFFC8102E), Color(0xFF8E0B20)))),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(painterResource(logoDrawable(season)), contentDescription = null, modifier = Modifier.size(LOGO).scale(logoScale(season)))
+                }
+                Text(
+                    "Danskly",
+                    Modifier.padding(top = 22.dp).scale(logo.value),
+                    color = p.ink,
+                    fontSize = 44.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Column(
+                    Modifier
+                        .padding(top = 18.dp)
+                        .alpha(text.value)
+                        .graphicsLayer { translationY = (1f - text.value) * SLIDE_PX },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text("Velkommen! 🇩🇰", color = p.accent, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Ласкаво просимо до Danskly", color = p.ink, fontSize = 17.sp, modifier = Modifier.padding(top = 6.dp))
+                }
             }
             Text(
-                "Danskly",
-                Modifier.padding(top = 22.dp).scale(logo.value),
-                color = Color.White,
-                fontSize = 44.sp,
-                fontWeight = FontWeight.Bold,
+                "Данська мова українською",
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 36.dp).alpha(text.value),
+                color = p.muted,
+                fontSize = 14.sp,
             )
-            Column(
-                Modifier
-                    .padding(top = 18.dp)
-                    .alpha(text.value)
-                    .graphicsLayer { translationY = (1f - text.value) * SLIDE_PX },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text("Velkommen! 🇩🇰", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-                Text("Ласкаво просимо до Danskly", color = Color.White.copy(alpha = 0.92f), fontSize = 17.sp, modifier = Modifier.padding(top = 6.dp))
-            }
         }
-        Text(
-            "Данська мова українською",
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 36.dp).alpha(text.value),
-            color = Color.White.copy(alpha = 0.8f),
-            fontSize = 14.sp,
-        )
     }
 }
 
