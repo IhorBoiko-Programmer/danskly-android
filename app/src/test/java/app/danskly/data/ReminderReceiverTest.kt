@@ -6,7 +6,7 @@ import android.app.NotificationManager
 import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import app.danskly.DansklyApplication
-import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.finishDay
 import app.danskly.support.testGraph
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -53,7 +53,7 @@ class ReminderReceiverTest {
     @Test
     fun staysQuietWhenTodaysGoalIsReached() {
         val g = graph(20 * 60)
-        repeat(LearningRepository.DAILY_GOAL) { g.repository.recordAction() }
+        g.repository.finishDay()
         receive(AndroidReminderAlarm.ACTION)
         assertTrue(notifications.isEmpty())
         assertNotNull(alarms.nextScheduledAlarm)

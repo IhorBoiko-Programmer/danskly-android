@@ -22,11 +22,12 @@ class HomeScreenTest : UiTest() {
     @Test
     fun confettiWhenTheDailyGoalIsReached() {
         val g = testGraph()
-        repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL - 1) { g.repository.recordAction() }
+        // Three of the four tasks: the goal is reached with the last one.
+        listOf(DailyTask.REVIEW, DailyTask.RULE, DailyTask.EXERCISE).forEach { g.repository.markDone(it) }
         launch(g = g)
         assertFalse(celebrating())
         compose.mainClock.autoAdvance = false
-        g.repository.recordAction()
+        g.repository.markDone(DailyTask.READING)
         compose.mainClock.advanceTimeBy(500)
         assertTrue(celebrating())
         assertTrue(exists("🎉 Мету дня виконано!"))
@@ -83,15 +84,16 @@ class HomeScreenTest : UiTest() {
     @Test
     fun reachedGoalIsCelebrated() {
         val g = testGraph()
-        repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL) { g.repository.recordAction() }
+        // Practice alone does not reach the goal: the four tasks of «Сьогодні» do.
+        repeat(25) { g.repository.recordAction() }
         launch(g = g)
-        assertTrue(exists("🎉 Мету дня виконано!"))
-        // The goal alone does not grow the streak: the day's tasks do.
+        assertFalse(exists("🎉 Мету дня виконано!"))
         assertFalse(exists(" серія 1 дн."))
         assertTrue(exists("Завдання дня: 0 з 4"))
+        assertTrue(exists("0/4"))
         g.repository.finishDay()
         compose.waitForIdle()
-        assertTrue(exists("✅ Завдання дня виконано"))
+        assertTrue(exists("🎉 Мету дня виконано!"))
         assertTrue(exists(" серія 1 дн."))
     }
 
@@ -117,7 +119,7 @@ class HomeScreenTest : UiTest() {
         launch()
         assertTrue(exists("Dansk", substring = true))
         assertTrue(exists("0 на повторення · 10 нових"))
-        assertTrue(exists("0 з 20 дій"))
+        assertTrue(exists("Завдання дня: 0 з 4"))
         graph.repository.recordAction()
         graph.repository.grade(graph.repository.findWord("bog")!!, true)
         graph.repository.finishDay()
@@ -190,7 +192,8 @@ class TodayScreenTest : UiTest() {
     @Test
     fun noStreakYetShowsNoStreakLine() {
         launch(Route.Today)
-        assertTrue(exists("Ще 20 дій до денної мети"))
+        assertTrue(exists("Мета дня: усі 4 завдання"))
+        assertTrue(exists("Залишилось: 4 · тоді день піде в серію"))
         assertFalse(exists(" дн.", substring = true))
     }
 
@@ -200,15 +203,17 @@ class TodayScreenTest : UiTest() {
         repeat(20) { g.repository.recordAction() }
         g.repository.newWordsToday().forEach { g.repository.grade(it, true) }
         launch(Route.Today, g)
-        assertTrue(exists("Денну мету виконано!", substring = true))
-        // Nothing to review counts as done; three tasks are still to go before the day joins the streak.
-        assertTrue(exists("Завдання дня: 1 з 4 · виконай усі, і серія зросте"))
+        // Practice alone is not the goal. Nothing to review counts as done; three tasks are still to go.
+        assertFalse(exists("Денну мету виконано!"))
+        assertTrue(exists("1/4"))
+        assertTrue(exists("Залишилось: 3 · тоді день піде в серію"))
         assertFalse(exists(" серія 1 дн."))
         g.repository.markDone(app.danskly.core.model.DailyTask.RULE)
         g.repository.markDone(app.danskly.core.model.DailyTask.EXERCISE)
         g.repository.markDone(app.danskly.core.model.DailyTask.READING)
         compose.waitForIdle()
-        assertTrue(exists("🔥 Усі завдання виконано — день зараховано в серію!"))
+        assertTrue(exists("Денну мету виконано!"))
+        assertTrue(exists("🔥 День зараховано в серію"))
         assertTrue(exists(" серія 1 дн."))
         assertTrue(exists("На сьогодні все повторено"))
     }

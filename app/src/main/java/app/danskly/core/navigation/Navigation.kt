@@ -58,6 +58,11 @@ class Navigator(start: Route = Route.Home) {
         stack.value = stack.value.dropLast(1) + route
     }
 
+    /** Back to the home screen, closing everything opened on top of it. */
+    fun home() {
+        stack.value = listOf(stack.value.first())
+    }
+
     /** Returns false when already on the first screen (the system should then close the app). */
     fun back(): Boolean {
         if (!canGoBack) return false

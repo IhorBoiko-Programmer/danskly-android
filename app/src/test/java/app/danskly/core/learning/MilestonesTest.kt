@@ -17,7 +17,7 @@ class MilestonesTest {
     fun reachingTheGoalIsCelebratedOnce() {
         val start = Milestones.of(repo)
         assertFalse(start.goalReached)
-        repeat(LearningRepository.DAILY_GOAL) { repo.recordAction() }
+        repo.finishDay()
         val now = Milestones.of(repo)
         assertEquals("🎉 Мету дня виконано!", Milestones.celebrate(start, now))
         assertNull(Milestones.celebrate(now, now))

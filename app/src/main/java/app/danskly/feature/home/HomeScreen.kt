@@ -55,7 +55,6 @@ import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.content.AppInstaller
 import app.danskly.core.content.AppRelease
-import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.Season
 import app.danskly.core.learning.Seasons
 import app.danskly.core.model.DailyTask
@@ -166,23 +165,18 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
             WideTile("☀️", "Сьогодні", "I dag", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
-                // The ring fills with every exercise and closes with a pulse when the daily goal is reached.
+                // The daily goal is the four tasks of «Сьогодні»: the ring fills with each and closes with a pulse.
+                val left = remember(progress) { repo.tasksLeft().size }
+                val tasks = DailyTask.entries.size
                 Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    GoalRing(log.actions, LearningRepository.DAILY_GOAL, TileColors.today.first, p.ok, size = 56.dp)
+                    GoalRing(tasks - left, tasks, TileColors.today.first, p.ok, size = 56.dp)
                     Column(Modifier.padding(start = 12.dp)) {
-                        if (log.actions >= LearningRepository.DAILY_GOAL) {
-                            Text("🎉 Мету дня виконано!", color = p.ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                        } else {
-                            Text("${log.actions} з ${LearningRepository.DAILY_GOAL} дій", color = p.muted, fontSize = 13.sp)
-                        }
-                        // The streak grows only on days when every task of "Сьогодні" is done.
-                        val left = remember(progress) { repo.tasksLeft().size }
-                        val tasks = DailyTask.entries.size
                         Text(
-                            if (left == 0) "✅ Завдання дня виконано" else "Завдання дня: ${tasks - left} з $tasks",
+                            if (left == 0) "🎉 Мету дня виконано!" else "Завдання дня: ${tasks - left} з $tasks",
                             color = if (left == 0) p.ok else p.muted,
                             fontSize = 13.sp,
-                            modifier = Modifier.padding(top = 2.dp).testTag("tasks-done"),
+                            fontWeight = if (left == 0) FontWeight.SemiBold else FontWeight.Normal,
+                            modifier = Modifier.testTag("tasks-done"),
                         )
                         // The streak on its own line, so it never squeezes into a narrow corner of the tile.
                         if (streak > 0) {

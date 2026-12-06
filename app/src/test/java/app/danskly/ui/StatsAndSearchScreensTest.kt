@@ -4,6 +4,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.finishDay
 import app.danskly.core.navigation.Route
 import app.danskly.feature.words.SEARCH_HELP
 import app.danskly.support.UiTest
@@ -61,12 +62,12 @@ class StatsAndSearchScreensTest : UiTest() {
         val repo = g.repository
         val bog = repo.findWord("bog")!!
         repo.grade(bog, false)
-        repeat(LearningRepository.DAILY_GOAL) { repo.recordAction() }
+        repo.finishDay()
         repo.recordQuizAnswer(true)
         repo.recordQuizAnswer(false)
         launch(Route.Stats, g)
         assertTrue(exists("50%"))
-        assertTrue(exists("мету (20) виконано 1 з 7 днів", substring = true))
+        assertTrue(exists("мету дня виконано 1 з 7 днів", substring = true))
         assertTrue(exists("книга · помилок: 1"))
         click("Повторити важкі слова (1)")
         assertEquals(Route.Cards(LearningRepository.HARD_WORDS), graph.navigator.current)

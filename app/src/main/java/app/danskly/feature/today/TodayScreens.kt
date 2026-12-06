@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -80,7 +79,6 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
     val fresh = repo.newWordsToday().size
     val (section, rule) = repo.ruleOfDay()
     val text = repo.textOfDay()
-    val goal = LearningRepository.DAILY_GOAL
     val items = listOf(
         TodayItem(DailyTask.REVIEW, "🔁", "Повторити слова", if (due + fresh > 0) "$due на повторення · $fresh нових" else "На сьогодні все повторено", Route.Review),
         TodayItem(DailyTask.RULE, "🧩", "Правило дня", repo.content.grammar[section].rules[rule].title, Route.Rule(section, rule)),
@@ -90,17 +88,24 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
     ScreenColumn {
         LargeTitle("Сьогодні", danish = "I dag")
         Subtitle(date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("uk"))))
-        // One card for the day: the goal ring, the streak and a bar for each of the four tasks.
+        // One card for the day: the goal is the four tasks below; the ring fills with each of them.
         val left = remember(progress) { repo.tasksLeft() }
+        val done = items.size - left.size
         Glass(Modifier.padding(bottom = 12.dp).testTag("today-summary"), padding = 18.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                GoalRing(log.actions, goal, TileColors.today.first, p.ok, size = 72.dp)
+                GoalRing(done, items.size, TileColors.today.first, p.ok, size = 72.dp)
                 Column(Modifier.padding(start = 16.dp).weight(1f)) {
                     Text(
-                        if (log.actions >= goal) "Денну мету виконано!" else "Ще ${goal - log.actions} дій до денної мети",
-                        color = if (log.actions >= goal) p.ok else p.ink,
+                        if (left.isEmpty()) "Денну мету виконано!" else "Мета дня: усі ${items.size} завдання",
+                        color = if (left.isEmpty()) p.ok else p.ink,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (left.isEmpty()) "🔥 День зараховано в серію" else "Залишилось: ${left.size} · тоді день піде в серію",
+                        color = if (left.isEmpty()) p.ok else p.muted,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(top = 2.dp).testTag("streak-rule"),
                     )
                     // The streak only once there is one, with the flame.
                     if (streak > 0) {
@@ -111,24 +116,6 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                     }
                 }
             }
-            // The day joins the streak once all four tasks are done.
-            Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items.forEach { item ->
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp))
-                            .background(if (item.task in left) p.line else p.ok),
-                    )
-                }
-            }
-            Text(
-                if (left.isEmpty()) "🔥 Усі завдання виконано — день зараховано в серію!" else "Завдання дня: ${items.size - left.size} з ${items.size} · виконай усі, і серія зросте",
-                color = if (left.isEmpty()) p.ok else p.muted,
-                fontSize = 13.sp,
-                modifier = Modifier.padding(top = 8.dp).testTag("streak-rule"),
-            )
         }
         FreezeNote(repo, progress)
         GroupedList(items) { item ->

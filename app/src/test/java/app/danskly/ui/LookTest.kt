@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.finishDay
 import app.danskly.core.model.AccentColor
 import app.danskly.core.model.ThemeMode
 import app.danskly.core.navigation.Route
@@ -85,8 +86,8 @@ class LookTest : UiTest() {
     fun theGoalRingCloses() {
         launch()
         assertTrue(has("goal-ring"))
-        assertTrue(exists("0/20"))
-        repeat(LearningRepository.DAILY_GOAL) { graph.repository.recordAction() }
+        assertTrue(exists("0/4"))
+        graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("✓"))
         assertTrue(exists("🎉 Мету дня виконано!"))

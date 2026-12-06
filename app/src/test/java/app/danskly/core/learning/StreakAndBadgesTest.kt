@@ -131,7 +131,7 @@ class WidgetTextTest {
     fun linesForAFreshLearnerAndAfterAWeek() {
         val fresh = WidgetText.of(repo)
         assertEquals("🔥 Почни серію", fresh.streak)
-        assertEquals("Сьогодні: 0 з 20", fresh.goal)
+        assertEquals("Завдання дня: 0 з 4", fresh.goal)
         assertEquals("Слово дня: ${repo.wordOfDay().danish}", fresh.next)
         repeat(7) {
             repo.grade(repo.words[it], true)
@@ -141,7 +141,8 @@ class WidgetTextTest {
         val week = WidgetText.of(repo)
         assertEquals("🔥 7 дн.  🧊 1", week.streak)
         assertTrue(week.next.startsWith("Повторити слів: "))
-        repeat(LearningRepository.DAILY_GOAL) { repo.recordAction() }
+        assertEquals("Завдання дня: 0 з 4", WidgetText.of(repo).goal)
+        repo.finishDay()
         assertEquals("Мету дня виконано ✓", WidgetText.of(repo).goal)
     }
 }

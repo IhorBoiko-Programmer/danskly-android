@@ -7,7 +7,7 @@ data class Achievements(val goalReached: Boolean, val learnedTopics: Set<String>
 object Milestones {
 
     fun of(repo: LearningRepository): Achievements = Achievements(
-        goalReached = repo.todayLog().actions >= LearningRepository.DAILY_GOAL,
+        goalReached = repo.dayComplete(),
         learnedTopics = repo.topics.map { it.name }.filter { repo.isTopicDone(it) }.toSet(),
         badges = Badges.of(repo).filter { it.earned }.map { "${it.icon} ${it.title}" }.toSet(),
     )

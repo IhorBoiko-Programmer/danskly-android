@@ -7,6 +7,7 @@ import app.danskly.core.progress.InMemoryProgressStore
 import app.danskly.core.time.FixedClock
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -54,11 +55,11 @@ class RemindersTest {
         val m = Reminders.message(repo)!!
         assertTrue(m.text, m.text.startsWith("3 слова чекають на повторення"))
         assertTrue(m.text, m.text.contains("зроби завдання дня, щоб не перервати серію: 2 дн."))
-        // Practice alone keeps the hint; finishing the day's tasks removes it.
+        // Practice alone keeps the hint; with the day's tasks done there is no reminder at all.
         repo.grade(words[0], true)
         assertTrue(Reminders.message(repo)!!.text.contains("серію"))
         repo.finishDay()
-        assertEquals(false, Reminders.message(repo)!!.text.contains("серію"))
+        assertNull(Reminders.message(repo))
         // A lost streak is not mentioned.
         clock.advanceDays(5)
         assertEquals(false, Reminders.message(repo)!!.text.contains("серію"))
@@ -66,7 +67,10 @@ class RemindersTest {
 
     @Test
     fun noReminderOnceTodaysGoalIsReached() {
-        repeat(LearningRepository.DAILY_GOAL) { repo.recordAction() }
+        // Practice alone is not the goal; the four tasks of «Сьогодні» are.
+        repeat(25) { repo.recordAction() }
+        assertNotNull(Reminders.message(repo))
+        repo.finishDay()
         assertNull(Reminders.message(repo))
     }
 

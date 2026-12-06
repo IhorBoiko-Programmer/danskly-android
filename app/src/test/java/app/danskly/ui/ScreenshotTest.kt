@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.finishDay
+import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
@@ -246,10 +247,10 @@ class ScreenshotTest : UiTest() {
     @Test fun celebration() {
         val g = app.danskly.support.testGraph()
         g.repository.updateSettings { it.copy(tipsSeen = true) }
-        repeat(app.danskly.core.learning.LearningRepository.DAILY_GOAL - 1) { g.repository.recordAction() }
+        listOf(DailyTask.REVIEW, DailyTask.RULE, DailyTask.EXERCISE).forEach { g.repository.markDone(it) }
         launch(null, g)
         compose.mainClock.autoAdvance = false
-        g.repository.recordAction()
+        g.repository.markDone(DailyTask.READING)
         compose.mainClock.advanceTimeBy(900)
         compose.onRoot().captureRoboImage("screenshots/light/26_celebration.png")
     }

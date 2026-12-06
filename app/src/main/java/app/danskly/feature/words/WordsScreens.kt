@@ -1,5 +1,8 @@
 package app.danskly.feature.words
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -91,7 +93,6 @@ import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.WholeWordsText
 import app.danskly.ui.components.iconBrush
-import app.danskly.ui.components.popIn
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
@@ -162,16 +163,18 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
     val p = LocalPalette.current
     val nameScale = minOf(1f, MAX_NAME_SCALE / LocalDensity.current.fontScale)
     val shape = RoundedCornerShape(18.dp)
-    // Test passed: the tile turns green and gets a tick, until a new word is added to the topic.
+    // Test passed: only the outline turns green, drawing itself in smoothly, until a new word is added to the topic.
     val learned = progress.hasPassed(topic.name, words)
+    val outline by animateColorAsState(if (learned) p.ok else p.line, tween(OUTLINE_MS), label = "outline")
+    val width by animateDpAsState(if (learned) 2.dp else 1.dp, tween(OUTLINE_MS), label = "width")
     Column(
         Modifier
             .weight(1f)
             .fillMaxHeight()
             .heightIn(min = 112.dp)
             .clip(shape)
-            .background(if (learned) p.ok.copy(alpha = 0.16f) else p.glass)
-            .border(if (learned) 2.dp else 1.dp, if (learned) p.ok else p.line, shape)
+            .background(p.glass)
+            .border(width, outline, shape)
             .clickable(onClickLabel = topic.name, role = Role.Button, onClick = onClick)
             .semantics { if (learned) stateDescription = "Тему вивчено" }
             .padding(8.dp)
@@ -179,21 +182,8 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // The icons line up across a row, the names are centred under them and the counts line up at the bottom.
-        Box {
-            Box(Modifier.size(60.dp).clip(RoundedCornerShape(16.dp)).background(iconBrush(if (learned) p.ok else color)), contentAlignment = Alignment.Center) {
-                Text(topic.icon, fontSize = 30.sp)
-            }
-            if (learned) {
-                // The tick jumps onto the tile when the topic shows as passed.
-                Box(
-                    Modifier.align(Alignment.TopEnd).offset(x = 7.dp, y = (-7).dp).popIn().size(22.dp)
-                        .clip(CircleShape).background(p.ok).border(2.dp, Color.White, CircleShape)
-                        .testTag("learned:${topic.name}"),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("✓", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                }
-            }
+        Box(Modifier.size(60.dp).clip(RoundedCornerShape(16.dp)).background(iconBrush(color)), contentAlignment = Alignment.Center) {
+            Text(topic.icon, fontSize = 30.sp)
         }
         Column(Modifier.weight(1f).padding(top = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             // Large phone fonts grow the names only a little, and a word too long for the tile shrinks instead of breaking.
@@ -204,7 +194,7 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
         }
         Text(
             if (learned) "✓ Пройдено" else "${words.count { progress.isKnown(it) }}/${words.size}",
-            Modifier.padding(top = 6.dp),
+            Modifier.padding(top = 6.dp).then(if (learned) Modifier.testTag("learned:${topic.name}") else Modifier),
             color = if (learned) p.ok else p.muted,
             fontSize = 11.sp,
             fontWeight = if (learned) FontWeight.SemiBold else FontWeight.Normal,
@@ -213,6 +203,7 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
 }
 
 private const val TOPICS_PER_ROW = 3
+private const val OUTLINE_MS = 700
 private const val MAX_NAME_SCALE = 1.1f
 
 @Composable

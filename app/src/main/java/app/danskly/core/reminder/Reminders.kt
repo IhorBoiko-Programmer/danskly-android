@@ -34,8 +34,7 @@ object Reminders {
 
     /** Today's reminder, or null when today's goal is already reached (no need to nag). */
     fun message(repo: LearningRepository): ReminderMessage? {
-        val done = repo.todayLog().actions
-        if (done >= LearningRepository.DAILY_GOAL) return null
+        if (repo.dayComplete()) return null
         val due = repo.dueWords().size
         val fresh = repo.newWordsToday().count { it.danish !in repo.progress.value.cards }
         val streak = repo.currentStreak()
@@ -45,7 +44,7 @@ object Reminders {
                 fresh > 0 -> add("$fresh нових ${words(fresh)} на сьогодні")
                 else -> add("Кілька хвилин практики — і мета дня виконана")
             }
-            if (streak > 1 && !repo.dayComplete()) add("зроби завдання дня, щоб не перервати серію: $streak дн. 🔥")
+            if (streak > 1) add("зроби завдання дня, щоб не перервати серію: $streak дн. 🔥")
         }
         return ReminderMessage("Час для данської 🇩🇰", parts.joinToString(" · "))
     }

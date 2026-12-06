@@ -61,7 +61,7 @@ fun StatsScreen(graph: AppGraph) {
     val known = words.count { progress.isKnown(it) }
     val started = words.count { it.danish in progress.cards }
     val hard = repo.hardWords()
-    val goal = LearningRepository.DAILY_GOAL
+    val goalDays = progress.goalDays
     val quiz = if (progress.quizTotal == 0) null else progress.quizCorrect * PERCENT / progress.quizTotal
     val streak = remember(progress) { repo.currentStreak() }
     val badges = remember(progress) { Badges.of(repo) }
@@ -77,9 +77,9 @@ fun StatsScreen(graph: AppGraph) {
 
         SectionTitle("Останні 7 днів", "De sidste 7 dage")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
-            WeekChart(week, goal)
+            WeekChart(week, goalDays)
             Text(
-                "Разом ${week.sumOf { it.second }} дій · мету ($goal) виконано ${week.count { it.second >= goal }} з 7 днів",
+                "Разом ${week.sumOf { it.second }} дій · мету дня виконано ${week.count { it.first.toString() in goalDays }} з 7 днів",
                 Modifier.padding(top = 10.dp),
                 color = p.muted,
                 fontSize = 13.sp,
@@ -134,7 +134,7 @@ private fun RowScope.StatBox(icon: @Composable () -> Unit, value: Int?, unit: St
 
 /** Seven bars, one per day; full-coloured on days the daily goal was met. */
 @Composable
-private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
+private fun WeekChart(week: List<Pair<LocalDate, Int>>, goalDays: Set<String>) {
     val p = LocalPalette.current
     val top = maxOf(goal, week.maxOf { it.second })
     // The bars grow from the bottom when the screen opens.
@@ -154,7 +154,7 @@ private fun WeekChart(week: List<Pair<LocalDate, Int>>, goal: Int) {
                             .fillMaxWidth()
                             .height((BAR_HEIGHT * actions / top * grow.value).coerceAtLeast(MIN_BAR.toFloat()).dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (actions >= goal) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
+                            .background(if (day.toString() in goalDays) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
                     )
                 }
                 Text(DAYS[day.dayOfWeek.value - 1], color = p.ink, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))

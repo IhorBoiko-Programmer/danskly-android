@@ -195,7 +195,7 @@ fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, 
             Results(state, againText = if (onAgain == null) "Ще раз" else "До списку", onAgain = onAgain ?: {
                 session = start()
                 state = session.state()
-            }, onBack = { graph.navigator.back() })
+            }, onBack = { graph.navigator.back() }, onHome = { graph.navigator.home() })
             return@ScreenColumn
         }
         ProgressLine(state.index / state.length.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
@@ -352,7 +352,7 @@ private fun Feedback(v: Verdict, q: Question) {
 }
 
 @Composable
-private fun Results(session: SessionState, againText: String, onAgain: () -> Unit, onBack: () -> Unit) {
+private fun Results(session: SessionState, againText: String, onAgain: () -> Unit, onBack: () -> Unit, onHome: () -> Unit) {
     val p = LocalPalette.current
     val percent = session.score * 100 / session.length
     val (emoji, text) = when {
@@ -381,6 +381,7 @@ private fun Results(session: SessionState, againText: String, onAgain: () -> Uni
         SecondaryButton("До завдань", Modifier.weight(1f), onClick = onBack)
         PrimaryButton(againText, Modifier.weight(1f), onClick = onAgain)
     }
+    SecondaryButton("🏠 На головну", Modifier.fillMaxWidth().padding(top = 10.dp), onClick = onHome)
 }
 
 private const val BOUNCE = 1.05f

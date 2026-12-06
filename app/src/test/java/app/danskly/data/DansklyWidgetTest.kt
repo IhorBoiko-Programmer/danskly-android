@@ -36,12 +36,12 @@ class DansklyWidgetTest {
         DansklyWidget.refresh(app)
         val id = widgets.createWidget(DansklyWidget::class.java, R.layout.widget_danskly)
         assertEquals("🔥 Почни серію", line(id, R.id.widget_streak))
-        assertEquals("Сьогодні: 0 з 20", line(id, R.id.widget_goal))
+        assertEquals("Завдання дня: 0 з 4", line(id, R.id.widget_goal))
         assertEquals("Слово дня: ${g.repository.wordOfDay().danish}", line(id, R.id.widget_next))
         g.repository.recordAction()
         g.repository.finishDay()
         DansklyWidget.refresh(app)
         assertEquals("🔥 1 дн.", line(id, R.id.widget_streak))
-        assertEquals("Сьогодні: 1 з 20", line(id, R.id.widget_goal))
+        assertEquals("Мету дня виконано ✓", line(id, R.id.widget_goal))
     }
 }

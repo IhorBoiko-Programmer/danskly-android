@@ -43,6 +43,7 @@ class ProgressCodecTest {
         freezeUsedOn = "2026-11-21",
         mistakesFixed = 3,
         examBest = mapOf("pd3:0" to 12, "pd2:1" to 9),
+        goalDays = setOf("2026-12-05", "2026-12-06"),
     )
 
     @Test

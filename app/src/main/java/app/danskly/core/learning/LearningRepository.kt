@@ -163,15 +163,17 @@ class LearningRepository(
         return DailyTask.entries.filter { it !in done && !(it == DailyTask.REVIEW && nothingToReview()) }
     }
 
-    /** True once every task of "Сьогодні" is done today, so the day counts for the streak. */
+    /** True once every task of "Сьогодні" is done today: the daily goal, and the day counts for the streak. */
     fun dayComplete(): Boolean = tasksLeft().isEmpty()
 
     private fun nothingToReview(): Boolean = dueWords().isEmpty() && newWordsToday().isEmpty()
 
-    /** The day joins the streak once all of today's tasks are done. */
+    /** All of today's tasks done: the daily goal is reached and the day joins the streak. */
     private fun Progress.counted(today: String, nothingToReview: Boolean): Progress {
         val needed = DailyTask.entries.filter { !(it == DailyTask.REVIEW && nothingToReview) }
-        return if (todayLog(today).done.containsAll(needed)) withStreak(today) else this
+        if (!todayLog(today).done.containsAll(needed)) return this
+        val days = (goalDays + today).sorted().takeLast(Progress.HISTORY_DAYS).toSet()
+        return withStreak(today).copy(goalDays = days)
     }
 
     fun recordQuizAnswer(correct: Boolean) {
@@ -346,7 +348,6 @@ class LearningRepository(
         const val MY_WORDS = "Мої слова"
         const val MY_WORDS_ICON = "⭐"
         const val NEW_WORDS_PER_DAY = 10
-        const val DAILY_GOAL = 20
         /** A virtual topic: the learner's hard words (see [hardWords]). */
         const val HARD_WORDS = "Важкі слова"
         const val WEEK = 7

@@ -275,6 +275,10 @@ class ExerciseSessionScreenTest : UiTest() {
         }
         assertTrue(exists("10/10"))
         assertFalse(exists("Помилки"))
+        // Straight back to the home screen, whatever was opened before.
+        click("🏠 На головну")
+        assertEquals(Route.Home, graph.navigator.current)
+        assertFalse(graph.navigator.canGoBack)
     }
 
     @Test
