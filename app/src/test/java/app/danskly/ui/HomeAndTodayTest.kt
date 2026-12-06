@@ -316,9 +316,11 @@ class TabBarTest : UiTest() {
 
     @Test
     fun theTabBarSwitchesSectionsOnTheirRoots() {
-        launch(Route.Today)
+        launch(Route.Topics)
         assertTrue(has("tab-bar"))
         assertFalse(has("back"))
+        // «Сьогодні» is the big card on the home screen, not a tab.
+        assertFalse(has("tab:Сьогодні"))
         clickTag("tab:Слова")
         assertEquals(listOf(Route.Home, Route.Topics), graph.navigator.backStack.value)
         clickTag("tab:Завдання")

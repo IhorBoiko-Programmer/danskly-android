@@ -572,7 +572,6 @@ fun BottomBar(current: Route, onTab: (Route) -> Unit) {
 
 private val TAB_ITEMS = listOf(
     Triple(Route.Home, R.drawable.ic_section_home, "Головна"),
-    Triple(Route.Today, R.drawable.ic_section_sun, "Сьогодні"),
     Triple(Route.Topics, R.drawable.ic_section_words, "Слова"),
     Triple(Route.Exercises, R.drawable.ic_section_tasks, "Завдання"),
     Triple(Route.Stats, R.drawable.ic_section_progress, "Прогрес"),
