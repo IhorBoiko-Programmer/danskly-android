@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import app.danskly.AppGraph
 import app.danskly.core.learning.Milestones
+import app.danskly.core.learning.Moment
 import app.danskly.core.learning.Seasons
 import app.danskly.core.model.ThemeMode
 import app.danskly.core.navigation.Route
@@ -89,6 +90,7 @@ import app.danskly.ui.components.BottomBar
 import app.danskly.ui.components.Celebration
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
+import app.danskly.ui.components.QuietToast
 import app.danskly.ui.components.Snowfall
 import app.danskly.ui.components.TitleState
 import app.danskly.ui.components.TopBar
@@ -163,7 +165,7 @@ private fun MainScreen(graph: AppGraph) {
         val progress by graph.repository.progress.collectAsState()
         val achieved = remember(progress) { Milestones.of(graph.repository) }
         var seen by remember { mutableStateOf(achieved) }
-        var party by remember { mutableStateOf<String?>(null) }
+        var party by remember { mutableStateOf<Moment?>(null) }
         LaunchedEffect(achieved) {
             Milestones.celebrate(seen, achieved)?.let { party = it }
             seen = achieved
@@ -194,7 +196,10 @@ private fun MainScreen(graph: AppGraph) {
                     if (tab) BottomBar(route) { graph.navigator.switchTab(it) }
                 }
             }
-            party?.let { Celebration(it) { party = null } }
+            // A passed topic gets a quiet note at the top; the daily goal and badges get confetti.
+            party?.let { moment ->
+                if (moment.quiet) QuietToast(moment.text) { party = null } else Celebration(moment.text) { party = null }
+            }
         }
     }
 }

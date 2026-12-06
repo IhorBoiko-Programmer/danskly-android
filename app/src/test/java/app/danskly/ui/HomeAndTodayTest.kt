@@ -39,12 +39,30 @@ class HomeScreenTest : UiTest() {
     }
 
     @Test
-    fun confettiForALearnedTopicGoesAwayByItself() {
+    fun aPassedTopicGetsAQuietNoteThatGoesAwayByItself() {
         val g = testGraph()
         launch(g = g)
+        compose.mainClock.autoAdvance = false
         g.repository.passTopic("Тіло")
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(600)
+        // No confetti over the screen: a small note at the top.
         assertFalse(celebrating())
+        assertTrue(has("toast"))
+        assertTrue(exists("Тему «Тіло» пройдено"))
+        compose.mainClock.advanceTimeBy(3000)
+        assertFalse(has("toast"))
+    }
+
+    @Test
+    fun theQuietNoteCanBeTappedAway() {
+        val g = testGraph()
+        launch(g = g)
+        compose.mainClock.autoAdvance = false
+        g.repository.passTopic("Тіло")
+        compose.mainClock.advanceTimeBy(600)
+        clickTag("toast")
+        compose.mainClock.advanceTimeBy(100)
+        assertFalse(has("toast"))
     }
 
     @Test
@@ -59,7 +77,7 @@ class HomeScreenTest : UiTest() {
         compose.mainClock.autoAdvance = false
         g.repository.passTopic("Тіло")
         compose.mainClock.advanceTimeBy(500)
-        assertTrue(exists("🏆 Тему «Тіло» пройдено!"))
+        assertTrue(exists("Тему «Тіло» пройдено"))
         // Screens switch without sliding too.
         graph.navigator.open(Route.Topics)
         compose.mainClock.advanceTimeBy(100)
