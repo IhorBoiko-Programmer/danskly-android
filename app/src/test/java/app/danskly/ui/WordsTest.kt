@@ -155,6 +155,9 @@ class TopicScreenTest : UiTest() {
         click("✨ Підібрати нові слова")
         assertTrue(exists("Додано слів: 2"))
         assertNotNull(graph.repository.findWord("billetautomat"))
+        // The new words show in the list at once, without leaving the topic.
+        compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:billetautomat"))
+        assertTrue(has("word:billetautomat"))
         click("✨ Підібрати нові слова")
         assertTrue(exists("Нових слів не знайшлося, спробуй ще раз."))
     }

@@ -221,7 +221,8 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
-    val words = repo.wordsIn(topic)
+    // Read here, not only inside the list, so words added or deleted show up at once.
+    val words = remember(progress) { repo.wordsIn(topic) }
     var toDelete by remember { mutableStateOf<Word?>(null) }
 
     val list = rememberLazyListState()
@@ -557,7 +558,7 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
 fun SearchScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     var query by remember { mutableStateOf("") }
-    val results = remember(query, progress.customWords.size) { graph.search.find(query) }
+    val results = remember(query, progress.customWords.size, progress.removedWords.size) { graph.search.find(query) }
     val list = rememberLazyListState()
     // The large title is the first item: once it has scrolled away, the top bar shows the small one.
     TrackTitle { list.firstVisibleItemIndex > 0 }
