@@ -188,11 +188,11 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
             .testTag("topic:${topic.name}"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The icons line up across a row, the names are centred under them and the counts line up at the bottom.
+        // The icons line up across a row, the names start on one line right under them and the counts line up at the bottom.
         Box(Modifier.size(60.dp).clip(RoundedCornerShape(16.dp)).background(iconBrush(color)), contentAlignment = Alignment.Center) {
             Text(topic.icon, fontSize = 30.sp)
         }
-        Column(Modifier.weight(1f).padding(top = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Column(Modifier.weight(1f).padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             // Large phone fonts grow the names only a little, and a word too long for the tile shrinks instead of breaking.
             WholeWordsText(topic.name, 13.sp * nameScale, p.ink, fontWeight = FontWeight.SemiBold)
             if (topic.danish.isNotEmpty()) {
