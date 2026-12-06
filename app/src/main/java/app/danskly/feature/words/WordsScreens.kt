@@ -260,6 +260,13 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                     fontWeight = if (done) FontWeight.SemiBold else FontWeight.Normal,
                 )
             }
+            // Parts of speech link to the grammar rules that explain them.
+            val rules = repo.content.grammar.indexOfFirst { it.title == repo.topics.firstOrNull { t -> t.name == topic }?.grammar }
+            if (rules >= 0) {
+                SecondaryButton("📘 Правила: ${repo.content.grammar[rules].title}", Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
+                    graph.navigator.open(Route.GrammarSection(rules))
+                }
+            }
             SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(bottom = 10.dp)) { graph.navigator.open(Route.AddWord(topic)) }
             if (topic != null && graph.isAiConfigured) {
                 SecondaryButton("✨ Підібрати слова й вирази", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {

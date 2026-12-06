@@ -71,7 +71,8 @@ object ContentParser {
             topics = words.list("topics").map {
                 it.obj().let { o ->
                     val group = o.strOrNull("group").orEmpty()
-                    Topic(o.str("name"), o.str("icon"), group, o.strOrNull("da").orEmpty(), words.child("groups")?.strOrNull(group).orEmpty())
+                    val danishGroup = words.child("groups")?.strOrNull(group).orEmpty()
+                    Topic(o.str("name"), o.str("icon"), group, o.strOrNull("da").orEmpty(), danishGroup, o.strOrNull("grammar").orEmpty())
                 }
             },
             words = words.list("words").map { it.obj().toWord() },

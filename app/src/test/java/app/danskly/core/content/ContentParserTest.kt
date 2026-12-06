@@ -13,7 +13,7 @@ class ContentParserTest {
 
     @Test
     fun loadsEverything() {
-        assertEquals(47, content.topics.size)
+        assertEquals(50, content.topics.size)
         assertTrue(content.words.size >= 1100)
         assertEquals(12, content.grammar.size)
         assertTrue(content.ruleCount >= 110)
@@ -39,6 +39,26 @@ class ContentParserTest {
         for (t in phrases) for (level in 1..3) {
             assertTrue("${t.name} $level", content.words.count { it.topic == t.name && it.level == level } >= 10)
         }
+    }
+
+    @Test
+    fun partsOfSpeechHaveTheirOwnTopicsWithExplanations() {
+        val small = content.topics.filter { it.group == "Службові слова" }
+        assertEquals(
+            listOf("Особові й присвійні", "Вказівні й неозначені", "Питальні й відносні слова", "Прийменники", "Місце й напрямок", "Сполучники", "Прислівники", "Частки й вигуки"),
+            small.map { it.name },
+        )
+        assertEquals("Præpositioner", small.first { it.name == "Прийменники" }.danish)
+        // Every grammar link points at a real section, and every word here is explained with examples.
+        val sections = content.grammar.map { it.title }
+        assertTrue(small.filter { it.grammar.isNotEmpty() }.all { it.grammar in sections })
+        assertEquals("Прийменники", small.first { it.name == "Прийменники" }.grammar)
+        for (t in small) {
+            val words = content.words.filter { it.topic == t.name }
+            assertTrue(t.name, words.size >= 20)
+            words.forEach { w -> assertTrue(w.danish, (content.details[w.danish]?.examples?.size ?: 0) >= 3) }
+        }
+        assertTrue(listOf("over", "på", "langs", "efter").all { d -> content.words.first { it.danish == d }.topic == "Прийменники" })
     }
 
     @Test

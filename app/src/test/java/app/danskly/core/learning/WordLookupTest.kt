@@ -44,8 +44,9 @@ class WordLookupTest {
         for (w in listOf("jeg", "du", "det", "på", "i", "ikke", "at", "mig", "hende", "vores", "som", "mange")) {
             assertEquals(w, lookup.find(w)?.danish)
         }
-        assertEquals("min", lookup.find("mine")?.danish)
-        assertEquals("anden", lookup.find("andre")?.danish)
+        // Plural pronouns are words of their own now, with their own explanations.
+        assertEquals("mine", lookup.find("mine")?.danish)
+        assertEquals("andre", lookup.find("andre")?.danish)
     }
 
     @Test

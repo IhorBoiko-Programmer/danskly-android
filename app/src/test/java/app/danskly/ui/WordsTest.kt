@@ -148,6 +148,20 @@ class TopicScreenTest : UiTest() {
     }
 
     @Test
+    fun partsOfSpeechLinkToTheirGrammarRules() {
+        launch(Route.Topic("Прийменники"))
+        click("📘 Правила: Прийменники")
+        val section = graph.repository.content.grammar.indexOfFirst { it.title == "Прийменники" }
+        assertEquals(Route.GrammarSection(section), graph.navigator.current)
+    }
+
+    @Test
+    fun otherTopicsHaveNoRulesButton() {
+        launch(Route.Topic("Подорожі"))
+        assertFalse(exists("📘 Правила", substring = true))
+    }
+
+    @Test
     fun speaksWordsAndMarksKnownOnes() {
         val g = testGraph(level = Level.BEGINNER)
         val w = g.repository.findWord("tog")!!

@@ -31,7 +31,8 @@ data class Word(
 
 /** A word topic. Topics with the same [group] are shown together; an empty group means "show on top". */
 /** A word topic; [danish] and [groupDanish] are its name and its group's name in Danish. */
-data class Topic(val name: String, val icon: String, val group: String = "", val danish: String = "", val groupDanish: String = "")
+/** A word topic; [grammar] is the title of the grammar section that explains its words (parts of speech), or empty. */
+data class Topic(val name: String, val icon: String, val group: String = "", val danish: String = "", val groupDanish: String = "", val grammar: String = "")
 
 /** A heading on the words screen with its topics, e.g. "Дієслова" → Щоденні дії, Мова й думки… */
 data class TopicGroup(val name: String, val topics: List<Topic>, val danish: String = "")
