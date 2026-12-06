@@ -170,9 +170,9 @@ class AndroidSpeakerTest {
         )
         engine.spoken.clear()
         s.speak("Hej, hvordan går det med dig?", slow = true)
-        assertEquals(0.55f, engine.rate, 0.001f)
+        assertEquals(0.42f, engine.rate, 0.001f)
         assertEquals(
-            listOf("Hej, hvordan", "<pause 220>", "går det", "<pause 220>", "med dig?", "<pause 220>"),
+            listOf("Hej, hvordan", "<pause 350>", "går det", "<pause 350>", "med dig?", "<pause 350>"),
             engine.spoken.map { it.first },
         )
         assertEquals(TextToSpeech.QUEUE_FLUSH, engine.spoken.first().second)
