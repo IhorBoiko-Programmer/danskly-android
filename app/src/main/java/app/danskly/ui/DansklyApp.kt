@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -197,7 +198,7 @@ private fun MainScreen(graph: AppGraph) {
                         // Without a bar above, the page itself keeps clear of the camera cut-out (the home page does so in its greeting).
                         .then(if (route == Route.Home) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top)))
                     Box(Modifier.weight(1f).fillMaxWidth().then(if (tab) tabInsets else Modifier)) {
-                        ScreenTransition(stack.size, route) { RouteScreen(it, graph) }
+                        ScreenTransition(stack, route) { RouteScreen(it, graph) }
                     }
                     if (tab) BottomBar(route) { graph.navigator.switchTab(it) }
                 }
@@ -217,8 +218,19 @@ private data class Shown(val depth: Int, val route: Route)
  * With animations turned off on the phone the screens just switch.
  */
 @Composable
-private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Route) -> Unit) {
+private fun ScreenTransition(stack: List<Route>, route: Route, content: @Composable (Route) -> Unit) {
+    val depth = stack.size
     val moving = animationsOn()
+    // Each page on the stack keeps its scroll position: back from a topic lands where that topic was in the list.
+    // A page that leaves the stack forgets it, so opening it again starts at the top.
+    val saved = rememberSaveableStateHolder()
+    val kept = remember { mutableSetOf<String>() }
+    val alive = stack.map { it.toString() }.toSet()
+    LaunchedEffect(alive) {
+        (kept - alive).forEach { saved.removeState(it) }
+        kept.retainAll(alive)
+        kept.addAll(alive)
+    }
     val shift = with(LocalDensity.current) { SCREEN_SHIFT.dp.roundToPx() }
     AnimatedContent(
         targetState = Shown(depth, route),
@@ -233,7 +245,7 @@ private fun ScreenTransition(depth: Int, route: Route, content: @Composable (Rou
             }
         },
         label = "screen",
-    ) { shown -> content(shown.route) }
+    ) { shown -> saved.SaveableStateProvider(shown.route.toString()) { content(shown.route) } }
 }
 
 private const val SCREEN_MS = 220

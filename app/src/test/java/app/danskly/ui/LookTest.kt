@@ -140,6 +140,24 @@ class LookTest : UiTest() {
     }
 
     @Test
+    fun backFromATopicLandsWhereThatTopicWas() {
+        launch(Route.Topics)
+        compose.onNodeWithTag("topic:Прийменники").performScrollTo()
+        val before = compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top
+        clickTag("topic:Прийменники")
+        assertEquals(Route.Topic("Прийменники"), graph.navigator.current)
+        clickTag("back")
+        compose.waitForIdle()
+        assertEquals(before, compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top, 1f)
+        // Leaving the section forgets the place: it opens at the top next time.
+        graph.navigator.switchTab(Route.Stats)
+        compose.waitForIdle()
+        graph.navigator.switchTab(Route.Topics)
+        compose.waitForIdle()
+        assertTrue(compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top > before)
+    }
+
+    @Test
     fun noGreetingOnAnOrdinaryDay() {
         launch()
         assertFalse(has("season"))
