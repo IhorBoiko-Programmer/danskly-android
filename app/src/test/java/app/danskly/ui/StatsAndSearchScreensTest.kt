@@ -20,7 +20,7 @@ class StatsAndSearchScreensTest : UiTest() {
     @Test
     fun searchFindsFormsAndOpensTheWord() {
         launch(Route.Topics)
-        click("Пошук слова")
+        clickTag("search-bar")
         assertEquals(Route.Search, graph.navigator.current)
         assertTrue(exists(SEARCH_HELP))
         tag("search-field").performTextInput("bøger")

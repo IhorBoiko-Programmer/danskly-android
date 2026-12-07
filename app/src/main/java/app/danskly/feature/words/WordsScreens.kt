@@ -1,5 +1,6 @@
 package app.danskly.feature.words
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -82,9 +83,8 @@ import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLetters
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.EmptyState
-import app.danskly.ui.components.GroupedList
+import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
-import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
@@ -110,18 +110,19 @@ fun TopicsScreen(graph: AppGraph) {
     val progress by repo.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Слова", danish = "Ord")
-        Subtitle("${repo.words.size} слів у ${repo.topics.size} темах · ${repo.level.label}")
-        val rows = listOf(
-            Triple("🔍", "Пошук слова", "Данською чи українською, на всіх рівнях") to Route.Search,
-            Triple("➕", "Додати своє слово", "Слова з уроків чи з життя") to Route.AddWord(null),
-            Triple("📷", "Слова з фото", "Сфотографуй текст і вибери нові слова") to Route.PhotoWords,
-            Triple("🗂️", "Усі слова", "${repo.words.size} слів") to Route.Topic(null),
-        ) + repo.topTopics.map { t -> Triple(t.icon, t.name, topicProgress(t.name, repo.wordsIn(t.name), progress)) to Route.Topic(t.name) }
-        GroupedList(rows.withIndex().toList()) { (i, row) ->
-            val (icon, title, subtitle) = row.first
-            val color = if (subtitle.startsWith("✓")) LocalPalette.current.ok else TileColors.words.first
-            val danish = repo.topics.firstOrNull { it.name == title }?.danish.orEmpty()
-            ListRow(icon, title, subtitle, color, danish = danish) { graph.navigator.open(row.second) }
+        Subtitle("${plural(repo.words.size, "слово", "слова", "слів")} · ${plural(repo.topics.size, "тема", "теми", "тем")} · ${repo.level.label}")
+        // A search bar on top, then the four ways in as one even row of tiles, instead of a long list.
+        SearchBar { graph.navigator.open(Route.Search) }
+        val mine = repo.topTopics.map { t -> t to repo.wordsIn(t.name) }
+        Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val c = TileColors.list
+            ActionTile(R.drawable.ic_add, "Додати", "своє слово", c[0]) { graph.navigator.open(Route.AddWord(null)) }
+            ActionTile(R.drawable.ic_camera, "З фото", "нові слова", c[1]) { graph.navigator.open(Route.PhotoWords) }
+            ActionTile(R.drawable.ic_list, "Усі слова", "${repo.words.size}", c[2]) { graph.navigator.open(Route.Topic(null)) }
+            mine.forEach { (t, words) ->
+                val known = words.count { progress.isKnown(it) }
+                ActionTile(R.drawable.ic_star, t.name, if (words.isEmpty()) "порожньо" else "$known з ${words.size}", c[3]) { graph.navigator.open(Route.Topic(t.name)) }
+            }
         }
         val goal = progress.settings.goal
         if (goal != null && repo.recommendedTopics.isNotEmpty()) {
@@ -139,8 +140,61 @@ fun TopicsScreen(graph: AppGraph) {
     }
 }
 
-private fun topicProgress(topic: String, words: List<Word>, progress: Progress) =
-    if (progress.isTopicDone(topic, words)) "✓ Тему пройдено · ${words.size} слів" else "${words.size} слів · вивчено ${words.count { progress.isKnown(it) }}"
+/** «1 слово», «3 слова», «12 слів». */
+fun plural(n: Int, one: String, few: String, many: String): String = "$n " + when {
+    n % 10 == 1 && n % 100 != 11 -> one
+    n % 10 in 2..4 && n % 100 !in 12..14 -> few
+    else -> many
+}
+
+/** A glass pill that opens the search, like the search field of a store app. */
+@Composable
+private fun SearchBar(onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier
+            .padding(top = 4.dp)
+            .fillMaxWidth()
+            .clip(shape)
+            .background(p.glass)
+            .border(1.dp, p.line, shape)
+            .clickable(onClickLabel = "Пошук слова", role = Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 13.dp)
+            .testTag("search-bar"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = p.muted, modifier = Modifier.size(20.dp))
+        Text("Пошук данською чи українською", Modifier.padding(start = 10.dp), color = p.muted, fontSize = 16.sp, maxLines = 1)
+    }
+}
+
+/** One of the four ways into the words: a line icon in a soft circle, a short name and one small line under it. */
+@Composable
+private fun RowScope.ActionTile(@DrawableRes icon: Int, title: String, note: String, color: Color, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clip(shape)
+            .background(p.glass)
+            .border(1.dp, color.copy(alpha = ACTION_EDGE), shape)
+            .clickable(onClickLabel = title, role = Role.Button, onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 4.dp)
+            .testTag("action:$title"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+            Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+        }
+        Text(title, Modifier.padding(top = 8.dp), color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
+        Text(note, color = p.muted, fontSize = 11.sp, textAlign = TextAlign.Center, maxLines = 1)
+    }
+}
+
+private const val ACTION_EDGE = 0.45f
 
 /** One colour per group of topics, so the topics of a group (and their cards) belong together. */
 fun groupColor(group: Int): Color = TileColors.list[group % TileColors.list.size]

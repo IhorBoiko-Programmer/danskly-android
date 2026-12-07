@@ -32,7 +32,7 @@ class PhotoWordsTest : UiTest() {
     @Test
     fun wordsSectionOpensTheScreen() {
         launch(Route.Topics)
-        click("Слова з фото")
+        clickTag("action:З фото")
         assertEquals(Route.PhotoWords, graph.navigator.current)
         assertTrue(exists("Сфотографуй лист", substring = true))
     }

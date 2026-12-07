@@ -14,6 +14,7 @@ import app.danskly.core.model.Article
 import app.danskly.core.model.Level
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.feature.words.plural
 import app.danskly.support.FakeAiClient
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
@@ -29,13 +30,13 @@ class TopicsScreenTest : UiTest() {
     @Test
     fun listsTopicsAndOpensThem() {
         launch(Route.Topics)
-        click("Усі слова")
+        clickTag("action:Усі слова")
         assertEquals(Route.Topic(null), graph.navigator.current)
         clickTag("back")
         click("Подорожі")
         assertEquals(Route.Topic("Подорожі"), graph.navigator.current)
         clickTag("back")
-        click("Додати своє слово")
+        clickTag("action:Додати")
         assertEquals(Route.AddWord(null), graph.navigator.current)
         clickTag("back")
         assertFalse(exists("Корисні фрази"))
@@ -145,6 +146,26 @@ class TopicScreenTest : UiTest() {
         clickTag("confirm-delete")
         assertFalse(has("word:tog"))
         assertEquals(setOf("tog"), graph.repository.progress.value.removedWords)
+    }
+
+    @Test
+    fun myWordsTileSaysHowManyAreLearned() {
+        val g = testGraph()
+        launch(Route.Topics, g)
+        assertTrue(exists("порожньо"))
+        g.repository.addCustomWord(Word("ord-x", "слово", LearningRepository.MY_WORDS))
+        compose.waitForIdle()
+        assertTrue(exists("0 з 1"))
+        clickTag("action:${LearningRepository.MY_WORDS}")
+        assertEquals(Route.Topic(LearningRepository.MY_WORDS), graph.navigator.current)
+    }
+
+    @Test
+    fun countsAgreeWithTheNumber() {
+        assertEquals("1 слово", plural(1, "слово", "слова", "слів"))
+        assertEquals("22 слова", plural(22, "слово", "слова", "слів"))
+        assertEquals("12 слів", plural(12, "слово", "слова", "слів"))
+        assertEquals("51 тема", plural(51, "тема", "теми", "тем"))
     }
 
     @Test

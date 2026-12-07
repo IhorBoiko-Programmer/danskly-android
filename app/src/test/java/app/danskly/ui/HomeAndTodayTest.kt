@@ -79,7 +79,7 @@ class HomeScreenTest : UiTest() {
         // Screens switch without sliding too.
         graph.navigator.open(Route.Topics)
         compose.mainClock.advanceTimeBy(100)
-        assertTrue(exists("Пошук слова"))
+        assertTrue(has("search-bar"))
     }
 
 

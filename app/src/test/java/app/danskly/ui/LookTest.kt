@@ -153,13 +153,13 @@ class LookTest : UiTest() {
         clickTag("back")
         compose.waitForIdle()
         assertEquals(before, compose.onNodeWithTag("topic:Прийменники").fetchSemanticsNode().boundsInRoot.top, 1f)
-        compose.onNodeWithText("темах", substring = true).assertIsNotDisplayed()
+        compose.onNodeWithTag("search-bar").assertIsNotDisplayed()
         // Leaving the section forgets the place: it opens at the top next time.
         graph.navigator.switchTab(Route.Stats)
         compose.waitForIdle()
         graph.navigator.switchTab(Route.Topics)
         compose.waitForIdle()
-        compose.onNodeWithText("темах", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("search-bar").assertIsDisplayed()
     }
 
     @Test
