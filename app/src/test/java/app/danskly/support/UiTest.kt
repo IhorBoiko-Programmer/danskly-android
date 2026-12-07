@@ -62,10 +62,22 @@ abstract class UiTest {
     }
 
     /** Shows the app, optionally opening [route] on top of the home screen. */
-    fun launch(route: Route? = null, g: AppGraph = testGraph(), dark: Boolean? = false, intro: Boolean = false) {
+    fun launch(
+        route: Route? = null,
+        g: AppGraph = testGraph(),
+        dark: Boolean? = false,
+        intro: Boolean = false,
+        backdrop: app.danskly.ui.components.Backdrop = app.danskly.ui.components.Backdrop.AURORA,
+    ) {
         graph = g
         route?.let { graph.navigator.open(it) }
-        compose.setContent { CompositionLocalProvider(LocalUriHandler provides uriHandler, androidx.activity.compose.LocalActivityResultRegistryOwner provides resultsOwner) { DansklyApp(graph, dark, showIntro = intro) } }
+        compose.setContent {
+            CompositionLocalProvider(
+                LocalUriHandler provides uriHandler,
+                androidx.activity.compose.LocalActivityResultRegistryOwner provides resultsOwner,
+                app.danskly.ui.components.LocalBackdrop provides backdrop,
+            ) { DansklyApp(graph, dark, showIntro = intro) }
+        }
         compose.waitForIdle()
     }
 

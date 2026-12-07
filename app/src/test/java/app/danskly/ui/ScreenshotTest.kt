@@ -347,4 +347,24 @@ class ScreenshotTest : UiTest() {
     }
     @Test fun deleteWordDark() = shoot("33_delete_word", Route.Topic("Подорожі"), dark = true) { clickTag("delete:rejse") }
     @Test fun mixDark() = shoot("34_ex_mix", Route.Exercise(ExerciseType.MIX), dark = true)
+
+    // ---------- background ideas for the light theme ----------
+    private fun backdrop(b: app.danskly.ui.components.Backdrop) {
+        for ((name, route) in listOf("home" to null, "topics" to Route.Topics, "topic" to Route.Topic("Подорожі"))) {
+            val g = testGraph()
+            g.repository.updateSettings { it.copy(tipsSeen = true) }
+            launch(route, g, backdrop = b)
+            compose.waitForIdle()
+            compose.onRoot().captureRoboImage("screenshots/backdrops/${b.name.lowercase()}_$name.png")
+        }
+    }
+    @Test fun backdropAurora() = backdrop(app.danskly.ui.components.Backdrop.AURORA)
+    @Test fun backdropPaper() = backdrop(app.danskly.ui.components.Backdrop.PAPER)
+    @Test fun backdropMist() = backdrop(app.danskly.ui.components.Backdrop.MIST)
+    @Test fun backdropDawn() = backdrop(app.danskly.ui.components.Backdrop.DAWN)
+    @Test fun backdropClean() = backdrop(app.danskly.ui.components.Backdrop.CLEAN)
+    @Test fun backdropKeepsTheAuroraInTheDark() {
+        launch(null, testGraph(), dark = true, backdrop = app.danskly.ui.components.Backdrop.PAPER)
+        compose.onRoot().captureRoboImage("screenshots/backdrops/dark_with_paper.png")
+    }
 }

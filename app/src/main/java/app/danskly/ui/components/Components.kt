@@ -1,7 +1,6 @@
 package app.danskly.ui.components
 
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -17,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -56,6 +57,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
@@ -98,18 +100,58 @@ val LocalSpeaker = staticCompositionLocalOf<Speaker> { error("Speaker not provid
 @Composable
 fun AppBackground(content: @Composable () -> Unit) {
     val p = LocalPalette.current
+    // The light theme can try other backgrounds; the dark one keeps the aurora.
+    val backdrop = LocalBackdrop.current.takeIf { p.background.luminance() > HALF } ?: Backdrop.AURORA
     Box(
         Modifier
             .fillMaxSize()
-            .background(p.background)
-            .drawBehind {
-                drawCircle(Brush.radialGradient(listOf(p.blobWarm, Color.Transparent), Offset(size.width * 0.1f, 0f), size.width * 0.9f), size.width * 0.9f, Offset(size.width * 0.1f, 0f))
-                drawCircle(Brush.radialGradient(listOf(p.blobCool, Color.Transparent), Offset(size.width, size.height * 0.3f), size.width), size.width, Offset(size.width, size.height * 0.3f))
-                val violet = Offset(size.width * 0.4f, size.height)
-                drawCircle(Brush.radialGradient(listOf(p.blobViolet, Color.Transparent), violet, size.width * 1.1f), size.width * 1.1f, violet)
-            },
+            .background(if (backdrop == Backdrop.AURORA) p.background else backdrop.base)
+            .drawBehind { if (backdrop == Backdrop.AURORA) aurora(p) else backdrop.draw(this) },
     ) { content() }
 }
+
+private fun DrawScope.aurora(p: Palette) {
+    drawCircle(Brush.radialGradient(listOf(p.blobWarm, Color.Transparent), Offset(size.width * 0.1f, 0f), size.width * 0.9f), size.width * 0.9f, Offset(size.width * 0.1f, 0f))
+    drawCircle(Brush.radialGradient(listOf(p.blobCool, Color.Transparent), Offset(size.width, size.height * 0.3f), size.width), size.width, Offset(size.width, size.height * 0.3f))
+    val violet = Offset(size.width * 0.4f, size.height)
+    drawCircle(Brush.radialGradient(listOf(p.blobViolet, Color.Transparent), violet, size.width * 1.1f), size.width * 1.1f, violet)
+}
+
+/** Background ideas for the light theme, to compare side by side (the dark theme keeps the aurora). */
+enum class Backdrop(val base: Color) {
+    AURORA(Color(0xFFE9EBF5)),
+    /** Warm paper with one faint Danish-red light in the top corner. */
+    PAPER(Color(0xFFF5F3EF)) {
+        override fun draw(scope: DrawScope) = scope.glow(Color(0x26E0002A), 0.05f, -0.02f, 1.1f)
+    },
+    /** A calm cool wash, lighter towards the bottom. */
+    MIST(Color(0xFFF3F5FA)) {
+        override fun draw(scope: DrawScope) = with(scope) {
+            drawRect(Brush.verticalGradient(listOf(Color(0xFFE2E9F7), Color(0xFFF3F5FA), Color(0xFFF7F4FA))))
+            glow(Color(0x3398B8F0), 1f, 0.05f, 0.9f)
+        }
+    },
+    /** Morning light: soft peach at the top melting into white. */
+    DAWN(Color(0xFFFAF7F4)) {
+        override fun draw(scope: DrawScope) = with(scope) {
+            drawRect(Brush.verticalGradient(listOf(Color(0xFFFDE7DC), Color(0xFFFAF7F4)), endY = size.height * 0.55f))
+            glow(Color(0x30F6B6C8), 0.9f, 0.0f, 0.8f)
+        }
+    },
+    /** Plain, almost white grey: the cards carry all the colour. */
+    CLEAN(Color(0xFFF2F3F6));
+
+    open fun draw(scope: DrawScope) = Unit
+}
+
+private fun DrawScope.glow(color: Color, x: Float, y: Float, radius: Float) {
+    val center = Offset(size.width * x, size.height * y)
+    drawCircle(Brush.radialGradient(listOf(color, Color.Transparent), center, size.width * radius), size.width * radius, center)
+}
+
+val LocalBackdrop = staticCompositionLocalOf { Backdrop.AURORA }
+
+private const val HALF = 0.5f
 
 /**
  * Whether the screen shows a large title and whether that title has scrolled out of sight. The top bar shows
