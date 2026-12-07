@@ -350,10 +350,17 @@ class ScreenshotTest : UiTest() {
 
     // ---------- background ideas for the light theme ----------
     private fun backdrop(b: app.danskly.ui.components.Backdrop) {
-        for ((name, route) in listOf("home" to null, "topics" to Route.Topics, "topic" to Route.Topic("Подорожі"))) {
-            val g = testGraph()
-            g.repository.updateSettings { it.copy(tipsSeen = true) }
-            launch(route, g, backdrop = b)
+        val g = testGraph()
+        g.repository.updateSettings { it.copy(tipsSeen = true) }
+        launch(null, g, backdrop = b)
+        val pages = listOf<Pair<String, () -> Unit>>(
+            "home" to {},
+            "topics" to { g.navigator.switchTab(Route.Topics) },
+            "topic" to { g.navigator.open(Route.Topic("Подорожі")) },
+        )
+        for ((name, go) in pages) {
+            go()
+            compose.mainClock.advanceTimeBy(1_000)
             compose.waitForIdle()
             compose.onRoot().captureRoboImage("screenshots/backdrops/${b.name.lowercase()}_$name.png")
         }
