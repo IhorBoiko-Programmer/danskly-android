@@ -348,30 +348,31 @@ class ScreenshotTest : UiTest() {
     @Test fun deleteWordDark() = shoot("33_delete_word", Route.Topic("Подорожі"), dark = true) { clickTag("delete:rejse") }
     @Test fun mixDark() = shoot("34_ex_mix", Route.Exercise(ExerciseType.MIX), dark = true)
 
-    // ---------- background ideas for the light theme ----------
-    private fun backdrop(b: app.danskly.ui.components.Backdrop) {
+    // ---------- background ideas, light and dark ----------
+    private fun backdrop(b: app.danskly.ui.components.Backdrop, dark: Boolean) {
         val g = testGraph()
         g.repository.updateSettings { it.copy(tipsSeen = true) }
-        launch(null, g, backdrop = b)
-        val pages = listOf<Pair<String, () -> Unit>>(
-            "home" to {},
-            "topics" to { g.navigator.switchTab(Route.Topics) },
-            "topic" to { g.navigator.open(Route.Topic("Подорожі")) },
-        )
+        launch(null, g, dark = dark, backdrop = b)
+        val pages = listOf<Pair<String, () -> Unit>>("home" to {}, "topics" to { g.navigator.switchTab(Route.Topics) })
         for ((name, go) in pages) {
             go()
             compose.mainClock.advanceTimeBy(1_000)
             compose.waitForIdle()
-            compose.onRoot().captureRoboImage("screenshots/backdrops/${b.name.lowercase()}_$name.png")
+            compose.onRoot().captureRoboImage("screenshots/backdrops/${b.name.lowercase()}_${if (dark) "dark" else "light"}_$name.png")
         }
     }
-    @Test fun backdropAurora() = backdrop(app.danskly.ui.components.Backdrop.AURORA)
-    @Test fun backdropPaper() = backdrop(app.danskly.ui.components.Backdrop.PAPER)
-    @Test fun backdropMist() = backdrop(app.danskly.ui.components.Backdrop.MIST)
-    @Test fun backdropDawn() = backdrop(app.danskly.ui.components.Backdrop.DAWN)
-    @Test fun backdropClean() = backdrop(app.danskly.ui.components.Backdrop.CLEAN)
-    @Test fun backdropKeepsTheAuroraInTheDark() {
-        launch(null, testGraph(), dark = true, backdrop = app.danskly.ui.components.Backdrop.PAPER)
-        compose.onRoot().captureRoboImage("screenshots/backdrops/dark_with_paper.png")
-    }
+    @Test fun backdropAuroraLight() = backdrop(app.danskly.ui.components.Backdrop.AURORA, false)
+    @Test fun backdropAuroraDark() = backdrop(app.danskly.ui.components.Backdrop.AURORA, true)
+    @Test fun backdropMistLight() = backdrop(app.danskly.ui.components.Backdrop.MIST, false)
+    @Test fun backdropMistDark() = backdrop(app.danskly.ui.components.Backdrop.MIST, true)
+    @Test fun backdropCleanLight() = backdrop(app.danskly.ui.components.Backdrop.CLEAN, false)
+    @Test fun backdropCleanDark() = backdrop(app.danskly.ui.components.Backdrop.CLEAN, true)
+    @Test fun backdropDawnLight() = backdrop(app.danskly.ui.components.Backdrop.DAWN, false)
+    @Test fun backdropDawnDark() = backdrop(app.danskly.ui.components.Backdrop.DAWN, true)
+    @Test fun backdropNordlysLight() = backdrop(app.danskly.ui.components.Backdrop.NORDLYS, false)
+    @Test fun backdropNordlysDark() = backdrop(app.danskly.ui.components.Backdrop.NORDLYS, true)
+    @Test fun backdropDanishLight() = backdrop(app.danskly.ui.components.Backdrop.DANISH, false)
+    @Test fun backdropDanishDark() = backdrop(app.danskly.ui.components.Backdrop.DANISH, true)
+    @Test fun backdropMeshLight() = backdrop(app.danskly.ui.components.Backdrop.MESH, false)
+    @Test fun backdropMeshDark() = backdrop(app.danskly.ui.components.Backdrop.MESH, true)
 }
