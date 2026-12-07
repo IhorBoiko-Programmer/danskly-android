@@ -266,10 +266,10 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("⏱ 1:30:00"))
         tag("task:0:A").assertIsSelected()
         assertTrue(exists("0 слів · мінімум 100"))
-        type("exam-text:0", "I weekenden var jeg i skoven.")
-        tag("task:0:B").scrollThere().performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(200)
+        // Task B can be chosen instead of A.
+        tap("task:0:B")
         tag("task:0:B").assertIsSelected()
+        type("exam-text:0", "Jeg spiser rugbrød.")
         type("exam-text:1", "Hej Jonas!")
         tap("grade:1")
         assertTrue(ai.requests.last().single().content.contains("Prøve i Dansk 2 (рівень A2–B1)"))
