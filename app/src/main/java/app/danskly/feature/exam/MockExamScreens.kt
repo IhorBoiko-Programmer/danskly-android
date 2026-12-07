@@ -310,7 +310,7 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
             ClockBar(left, if (left == 0) "час вийшов" else "на всі частини")
             if (!graph.isAiConfigured) Note("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 8.dp))
             writing.slots.forEachIndexed { i, slot ->
-                Slot(graph, level, i, slot, chosen[i], texts[i], onChoose = { chosen[i] = it }, onText = { texts[i] = it })
+                Slot(graph, level, i, slot, chosen[i], texts[i], left == 0, onChoose = { chosen[i] = it }, onText = { texts[i] = it })
             }
         }
     }
@@ -318,9 +318,11 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
 
 /** One writing task, or a choice of A or B, with its own text and AI grade. */
 @Composable
-private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlot, chosen: Int, text: String, onChoose: (Int) -> Unit, onText: (String) -> Unit) {
+private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlot, chosen: Int, text: String, timeUp: Boolean, onChoose: (Int) -> Unit, onText: (String) -> Unit) {
     val p = LocalPalette.current
     val task = slot.choices[chosen]
+    // As on the real exam the task is in Danish only; the translation shows once the text is graded or time is up.
+    var graded by remember(task) { mutableStateOf(false) }
     SectionTitle(slot.title)
     if (slot.choices.size > 1) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -332,13 +334,13 @@ private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlo
             }
         }
     }
-    TaskCard(task)
+    TaskCard(task, translated = graded || timeUp)
     AnswerField(text, "exam-text:$index", task.minWords, onText)
-    Grade(graph, level, "$index", task, text)
+    Grade(graph, level, "$index", task, text) { graded = true }
 }
 
 @Composable
-private fun TaskCard(task: ExamWriting) {
+private fun TaskCard(task: ExamWriting, translated: Boolean) {
     val p = LocalPalette.current
     Glass(Modifier.fillMaxWidth().padding(vertical = 6.dp), padding = 14.dp) {
         Text(task.title, color = examColor, fontWeight = FontWeight.Bold, fontSize = 15.sp)
@@ -346,9 +348,9 @@ private fun TaskCard(task: ExamWriting) {
         if (task.chart.isNotEmpty()) Chart(task.chart)
         task.statements.forEachIndexed { i, s ->
             Text("${i + 1}. «${s.danish}»", color = p.ink, fontSize = 15.sp, modifier = Modifier.padding(top = 8.dp))
-            Text(s.ukrainian, color = p.muted, fontSize = 13.sp)
+            if (translated) Text(s.ukrainian, color = p.muted, fontSize = 13.sp)
         }
-        Text(task.ukrainian, color = p.muted, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 10.dp))
+        if (translated) Text(task.ukrainian, color = p.muted, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 10.dp).testTag("task-translation"))
     }
 }
 
@@ -392,7 +394,7 @@ private fun AnswerField(text: String, tag: String, minWords: Int, onChange: (Str
 
 /** «Оцінити з ШІ» and the examiner's feedback, streamed as it is written. */
 @Composable
-private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWriting, text: String) {
+private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWriting, text: String, onGraded: () -> Unit) {
     val p = LocalPalette.current
     val scope = rememberCoroutineScope()
     var busy by remember(task) { mutableStateOf(false) }
@@ -419,6 +421,7 @@ private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWri
             busy = false
             if (!failed) {
                 done = true
+                onGraded()
                 graph.repository.recordAction()
             }
         }

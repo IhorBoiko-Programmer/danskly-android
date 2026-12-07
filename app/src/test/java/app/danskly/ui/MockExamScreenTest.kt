@@ -228,8 +228,11 @@ class MockExamScreenTest : UiTest() {
         tag("grade:0").assertIsNotEnabled()
         type("exam-text:0", "Hej Karin! Tak for invitationen.")
         assertTrue(exists("5 слів"))
+        // Like the real exam, the task is in Danish only until the text is graded.
+        assertFalse(has("task-translation"))
         tap("grade:0")
         assertTrue(has("feedback:0"))
+        assertTrue(exists(pd3.writing.slots[0].choices[0].ukrainian))
         val prompt = ai.requests.last().single().content
         assertTrue(prompt.contains("Prøve i Dansk 3"))
         assertTrue(prompt.endsWith("Текст кандидата:\nHej Karin! Tak for invitationen."))
@@ -247,8 +250,10 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("● Opgave B · udsagn"))
         type("exam-text:1", "Jeg synes, at børn skal lege mere udenfor.")
         assertTrue(exists("8 слів · мінімум 200"))
+        assertFalse(exists(b.statements.first().ukrainian))
         tap("grade:1")
         assertTrue(has("feedback:1"))
+        assertTrue(exists(b.statements.first().ukrainian))
         assertTrue(ai.requests.last().single().content.contains("Твердження:"))
         // Another task starts without the old feedback.
         tap("task:1:A")
