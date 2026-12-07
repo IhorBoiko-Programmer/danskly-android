@@ -176,7 +176,7 @@ fun ReviewScreen(graph: AppGraph) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             // Not known: the word goes back to the first box (it comes again soon) and the next word shows.
-            SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = TileColors.today.first) {
+            SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = p.bad) {
                 repo.grade(word, correct = false)
                 queue.removeAt(0)
                 done++

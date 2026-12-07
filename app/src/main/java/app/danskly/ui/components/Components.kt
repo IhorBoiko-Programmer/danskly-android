@@ -1,5 +1,6 @@
 package app.danskly.ui.components
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -270,14 +271,21 @@ fun <T> GroupedList(items: List<T>, row: @Composable (T) -> Unit) {
     }
 }
 
+/**
+ * The app's buttons are one system:
+ * - [PrimaryButton]: the one main action on a screen, filled with the accent colour;
+ * - [SecondaryButton]: any other action, glass with a thin edge;
+ * - a [SecondaryButton] with a [tint] only where the colour means something: green «Знаю», red «Не знаю» or «Видалити».
+ * All share one height, corner, padding and type, so no section paints its buttons its own colour.
+ */
 @Composable
-fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, fill: Color? = null, onClick: () -> Unit) {
-    AppButton(text, modifier, enabled, primary = true, fill = fill, onClick = onClick)
+fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    AppButton(text, modifier, enabled, primary = true, onClick = onClick)
 }
 
 @Composable
-fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, color: Color? = null, tint: Color? = null, onClick: () -> Unit) {
-    AppButton(text, modifier, enabled, primary = false, textColor = color ?: tint, tint = tint, onClick = onClick)
+fun SecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, tint: Color? = null, onClick: () -> Unit) {
+    AppButton(text, modifier, enabled, primary = false, tint = tint, onClick = onClick)
 }
 
 @Composable
@@ -286,8 +294,6 @@ private fun AppButton(
     modifier: Modifier,
     enabled: Boolean,
     primary: Boolean,
-    textColor: Color? = null,
-    fill: Color? = null,
     tint: Color? = null,
     onClick: () -> Unit,
 ) {
@@ -303,23 +309,20 @@ private fun AppButton(
             .clip(shape)
             // A tinted button is glass with only an edge of its colour, like the tiles: no coloured fill.
             // A button that cannot be pressed yet is plain glass with grey text, not a faded colour.
-            .background(if (enabled && primary) fill ?: p.accent else p.glass)
-            .border(1.dp, if (!enabled) p.line else if (primary) fill ?: p.accent else tint?.copy(alpha = TINT_EDGE) ?: p.line, shape)
+            .heightIn(min = BUTTON_HEIGHT.dp)
+            .background(if (enabled && primary) p.accent else p.glass)
+            .border(1.dp, if (!enabled) p.line else if (primary) p.accent else tint?.copy(alpha = TINT_EDGE) ?: p.line, shape)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                 // A light tick under the finger (quiet when haptics are off in Settings).
                 haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
                 onClick()
             }
-            .padding(14.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
             .semantics { contentDescription = text },
         contentAlignment = Alignment.Center,
     ) {
-        val color = when {
-            primary -> Color.White
-            textColor != null -> textColor
-            else -> p.ink
-        }
-        Text(text, color = if (enabled) color else p.muted, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        val color = if (primary) Color.White else tint ?: p.ink
+        Text(text, color = if (enabled) color else p.muted, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
     }
 }
 
@@ -468,6 +471,7 @@ fun DanishLetters(onLetter: (String) -> Unit) {
 fun iconBrush(color: Color): Brush = SolidColor(color.copy(alpha = ICON_TINT))
 
 private const val PROGRESS_MS = 700
+private const val BUTTON_HEIGHT = 52
 private const val TINT_EDGE = 0.5f
 
 /** The gear that opens Settings: in the top bar, and on the home screen next to the greeting. */

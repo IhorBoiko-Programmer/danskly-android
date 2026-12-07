@@ -179,7 +179,7 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
             exam.waitsForExaminer && error == null -> Bubble(true, null, Modifier, if (exam.part == OralPart.PAIR) "Партнер думає" else "Екзаменатор думає")
             error != null -> {
                 Note(error.orEmpty(), Modifier.padding(top = 8.dp))
-                SecondaryButton("Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 8.dp), tint = color) {
+                SecondaryButton("Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     if (exam.isOver) askFeedback(exam) else askExaminer(exam)
                 }
             }
@@ -197,8 +197,8 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
         }
         if (exam.isOver && feedbackDone) {
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton("Інша тема", Modifier.weight(1f), tint = color, onClick = onOther)
-                PrimaryButton("Ще раз", Modifier.weight(1f), fill = color) {
+                SecondaryButton("Інша тема", Modifier.weight(1f), onClick = onOther)
+                PrimaryButton("Ще раз", Modifier.weight(1f)) {
                     feedback = null
                     feedbackDone = false
                     onChange(exam.copy(turns = exam.turns.take(1)))
@@ -269,8 +269,8 @@ private fun Answer(
         )
         note?.let { Note(it, Modifier.padding(top = 6.dp)) }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("🎤 Говорити", Modifier.weight(1f), enabled = !listening, tint = color, onClick = onSpeak)
-            PrimaryButton("Відповісти", Modifier.weight(1f), enabled = draft.isNotBlank() && !listening, fill = color, onClick = onSend)
+            SecondaryButton("🎤 Говорити", Modifier.weight(1f), enabled = !listening, onClick = onSpeak)
+            PrimaryButton("Відповісти", Modifier.weight(1f), enabled = draft.isNotBlank() && !listening, onClick = onSend)
         }
     }
 }

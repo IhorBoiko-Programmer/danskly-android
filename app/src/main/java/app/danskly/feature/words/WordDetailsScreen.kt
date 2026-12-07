@@ -103,7 +103,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
             SectionTitle("Приклади з граматики", "Eksempler fra grammatikken")
             Glass(padding = 12.dp) { local.forEach { ExampleRow(it.example.danish, it.example.ukrainian, tag = it.section) } }
         }
-        SecondaryButton("Видалити це слово", Modifier.fillMaxWidth().padding(top = 16.dp), color = LocalPalette.current.bad) { confirmDelete = true }
+        SecondaryButton("Видалити це слово", Modifier.fillMaxWidth().padding(top = 16.dp), tint = LocalPalette.current.bad) { confirmDelete = true }
     }
     if (confirmDelete) {
         DeleteWordDialog(word, onDismiss = { confirmDelete = false }) {

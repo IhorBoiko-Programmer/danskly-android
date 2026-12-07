@@ -93,7 +93,7 @@ fun NumbersScreen(graph: AppGraph) {
                 Text("Результат: $right з $ROUND", color = if (right == ROUND) p.ok else p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                 Text(if (right >= GOOD) "Чудово! Данські числа тобі вже не страшні." else "Тренуйся ще: послухай повільно 🐢 і зверни увагу на кінець слова.", color = p.muted)
             }
-            PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp), fill = colors.first) { newRound(kind) }
+            PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { newRound(kind) }
         } else {
             ProgressLine(done / ROUND.toFloat(), colors.first, colors.second, Modifier.padding(top = 6.dp))
             Text("${if (v == null) done + 1 else done} з $ROUND · ${item.kind.title}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
@@ -112,7 +112,7 @@ fun NumbersScreen(graph: AppGraph) {
                 )
             }
             if (v == null) {
-                PrimaryButton("Перевірити", Modifier.fillMaxWidth().padding(top = 12.dp), enabled = typed.isNotBlank(), fill = colors.first) { check() }
+                PrimaryButton("Перевірити", Modifier.fillMaxWidth().padding(top = 12.dp), enabled = typed.isNotBlank()) { check() }
             } else {
                 Glass(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("number-verdict"), padding = 16.dp) {
                     Text(if (v) "✓ Правильно!" else "✗ Правильно: ${item.written}", color = if (v) p.ok else p.bad, fontWeight = FontWeight.Bold, fontSize = 18.sp)
@@ -120,7 +120,7 @@ fun NumbersScreen(graph: AppGraph) {
                     Text(item.spoken, color = p.ink, fontSize = 16.sp, modifier = Modifier.padding(top = 6.dp))
                 }
                 val last = done == ROUND
-                SecondaryButton(if (last) "Подивитися результат" else "Далі", Modifier.fillMaxWidth().padding(top = 12.dp), tint = colors.first) {
+                SecondaryButton(if (last) "Подивитися результат" else "Далі", Modifier.fillMaxWidth().padding(top = 12.dp)) {
                     verdict = null
                     typed = ""
                     if (!last) {

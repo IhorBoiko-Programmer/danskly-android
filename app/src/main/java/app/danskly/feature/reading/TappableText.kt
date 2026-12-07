@@ -142,7 +142,7 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
             )
         }
         if (known != null) {
-            SecondaryButton("Сторінка слова ›", Modifier.fillMaxWidth().padding(top = 10.dp), tint = TileColors.reading.first) {
+            SecondaryButton("Сторінка слова ›", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 graph.navigator.open(Route.WordDetails(known.danish))
             }
             return@Column
@@ -162,14 +162,14 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
                     proposal = null
                 }
                 // One under the other, full width: a long topic name stays on one line and both buttons line up.
-                PrimaryButton("➕ Додати в «$fits»", Modifier.fillMaxWidth().padding(top = 10.dp), fill = TileColors.reading.first) { add(fits) }
+                PrimaryButton("➕ Додати в «$fits»", Modifier.fillMaxWidth().padding(top = 10.dp)) { add(fits) }
                 if (fits != LearningRepository.MY_WORDS) {
                     SecondaryButton("Або в «${LearningRepository.MY_WORDS}»", Modifier.fillMaxWidth().padding(top = 8.dp)) { add(LearningRepository.MY_WORDS) }
                 }
             }
             added -> Unit
             !graph.isAiConfigured -> Text("Щоб перекласти незнайоме слово, вкажи сервер ШІ в Налаштуваннях.", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
-            else -> SecondaryButton(if (message == null) "✨ Перекласти з ШІ" else "✨ Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 10.dp), tint = TileColors.reading.first) {
+            else -> SecondaryButton(if (message == null) "✨ Перекласти з ШІ" else "✨ Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 busy = true
                 message = null
                 scope.launch {

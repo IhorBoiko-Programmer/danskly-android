@@ -60,10 +60,9 @@ fun MistakesScreen(graph: AppGraph) {
                 if (due.isEmpty()) "На сьогодні все повторено ✓" else "Повторити на сьогодні (${due.size})",
                 Modifier.fillMaxWidth().padding(top = 12.dp),
                 enabled = due.isNotEmpty(),
-                fill = color,
             ) { running = due.map { it.question } }
             if (due.size < all.size) {
-                SecondaryButton("Повторити всі зараз (${all.size})", Modifier.fillMaxWidth().padding(top = 10.dp), tint = color) {
+                SecondaryButton("Повторити всі зараз (${all.size})", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                     running = all.sortedBy { it.due }.map { it.question }
                 }
             }

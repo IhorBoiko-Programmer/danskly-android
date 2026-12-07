@@ -126,7 +126,7 @@ private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, par
         if (!started) {
             Subtitle(part.rules)
             Note("Як на іспиті: без словника. Тексти й цифри вигадані для тренування.", Modifier.padding(top = 10.dp))
-            PrimaryButton("Почати · ${minutesText(part.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
+            PrimaryButton("Почати · ${minutesText(part.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp)) { started = true }
         } else {
             if (handedIn) {
                 ResultCard(sheet.score(questions), questions.size, timeUp, "exam-result")
@@ -139,11 +139,11 @@ private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, par
                 if (task is GapTask) GapTaskView(task, keyed, sheet, handedIn, pick) else QuestionsTaskView(task as QuestionsTask, keyed, sheet, handedIn, pick)
             }
             if (!handedIn) {
-                PrimaryButton("Здати роботу", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { handIn(false) }
+                PrimaryButton("Здати роботу", Modifier.fillMaxWidth().padding(top = 16.dp)) { handIn(false) }
             } else {
                 // Handing in happens at the bottom of a long page: the score is shown there too.
                 ResultCard(sheet.score(questions), questions.size, timeUp, "exam-result-end")
-                PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) {
+                PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 16.dp)) {
                     sheet = ExamSheet()
                     left = part.minutes * 60
                     handedIn = false
@@ -275,7 +275,7 @@ private fun OptionPill(q: SheetQuestion, i: Int, label: String, sheet: ExamSheet
     val picked = sheet.picked(q.key) == i
     val right = q.question.answer == i
     val mark = if (handedIn && right) "✓ " else if (handedIn && picked) "✗ " else ""
-    val border = if (handedIn && right) p.ok else if (handedIn && picked) p.bad else if (picked) examColor else p.line
+    val border = if (handedIn && right) p.ok else if (handedIn && picked) p.bad else if (picked) p.ink else p.line
     val shape = RoundedCornerShape(12.dp)
     Text(
         mark + label,
@@ -305,7 +305,7 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
         if (!started) {
             Subtitle(writing.rules)
             Note("Тексти завдань і цифри вигадані для тренування. Оцінка ШІ — лише орієнтир.", Modifier.padding(top = 10.dp))
-            PrimaryButton("Почати · ${minutesText(writing.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp), fill = examColor) { started = true }
+            PrimaryButton("Почати · ${minutesText(writing.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp)) { started = true }
         } else {
             ClockBar(left, if (left == 0) "час вийшов" else "на всі частини")
             if (!graph.isAiConfigured) Note("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 8.dp))
@@ -326,7 +326,7 @@ private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlo
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             slot.choices.forEachIndexed { c, choice ->
                 val label = "Opgave ${letter(c)} · ${choice.short}"
-                SecondaryButton(if (c == chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$index:${letter(c)}"), tint = if (c == chosen) examColor else p.muted) {
+                SecondaryButton(if (c == chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$index:${letter(c)}"), tint = if (c == chosen) p.ink else null) {
                     onChoose(c)
                 }
             }
@@ -403,7 +403,6 @@ private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWri
         if (feedback == null) "✨ Оцінити з ШІ" else "✨ Оцінити ще раз",
         Modifier.fillMaxWidth().padding(top = 8.dp).testTag("grade:$name"),
         enabled = text.isNotBlank() && !busy && graph.isAiConfigured,
-        tint = examColor,
     ) {
         busy = true
         error = null

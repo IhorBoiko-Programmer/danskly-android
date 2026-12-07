@@ -84,7 +84,7 @@ fun BlitzScreen(graph: AppGraph) {
                 color = p.ink,
                 fontWeight = FontWeight.SemiBold,
             )
-            PrimaryButton("Старт", Modifier.fillMaxWidth().padding(top = 20.dp), fill = TileColors.quiz.first) {
+            PrimaryButton("Старт", Modifier.fillMaxWidth().padding(top = 20.dp)) {
                 game = BlitzState(generator.blitzQuestion())
                 secondsLeft = BlitzState.SECONDS
                 stage = BlitzStage.PLAYING
@@ -142,7 +142,7 @@ fun BlitzScreen(graph: AppGraph) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 20.dp), fill = TileColors.quiz.first) { stage = BlitzStage.RULES }
+            PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 20.dp)) { stage = BlitzStage.RULES }
         }
     }
 }
