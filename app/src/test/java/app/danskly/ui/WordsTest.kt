@@ -129,7 +129,7 @@ class TopicScreenTest : UiTest() {
         click("Тест")
         assertEquals(Route.Quiz("Подорожі"), graph.navigator.current)
         clickTag("back")
-        click("➕ Додати своє слово")
+        click("Додати своє слово")
         assertEquals(Route.AddWord("Подорожі"), graph.navigator.current)
     }
 
@@ -171,7 +171,7 @@ class TopicScreenTest : UiTest() {
     @Test
     fun partsOfSpeechLinkToTheirGrammarRules() {
         launch(Route.Topic("Прийменники"))
-        click("📘 Правила: Прийменники")
+        click("Правила: Прийменники")
         val section = graph.repository.content.grammar.indexOfFirst { it.title == "Прийменники" }
         assertEquals(Route.GrammarSection(section), graph.navigator.current)
     }
@@ -179,7 +179,7 @@ class TopicScreenTest : UiTest() {
     @Test
     fun otherTopicsHaveNoRulesButton() {
         launch(Route.Topic("Подорожі"))
-        assertFalse(exists("📘 Правила", substring = true))
+        assertFalse(exists("Правила:", substring = true))
     }
 
     @Test
@@ -196,35 +196,35 @@ class TopicScreenTest : UiTest() {
     @Test
     fun addsWordsWithAi() {
         launch(Route.Topic("Подорожі"))
-        click("✨ Підібрати слова й вирази")
+        click("Підібрати слова й вирази")
         assertTrue(exists("Додано нових слів і виразів: 2"))
         assertNotNull(graph.repository.findWord("billetautomat"))
         // The new words show in the list at once, without leaving the topic.
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:billetautomat"))
         assertTrue(has("word:billetautomat"))
-        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasText("✨ Підібрати слова й вирази"))
-        click("✨ Підібрати слова й вирази")
+        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasText("Підібрати слова й вирази"))
+        click("Підібрати слова й вирази")
         assertTrue(exists("Нового не знайшлося, спробуй ще раз."))
     }
 
     @Test
     fun aiErrorsAreShown() {
         launch(Route.Topic("Подорожі"), testGraph(ai = FakeAiClient(error = AiErrorKind.RATE_LIMITED)))
-        click("✨ Підібрати слова й вирази")
+        click("Підібрати слова й вирази")
         assertTrue(exists(AiErrorKind.RATE_LIMITED.message))
     }
 
     @Test
     fun allWordsHasNoAiButtonAndNoServerHidesIt() {
         launch(Route.Topic(null))
-        assertFalse(exists("✨ Підібрати слова й вирази"))
+        assertFalse(exists("Підібрати слова й вирази"))
         assertTrue(exists("Усі слова"))
     }
 
     @Test
     fun noAiButtonWithoutServer() {
         launch(Route.Topic("Подорожі"), testGraph(serverUrl = ""))
-        assertFalse(exists("✨ Підібрати слова й вирази"))
+        assertFalse(exists("Підібрати слова й вирази"))
     }
 }
 
@@ -348,7 +348,7 @@ class AddWordScreenTest : UiTest() {
     @Test
     fun returnsToTheTopicItCameFrom() {
         launch(Route.Topic("Подорожі"))
-        click("➕ Додати своє слово")
+        click("Додати своє слово")
         compose.onNodeWithTag("field-danish").performTextInput("rygsæk")
         compose.onNodeWithTag("field-ukrainian").performTextInput("рюкзак")
         click("Зберегти слово")

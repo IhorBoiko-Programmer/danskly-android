@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -84,6 +85,7 @@ import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLetters
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.EmptyState
+import app.danskly.ui.components.Glass
 import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.LocalSpeaker
@@ -201,6 +203,35 @@ private fun RowScope.ActionTile(@DrawableRes icon: Int, title: String, note: Str
 }
 
 private const val ACTION_EDGE = 0.45f
+
+/** One row of a card of actions: a line icon in a soft rounded square, a name with a short line under it, and a chevron. */
+@Composable
+private fun ActionRow(@DrawableRes icon: Int, title: String, note: String, color: Color, tag: String, enabled: Boolean = true, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, onClickLabel = title, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .graphicsLayer { alpha = if (enabled) 1f else DISABLED_ROW }
+            .testTag("topic-action:$tag"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+            Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+        }
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Text(title, color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 21.sp)
+            Text(note, color = p.muted, fontSize = 13.sp, lineHeight = 17.sp)
+        }
+        Text("›", color = p.muted, fontSize = 22.sp)
+    }
+}
+
+@Composable
+private fun RowDivider() = Box(Modifier.padding(start = 66.dp).fillMaxWidth().height(1.dp).background(LocalPalette.current.line))
+
+private const val DISABLED_ROW = 0.5f
 
 /** One colour per group of topics, so the topics of a group (and their cards) belong together. */
 fun groupColor(group: Int): Color = TileColors.list[group % TileColors.list.size]
@@ -320,34 +351,40 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                     fontWeight = if (done) FontWeight.SemiBold else FontWeight.Normal,
                 )
             }
-            // Parts of speech link to the grammar rules that explain them.
+            // Parts of speech link to the grammar rules that explain them. All the extra ways in sit together in
+            // one card of rows, like a settings list, instead of a stack of look-alike buttons.
             val rules = repo.content.grammar.indexOfFirst { it.title == repo.topics.firstOrNull { t -> t.name == topic }?.grammar }
-            if (rules >= 0) {
-                SecondaryButton("📘 Правила: ${repo.content.grammar[rules].title}", Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
-                    graph.navigator.open(Route.GrammarSection(rules))
+            val c = TileColors.list
+            Glass(Modifier.padding(bottom = 10.dp)) {
+                if (rules >= 0) {
+                    ActionRow(R.drawable.ic_section_grammar, "Правила: ${repo.content.grammar[rules].title}", "Коротко й з прикладами", c[1], "rules") {
+                        graph.navigator.open(Route.GrammarSection(rules))
+                    }
+                    RowDivider()
                 }
-            }
-            SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(bottom = 10.dp)) { graph.navigator.open(Route.AddWord(topic)) }
-            if (topic != null && graph.isAiConfigured) {
-                SecondaryButton("✨ Підібрати слова й вирази", Modifier.fillMaxWidth().padding(bottom = 10.dp), enabled = !loading) {
-                    loading = true
-                    message = null
-                    scope.launch {
-                        message = try {
-                            val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.newWordsPrompt(topic, words))), json = true)
-                            val added = AiTasks.parseNewWords(reply.text, topic).count { repo.addCustomWord(it) is AddWordResult.Added }
-                            if (added > 0) "Додано нових слів і виразів: $added" else "Нового не знайшлося, спробуй ще раз."
-                        } catch (e: AiException) {
-                            e.message
+                ActionRow(R.drawable.ic_add, "Додати своє слово", "Слово чи вираз у цю тему", c[0], "add") { graph.navigator.open(Route.AddWord(topic)) }
+                if (topic != null && graph.isAiConfigured) {
+                    RowDivider()
+                    ActionRow(R.drawable.ic_section_tutor, "Підібрати слова й вирази", "ШІ додасть нові до теми", c[3], "ai", enabled = !loading) {
+                        loading = true
+                        message = null
+                        scope.launch {
+                            message = try {
+                                val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.newWordsPrompt(topic, words))), json = true)
+                                val added = AiTasks.parseNewWords(reply.text, topic).count { repo.addCustomWord(it) is AddWordResult.Added }
+                                if (added > 0) "Додано нових слів і виразів: $added" else "Нового не знайшлося, спробуй ще раз."
+                            } catch (e: AiException) {
+                                e.message
+                            }
+                            loading = false
                         }
-                        loading = false
                     }
                 }
             }
             if (loading) Thinking("Підбираю слова й вирази", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
         }
-        if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова кнопкою «➕ Додати своє слово» — вони з’являться тут.") }
+        if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
         items(words, key = { it.danish }) { word ->
             WordRow(word, progress, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()

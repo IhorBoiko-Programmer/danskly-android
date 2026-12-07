@@ -143,7 +143,7 @@ class MotionTest : UiTest() {
     @Test
     fun newWordsAndExamplesShowDotsWhileTheAiThinks() {
         launch(Route.Topic("Подорожі"), testGraph(ai = slow))
-        click("✨ Підібрати слова й вирази")
+        click("Підібрати слова й вирази")
         assertTrue(exists("Підбираю слова й вирази"))
         release()
         assertFalse(exists("Підбираю слова й вирази"))
