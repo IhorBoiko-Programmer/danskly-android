@@ -1,12 +1,11 @@
 package app.danskly.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.printToString
-import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.exam.ExamLevel
@@ -247,7 +246,7 @@ class MockExamScreenTest : UiTest() {
         tap("task:1:B")
         assertFalse(has("chart"))
         assertTrue(exists("1. «${b.statements.first().danish}»"))
-        assertTrue(exists("● Opgave B · udsagn"))
+        tag("task:1:B").assertIsSelected()
         type("exam-text:1", "Jeg synes, at børn skal lege mere udenfor.")
         assertTrue(exists("8 слів · мінімум 200"))
         assertFalse(exists(b.statements.first().ukrainian))
@@ -265,12 +264,12 @@ class MockExamScreenTest : UiTest() {
     fun pd2WritingHasAChoiceFirstAndAnEmailOfAHundredWords() {
         start(Route.MockExam(ExamLevel.PD2, 2), "Почати · 1,5 год")
         assertTrue(exists("⏱ 1:30:00"))
-        assertTrue(exists("● Opgave A · weekend"))
+        tag("task:0:A").assertIsSelected()
         assertTrue(exists("0 слів · мінімум 100"))
         type("exam-text:0", "I weekenden var jeg i skoven.")
         tag("task:0:B").scrollThere().performClick()
         compose.mainClock.advanceTimeBy(200)
-        assertTrue(compose.onRoot(useUnmergedTree = true).printToString(), exists("● Opgave B · mad"))
+        tag("task:0:B").assertIsSelected()
         type("exam-text:1", "Hej Jonas!")
         tap("grade:1")
         assertTrue(ai.requests.last().single().content.contains("Prøve i Dansk 2 (рівень A2–B1)"))

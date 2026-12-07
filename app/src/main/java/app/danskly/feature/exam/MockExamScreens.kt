@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -31,8 +33,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
@@ -55,6 +60,7 @@ import app.danskly.core.model.WritingPart
 import app.danskly.core.model.WritingSlot
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
+import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
@@ -325,11 +331,26 @@ private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlo
     var graded by remember(task) { mutableStateOf(false) }
     SectionTitle(slot.title)
     if (slot.choices.size > 1) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Two even cards: the letter on top, the subject under it; the chosen one gets an outline and tint.
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             slot.choices.forEachIndexed { c, choice ->
-                val label = "Opgave ${letter(c)} · ${choice.short}"
-                SecondaryButton(if (c == chosen) "● $label" else label, Modifier.weight(1f).testTag("task:$index:${letter(c)}"), tint = if (c == chosen) p.ink else null) {
-                    onChoose(c)
+                val selected = c == chosen
+                val shape = RoundedCornerShape(16.dp)
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(shape)
+                        .background(if (selected) examColor.copy(alpha = ICON_TINT) else p.glass)
+                        .border(if (selected) 2.dp else 1.dp, if (selected) examColor else p.line, shape)
+                        .clickable(role = Role.RadioButton) { onChoose(c) }
+                        .semantics { this.selected = selected }
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                        .testTag("task:$index:${letter(c)}"),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text("Opgave ${letter(c)}", color = if (selected) examColor else p.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(choice.short, color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
                 }
             }
         }
