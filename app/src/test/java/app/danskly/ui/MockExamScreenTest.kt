@@ -4,9 +4,11 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exam.sheet
@@ -268,6 +270,7 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("0 слів · мінімум 100"))
         // Task B can be chosen instead of A.
         tap("task:0:B")
+        assertTrue(compose.onRoot().printToString(), exists("Opgave B · Mad i mit hjemland og i Danmark"))
         tag("task:0:B").assertIsSelected()
         type("exam-text:0", "Jeg spiser rugbrød.")
         type("exam-text:1", "Hej Jonas!")
