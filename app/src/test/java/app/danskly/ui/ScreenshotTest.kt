@@ -291,4 +291,60 @@ class ScreenshotTest : UiTest() {
     @Test fun settings() = shoot("23_settings", Route.Settings)
     @Test fun settingsVoices() = shoot("23b_settings_voices", Route.Settings) { click("Magnus (Enhanced)") }
     @Test fun settingsDark() = shoot("23_settings", Route.Settings, dark = true)
+
+    // ---------- more screens, and the dark theme (the app's default) for the main ones ----------
+    @Test fun mistakes() = shoot("27_mistakes", Route.Mistakes)
+    @Test fun prepositions() = shoot("28_topic_prepositions", Route.Topic("Прийменники"))
+    @Test fun rule() = shoot("29_rule", Route.Rule(2, 0))
+    @Test fun podcast() = shoot("30_reading_podcast", Route.Reading(38))
+    @Test fun todayDone() {
+        val g = testGraph()
+        g.repository.finishDay()
+        launch(Route.Today, g)
+        compose.onRoot().captureRoboImage("screenshots/light/31_today_done.png")
+    }
+    @Test fun addWordSuggested() = shoot("32_add_word_topic", Route.AddWord(null)) {
+        compose.onNodeWithTag("field-danish").performTextInput("sundhed")
+    }
+    @Test fun deleteWord() = shoot("33_delete_word", Route.Topic("Подорожі")) { clickTag("delete:rejse") }
+    @Test fun mix() = shoot("34_ex_mix", Route.Exercise(ExerciseType.MIX))
+    @Test fun verbForms() = shoot("35_ex_verbs", Route.Exercise(ExerciseType.VERB))
+
+    @Test fun todayDark() = shoot("02_today", Route.Today, dark = true)
+    @Test fun reviewDark() = shoot("03_review", Route.Review, dark = true)
+    @Test fun reviewBackDark() = shoot("03b_review_back", Route.Review, dark = true) { clickTag("flip-card") }
+    @Test fun topicDark() = shoot("05_topic", Route.Topic("Подорожі"), dark = true)
+    @Test fun cardsDark() = shoot("06_cards", Route.Cards("Подорожі"), dark = true) { clickTag("flip-card") }
+    @Test fun wordNounDark() = shoot("07b_word_noun", Route.WordDetails("kuffert"), dark = true)
+    @Test fun addWordDark() = shoot("08_add_word", Route.AddWord(null), dark = true)
+    @Test fun quizDark() = shoot("09_quiz", Route.Quiz("Подорожі"), dark = true)
+    @Test fun quizQuestionDark() = shoot("09b_quiz_question", Route.Quiz("Подорожі"), dark = true) { clickTag("start-test") }
+    @Test fun blitzDark() = shoot("09d_blitz", Route.Quiz(null), dark = true)
+    @Test fun exercisesDark() = shoot("10_exercises", Route.Exercises, dark = true)
+    @Test fun numbersDark() = shoot("10c_numbers", Route.Numbers, dark = true)
+    @Test fun examDark() = shoot("10e_exam", Route.Exam(app.danskly.core.exam.ExamLevel.PD3), dark = true)
+    @Test fun oralMenuDark() = shoot("10f_oral_menu", Route.Oral(app.danskly.core.exam.ExamLevel.PD3), dark = true)
+    @Test fun gapDark() = shoot("11_ex_gap", Route.Exercise(ExerciseType.GAP), dark = true)
+    @Test fun buildDark() = shoot("12_ex_build", Route.Exercise(ExerciseType.BUILD), dark = true) { clickTag("bank:0") }
+    @Test fun writeDark() = shoot("13_ex_write", Route.Exercise(ExerciseType.WRITE), dark = true)
+    @Test fun readingListDark() = shoot("15_reading_list", Route.ReadingList, dark = true)
+    @Test fun readingDark() = shoot("16_reading", Route.Reading(3), dark = true)
+    @Test fun grammarDark() = shoot("17_grammar", Route.Grammar, dark = true)
+    @Test fun grammarSectionDark() = shoot("18_grammar_verbs", Route.GrammarSection(2), dark = true)
+    @Test fun pronunciationDark() = shoot("19_pronunciation", Route.Pronunciation, dark = true)
+    @Test fun writingListDark() = shoot("20_writing_list", Route.WritingList, dark = true)
+    @Test fun writingDark() = shoot("21_writing", Route.Writing(3), dark = true) { click("Приклад відповіді") }
+    @Test fun tutorDark() = shoot("22_tutor", Route.Tutor, dark = true) { click("Розмова: подорожі") }
+    @Test fun searchDark() = shoot("25_search", Route.Search, dark = true) {
+        compose.onNodeWithTag("search-field").performTextInput("rejse")
+    }
+    @Test fun mistakesDark() = shoot("27_mistakes", Route.Mistakes, dark = true)
+    @Test fun prepositionsDark() = shoot("28_topic_prepositions", Route.Topic("Прийменники"), dark = true)
+    @Test fun ruleDark() = shoot("29_rule", Route.Rule(2, 0), dark = true)
+    @Test fun podcastDark() = shoot("30_reading_podcast", Route.Reading(38), dark = true)
+    @Test fun addWordSuggestedDark() = shoot("32_add_word_topic", Route.AddWord(null), dark = true) {
+        compose.onNodeWithTag("field-danish").performTextInput("sundhed")
+    }
+    @Test fun deleteWordDark() = shoot("33_delete_word", Route.Topic("Подорожі"), dark = true) { clickTag("delete:rejse") }
+    @Test fun mixDark() = shoot("34_ex_mix", Route.Exercise(ExerciseType.MIX), dark = true)
 }
