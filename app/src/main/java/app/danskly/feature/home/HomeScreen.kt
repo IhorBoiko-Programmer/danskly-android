@@ -270,34 +270,34 @@ private fun GettingStarted(onClose: () -> Unit) {
             .clip(shape)
             .background(p.glass)
             .border(1.dp, p.line, shape)
-            .padding(18.dp)
+            .padding(20.dp)
             .testTag("getting-started"),
     ) {
-        Text("👋 З чого почати", color = p.ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text("ПЕРШІ КРОКИ", color = p.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text("З чого почати", color = p.ink, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 2.dp))
+        Text("Чотири речі, які варто знати про Danskly", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
+        // Each step: the section's own line icon in its colour, a short name and one line about it.
         listOf(
-            "☀️" to "«Сьогодні» — щоденний план із 4 завдань: слова, правило, вправа й текст. Виконай усі — і мету дня досягнуто.",
-            "📚" to "«Слова» — теми твого рівня. Вивчи слова теми й склади тест — і тему пройдено ✓",
-            "✏️" to "Завдання: вправи, твої помилки й пробні іспити PD2 і PD3 з ШІ-екзаменатором.",
-            "✨" to "ШІ-тренер пояснить правило, поговорить з тобою данською й перевірить твій текст.",
-        ).forEach { (icon, text) ->
-            Row(Modifier.padding(top = 10.dp)) {
-                Text(icon, fontSize = 18.sp)
-                Text(text, Modifier.padding(start = 10.dp), color = p.ink, fontSize = 14.sp, lineHeight = 19.sp)
+            Step(R.drawable.ic_section_sun, TileColors.today.first, "Сьогодні", "План із 4 завдань: слова, правило, вправа й текст."),
+            Step(R.drawable.ic_section_words, TileColors.words.first, "Слова", "Теми твого рівня: вивчи слова в картках і склади тест."),
+            Step(R.drawable.ic_section_tasks, TileColors.exercises.first, "Завдання", "Вправи, твої помилки й пробні іспити PD2 і PD3."),
+            Step(R.drawable.ic_section_tutor, TileColors.tutor.first, "ШІ-тренер", "Пояснить правило, поговорить данською, перевірить текст."),
+        ).forEach { step ->
+            Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(step.color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+                    Icon(painterResource(step.icon), contentDescription = null, tint = step.color, modifier = Modifier.size(24.dp))
+                }
+                Column(Modifier.padding(start = 14.dp)) {
+                    Text(step.title, color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(step.text, color = p.muted, fontSize = 14.sp, lineHeight = 19.sp)
+                }
             }
         }
-        Text(
-            "Зрозуміло",
-            Modifier
-                .padding(top = 14.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(p.accent.copy(alpha = 0.14f))
-                .clickable(role = Role.Button, onClick = onClose)
-                .padding(horizontal = 18.dp, vertical = 10.dp),
-            color = p.accent,
-            fontWeight = FontWeight.Bold,
-        )
+        PrimaryButton("Зрозуміло", Modifier.fillMaxWidth().padding(top = 18.dp), onClick = onClose)
     }
 }
+
+private class Step(@DrawableRes val icon: Int, val color: Color, val title: String, val text: String)
 
 /** Today's word: big, colourful, with its translation; tap for the full entry, 🔊 to hear it. */
 @Composable
