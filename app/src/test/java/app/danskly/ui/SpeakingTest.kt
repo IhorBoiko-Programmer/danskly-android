@@ -33,7 +33,7 @@ class SpeakingTest : UiTest() {
         assertEquals(Route.Speaking, graph.navigator.current)
         graph.navigator.open(Route.Pronunciation)
         compose.waitForIdle()
-        click("🎤 Говоримо вголос: перевір свою вимову")
+        click("Перевір свою вимову")
         assertEquals(Route.Speaking, graph.navigator.current)
     }
 

@@ -118,7 +118,7 @@ class PronunciationScreenTest : UiTest() {
     @Test
     fun lettersAndSoundsSpeak() {
         launch(Route.Pronunciation)
-        assertTrue(exists("Голос: Magnus (Enhanced)", substring = true))
+        assertTrue(exists("Слухай літери й звуки, а потім перевір себе вголос"))
         clickTag("letter:Ø")
         assertEquals("Ø. øl", speaker.last)
         compose.onAllNodes(hasContentDescription("Повільно: hund"))[0].performScrollTo().performClick()
@@ -198,11 +198,16 @@ class TutorScreenTest : UiTest() {
         click("Розмова: подорожі")
         assertTrue(exists("Hej! Hvordan går det?"))
         assertTrue(ai.requests.last().first().content.startsWith("Ти — доброзичливий"))
+        // The starters step aside once the chat begins.
+        assertFalse(exists("Вправа на переклад"))
         tag("chat-input").performTextInput("Jeg vil rejse til Aarhus.")
-        click("Надіслати")
+        clickTag("send")
         tag("message:3").assertExists()
-        click("Надіслати")
+        clickTag("send")
         assertEquals(4, compose.onAllNodes(tagStartsWith("message:")).fetchSemanticsNodes().size)
+        clickTag("new-chat")
+        assertEquals(0, compose.onAllNodes(tagStartsWith("message:")).fetchSemanticsNodes().size)
+        assertTrue(exists("Вправа на переклад"))
     }
 
     @Test

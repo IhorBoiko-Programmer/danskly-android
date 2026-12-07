@@ -77,7 +77,7 @@ class QuizScreenTest : UiTest() {
     fun passingTheTestAloneLeavesWordsToLearn() {
         val round = start("Тіло")
         play(round, right = round.size)
-        assertTrue(exists("🏆"))
+        assertTrue(exists("100%"))
         assertTrue(exists("✓ Тест складено!"))
         assertTrue(exists("Щоб пройти тему, вивчи в картках решту слів", substring = true))
         assertFalse(exists("Повтори ці слова"))
@@ -111,17 +111,19 @@ class QuizScreenTest : UiTest() {
     }
 
     @Test
-    fun scoresHaveTheirOwnEmoji() {
+    fun theRingShowsThePercent() {
         val round = start("Тіло")
-        play(round, right = round.size * 6 / 10)
-        assertTrue(exists("👍"))
+        val right = round.size * 6 / 10
+        play(round, right = right)
+        assertTrue(exists("${right * 100 / round.size}%"))
+        assertTrue(exists("поріг 80%"))
     }
 
     @Test
     fun zeroScore() {
         val round = start("Тіло")
         play(round, right = 0)
-        assertTrue(exists("💪"))
+        assertTrue(exists("0%"))
         tag("quiz-score").assertTextEquals("0 з ${round.size}")
     }
 

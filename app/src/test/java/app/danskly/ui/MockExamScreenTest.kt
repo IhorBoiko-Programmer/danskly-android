@@ -267,7 +267,7 @@ class MockExamScreenTest : UiTest() {
         tag("task:0:A").assertIsSelected()
         assertTrue(exists("0 слів · мінімум 100"))
         type("exam-text:0", "I weekenden var jeg i skoven.")
-        tag("task:0:B").scrollThere().performClick()
+        tag("task:0:B").scrollThere().performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(200)
         tag("task:0:B").assertIsSelected()
         type("exam-text:1", "Hej Jonas!")

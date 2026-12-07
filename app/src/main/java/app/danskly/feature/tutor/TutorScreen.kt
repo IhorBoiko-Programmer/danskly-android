@@ -2,13 +2,20 @@ package app.danskly.feature.tutor
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,25 +31,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.Chip
+import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
-import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ReportAi
+import app.danskly.ui.components.SectionTitle
+import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.TypingDots
 import app.danskly.ui.theme.LocalPalette
+import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 /** Chat with the AI teacher. Answers stream in as they are written. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TutorScreen(graph: AppGraph) {
     val p = LocalPalette.current
@@ -76,15 +88,52 @@ fun TutorScreen(graph: AppGraph) {
             Note("ШІ-тренер запрацює, коли в Налаштуваннях буде вказано сервер ШІ.")
             return@ScreenColumn
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 12.dp)) {
-            AiTasks.chatStarters.forEach { (label, prompt) -> Chip(label) { send(prompt) } }
+        if (messages.isEmpty()) {
+            Subtitle("Пиши данською чи українською — тренер відповість, виправить і пояснить")
+            SectionTitle("З чого почати")
+            // The ready-made starters as even cards, two by two, each saying what will happen.
+            AiTasks.chatStarters.zip(STARTER_LOOKS).withIndex().chunked(2).forEach { row ->
+                Row(Modifier.padding(bottom = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { (i, pair) ->
+                        val (starter, look) = pair
+                        StarterCard(look.first, starter.first, look.second, TileColors.list[i % TileColors.list.size]) { send(starter.second) }
+                    }
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.End) {
+                Text(
+                    "＋ Нова розмова",
+                    Modifier
+                        .clip(RoundedCornerShape(50))
+                        .clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button) {
+                            messages.clear()
+                            failed.clear()
+                        }
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                        .testTag("new-chat"),
+                    color = p.accent,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
         messages.forEachIndexed { i, m ->
             val mine = m.role == Role.USER
-            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
-                val shape = RoundedCornerShape(18.dp)
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start,
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                if (!mine) {
+                    Box(Modifier.padding(end = 8.dp).size(30.dp).clip(CircleShape).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+                        Text("🤖", fontSize = 15.sp)
+                    }
+                }
+                // Mine on the right in the accent colour, the tutor's on the left on glass, each with one sharper corner.
+                val shape = if (mine) RoundedCornerShape(18.dp, 18.dp, 4.dp, 18.dp) else RoundedCornerShape(18.dp, 18.dp, 18.dp, 4.dp)
                 val bubble = Modifier
-                    .widthIn(max = 320.dp)
+                    .widthIn(max = 300.dp)
                     .clip(shape)
                     .background(if (mine) p.accent else p.glass)
                     .border(1.dp, if (mine) p.accent else p.line, shape)
@@ -93,21 +142,69 @@ fun TutorScreen(graph: AppGraph) {
                 if (m.content.isEmpty()) {
                     Box(bubble.padding(vertical = 5.dp)) { TypingDots("ШІ-тренер пише") }
                 } else {
-                    Text(m.content, bubble, color = if (mine) Color.White else p.ink)
+                    Text(m.content, bubble, color = if (mine) Color.White else p.ink, lineHeight = 21.sp)
                 }
             }
             val finishedAnswer = !mine && !(busy && i == messages.lastIndex) && i !in failed
-            if (finishedAnswer) ReportAi(m.content, graph.ai)
+            if (finishedAnswer) ReportAi(m.content, graph.ai, Modifier.padding(start = 38.dp))
         }
-        OutlinedTextField(
-            value = input,
-            onValueChange = { input = it },
-            placeholder = { Text("Напиши повідомлення…") },
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("chat-input"),
-        )
-        PrimaryButton("Надіслати", Modifier.fillMaxWidth().padding(top = 8.dp), enabled = !busy) {
-            send(input)
-            input = ""
+        // The message field and a round send button side by side, like a messenger.
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                placeholder = { Text("Напиши повідомлення…") },
+                shape = RoundedCornerShape(24.dp),
+                maxLines = 5,
+                modifier = Modifier.weight(1f).testTag("chat-input"),
+            )
+            val canSend = !busy && input.isNotBlank()
+            Box(
+                Modifier
+                    .padding(start = 8.dp)
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(if (canSend) p.accent else p.line)
+                    .clickable(enabled = canSend, onClickLabel = "Надіслати", role = androidx.compose.ui.semantics.Role.Button) {
+                        send(input)
+                        input = ""
+                    }
+                    .semantics { contentDescription = "Надіслати" }
+                    .testTag("send"),
+                contentAlignment = Alignment.Center,
+            ) { Text("↑", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
         }
     }
 }
+
+/** Emoji and a short line for each ready-made starter, in the order of [AiTasks.chatStarters]. */
+private val STARTER_LOOKS = listOf(
+    "💬" to "Питання по одному, з виправленнями",
+    "🔁" to "5 речень про роботу, потім перевірка",
+    "📘" to "Де ставити ikke — простими словами",
+    "🎤" to "Коротке інтерв’ю, як на іспиті",
+)
+
+@Composable
+private fun RowScope.StarterCard(emoji: String, title: String, note: String, color: Color, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clip(shape)
+            .background(p.glass)
+            .border(1.dp, color.copy(alpha = STARTER_EDGE), shape)
+            .clickable(onClickLabel = title, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(14.dp),
+    ) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+            Text(emoji, fontSize = 20.sp)
+        }
+        Text(title, Modifier.padding(top = 10.dp), color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp)
+        Text(note, Modifier.padding(top = 2.dp), color = p.muted, fontSize = 12.sp, lineHeight = 16.sp)
+    }
+}
+
+private const val STARTER_EDGE = 0.45f

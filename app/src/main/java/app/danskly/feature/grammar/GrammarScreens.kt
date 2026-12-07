@@ -33,7 +33,6 @@ import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
-import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -81,15 +80,16 @@ fun PronunciationScreen(graph: AppGraph) {
     val voice = VoiceSelector.choose(voices, progress.settings)
     ScreenColumn {
         LargeTitle("Вимова", danish = "Udtale")
-        Subtitle(
-            when {
-                !available -> "На цьому телефоні не працює синтез мовлення. Перевір налаштування системи."
-                voice == null -> "Данського голосу не знайдено. Як його додати — у Налаштуваннях."
-                else -> "Голос: ${voice.name}. Кнопка 🐢 вимовляє повільніше."
-            },
-        )
-        PrimaryButton("🎤 Говоримо вголос: перевір свою вимову", Modifier.fillMaxWidth().padding(top = 10.dp)) {
-            graph.navigator.open(Route.Speaking)
+        // The voice and the slow button explain themselves; only a missing voice needs a word here.
+        when {
+            !available -> Subtitle("На цьому телефоні не працює синтез мовлення. Перевір налаштування системи.")
+            voice == null -> Subtitle("Данського голосу не знайдено. Як його додати — у Налаштуваннях.")
+            else -> Subtitle("Слухай літери й звуки, а потім перевір себе вголос")
+        }
+        Glass(Modifier.padding(top = 6.dp)) {
+            ListRow("🎤", "Перевір свою вимову", "Скажи слово — телефон підкаже, чи тебе зрозуміло", p.accent, danish = "Tal højt") {
+                graph.navigator.open(Route.Speaking)
+            }
         }
         SectionTitle("Алфавіт", "Alfabetet")
         content.alphabet.chunked(LETTERS_PER_ROW).forEach { row ->
