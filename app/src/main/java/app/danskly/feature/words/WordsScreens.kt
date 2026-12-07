@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
@@ -169,7 +170,7 @@ private fun SearchBar(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = p.muted, modifier = Modifier.size(20.dp))
-        Text("Пошук данською чи українською", Modifier.padding(start = 10.dp), color = p.muted, fontSize = 16.sp, maxLines = 1)
+        Text("Пошук данською чи українською", Modifier.padding(start = 10.dp), color = p.muted, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -193,8 +194,9 @@ private fun RowScope.ActionTile(@DrawableRes icon: Int, title: String, note: Str
         Box(Modifier.size(40.dp).clip(CircleShape).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
             Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         }
-        Text(title, Modifier.padding(top = 8.dp), color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
-        Text(note, color = p.muted, fontSize = 11.sp, textAlign = TextAlign.Center, maxLines = 1)
+        // With large fonts a name wraps or gets a little smaller, but never loses letters at the edge.
+        WholeWordsText(title, 13.sp, p.ink, Modifier.fillMaxWidth().padding(top = 8.dp), fontWeight = FontWeight.SemiBold)
+        WholeWordsText(note, 11.sp, p.muted, Modifier.fillMaxWidth())
     }
 }
 
