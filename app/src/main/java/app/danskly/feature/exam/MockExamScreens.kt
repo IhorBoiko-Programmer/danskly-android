@@ -301,7 +301,7 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
     var started by remember { mutableStateOf(false) }
     var left by remember { mutableIntStateOf(writing.minutes * 60) }
     // Kept here, per slot: which task (A or B) is chosen and what has been written.
-    val chosen = remember { mutableStateListOf(*Array(writing.slots.size) { 0 }) }
+    val chosen = remember { List(writing.slots.size) { mutableIntStateOf(0) } }
     val texts = remember { mutableStateListOf(*Array(writing.slots.size) { "" }) }
     Countdown(started, left, onTick = { left-- }, onTimeUp = {})
 
@@ -315,7 +315,7 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
             ClockBar(left, if (left == 0) "час вийшов" else "на всі частини")
             if (!graph.isAiConfigured) Note("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 8.dp))
             writing.slots.forEachIndexed { i, slot ->
-                Slot(graph, level, i, slot, chosen[i], texts[i], left == 0, onChoose = { chosen[i] = it }, onText = { texts[i] = it })
+                Slot(graph, level, i, slot, chosen[i].intValue, texts[i], left == 0, onChoose = { chosen[i].intValue = it }, onText = { texts[i] = it })
             }
         }
     }
