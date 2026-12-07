@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -33,8 +34,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -343,8 +342,7 @@ private fun Slot(graph: AppGraph, level: ExamLevel, index: Int, slot: WritingSlo
                         .clip(shape)
                         .background(if (selected) examColor.copy(alpha = ICON_TINT) else p.glass)
                         .border(if (selected) 2.dp else 1.dp, if (selected) examColor else p.line, shape)
-                        .clickable(role = Role.RadioButton) { onChoose(c) }
-                        .semantics { this.selected = selected }
+                        .selectable(selected = selected, role = Role.RadioButton) { onChoose(c) }
                         .padding(horizontal = 14.dp, vertical = 12.dp)
                         .testTag("task:$index:${letter(c)}"),
                     horizontalAlignment = Alignment.CenterHorizontally,
