@@ -375,4 +375,30 @@ class ScreenshotTest : UiTest() {
     @Test fun backdropDanishDark() = backdrop(app.danskly.ui.components.Backdrop.DANISH, true)
     @Test fun backdropMeshLight() = backdrop(app.danskly.ui.components.Backdrop.MESH, false)
     @Test fun backdropMeshDark() = backdrop(app.danskly.ui.components.Backdrop.MESH, true)
+
+    // ---------- background in the chosen accent colour ----------
+    private fun accentBackdrop(b: app.danskly.ui.components.Backdrop, accent: app.danskly.core.model.AccentColor, dark: Boolean) {
+        val g = testGraph()
+        g.repository.updateSettings { it.copy(tipsSeen = true, accent = accent) }
+        launch(null, g, dark = dark, backdrop = b)
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/backdrops/${b.name.lowercase()}_${accent.name.lowercase()}_${if (dark) "dark" else "light"}.png")
+    }
+    @Test fun accentGlowRedLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.RED, false)
+    @Test fun accentGlowRedDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.RED, true)
+    @Test fun accentGlowBlueLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.BLUE, false)
+    @Test fun accentGlowBlueDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.BLUE, true)
+    @Test fun accentGlowGreenLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.GREEN, false)
+    @Test fun accentGlowGreenDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.GREEN, true)
+    @Test fun accentGlowPurpleLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.PURPLE, false)
+    @Test fun accentGlowPurpleDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_GLOW, app.danskly.core.model.AccentColor.PURPLE, true)
+    @Test fun accentWashRedLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.RED, false)
+    @Test fun accentWashRedDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.RED, true)
+    @Test fun accentWashBlueLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.BLUE, false)
+    @Test fun accentWashBlueDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.BLUE, true)
+    @Test fun accentWashGreenLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.GREEN, false)
+    @Test fun accentWashGreenDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.GREEN, true)
+    @Test fun accentWashPurpleLight() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.PURPLE, false)
+    @Test fun accentWashPurpleDark() = accentBackdrop(app.danskly.ui.components.Backdrop.ACCENT_WASH, app.danskly.core.model.AccentColor.PURPLE, true)
 }

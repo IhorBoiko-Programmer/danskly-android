@@ -107,7 +107,7 @@ fun AppBackground(content: @Composable () -> Unit) {
         Modifier
             .fillMaxSize()
             .background(backdrop.base(dark) ?: p.background)
-            .drawBehind { if (backdrop == Backdrop.AURORA) aurora(p) else backdrop.draw(this, dark) },
+            .drawBehind { if (backdrop == Backdrop.AURORA) aurora(p) else backdrop.draw(this, dark, p.accent) },
     ) { content() }
 }
 
@@ -125,7 +125,7 @@ enum class Backdrop {
     /** A calm cool wash: blue-grey by day, deep slate by night. */
     MIST {
         override fun base(dark: Boolean) = if (dark) Color(0xFF0D111C) else Color(0xFFF3F5FA)
-        override fun draw(scope: DrawScope, dark: Boolean) = with(scope) {
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
             val colors = if (dark) listOf(Color(0xFF16203A), Color(0xFF0D111C), Color(0xFF0B0E17)) else listOf(Color(0xFFE2E9F7), Color(0xFFF3F5FA), Color(0xFFF7F4FA))
             drawRect(Brush.verticalGradient(colors))
             glow(if (dark) Color(0x332F5BB0) else Color(0x3398B8F0), 1f, 0.05f, 0.9f)
@@ -138,7 +138,7 @@ enum class Backdrop {
     /** Soft peach light at the top by day, a warm rose glow at night. */
     DAWN {
         override fun base(dark: Boolean) = if (dark) Color(0xFF110D13) else Color(0xFFFAF7F4)
-        override fun draw(scope: DrawScope, dark: Boolean) = with(scope) {
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
             val top = if (dark) Color(0xFF2A1520) else Color(0xFFFDE7DC)
             drawRect(Brush.verticalGradient(listOf(top, base(dark)), endY = size.height * 0.55f))
             glow(if (dark) Color(0x40A8475F) else Color(0x30F6B6C8), 0.9f, 0f, 0.8f)
@@ -147,7 +147,7 @@ enum class Backdrop {
     /** Northern lights: a green-teal band across the top. */
     NORDLYS {
         override fun base(dark: Boolean) = if (dark) Color(0xFF071014) else Color(0xFFF1F6F5)
-        override fun draw(scope: DrawScope, dark: Boolean) = with(scope) {
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
             glow(if (dark) Color(0x5514806A) else Color(0x3366D2B4), 0.15f, 0f, 0.9f)
             glow(if (dark) Color(0x44205C9E) else Color(0x2C7FB2F0), 0.85f, 0.08f, 0.8f)
         }
@@ -155,21 +155,36 @@ enum class Backdrop {
     /** Danish: warm paper by day, near-black at night, with one red light in the top corner. */
     DANISH {
         override fun base(dark: Boolean) = if (dark) Color(0xFF0F0A0C) else Color(0xFFF5F3EF)
-        override fun draw(scope: DrawScope, dark: Boolean) = scope.glow(if (dark) Color(0x55A0102A) else Color(0x26E0002A), 0.05f, -0.02f, 1.1f)
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = scope.glow(if (dark) Color(0x55A0102A) else Color(0x26E0002A), 0.05f, -0.02f, 1.1f)
     },
     /** A diagonal blend, lavender to blue by day, indigo to violet at night. */
     MESH {
         override fun base(dark: Boolean) = if (dark) Color(0xFF0C0B1A) else Color(0xFFF2F1FA)
-        override fun draw(scope: DrawScope, dark: Boolean) = with(scope) {
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
             val colors = if (dark) listOf(Color(0xFF1B1640), Color(0xFF0C0B1A), Color(0xFF0E1A33)) else listOf(Color(0xFFEDE6FB), Color(0xFFF4F3FA), Color(0xFFE3EEFB))
             drawRect(Brush.linearGradient(colors, Offset.Zero, Offset(size.width, size.height)))
+        }
+    },
+    /** A neutral ground with a big soft light in the chosen accent colour, and a smaller one below. */
+    ACCENT_GLOW {
+        override fun base(dark: Boolean) = if (dark) Color(0xFF0C0D12) else Color(0xFFF4F4F7)
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
+            glow(accent.copy(alpha = if (dark) 0.30f else 0.16f), 0.1f, 0f, 1f)
+            glow(accent.copy(alpha = if (dark) 0.14f else 0.08f), 0.9f, 1f, 0.9f)
+        }
+    },
+    /** The accent colour washes down from the top and fades out by the middle of the screen. */
+    ACCENT_WASH {
+        override fun base(dark: Boolean) = if (dark) Color(0xFF0C0D12) else Color(0xFFF5F5F8)
+        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
+            drawRect(Brush.verticalGradient(listOf(accent.copy(alpha = if (dark) 0.26f else 0.14f), Color.Transparent), endY = size.height * 0.6f))
         }
     };
 
     /** The flat colour under the drawing; null keeps the palette's own. */
     open fun base(dark: Boolean): Color? = null
 
-    open fun draw(scope: DrawScope, dark: Boolean) = Unit
+    open fun draw(scope: DrawScope, dark: Boolean, accent: Color) = Unit
 }
 
 private fun DrawScope.glow(color: Color, x: Float, y: Float, radius: Float) {
