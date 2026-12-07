@@ -72,7 +72,7 @@ class ReadingScreensTest : UiTest() {
 
     @Test
     fun lastTextWrapsToTheFirst() {
-        launch(Route.Reading(22))
+        launch(Route.Reading(39))
         answerAll(correct = true)
         click("Перевірити відповіді")
         click("Наступний текст")

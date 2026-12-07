@@ -81,7 +81,7 @@ class TopicsScreenTest : UiTest() {
         g.repository.addCustomWord(trem)
         g.repository.learnTopic(LearningRepository.MY_WORDS)
         launch(Route.Topics, g)
-        assertTrue(exists("✓ Тему пройдено · 1 слів"))
+        assertTrue(exists("✓ пройдено"))
     }
 
     @Test

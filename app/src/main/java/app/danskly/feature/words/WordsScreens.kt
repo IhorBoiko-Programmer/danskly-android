@@ -113,16 +113,20 @@ fun TopicsScreen(graph: AppGraph) {
         Subtitle("${plural(repo.words.size, "слово", "слова", "слів")} · ${plural(repo.topics.size, "тема", "теми", "тем")} · ${repo.level.label}")
         // A search bar on top, then the four ways in as one even row of tiles, instead of a long list.
         SearchBar { graph.navigator.open(Route.Search) }
-        val mine = repo.topTopics.map { t -> t to repo.wordsIn(t.name) }
+        // «Мої слова» is always the fourth tile, even before the first word of one's own.
+        val mine = LearningRepository.MY_WORDS
+        val myWords = repo.wordsIn(mine)
         Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val c = TileColors.list
             ActionTile(R.drawable.ic_add, "Додати", "своє слово", c[0]) { graph.navigator.open(Route.AddWord(null)) }
             ActionTile(R.drawable.ic_camera, "З фото", "нові слова", c[1]) { graph.navigator.open(Route.PhotoWords) }
             ActionTile(R.drawable.ic_list, "Усі слова", "${repo.words.size}", c[2]) { graph.navigator.open(Route.Topic(null)) }
-            mine.forEach { (t, words) ->
-                val known = words.count { progress.isKnown(it) }
-                ActionTile(R.drawable.ic_star, t.name, if (words.isEmpty()) "порожньо" else "$known з ${words.size}", c[3]) { graph.navigator.open(Route.Topic(t.name)) }
+            val note = when {
+                myWords.isEmpty() -> "порожньо"
+                progress.isTopicDone(mine, myWords) -> "✓ пройдено"
+                else -> "${myWords.count { progress.isKnown(it) }} з ${myWords.size}"
             }
+            ActionTile(R.drawable.ic_star, mine, note, c[3]) { graph.navigator.open(Route.Topic(mine)) }
         }
         val goal = progress.settings.goal
         if (goal != null && repo.recommendedTopics.isNotEmpty()) {
