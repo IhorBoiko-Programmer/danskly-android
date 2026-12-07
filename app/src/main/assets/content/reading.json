@@ -872,5 +872,651 @@
    }
   ],
   "titleDa": "Sådan fungerer dansk demokrati"
+ },
+ {
+  "title": "У супермаркеті",
+  "kind": "Діалог",
+  "icon": "🛒",
+  "level": 1,
+  "da": "Kunde: Undskyld, hvor er mælken?\nMedarbejder: Den står bagerst i butikken, ved osten.\nKunde: Tak. Har I også havremælk?\nMedarbejder: Ja, den står på hylden ved siden af.\nKunde: Super. Og hvor kan jeg betale?\nMedarbejder: Kassen er ved udgangen. Du kan også bruge selvbetjening.\nKunde: Tusind tak.",
+  "uk": "Покупець: Перепрошую, де молоко?\nПрацівник: Воно в глибині магазину, біля сиру.\nПокупець: Дякую. А вівсяне молоко у вас є?\nПрацівник: Так, воно на полиці поруч.\nПокупець: Чудово. А де можна заплатити?\nПрацівник: Каса біля виходу. Можна також скористатися касою самообслуговування.\nПокупець: Щиро дякую.",
+  "questions": [
+   {
+    "question": "Hvor står mælken?",
+    "hint": "Де стоїть молоко?",
+    "options": [
+     "Bagerst i butikken ved osten.",
+     "Ved udgangen.",
+     "Ved brødet."
+    ]
+   },
+   {
+    "question": "Hvad spørger kunden også om?",
+    "hint": "Про що ще питає покупець?",
+    "options": [
+     "Havremælk.",
+     "Æg.",
+     "Kaffe."
+    ]
+   },
+   {
+    "question": "Hvor er kassen?",
+    "hint": "Де каса?",
+    "options": [
+     "Ved udgangen.",
+     "Bagerst i butikken.",
+     "Ved hylden med ost."
+    ]
+   }
+  ],
+  "titleDa": "I supermarkedet"
+ },
+ {
+  "title": "Моя родина",
+  "kind": "Розповідь",
+  "icon": "👨‍👩‍👧",
+  "level": 1,
+  "da": "Jeg hedder Ivan, og jeg bor i Aarhus med min familie. Min kone hedder Natalia. Hun arbejder på et hospital. Vi har to børn. Vores søn er otte år og går i skole. Vores datter er tre år og går i børnehave. Om weekenden går vi tit en tur i skoven. Om aftenen spiser vi sammen og taler om dagen.",
+  "uk": "Мене звати Іван, і я живу в Орхусі зі своєю родиною. Мою дружину звати Наталія. Вона працює в лікарні. У нас двоє дітей. Нашому синові вісім років, і він ходить до школи. Нашій доньці три роки, і вона ходить у садок. На вихідних ми часто гуляємо в лісі. Увечері ми разом вечеряємо й говоримо про те, як минув день.",
+  "questions": [
+   {
+    "question": "Hvor arbejder Natalia?",
+    "hint": "Де працює Наталія?",
+    "options": [
+     "På et hospital.",
+     "I en skole.",
+     "I en børnehave."
+    ]
+   },
+   {
+    "question": "Hvor gammel er datteren?",
+    "hint": "Скільки років доньці?",
+    "options": [
+     "Tre år.",
+     "Otte år.",
+     "Seks år."
+    ]
+   },
+   {
+    "question": "Hvad gør familien om weekenden?",
+    "hint": "Що родина робить на вихідних?",
+    "options": [
+     "De går en tur i skoven.",
+     "De ser fjernsyn hele dagen.",
+     "De arbejder."
+    ]
+   }
+  ],
+  "titleDa": "Min familie"
+ },
+ {
+  "title": "SMS: запізнюся",
+  "kind": "Повідомлення",
+  "icon": "📱",
+  "level": 1,
+  "da": "Hej Lise! Undskyld, jeg er lidt forsinket. Bussen kom ikke, så jeg tager den næste. Jeg er der cirka kl. 18.20 i stedet for kl. 18. Du må gerne bestille et bord, hvis du er der først. Jeg vil gerne have en kop te. Vi ses snart! Kh Oksana",
+  "uk": "Привіт, Лісе! Вибач, я трохи запізнююся. Автобус не приїхав, тож я сяду на наступний. Буду приблизно о 18:20 замість 18:00. Можеш замовити столик, якщо прийдеш першою. Я хотіла б чашку чаю. До зустрічі! Обіймаю, Оксана",
+  "questions": [
+   {
+    "question": "Hvorfor er Oksana forsinket?",
+    "hint": "Чому Оксана запізнюється?",
+    "options": [
+     "Bussen kom ikke.",
+     "Hun var syg.",
+     "Hun arbejdede længe."
+    ]
+   },
+   {
+    "question": "Hvornår kommer hun?",
+    "hint": "Коли вона прийде?",
+    "options": [
+     "Cirka kl. 18.20.",
+     "Kl. 18.",
+     "Kl. 19."
+    ]
+   },
+   {
+    "question": "Hvad vil Oksana drikke?",
+    "hint": "Що хоче випити Оксана?",
+    "options": [
+     "Te.",
+     "Kaffe.",
+     "Vand."
+    ]
+   }
+  ],
+  "titleDa": "Sms: Jeg er forsinket"
+ },
+ {
+  "title": "Квиток на потяг",
+  "kind": "Діалог",
+  "icon": "🚆",
+  "level": 1,
+  "da": "Rejsende: Hej. Jeg skal til Odense i dag. Hvad koster en billet?\nMedarbejder: En voksenbillet koster 279 kroner.\nRejsende: Hvornår kører det næste tog?\nMedarbejder: Om tyve minutter, fra spor 5.\nRejsende: Skal jeg have en pladsbillet?\nMedarbejder: Det er ikke nødvendigt, men det er en god idé om fredagen.\nRejsende: Okay, så tager jeg også en pladsbillet.",
+  "uk": "Пасажир: Добрий день. Мені сьогодні треба до Оденсе. Скільки коштує квиток?\nПрацівник: Квиток для дорослого коштує 279 крон.\nПасажир: Коли відправляється наступний потяг?\nПрацівник: За двадцять хвилин, з колії 5.\nПасажир: Мені потрібна плацкарта (бронювання місця)?\nПрацівник: Не обов’язково, але по п’ятницях це гарна ідея.\nПасажир: Гаразд, тоді візьму й бронювання місця.",
+  "questions": [
+   {
+    "question": "Hvor skal den rejsende hen?",
+    "hint": "Куди їде пасажир?",
+    "options": [
+     "Til Odense.",
+     "Til Aarhus.",
+     "Til Aalborg."
+    ]
+   },
+   {
+    "question": "Fra hvilket spor kører toget?",
+    "hint": "З якої колії відправляється потяг?",
+    "options": [
+     "Spor 5.",
+     "Spor 2.",
+     "Spor 7."
+    ]
+   },
+   {
+    "question": "Hvad køber den rejsende også?",
+    "hint": "Що пасажир купує ще?",
+    "options": [
+     "En pladsbillet.",
+     "En kop kaffe.",
+     "Et månedskort."
+    ]
+   }
+  ],
+  "titleDa": "En togbillet"
+ },
+ {
+  "title": "Вихідні в парку",
+  "kind": "Розповідь",
+  "icon": "🌳",
+  "level": 1,
+  "da": "I lørdags var vejret dejligt. Solen skinnede, og det var 22 grader. Vi tog en madkurv med til parken. Børnene legede på legepladsen, og vi sad på et tæppe og spiste sandwich og jordbær. Om eftermiddagen købte vi is. Vi kom hjem klokken fem. Det var en rigtig god dag.",
+  "uk": "Минулої суботи була чудова погода. Світило сонце, було 22 градуси. Ми взяли з собою кошик з їжею до парку. Діти гралися на дитячому майданчику, а ми сиділи на ковдрі й їли сендвічі та полуницю. По обіді ми купили морозиво. Додому ми повернулися о п’ятій. Це був справді гарний день.",
+  "questions": [
+   {
+    "question": "Hvordan var vejret?",
+    "hint": "Яка була погода?",
+    "options": [
+     "Solen skinnede, og det var varmt.",
+     "Det regnede hele dagen.",
+     "Det var koldt og blæsende."
+    ]
+   },
+   {
+    "question": "Hvad spiste de i parken?",
+    "hint": "Що вони їли в парку?",
+    "options": [
+     "Sandwich og jordbær.",
+     "Pizza og kage.",
+     "Suppe og brød."
+    ]
+   },
+   {
+    "question": "Hvornår kom de hjem?",
+    "hint": "Коли вони повернулися додому?",
+    "options": [
+     "Klokken fem.",
+     "Klokken tre.",
+     "Klokken otte."
+    ]
+   }
+  ],
+  "titleDa": "En weekend i parken"
+ },
+ {
+  "title": "У лікаря",
+  "kind": "Діалог",
+  "icon": "🩺",
+  "level": 2,
+  "da": "Læge: Goddag. Hvad kan jeg hjælpe med?\nPatient: Jeg har haft ondt i ryggen i to uger. Det er værst om morgenen.\nLæge: Har du løftet noget tungt?\nPatient: Ja, vi flyttede for nylig, og jeg bar mange kasser.\nLæge: Det lyder som en muskel. Du skal bevæge dig, men undgå tunge løft. Du kan tage en smertestillende pille, hvis det gør meget ondt.\nPatient: Skal jeg komme igen?\nLæge: Hvis det ikke er bedre om en uge, så ring og bestil en ny tid.",
+  "uk": "Лікар: Добрий день. Чим можу допомогти?\nПацієнт: У мене вже два тижні болить спина. Найгірше зранку.\nЛікар: Ви піднімали щось важке?\nПацієнт: Так, ми нещодавно переїхали, і я носив багато коробок.\nЛікар: Схоже на м’яз. Вам треба рухатися, але уникайте піднімання важкого. Можете випити знеболювальну таблетку, якщо дуже болить.\nПацієнт: Мені прийти ще раз?\nЛікар: Якщо за тиждень не стане краще, зателефонуйте й запишіться знову.",
+  "questions": [
+   {
+    "question": "Hvor længe har patienten haft ondt?",
+    "hint": "Скільки часу в пацієнта болить?",
+    "options": [
+     "I to uger.",
+     "I to dage.",
+     "I en måned."
+    ]
+   },
+   {
+    "question": "Hvorfor tror lægen, det er en muskel?",
+    "hint": "Чому лікар думає, що це м’яз?",
+    "options": [
+     "Patienten har båret mange tunge kasser.",
+     "Patienten har haft feber.",
+     "Patienten er faldet på cyklen."
+    ]
+   },
+   {
+    "question": "Hvad skal patienten gøre, hvis det ikke bliver bedre?",
+    "hint": "Що робити пацієнтові, якщо не покращиться?",
+    "options": [
+     "Ringe og bestille en ny tid om en uge.",
+     "Tage på skadestuen med det samme.",
+     "Holde op med at bevæge sig."
+    ]
+   }
+  ],
+  "titleDa": "Hos lægen"
+ },
+ {
+  "title": "Лист сусідам: свято двору",
+  "kind": "Лист",
+  "icon": "🎉",
+  "level": 2,
+  "da": "Kære naboer\n\nLørdag den 14. juni holder vi gårdfest fra kl. 15. Foreningen sørger for grill, borde og drikkevarer. Vi beder hver familie om at tage en ret med til fællesbordet, fx en salat eller en kage. Der bliver leg for børnene og musik om aftenen. Skriv jer på listen i opgangen senest den 7. juni, så vi ved, hvor mange vi bliver.\n\nVi glæder os til at se jer!\nBestyrelsen",
+  "uk": "Шановні сусіди!\n\nУ суботу, 14 червня, з 15:00 ми влаштовуємо свято у дворі. Об’єднання подбає про гриль, столи й напої. Просимо кожну родину принести страву на спільний стіл, наприклад салат чи пиріг. Будуть ігри для дітей і музика ввечері. Запишіться у список у під’їзді не пізніше 7 червня, щоб ми знали, скільки нас буде.\n\nЧекаємо на вас!\nПравління",
+  "questions": [
+   {
+    "question": "Hvad sørger foreningen for?",
+    "hint": "Про що подбає об’єднання?",
+    "options": [
+     "Grill, borde og drikkevarer.",
+     "Mad til alle.",
+     "Gaver til børnene."
+    ]
+   },
+   {
+    "question": "Hvad skal hver familie tage med?",
+    "hint": "Що має принести кожна родина?",
+    "options": [
+     "En ret til fællesbordet.",
+     "Deres egen grill.",
+     "Stole og borde."
+    ]
+   },
+   {
+    "question": "Hvornår skal man skrive sig på listen?",
+    "hint": "Коли треба записатися у список?",
+    "options": [
+     "Senest den 7. juni.",
+     "Senest den 14. juni.",
+     "På dagen for festen."
+    ]
+   }
+  ],
+  "titleDa": "Brev til naboerne: gårdfest"
+ },
+ {
+  "title": "Новина: в бібліотеці можна позичати інструменти",
+  "kind": "Новина",
+  "icon": "🧰",
+  "level": 2,
+  "da": "Fra næste måned kan man låne værktøj på hovedbiblioteket. Man kan låne fx en boremaskine, en stige eller en symaskine i op til en uge. Det er gratis, men man skal have et lånerkort. Ideen er at spare penge og passe på miljøet, fordi mange kun bruger værktøj nogle få gange om året. Biblioteket håber, at ordningen bliver populær, og vil måske udvide den til flere biblioteker.",
+  "uk": "З наступного місяця в центральній бібліотеці можна буде позичати інструменти. Наприклад, дриль, драбину чи швейну машинку — на термін до тижня. Це безкоштовно, але потрібен читацький квиток. Ідея в тому, щоб заощадити гроші й берегти довкілля, бо багато хто користується інструментами лише кілька разів на рік. Бібліотека сподівається, що послуга стане популярною, і, можливо, поширить її на інші бібліотеки.",
+  "questions": [
+   {
+    "question": "Hvor længe kan man låne værktøj?",
+    "hint": "На скільки можна позичити інструменти?",
+    "options": [
+     "Op til en uge.",
+     "En måned.",
+     "En dag."
+    ]
+   },
+   {
+    "question": "Hvad skal man have for at låne?",
+    "hint": "Що потрібно, щоб позичити?",
+    "options": [
+     "Et lånerkort.",
+     "Et pas.",
+     "Et depositum på 500 kr."
+    ]
+   },
+   {
+    "question": "Hvorfor har biblioteket startet ordningen?",
+    "hint": "Навіщо бібліотека запустила послугу?",
+    "options": [
+     "For at spare penge og passe på miljøet.",
+     "Fordi folk ikke læser bøger mere.",
+     "For at sælge værktøj."
+    ]
+   }
+  ],
+  "titleDa": "Nyhed: Lån værktøj på biblioteket"
+ },
+ {
+  "title": "Блог: перший робочий день",
+  "kind": "Розповідь",
+  "icon": "💼",
+  "level": 2,
+  "da": "I går var min første dag som køkkenmedhjælper på en restaurant. Jeg var meget nervøs, men mine kolleger var søde. Kokken viste mig køkkenet og forklarede reglerne for hygiejne. Jeg skulle skære grøntsager og vaske op. Det var travlt, især om aftenen, og jeg forstod ikke alt, hvad de sagde. Men jeg spurgte, og de forklarede det gerne igen. Efter vagten spiste vi sammen. Jeg glæder mig til i morgen.",
+  "uk": "Учора був мій перший день помічником на кухні в ресторані. Я дуже хвилювався, але колеги були привітні. Кухар показав мені кухню й пояснив правила гігієни. Я мав нарізати овочі й мити посуд. Було багато роботи, особливо ввечері, і я не все розумів, що вони казали. Але я питав, і вони охоче пояснювали ще раз. Після зміни ми разом поїли. Чекаю на завтра.",
+  "questions": [
+   {
+    "question": "Hvad arbejder skribenten som?",
+    "hint": "Ким працює автор?",
+    "options": [
+     "Køkkenmedhjælper.",
+     "Tjener.",
+     "Kok."
+    ]
+   },
+   {
+    "question": "Hvad gjorde han, når han ikke forstod noget?",
+    "hint": "Що він робив, коли щось не розумів?",
+    "options": [
+     "Han spurgte, og kollegerne forklarede igen.",
+     "Han gik hjem.",
+     "Han brugte en oversætter-app."
+    ]
+   },
+   {
+    "question": "Hvordan var aftenen?",
+    "hint": "Яким був вечір?",
+    "options": [
+     "Travl.",
+     "Stille.",
+     "Kedelig."
+    ]
+   }
+  ],
+  "titleDa": "Blog: Min første arbejdsdag"
+ },
+ {
+  "title": "Оголошення: курси плавання",
+  "kind": "Оголошення",
+  "icon": "🏊",
+  "level": 2,
+  "da": "Kan du ikke svømme? Det er aldrig for sent at lære det! Svømmehallen tilbyder et kursus for voksne begyndere hver tirsdag kl. 19–20 i otte uger. Holdet er lille, højst ti deltagere, og instruktøren taler både dansk og engelsk. Prisen er 600 kr. Du skal selv tage badetøj og håndklæde med. Tilmelding på svømmehallens hjemmeside.",
+  "uk": "Не вмієте плавати? Навчитися ніколи не пізно! Басейн пропонує курс для дорослих початківців щовівторка о 19–20 протягом восьми тижнів. Група маленька, не більше десяти учасників, а інструктор говорить і данською, і англійською. Ціна — 600 крон. Купальник і рушник треба взяти з собою. Записатися можна на сайті басейну.",
+  "questions": [
+   {
+    "question": "Hvornår er kurset?",
+    "hint": "Коли відбувається курс?",
+    "options": [
+     "Tirsdag kl. 19–20.",
+     "Torsdag kl. 19–20.",
+     "Lørdag formiddag."
+    ]
+   },
+   {
+    "question": "Hvor mange kan være på holdet?",
+    "hint": "Скільки людей може бути в групі?",
+    "options": [
+     "Højst ti.",
+     "Højst tyve.",
+     "Fem."
+    ]
+   },
+   {
+    "question": "Hvad skal man selv tage med?",
+    "hint": "Що треба взяти з собою?",
+    "options": [
+     "Badetøj og håndklæde.",
+     "Svømmebriller og badehætte.",
+     "Mad og drikke."
+    ]
+   }
+  ],
+  "titleDa": "Svømmekursus for voksne"
+ },
+ {
+  "title": "Розмова з вихователькою",
+  "kind": "Діалог",
+  "icon": "🧸",
+  "level": 2,
+  "da": "Pædagog: Hej Anna. Har du to minutter?\nAnna: Ja, selvfølgelig. Er der noget galt?\nPædagog: Nej, slet ikke. Mila har haft en god dag. Hun legede meget med de andre børn. Men hun var lidt træt efter frokost.\nAnna: Hun sov ikke så godt i nat.\nPædagog: Det forstår jeg. I morgen tager vi på tur til skoven, så hun skal have regntøj og gummistøvler med.\nAnna: Godt, det husker jeg. Hvornår kommer I tilbage?\nPædagog: Vi er tilbage kl. 14.",
+  "uk": "Вихователька: Привіт, Анно. Маєте дві хвилинки?\nАнна: Так, звісно. Щось сталося?\nВихователька: Ні, зовсім ні. У Міли був гарний день. Вона багато гралася з іншими дітьми. Але після обіду була трохи втомлена.\nАнна: Вона погано спала цієї ночі.\nВихователька: Розумію. Завтра ми йдемо на прогулянку до лісу, тож їй треба взяти дощовик і гумові чоботи.\nАнна: Добре, запам’ятаю. Коли ви повернетеся?\nВихователька: Ми повернемося о 14:00.",
+  "questions": [
+   {
+    "question": "Hvordan har Milas dag været?",
+    "hint": "Як минув день Міли?",
+    "options": [
+     "God — hun legede meget.",
+     "Dårlig — hun græd meget.",
+     "Hun var syg."
+    ]
+   },
+   {
+    "question": "Hvorfor var Mila træt?",
+    "hint": "Чому Міла була втомлена?",
+    "options": [
+     "Hun sov ikke godt i nat.",
+     "Hun havde løbet meget.",
+     "Hun havde feber."
+    ]
+   },
+   {
+    "question": "Hvad skal Mila have med i morgen?",
+    "hint": "Що Міла має взяти завтра?",
+    "options": [
+     "Regntøj og gummistøvler.",
+     "En madpakke og en bog.",
+     "Badetøj."
+    ]
+   }
+  ],
+  "titleDa": "Samtale med pædagogen"
+ },
+ {
+  "title": "Стаття: датчани та велосипед",
+  "kind": "Стаття",
+  "icon": "🚲",
+  "level": 3,
+  "da": "I Danmark ejer ni ud af ti voksne en cykel, og i København cykler næsten halvdelen af indbyggerne til arbejde eller uddannelse. Det skyldes ikke kun, at landet er fladt. Kommunerne har i årtier investeret i brede cykelstier, grønne bølger ved lyskryds og parkering ved stationer. Samtidig er det ofte hurtigere at cykle end at køre bil i byerne. Kritikere peger dog på, at cykelkulturen er langt svagere i landområder, hvor afstandene er større, og at flere ulykker skyldes, at cyklisterne kører for stærkt. Elcyklen kan måske ændre billedet, fordi den gør lange ture nemmere.",
+  "uk": "У Данії дев’ятеро з десяти дорослих мають велосипед, а в Копенгагені майже половина мешканців їздить велосипедом на роботу чи навчання. Причина не лише в тому, що країна рівнинна. Комуни десятиліттями вкладали кошти в широкі велодоріжки, «зелену хвилю» на світлофорах і паркування біля станцій. Водночас у містах на велосипеді часто швидше, ніж машиною. Утім, критики зауважують, що в сільській місцевості, де відстані більші, велокультура значно слабша, а частина аварій стається через те, що велосипедисти їдуть надто швидко. Електровелосипед, можливо, змінить картину, бо полегшує довгі поїздки.",
+  "questions": [
+   {
+    "question": "Hvor mange voksne danskere ejer en cykel?",
+    "hint": "Скільки дорослих данців мають велосипед?",
+    "options": [
+     "Ni ud af ti.",
+     "Halvdelen.",
+     "Tre ud af fire."
+    ]
+   },
+   {
+    "question": "Hvad har kommunerne investeret i?",
+    "hint": "У що вкладали кошти комуни?",
+    "options": [
+     "Cykelstier, grønne bølger og parkering.",
+     "Gratis cykler til alle.",
+     "Flere parkeringspladser til biler."
+    ]
+   },
+   {
+    "question": "Hvorfor kan elcyklen ændre billedet?",
+    "hint": "Чому електровелосипед може змінити картину?",
+    "options": [
+     "Den gør lange ture nemmere.",
+     "Den er billigere end en almindelig cykel.",
+     "Den må køre på motorvejen."
+    ]
+   }
+  ],
+  "titleDa": "Danskerne og cyklen"
+ },
+ {
+  "title": "Інтерв'ю: як я відкрив свою справу",
+  "kind": "Інтерв'ю",
+  "icon": "🧁",
+  "level": 3,
+  "da": "Journalist: Du åbnede dit bageri for to år siden. Hvordan begyndte det?\nYulia: Jeg bagte kager til venner og kolleger, og mange sagde, at jeg burde sælge dem. Først solgte jeg på et marked om lørdagen.\nJournalist: Hvad var det sværeste?\nYulia: Bureaukratiet. Jeg skulle forstå regler om moms, fødevarekontrol og regnskab — på dansk. Heldigvis fik jeg gratis rådgivning hos kommunens erhvervskontor.\nJournalist: Hvad vil du sige til andre, der drømmer om at starte selv?\nYulia: Start i det små, lav en realistisk plan, og vær ikke bange for at bede om hjælp. Man lærer undervejs.",
+  "uk": "Журналіст: Ви відкрили свою пекарню два роки тому. З чого все почалося?\nЮлія: Я пекла торти для друзів і колег, і багато хто казав, що мені варто їх продавати. Спочатку я продавала на ринку по суботах.\nЖурналіст: Що було найважче?\nЮлія: Бюрократія. Мені треба було розібратися в правилах про ПДВ, харчовий контроль і бухгалтерію — данською. На щастя, я отримала безкоштовну консультацію в бізнес-офісі комуни.\nЖурналіст: Що ви скажете іншим, хто мріє почати власну справу?\nЮлія: Починайте з малого, складіть реалістичний план і не бійтеся просити про допомогу. Вчишся по ходу.",
+  "questions": [
+   {
+    "question": "Hvordan begyndte Yulia at sælge kager?",
+    "hint": "Як Юлія почала продавати торти?",
+    "options": [
+     "På et marked om lørdagen.",
+     "I et supermarked.",
+     "Gennem en app."
+    ]
+   },
+   {
+    "question": "Hvad var det sværeste for hende?",
+    "hint": "Що було для неї найважчим?",
+    "options": [
+     "Reglerne og bureaukratiet.",
+     "At bage kagerne.",
+     "At finde kunder."
+    ]
+   },
+   {
+    "question": "Hvor fik hun gratis rådgivning?",
+    "hint": "Де вона отримала безкоштовну консультацію?",
+    "options": [
+     "Hos kommunens erhvervskontor.",
+     "Hos banken.",
+     "På sprogskolen."
+    ]
+   }
+  ],
+  "titleDa": "Interview: Min egen virksomhed"
+ },
+ {
+  "title": "Думка: чи потрібна чотириденка?",
+  "kind": "Думка",
+  "icon": "🗓️",
+  "level": 3,
+  "da": "Flere danske virksomheder eksperimenterer med en arbejdsuge på fire dage. Tilhængerne mener, at medarbejderne bliver mere effektive og mindre stressede, når de har en ekstra fridag. Nogle forsøg viser, at sygefraværet falder, og at det bliver lettere at rekruttere. Modstanderne påpeger, at modellen ikke passer til alle brancher. En sygeplejerske eller en buschauffør kan ikke bare løse de samme opgaver på kortere tid. Desuden kan lange arbejdsdage gøre det sværere for forældre at hente børn. Personligt tror jeg, at løsningen er fleksibilitet frem for én model for alle.",
+  "uk": "Дедалі більше данських компаній експериментують із чотириденним робочим тижнем. Прихильники вважають, що працівники стають ефективнішими й менш напруженими, коли мають додатковий вихідний. Деякі експерименти показують, що кількість лікарняних зменшується, а наймати людей стає легше. Противники наголошують, що модель підходить не всім галузям. Медсестра чи водій автобуса не можуть просто виконати ту саму роботу за коротший час. Крім того, довгі робочі дні можуть ускладнити батькам те, щоб забирати дітей. Особисто я вважаю, що рішення — гнучкість, а не одна модель для всіх.",
+  "questions": [
+   {
+    "question": "Hvad mener tilhængerne?",
+    "hint": "Що думають прихильники?",
+    "options": [
+     "Medarbejderne bliver mere effektive og mindre stressede.",
+     "Lønnen stiger automatisk.",
+     "Alle brancher kan bruge modellen."
+    ]
+   },
+   {
+    "question": "Hvorfor passer modellen ikke til alle?",
+    "hint": "Чому модель підходить не всім?",
+    "options": [
+     "Nogle job kan ikke gøres på kortere tid.",
+     "Det er forbudt ved lov.",
+     "Danskerne vil ikke have fri."
+    ]
+   },
+   {
+    "question": "Hvad er skribentens holdning?",
+    "hint": "Яка позиція автора?",
+    "options": [
+     "Fleksibilitet frem for én model for alle.",
+     "Alle skal have firedagesuge.",
+     "Arbejdsugen skal være længere."
+    ]
+   }
+  ],
+  "titleDa": "Debat: Firedagesugen"
+ },
+ {
+  "title": "Новина: менше харчових відходів",
+  "kind": "Новина",
+  "icon": "🥕",
+  "level": 3,
+  "da": "Danskerne smider omkring 700.000 tons spiselig mad ud hvert år. Nu vil regeringen halvere madspildet inden 2030. Supermarkederne skal blandt andet sælge varer med kort holdbarhed billigere og samarbejde med organisationer, der giver overskudsmad til hjemløse. Desuden skal mærkningen ændres, så flere varer får teksten »bedst før, ofte god efter«. Undersøgelser viser nemlig, at mange forbrugere smider mad ud, så snart datoen er overskredet, selvom den stadig kan spises. Eksperter understreger, at husholdningerne står for den største del af spildet.",
+  "uk": "Данці щороку викидають близько 700 000 тонн їстівної їжі. Тепер уряд хоче вдвічі скоротити харчові відходи до 2030 року. Супермаркети, зокрема, мають продавати товари з коротким терміном придатності дешевше й співпрацювати з організаціями, які передають надлишки їжі безхатченкам. Крім того, маркування зміниться, і на більшій кількості товарів буде напис «найкраще до, часто добре й після». Дослідження показують, що багато покупців викидають їжу, щойно мине дата, хоча її ще можна їсти. Експерти наголошують, що найбільша частка відходів припадає на домогосподарства.",
+  "questions": [
+   {
+    "question": "Hvad er regeringens mål?",
+    "hint": "Яка мета уряду?",
+    "options": [
+     "At halvere madspildet inden 2030.",
+     "At forbyde supermarkeder at smide mad ud.",
+     "At gøre mad billigere for alle."
+    ]
+   },
+   {
+    "question": "Hvad betyder den nye mærkning?",
+    "hint": "Що означає нове маркування?",
+    "options": [
+     "At maden ofte er god efter datoen.",
+     "At maden skal smides ud på datoen.",
+     "At maden er økologisk."
+    ]
+   },
+   {
+    "question": "Hvem står for det største madspild?",
+    "hint": "На кого припадає найбільше відходів?",
+    "options": [
+     "Husholdningerne.",
+     "Supermarkederne.",
+     "Restauranterne."
+    ]
+   }
+  ],
+  "titleDa": "Nyhed: Mindre madspild"
+ },
+ {
+  "title": "Подкаст: як вивчити данську",
+  "kind": "Подкаст",
+  "icon": "🎧",
+  "level": 3,
+  "da": "Vært: Velkommen til dagens afsnit. I studiet har jeg Omar, som kom til Danmark for fire år siden og i dag taler flydende dansk. Omar, hvad var dit vigtigste råd?\nOmar: At tale, selvom man laver fejl. I starten skiftede danskerne til engelsk, så snart de hørte min accent. Så jeg sagde høfligt: »Må vi tale dansk? Jeg øver mig.« Det hjalp.\nVært: Hvad gjorde du ellers?\nOmar: Jeg hørte podcasts på cyklen og så danske serier med danske undertekster. Og jeg meldte mig til en fodboldklub. Der lærte jeg mere hverdagssprog end på skolen.\nVært: Hvad var sværest?\nOmar: Udtalen. Ord som »rødgrød« og alle de stumme bogstaver. Men man vænner sig til det.",
+  "uk": "Ведучий: Вітаю в сьогоднішньому випуску. У студії зі мною Омар, який приїхав до Данії чотири роки тому, а сьогодні вільно говорить данською. Омаре, яка була твоя найважливіша порада?\nОмар: Говорити, навіть якщо робиш помилки. Спочатку данці переходили на англійську, щойно чули мій акцент. Тож я ввічливо казав: «Можна говорити данською? Я практикуюся». Це допомагало.\nВедучий: Що ти робив ще?\nОмар: Я слухав подкасти на велосипеді й дивився данські серіали з данськими субтитрами. І записався до футбольного клубу. Там я вивчив більше повсякденної мови, ніж у школі.\nВедучий: Що було найважче?\nОмар: Вимова. Слова на кшталт «rødgrød» і всі ці німі літери. Але до цього звикаєш.",
+  "questions": [
+   {
+    "question": "Hvad gjorde Omar, når danskerne skiftede til engelsk?",
+    "hint": "Що робив Омар, коли данці переходили на англійську?",
+    "options": [
+     "Han bad høfligt om at tale dansk.",
+     "Han talte også engelsk.",
+     "Han holdt op med at tale."
+    ]
+   },
+   {
+    "question": "Hvor lærte han mest hverdagssprog?",
+    "hint": "Де він вивчив найбільше повсякденної мови?",
+    "options": [
+     "I en fodboldklub.",
+     "På sprogskolen.",
+     "På arbejdet."
+    ]
+   },
+   {
+    "question": "Hvad var sværest for Omar?",
+    "hint": "Що було найважчим для Омара?",
+    "options": [
+     "Udtalen.",
+     "Grammatikken.",
+     "At skrive."
+    ]
+   }
+  ],
+  "titleDa": "Podcast: Sådan lærer du dansk"
+ },
+ {
+  "title": "Лист-скарга до інтернет-магазину",
+  "kind": "Лист",
+  "icon": "📦",
+  "level": 3,
+  "da": "Til kundeservice\n\nDen 3. marts bestilte jeg en støvsuger hos jer (ordrenummer 48213). Ifølge jeres hjemmeside skulle den leveres inden for tre hverdage, men den kom først efter to uger. Da jeg åbnede pakken, viste det sig desuden, at ledningen var beskadiget, så støvsugeren ikke kan bruges. Jeg har vedhæftet billeder af skaden. Jeg ønsker enten at få en ny støvsuger eller pengene tilbage, og jeg forventer, at I betaler returfragten. Jeg ser frem til jeres svar inden for en uge.\n\nMed venlig hilsen\nDmytro Kovalenko",
+  "uk": "До служби підтримки клієнтів\n\n3 березня я замовив у вас пилосос (номер замовлення 48213). Згідно з вашим сайтом, його мали доставити протягом трьох робочих днів, але він прийшов лише через два тижні. Відкривши посилку, я до того ж виявив, що шнур пошкоджений, тож пилососом неможливо користуватися. Додаю фото пошкодження. Я хочу або отримати новий пилосос, або повернути гроші, і очікую, що ви оплатите зворотну доставку. Чекаю на вашу відповідь протягом тижня.\n\nЗ повагою\nДмитро Коваленко",
+  "questions": [
+   {
+    "question": "Hvad var problemet med leveringen?",
+    "hint": "Яка проблема була з доставкою?",
+    "options": [
+     "Den tog to uger i stedet for tre dage.",
+     "Pakken kom til en forkert adresse.",
+     "Han fik to støvsugere."
+    ]
+   },
+   {
+    "question": "Hvad var der galt med støvsugeren?",
+    "hint": "Що було не так із пилососом?",
+    "options": [
+     "Ledningen var beskadiget.",
+     "Den var den forkerte farve.",
+     "Den larmede for meget."
+    ]
+   },
+   {
+    "question": "Hvad ønsker Dmytro?",
+    "hint": "Чого хоче Дмитро?",
+    "options": [
+     "En ny støvsuger eller pengene tilbage.",
+     "En rabat på næste køb.",
+     "At de ringer til ham."
+    ]
+   }
+  ],
+  "titleDa": "Klage til en webshop"
  }
 ]

@@ -21,7 +21,7 @@ class ContentParserTest {
         assertEquals(setOf(1, 2, 3), content.writingTasks.map { it.level }.toSet())
         assertTrue(content.writingTasks.all { it.icon != "📝" && it.sample.length > 100 })
         assertEquals(12, content.writingPhrases.size)
-        assertEquals(23, content.reading.size)
+        assertEquals(40, content.reading.size)
         assertEquals(setOf(1, 2, 3), content.reading.map { it.level }.toSet())
         content.reading.forEach { t -> assertTrue(t.title, t.questions.size == 3 && t.questions.all { it.options.size == 3 }) }
         assertTrue(content.verbs.size >= 130)
