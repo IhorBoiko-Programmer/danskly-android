@@ -1,18 +1,25 @@
 package app.danskly.feature.quiz
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -124,6 +133,10 @@ private fun QuizSetup(
     }
 }
 
+private const val FULL_TURN = 360f
+private const val START_ANGLE = -90f
+private const val PERCENT = 100f
+
 private val QuizMode.icon get() = when (this) {
     QuizMode.TRANSLATE -> "📖"
     QuizMode.REVERSE -> "✍️"
@@ -208,35 +221,52 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
 @Composable
 private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onNew: () -> Unit) {
     val p = LocalPalette.current
-    val emoji = when {
-        round.percent >= 90 -> "🏆"
-        round.percent >= 70 -> "🎉"
-        round.percent >= 50 -> "👍"
-        else -> "💪"
-    }
+    val good = if (round.passed) p.ok else p.accent
     ScreenColumn {
-        Text(emoji, fontSize = 64.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
-        Text(
-            "${round.correct} з ${round.size}",
-            fontSize = 34.sp,
-            fontWeight = FontWeight.Bold,
-            color = p.ink,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().testTag("quiz-score"),
-        )
-        Subtitle("Правильно ${round.percent}%", center = true)
-        Text(
-            when {
-                !round.passed -> "Для проходження потрібно $PASS_PERCENT%. Повтори слова й спробуй ще раз."
-                toLearn == 0 -> "✓ Тему пройдено!"
-                else -> "✓ Тест складено!"
-            },
-            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("topic-result"),
-            color = if (round.passed) p.ok else p.muted,
-            fontWeight = if (round.passed) FontWeight.Bold else FontWeight.Normal,
-            fontSize = if (round.passed) 20.sp else 15.sp,
-            textAlign = TextAlign.Center,
-        )
+        // A ring that fills to the score, the score inside, and a bar that shows how far the pass mark is.
+        Glass(Modifier.padding(top = 8.dp), radius = 24.dp, padding = 20.dp) {
+            Box(Modifier.align(Alignment.CenterHorizontally).size(150.dp), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val stroke = Stroke(12.dp.toPx(), cap = StrokeCap.Round)
+                    drawArc(p.line, 0f, FULL_TURN, false, style = stroke)
+                    drawArc(good, START_ANGLE, FULL_TURN * round.percent / PERCENT, false, style = stroke)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("${round.percent}%", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = p.ink)
+                    Text("правильно", fontSize = 13.sp, color = p.muted)
+                }
+            }
+            Text(
+                "${round.correct} з ${round.size}",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = p.ink,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("quiz-score"),
+            )
+            Text(
+                when {
+                    !round.passed -> "Для проходження потрібно $PASS_PERCENT%. Повтори слова й спробуй ще раз."
+                    toLearn == 0 -> "✓ Тему пройдено!"
+                    else -> "✓ Тест складено!"
+                },
+                Modifier.fillMaxWidth().padding(top = 6.dp).testTag("topic-result"),
+                color = if (round.passed) p.ok else p.muted,
+                fontWeight = if (round.passed) FontWeight.Bold else FontWeight.Normal,
+                fontSize = if (round.passed) 18.sp else 14.sp,
+                textAlign = TextAlign.Center,
+            )
+            // The bar to the pass mark: filled to the score, with a thin line where 80% is.
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 16.dp).height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
+                Box(Modifier.fillMaxHeight().fillMaxWidth(round.percent / PERCENT).clip(RoundedCornerShape(50)).background(good))
+                Box(Modifier.offset(x = maxWidth * (PASS_PERCENT / PERCENT)).fillMaxHeight().width(2.dp).background(p.ink))
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                Text("0%", Modifier.weight(1f), color = p.muted, fontSize = 11.sp)
+                Text("поріг $PASS_PERCENT%", color = p.muted, fontSize = 11.sp)
+                Text("100%", Modifier.weight(1f), color = p.muted, fontSize = 11.sp, textAlign = TextAlign.End)
+            }
+        }
         // The topic turns green only when its words are learned too.
         if (round.passed && toLearn > 0) Subtitle("Щоб пройти тему, вивчи в картках решту слів: $toLearn", center = true)
         if (round.mistakes.isNotEmpty()) {
