@@ -370,8 +370,11 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                         message = null
                         scope.launch {
                             message = try {
-                                val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.newWordsPrompt(topic, words))), json = true)
-                                val added = AiTasks.parseNewWords(reply.text, topic).count { repo.addCustomWord(it) is AddWordResult.Added }
+                                val group = repo.topics.firstOrNull { it.name == topic }?.group.orEmpty()
+                                val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.newWordsPrompt(topic, words, group))), json = true)
+                                // In a part-of-speech topic a stray sentence is dropped, so «Сполучники» get only conjunctions.
+                                val fresh = AiTasks.parseNewWords(reply.text, topic).filterNot { AiTasks.wordsOnly(group) && AiTasks.isPhrase(it.danish) }
+                                val added = fresh.count { repo.addCustomWord(it) is AddWordResult.Added }
                                 if (added > 0) "Додано нових слів і виразів: $added" else "Нового не знайшлося, спробуй ще раз."
                             } catch (e: AiException) {
                                 e.message

@@ -6,6 +6,7 @@ import app.danskly.core.model.Example
 import app.danskly.core.model.Word
 import app.danskly.core.model.WritingTask
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -138,5 +139,23 @@ class AiTasksTest {
             return
         }
         throw AssertionError("Expected BAD_RESPONSE")
+    }
+
+    @Test
+    fun partsOfSpeechAskForThatPartOnlyAndPhrasesTopicsForPhrases() {
+        val conj = AiTasks.newWordsPrompt("Сполучники", emptyList(), "Службові слова")
+        assertTrue(conj.contains("12 нових данських слів") && conj.contains("тільки сполучники") && !conj.contains("4 корисні вирази"))
+        assertTrue(AiTasks.newWordsPrompt("Рух", emptyList(), "Дієслова").contains("в інфінітиві з at"))
+        assertTrue(AiTasks.newWordsPrompt("Риси", emptyList(), "Прикметники").contains("лише прикметники"))
+        assertTrue(AiTasks.newWordsPrompt("Щоденні розмови", emptyList(), "Корисні вирази").contains("10 нових корисних данських виразів"))
+        assertTrue(AiTasks.newWordsPrompt("Подорожі", emptyList(), "Місто й подорожі").contains("8 нових данських слів і 4 корисні вирази"))
+        assertTrue(AiTasks.wordsOnly("Службові слова"))
+        assertFalse(AiTasks.wordsOnly("Корисні вирази"))
+    }
+
+    @Test
+    fun phrasesAreToldFromWords() {
+        listOf("Hvordan går det med dig?", "Jeg tror, at det passer godt.", "Pas på!", "jeg kan ikke komme i dag").forEach { assertTrue(it, AiTasks.isPhrase(it)) }
+        listOf("fordi", "så snart", "ikke kun … men også", "efter at").forEach { assertFalse(it, AiTasks.isPhrase(it)) }
     }
 }

@@ -55,12 +55,44 @@ object AiTasks {
         return details.copy(forms = details.forms.take(MAX_FORMS), examples = details.examples.take(MAX_EXAMPLES), phrases = details.phrases.take(MAX_PHRASES))
     }
 
-    fun newWordsPrompt(topic: String, existing: List<Word>): String =
-        "$TEACHER\nДай 8 нових данських слів і 4 корисні вирази рівня A2–B1 на тему «$topic», яких немає в цьому списку: " +
-            existing.joinToString(", ") { it.display } +
-            ". Вирази — короткі готові фрази чи речення, які справді кажуть у такій ситуації (наприклад «Kan jeg få en kvittering?»). " +
-            "Для іменників став en або et. Поверни ЛИШЕ JSON-масив рядків у форматі \"данське|переклад українською\", " +
-            "наприклад [\"en bil|автомобіль\",\"at køre|їхати\",\"Hvor ligger stationen?|Де вокзал?\"].$JSON_ONLY"
+    /**
+     * New words for [topic]. In a part-of-speech group (verbs, adjectives, small words) only that part of speech
+     * comes back, never phrases; in «Корисні вирази» only phrases; elsewhere words and a few phrases.
+     */
+    fun newWordsPrompt(topic: String, existing: List<Word>, group: String = ""): String {
+        val known = existing.joinToString(", ") { it.display }
+        val ask = when (group) {
+            in PARTS_OF_SPEECH -> "Дай 12 нових данських слів рівня A2–B1 для теми «$topic» (розділ «$group»), яких немає в цьому списку: $known. " +
+                "Кожне слово мусить бути саме тим, що в назві теми: ${PARTS_OF_SPEECH.getValue(group)} " +
+                "Жодних речень, виразів, питань чи фраз з інших частин мови. Поверни ЛИШЕ JSON-масив рядків у форматі " +
+                "\"данське|переклад українською\", наприклад [\"fordi|тому що\",\"selvom|хоча\"]."
+            PHRASES -> "Дай 10 нових корисних данських виразів рівня A2–B1 на тему «$topic», яких немає в цьому списку: $known. " +
+                "Лише короткі готові фрази чи речення, які справді кажуть у житті (наприклад «Kan jeg få en kvittering?»). " +
+                "Поверни ЛИШЕ JSON-масив рядків у форматі \"данське|переклад українською\"."
+            else -> "Дай 8 нових данських слів і 4 корисні вирази рівня A2–B1 на тему «$topic», яких немає в цьому списку: $known. " +
+                "Вирази — короткі готові фрази чи речення, які справді кажуть у такій ситуації (наприклад «Kan jeg få en kvittering?»). " +
+                "Для іменників став en або et. Поверни ЛИШЕ JSON-масив рядків у форматі \"данське|переклад українською\", " +
+                "наприклад [\"en bil|автомобіль\",\"at køre|їхати\",\"Hvor ligger stationen?|Де вокзал?\"]."
+        }
+        return "$TEACHER\n$ask$JSON_ONLY"
+    }
+
+    /** Groups whose topics are one part of speech, and how the AI should keep to it. */
+    val PARTS_OF_SPEECH = mapOf(
+        "Дієслова" to "лише дієслова, в інфінітиві з at (наприклад «at vaske»).",
+        "Прикметники" to "лише прикметники в основній формі (наприклад «glad»).",
+        "Службові слова" to "лише слова цієї групи — наприклад, у темі «Сполучники» тільки сполучники, у «Прийменниках» тільки прийменники.",
+    )
+
+    private const val PHRASES = "Корисні вирази"
+
+    /** Whether new words for a topic of [group] must be single words, not phrases or sentences. */
+    fun wordsOnly(group: String): Boolean = group in PARTS_OF_SPEECH
+
+    /** A sentence or a question, not a word: ends with . ? ! or runs over four words. */
+    fun isPhrase(danish: String): Boolean = danish.trimEnd().lastOrNull() in setOf('.', '?', '!') || danish.split(' ').count { part -> part.any(Char::isLetter) } > MAX_WORDS_IN_WORD
+
+    private const val MAX_WORDS_IN_WORD = 4
 
     /** Parses "en bil|автомобіль" entries, skipping anything malformed. */
     /**
