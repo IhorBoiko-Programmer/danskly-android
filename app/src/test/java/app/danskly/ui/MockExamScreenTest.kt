@@ -271,8 +271,8 @@ class MockExamScreenTest : UiTest() {
         tap("grade:1")
         assertTrue(has("feedback:1"))
         tap("task:0:B")
-        assertTrue("clock " + exists("⏱ 1:30:00"), compose.onAllNodes(androidx.compose.ui.test.isSelected()).fetchSemanticsNodes().any { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == "task:0:B" })
         assertTrue(exists("Opgave B · Mad i mit hjemland og i Danmark"))
+        tag("task:0:B").assertIsSelected()
         assertTrue(ai.requests.last().single().content.contains("Prøve i Dansk 2 (рівень A2–B1)"))
     }
 
