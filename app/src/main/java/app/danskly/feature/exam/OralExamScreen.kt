@@ -9,8 +9,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -173,7 +176,7 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
     ScreenColumn {
         LargeTitle(exam.title)
         Subtitle("${exam.part.title(exam.level)} · відповідь ${minOf(exam.answered + 1, exam.part.answers)} з ${exam.part.answers}")
-        talk?.let { Pictures(it) }
+        talk?.let { Pictures(it, translated = exam.isOver) }
         exam.turns.forEachIndexed { i, t -> Bubble(t.examiner, t.text, Modifier.testTag("turn:$i")) }
         when {
             exam.waitsForExaminer && error == null -> Bubble(true, null, Modifier, if (exam.part == OralPart.PAIR) "Партнер думає" else "Екзаменатор думає")
@@ -209,14 +212,15 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
 }
 
 @Composable
-private fun Pictures(talk: PictureTalk) {
+private fun Pictures(talk: PictureTalk, translated: Boolean) {
     val p = LocalPalette.current
-    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    // Both pictures are the same height, and, as on the real exam, in Danish only until the talk is over.
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         talk.pictures.forEachIndexed { i, pic ->
-            Glass(Modifier.weight(1f).testTag("picture:$i"), padding = 12.dp) {
+            Glass(Modifier.weight(1f).fillMaxHeight().testTag("picture:$i"), padding = 12.dp) {
                 Text(pic.emoji, fontSize = 40.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Text(pic.danish, color = p.ink, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
-                Text(pic.ukrainian, color = p.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
+                if (translated) Text(pic.ukrainian, color = p.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
             }
         }
     }
