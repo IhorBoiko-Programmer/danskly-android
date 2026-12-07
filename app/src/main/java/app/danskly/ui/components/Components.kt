@@ -57,7 +57,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
@@ -92,109 +91,27 @@ import app.danskly.core.navigation.Route
 import app.danskly.core.speech.Speaker
 import app.danskly.core.text.TextTools
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.Palette
 
 /** The speaker used by every "listen" button. Provided once at the top of the app. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker> { error("Speaker not provided") }
 
-/** The aurora: soft pink, blue and violet glows behind the frosted-glass surfaces. */
+/** The ground: the chosen accent colour washes down from the top and fades out by the middle of the screen. */
 @Composable
 fun AppBackground(content: @Composable () -> Unit) {
     val p = LocalPalette.current
-    val backdrop = LocalBackdrop.current
-    val dark = p.background.luminance() < HALF
+    val strength = if (p.background.luminance() < HALF) DARK_WASH else LIGHT_WASH
     Box(
         Modifier
             .fillMaxSize()
-            .background(backdrop.base(dark) ?: p.background)
-            .drawBehind { if (backdrop == Backdrop.AURORA) aurora(p) else backdrop.draw(this, dark, p.accent) },
+            .background(p.background)
+            .drawBehind { drawRect(Brush.verticalGradient(listOf(p.accent.copy(alpha = strength), Color.Transparent), endY = size.height * WASH_END)) },
     ) { content() }
 }
 
-private fun DrawScope.aurora(p: Palette) {
-    drawCircle(Brush.radialGradient(listOf(p.blobWarm, Color.Transparent), Offset(size.width * 0.1f, 0f), size.width * 0.9f), size.width * 0.9f, Offset(size.width * 0.1f, 0f))
-    drawCircle(Brush.radialGradient(listOf(p.blobCool, Color.Transparent), Offset(size.width, size.height * 0.3f), size.width), size.width, Offset(size.width, size.height * 0.3f))
-    val violet = Offset(size.width * 0.4f, size.height)
-    drawCircle(Brush.radialGradient(listOf(p.blobViolet, Color.Transparent), violet, size.width * 1.1f), size.width * 1.1f, violet)
-}
-
-/** Background ideas, each with a light and a dark version, to compare side by side. */
-enum class Backdrop {
-    /** The pink, blue and violet glows the app has now. */
-    AURORA,
-    /** A calm cool wash: blue-grey by day, deep slate by night. */
-    MIST {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF0D111C) else Color(0xFFF3F5FA)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
-            val colors = if (dark) listOf(Color(0xFF16203A), Color(0xFF0D111C), Color(0xFF0B0E17)) else listOf(Color(0xFFE2E9F7), Color(0xFFF3F5FA), Color(0xFFF7F4FA))
-            drawRect(Brush.verticalGradient(colors))
-            glow(if (dark) Color(0x332F5BB0) else Color(0x3398B8F0), 1f, 0.05f, 0.9f)
-        }
-    },
-    /** Plain: near-white grey or graphite, the cards carry all the colour. */
-    CLEAN {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF101114) else Color(0xFFF2F3F6)
-    },
-    /** Soft peach light at the top by day, a warm rose glow at night. */
-    DAWN {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF110D13) else Color(0xFFFAF7F4)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
-            val top = if (dark) Color(0xFF2A1520) else Color(0xFFFDE7DC)
-            drawRect(Brush.verticalGradient(listOf(top, base(dark)), endY = size.height * 0.55f))
-            glow(if (dark) Color(0x40A8475F) else Color(0x30F6B6C8), 0.9f, 0f, 0.8f)
-        }
-    },
-    /** Northern lights: a green-teal band across the top. */
-    NORDLYS {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF071014) else Color(0xFFF1F6F5)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
-            glow(if (dark) Color(0x5514806A) else Color(0x3366D2B4), 0.15f, 0f, 0.9f)
-            glow(if (dark) Color(0x44205C9E) else Color(0x2C7FB2F0), 0.85f, 0.08f, 0.8f)
-        }
-    },
-    /** Danish: warm paper by day, near-black at night, with one red light in the top corner. */
-    DANISH {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF0F0A0C) else Color(0xFFF5F3EF)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = scope.glow(if (dark) Color(0x55A0102A) else Color(0x26E0002A), 0.05f, -0.02f, 1.1f)
-    },
-    /** A diagonal blend, lavender to blue by day, indigo to violet at night. */
-    MESH {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF0C0B1A) else Color(0xFFF2F1FA)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
-            val colors = if (dark) listOf(Color(0xFF1B1640), Color(0xFF0C0B1A), Color(0xFF0E1A33)) else listOf(Color(0xFFEDE6FB), Color(0xFFF4F3FA), Color(0xFFE3EEFB))
-            drawRect(Brush.linearGradient(colors, Offset.Zero, Offset(size.width, size.height)))
-        }
-    },
-    /** A neutral ground with a big soft light in the chosen accent colour, and a smaller one below. */
-    ACCENT_GLOW {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF0C0D12) else Color(0xFFF4F4F7)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
-            glow(accent.copy(alpha = if (dark) 0.30f else 0.16f), 0.1f, 0f, 1f)
-            glow(accent.copy(alpha = if (dark) 0.14f else 0.08f), 0.9f, 1f, 0.9f)
-        }
-    },
-    /** The accent colour washes down from the top and fades out by the middle of the screen. */
-    ACCENT_WASH {
-        override fun base(dark: Boolean) = if (dark) Color(0xFF0C0D12) else Color(0xFFF5F5F8)
-        override fun draw(scope: DrawScope, dark: Boolean, accent: Color) = with(scope) {
-            drawRect(Brush.verticalGradient(listOf(accent.copy(alpha = if (dark) 0.26f else 0.14f), Color.Transparent), endY = size.height * 0.6f))
-        }
-    };
-
-    /** The flat colour under the drawing; null keeps the palette's own. */
-    open fun base(dark: Boolean): Color? = null
-
-    open fun draw(scope: DrawScope, dark: Boolean, accent: Color) = Unit
-}
-
-private fun DrawScope.glow(color: Color, x: Float, y: Float, radius: Float) {
-    val center = Offset(size.width * x, size.height * y)
-    drawCircle(Brush.radialGradient(listOf(color, Color.Transparent), center, size.width * radius), size.width * radius, center)
-}
-
-val LocalBackdrop = staticCompositionLocalOf { Backdrop.AURORA }
-
 private const val HALF = 0.5f
+private const val LIGHT_WASH = 0.14f
+private const val DARK_WASH = 0.26f
+private const val WASH_END = 0.6f
 
 /**
  * Whether the screen shows a large title and whether that title has scrolled out of sight. The top bar shows

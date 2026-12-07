@@ -59,7 +59,7 @@ fun IntroScreen(season: Season? = null, onDone: () -> Unit) {
         onDone()
     }
     val p = LocalPalette.current
-    // The same aurora as the rest of the app, with the red logo tile as the one strong colour.
+    // The same accent-washed ground as the rest of the app, with the red logo tile as the one strong colour.
     AppBackground {
         Box(
             Modifier

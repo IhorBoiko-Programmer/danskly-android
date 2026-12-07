@@ -22,14 +22,11 @@ data class Palette(
     val accent: Color,
     val ok: Color,
     val bad: Color,
-    val blobWarm: Color,
-    val blobCool: Color,
-    val blobViolet: Color,
 )
 
-/** "Aurora and glass", light: a pale lavender ground with soft pink, blue and violet glows, frosted white cards. */
+/** Light: a near-white ground washed with the accent colour at the top, frosted white cards. */
 val LightPalette = Palette(
-    background = Color(0xFFE9EBF5),
+    background = Color(0xFFF5F5F8),
     glass = Color(0x9EFFFFFF),
     ink = Color(0xFF14152A),
     muted = Color(0xFF5A5D7C),
@@ -37,14 +34,11 @@ val LightPalette = Palette(
     accent = Color(0xFFC8102E),
     ok = Color(0xFF1F7A36),
     bad = Color(0xFFC40012),
-    blobWarm = Color(0xFFF7C3D0),
-    blobCool = Color(0xFFC4D6FA),
-    blobViolet = Color(0xFFD7CBF7),
 )
 
-/** "Aurora and glass", dark: a deep blue-violet night with crimson, blue and violet glows, smoky glass cards. */
+/** Dark: a near-black ground washed with the accent colour at the top, smoky glass cards. */
 val DarkPalette = Palette(
-    background = Color(0xFF0A0C18),
+    background = Color(0xFF0C0D12),
     glass = Color(0x8C1E2036),
     ink = Color(0xFFF2F3FA),
     muted = Color(0xFFA2A5C0),
@@ -52,9 +46,6 @@ val DarkPalette = Palette(
     accent = Color(0xFFFF6B81),
     ok = Color(0xFF30D158),
     bad = Color(0xFFFF6961),
-    blobWarm = Color(0xFF52142E),
-    blobCool = Color(0xFF15386E),
-    blobViolet = Color(0xFF341A5C),
 )
 
 val LocalPalette = staticCompositionLocalOf { LightPalette }

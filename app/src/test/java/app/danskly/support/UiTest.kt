@@ -67,7 +67,6 @@ abstract class UiTest {
         g: AppGraph = testGraph(),
         dark: Boolean? = false,
         intro: Boolean = false,
-        backdrop: app.danskly.ui.components.Backdrop = app.danskly.ui.components.Backdrop.AURORA,
     ) {
         graph = g
         route?.let { graph.navigator.open(it) }
@@ -75,7 +74,6 @@ abstract class UiTest {
             CompositionLocalProvider(
                 LocalUriHandler provides uriHandler,
                 androidx.activity.compose.LocalActivityResultRegistryOwner provides resultsOwner,
-                app.danskly.ui.components.LocalBackdrop provides backdrop,
             ) { DansklyApp(graph, dark, showIntro = intro) }
         }
         compose.waitForIdle()
