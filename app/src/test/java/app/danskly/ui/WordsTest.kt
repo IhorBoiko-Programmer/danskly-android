@@ -312,9 +312,9 @@ class AddWordScreenTest : UiTest() {
     @Test
     fun suggestsTheTopicAWordFitsUntilOneIsPicked() {
         launch(Route.AddWord(null))
-        assertTrue(exists("${LearningRepository.MY_WORDS}  ▾"))
+        assertTrue(exists(LearningRepository.MY_WORDS))
         compose.onNodeWithTag("field-danish").performTextInput("sundhed")
-        assertTrue(exists("Здоров’я  ▾"))
+        assertTrue(exists("Здоров’я"))
         assertTrue(exists("Пропоную тему за схожими словами — можна змінити"))
         compose.onNodeWithTag("field-ukrainian").performTextInput("здоров’я")
         click("Зберегти слово")
@@ -327,7 +327,7 @@ class AddWordScreenTest : UiTest() {
         clickTag("topic-picker")
         click("Одяг")
         compose.onNodeWithTag("field-danish").performTextInput("sundhed")
-        assertTrue(exists("Одяг  ▾"))
+        assertTrue(exists("Одяг"))
         assertFalse(exists("Пропоную тему за схожими словами — можна змінити"))
     }
 

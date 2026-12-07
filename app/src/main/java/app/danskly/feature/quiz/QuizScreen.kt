@@ -1,12 +1,19 @@
 package app.danskly.feature.quiz
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,7 +24,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,8 +42,8 @@ import app.danskly.core.exercise.asChoice
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.Chip
 import app.danskly.ui.components.Glass
+import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.Note
@@ -87,7 +98,6 @@ fun QuizScreen(graph: AppGraph, topic: String) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuizSetup(
     topic: String,
@@ -102,11 +112,51 @@ private fun QuizSetup(
         LargeTitle("Тест теми", danish = "Emnetest")
         Subtitle("$topic · $questions питань, по одному на кожне слово")
         Text("Склади тест на $PASS_PERCENT% — і тему буде пройдено ✓", color = p.ok, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
-        SectionTitle("Як питати", "Sådan bliver du spurgt")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            modes.forEach { m -> Chip(m.label, selected = m == mode) { onMode(m) } }
+        SectionTitle("Формат тесту", "Testform")
+        // Even cards, two by two, each saying what the learner will do, instead of a wrapping row of chips.
+        modes.chunked(2).forEach { row ->
+            Row(Modifier.padding(bottom = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { m -> ModeCard(m, m == mode) { onMode(m) } }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
         }
         PrimaryButton("Почати тест", Modifier.fillMaxWidth().padding(top = 20.dp).testTag("start-test"), onClick = onStart)
+    }
+}
+
+private val QuizMode.icon get() = when (this) {
+    QuizMode.TRANSLATE -> "📖"
+    QuizMode.REVERSE -> "✍️"
+    QuizMode.LISTEN -> "🎧"
+    QuizMode.ARTICLE -> "🔤"
+}
+
+private val QuizMode.hint get() = when (this) {
+    QuizMode.TRANSLATE -> "Бачиш данське слово — обираєш переклад"
+    QuizMode.REVERSE -> "Бачиш українське — згадуєш данське"
+    QuizMode.LISTEN -> "Чуєш слово — обираєш переклад"
+    QuizMode.ARTICLE -> "Вгадуєш рід іменника"
+}
+
+/** One way to be asked: an icon, the name and what you will do; the chosen one gets an accent outline and tint. */
+@Composable
+private fun RowScope.ModeCard(mode: QuizMode, selected: Boolean, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clip(shape)
+            .background(if (selected) p.accent.copy(alpha = ICON_TINT) else p.glass)
+            .border(if (selected) 2.dp else 1.dp, if (selected) p.accent else p.line, shape)
+            .clickable(role = Role.RadioButton, onClick = onClick)
+            .semantics { this.selected = selected }
+            .padding(14.dp),
+    ) {
+        Text(mode.icon, fontSize = 22.sp)
+        Text(mode.label, Modifier.padding(top = 6.dp), color = if (selected) p.accent else p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(mode.hint, color = p.muted, fontSize = 12.sp, lineHeight = 16.sp)
     }
 }
 

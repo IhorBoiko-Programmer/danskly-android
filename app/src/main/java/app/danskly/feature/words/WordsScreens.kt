@@ -32,6 +32,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +53,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
@@ -82,7 +84,6 @@ import app.danskly.core.navigation.Route
 import app.danskly.feature.today.FlipCard
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Chip
-import app.danskly.ui.components.DanishLetters
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.EmptyState
 import app.danskly.ui.components.Glass
@@ -94,7 +95,6 @@ import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.RowDivider
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
-import app.danskly.ui.components.Segmented
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
@@ -229,7 +229,7 @@ private fun ActionRow(@DrawableRes icon: Int, title: String, note: String, color
 }
 
 @Composable
-private fun RowDivider() = Box(Modifier.padding(start = 66.dp).fillMaxWidth().height(1.dp).background(LocalPalette.current.line))
+private fun InsetDivider() = Box(Modifier.padding(start = 66.dp).fillMaxWidth().height(1.dp).background(LocalPalette.current.line))
 
 private const val DISABLED_ROW = 0.5f
 
@@ -360,11 +360,11 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                     ActionRow(R.drawable.ic_section_grammar, "Правила: ${repo.content.grammar[rules].title}", "Коротко й з прикладами", c[1], "rules") {
                         graph.navigator.open(Route.GrammarSection(rules))
                     }
-                    RowDivider()
+                    InsetDivider()
                 }
                 ActionRow(R.drawable.ic_add, "Додати своє слово", "Слово чи вираз у цю тему", c[0], "add") { graph.navigator.open(Route.AddWord(topic)) }
                 if (topic != null && graph.isAiConfigured) {
-                    RowDivider()
+                    InsetDivider()
                     ActionRow(R.drawable.ic_section_tutor, "Підібрати слова й вирази", "ШІ додасть нові до теми", c[3], "ai", enabled = !loading) {
                         loading = true
                         message = null
@@ -590,51 +590,81 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
     ScreenColumn {
         LargeTitle("Нове слово", danish = "Nyt ord")
         Subtitle("Слова з уроків, з роботи чи з життя")
-        OutlinedTextField(
-            value = danish,
-            onValueChange = {
-                danish = it
-                CustomWordFactory.detectKind(it.text)?.let { k -> kind = k }
-            },
-            label = { Text("Данською") },
-            placeholder = { Text("наприклад: bog") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("field-danish"),
-        )
-        DanishLetters { letter ->
-            val t = danish.text
-            val start = danish.selection.min
-            val end = danish.selection.max
-            danish = TextFieldValue(t.substring(0, start) + letter + t.substring(end), TextRange(start + letter.length))
-        }
-        OutlinedTextField(
-            value = ukrainian,
-            onValueChange = { ukrainian = it },
-            label = { Text("Переклад українською") },
-            placeholder = { Text("наприклад: книга") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("field-ukrainian"),
-        )
-        Text("Частина мови", fontWeight = FontWeight.SemiBold, color = p.ink, modifier = Modifier.padding(top = 12.dp))
-        Segmented(
-            listOf(WordKind.NOUN_EN to "Іменник en", WordKind.NOUN_ET to "Іменник et", WordKind.VERB to "Дієслово", WordKind.OTHER to "Інше"),
-            kind,
-        ) { kind = it }
-        Text("Тема", fontWeight = FontWeight.SemiBold, color = p.ink, modifier = Modifier.padding(top = 12.dp))
-        Box {
-            Text(
-                "$target  ▾",
-                Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 6.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(p.glass)
-                    .border(1.dp, p.line, RoundedCornerShape(14.dp))
-                    .clickable(role = Role.DropdownList) { menuOpen = true }
-                    .padding(14.dp)
-                    .testTag("topic-picker"),
-                color = p.ink,
+        // The word and its translation in one card, each with a small flag label; the Danish letters sit by the label.
+        Glass(Modifier.padding(top = 4.dp), padding = 14.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FieldLabel("🇩🇰  Данською", Modifier.weight(1f))
+                listOf("æ", "ø", "å").forEach { letter ->
+                    LetterKey(letter) {
+                        val t = danish.text
+                        val start = danish.selection.min
+                        val end = danish.selection.max
+                        danish = TextFieldValue(t.substring(0, start) + letter + t.substring(end), TextRange(start + letter.length))
+                    }
+                }
+            }
+            OutlinedTextField(
+                value = danish,
+                onValueChange = {
+                    danish = it
+                    CustomWordFactory.detectKind(it.text)?.let { k -> kind = k }
+                },
+                placeholder = { Text("наприклад: en bog") },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                colors = fieldColors(),
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("field-danish"),
             )
+            FieldLabel("🇺🇦  Українською", Modifier.padding(top = 14.dp))
+            OutlinedTextField(
+                value = ukrainian,
+                onValueChange = { ukrainian = it },
+                placeholder = { Text("наприклад: книга") },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                colors = fieldColors(),
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("field-ukrainian"),
+            )
+        }
+        SectionTitle("Частина мови")
+        // Four even cards, two by two, each with a short example, instead of a cramped segmented strip.
+        val kinds = listOf(
+            Triple(WordKind.NOUN_EN, "Іменник en", "en bog"),
+            Triple(WordKind.NOUN_ET, "Іменник et", "et hus"),
+            Triple(WordKind.VERB, "Дієслово", "at gå"),
+            Triple(WordKind.OTHER, "Інше", "god, her, og"),
+        )
+        kinds.chunked(2).forEach { row ->
+            Row(Modifier.padding(bottom = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { (k, title, example) -> KindCard(title, example, kind == k) { kind = k } }
+            }
+        }
+        SectionTitle("Тема")
+        Box {
+            Glass {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(onClickLabel = "Вибрати тему", role = Role.DropdownList) { menuOpen = true }
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                        .testTag("topic-picker"),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+                        Icon(painterResource(R.drawable.ic_list), contentDescription = null, tint = p.accent, modifier = Modifier.size(22.dp))
+                    }
+                    Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                        Text(target, color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 21.sp)
+                        Text(
+                            if (!picked && suggested != LearningRepository.MY_WORDS) "Пропоную тему за схожими словами — можна змінити" else "Натисни, щоб змінити",
+                            color = p.muted,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                        )
+                    }
+                    Text("▾", color = p.muted, fontSize = 16.sp)
+                }
+            }
             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 topics.forEach { t ->
                     DropdownMenuItem(text = { Text(t) }, onClick = {
@@ -645,9 +675,7 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
                 }
             }
         }
-        if (!picked && suggested != LearningRepository.MY_WORDS) {
-            Text("Пропоную тему за схожими словами — можна змінити", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
-        }
+        Spacer(Modifier.height(14.dp))
         message?.let { Note(it) }
         duplicate?.let { d -> SecondaryButton("Відкрити «${d.display}» ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(d.danish)) } }
         PrimaryButton("Зберегти слово", Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -668,6 +696,61 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun FieldLabel(text: String, modifier: Modifier = Modifier) =
+    Text(text, modifier, color = LocalPalette.current.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+
+/** A small round key that types a Danish letter into the field. */
+@Composable
+private fun LetterKey(letter: String, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Box(
+        Modifier
+            .padding(start = 6.dp)
+            .size(36.dp)
+            .clip(CircleShape)
+            .background(p.accent.copy(alpha = ICON_TINT))
+            .clickable(onClickLabel = "Вставити $letter", role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(letter, color = p.accent, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+}
+
+@Composable
+private fun fieldColors() = LocalPalette.current.let { p ->
+    OutlinedTextFieldDefaults.colors(
+        focusedBorderColor = p.accent,
+        unfocusedBorderColor = p.line,
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        cursorColor = p.accent,
+        focusedTextColor = p.ink,
+        unfocusedTextColor = p.ink,
+        focusedPlaceholderColor = p.muted,
+        unfocusedPlaceholderColor = p.muted,
+    )
+}
+
+/** One part of speech: its name and an example; the chosen one gets an accent outline and tint. */
+@Composable
+private fun RowScope.KindCard(title: String, example: String, selected: Boolean, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clip(shape)
+            .background(if (selected) p.accent.copy(alpha = ICON_TINT) else p.glass)
+            .border(if (selected) 2.dp else 1.dp, if (selected) p.accent else p.line, shape)
+            .clickable(role = Role.RadioButton, onClick = onClick)
+            .semantics { this.selected = selected }
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        Text(title, color = if (selected) p.accent else p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Text(example, color = p.muted, fontSize = 13.sp, fontStyle = FontStyle.Italic)
     }
 }
 
