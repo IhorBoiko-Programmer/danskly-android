@@ -92,6 +92,7 @@ import app.danskly.core.navigation.Route
 import app.danskly.core.speech.Speaker
 import app.danskly.core.text.TextTools
 import app.danskly.ui.theme.LocalPalette
+import app.danskly.ui.theme.Palette
 
 /** The speaker used by every "listen" button. Provided once at the top of the app. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker> { error("Speaker not provided") }
