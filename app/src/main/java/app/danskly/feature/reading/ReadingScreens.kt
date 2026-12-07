@@ -59,8 +59,8 @@ fun ReadingListScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     val texts = graph.repository.content.reading
     ScreenColumn {
-        LargeTitle("Читання й слухання", danish = "Læsning og lytning")
-        Subtitle("Короткі тексти з життя в Данії: читай або слухай і відповідай на питання")
+        LargeTitle("Читання", danish = "Læsning")
+        Subtitle("Короткі тексти з життя в Данії: читай, слухай за бажанням і відповідай на питання")
         // The learner's level first, then the others.
         val mine = graph.repository.level
         val byLevel = texts.withIndex().groupBy { it.value.level }

@@ -316,7 +316,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
         is Route.Quiz -> if (route.topic == null) "Бліц" else "Тест"
         Route.Exercises -> "Завдання"
         is Route.Exercise -> route.type.title
-        Route.ReadingList -> "Читання й слухання"
+        Route.ReadingList -> "Читання"
         is Route.Reading -> content.reading[route.index].kind
         Route.Grammar -> "Граматика"
         is Route.GrammarSection -> content.grammar[route.index].title

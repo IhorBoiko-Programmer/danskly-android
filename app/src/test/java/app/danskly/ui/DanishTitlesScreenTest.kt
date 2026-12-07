@@ -35,7 +35,7 @@ class DanishTitlesScreenTest : UiTest() {
     @Test
     fun readingAndWriting() {
         launch(Route.ReadingList)
-        assertTrue(has("da:Læsning og lytning"))
+        assertTrue(has("da:Læsning"))
         assertTrue(has("da:Besked fra sprogskolen"))
         graph.navigator.open(Route.WritingList)
         compose.waitForIdle()
