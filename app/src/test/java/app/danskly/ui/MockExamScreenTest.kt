@@ -266,15 +266,13 @@ class MockExamScreenTest : UiTest() {
         assertTrue(exists("⏱ 1:30:00"))
         tag("task:0:A").assertIsSelected()
         assertTrue(exists("0 слів · мінімум 100"))
-        // Task B can be chosen instead of A.
-        // Let the page finish sliding in first.
-        compose.mainClock.advanceTimeBy(1_000)
-        tap("task:0:B")
-        tag("task:0:B").assertIsSelected()
-        assertTrue(exists("Opgave B · Mad i mit hjemland og i Danmark"))
-        type("exam-text:0", "Jeg spiser rugbrød.")
+        // The e-mail first, then task B instead of A.
         type("exam-text:1", "Hej Jonas!")
         tap("grade:1")
+        assertTrue(has("feedback:1"))
+        tap("task:0:B")
+        assertTrue("clock " + exists("⏱ 1:30:00"), compose.onAllNodes(androidx.compose.ui.test.isSelected()).fetchSemanticsNodes().any { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == "task:0:B" })
+        assertTrue(exists("Opgave B · Mad i mit hjemland og i Danmark"))
         assertTrue(ai.requests.last().single().content.contains("Prøve i Dansk 2 (рівень A2–B1)"))
     }
 
