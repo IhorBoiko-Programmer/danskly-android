@@ -66,7 +66,6 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GoalRing
@@ -170,7 +169,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         if (!progress.settings.tipsSeen) GettingStarted { repo.updateSettings { it.copy(tipsSeen = true) } }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
-            WideTile(R.drawable.ic_section_sun, "Сьогодні", "I dag", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
+            WideTile(R.drawable.ic_section_sun, "Сьогодні", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
                 // The daily goal is the four tasks of «Сьогодні»: the ring fills with each and closes with a pulse.
                 val left = remember(progress) { repo.tasksLeft().size }
                 val tasks = DailyTask.entries.size
@@ -199,22 +198,22 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
             TileRow(
                 2,
                 intro,
-                Tile(R.drawable.ic_section_reading, "Читання", "Læsning", TileColors.reading) { open(Route.ReadingList) },
-                Tile(R.drawable.ic_section_grammar, "Граматика", "Grammatik", TileColors.grammar) { open(Route.Grammar) },
-                Tile(R.drawable.ic_section_pronunciation, "Вимова", "Udtale", TileColors.pronunciation) { open(Route.Pronunciation) },
+                Tile(R.drawable.ic_section_reading, "Читання", TileColors.reading) { open(Route.ReadingList) },
+                Tile(R.drawable.ic_section_grammar, "Граматика", TileColors.grammar) { open(Route.Grammar) },
+                Tile(R.drawable.ic_section_pronunciation, "Вимова", TileColors.pronunciation) { open(Route.Pronunciation) },
             )
             TileRow(
                 5,
                 intro,
-                Tile(R.drawable.ic_section_writing, "Письмо", "Skrivning", TileColors.writing) { open(Route.WritingList) },
-                Tile(R.drawable.ic_section_blitz, "Бліц", "Lynquiz", TileColors.quiz) { open(Route.Quiz(null)) },
-                Tile(R.drawable.ic_section_tutor, "ШІ-тренер", "AI-træner", TileColors.tutor) { open(Route.Tutor) },
+                Tile(R.drawable.ic_section_writing, "Письмо", TileColors.writing) { open(Route.WritingList) },
+                Tile(R.drawable.ic_section_blitz, "Бліц", TileColors.quiz) { open(Route.Quiz(null)) },
+                Tile(R.drawable.ic_section_tutor, "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
             )
         }
     }
 }
 
-private data class Tile(@DrawableRes val icon: Int, val title: String, val danish: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
+private data class Tile(@DrawableRes val icon: Int, val title: String, val colors: Pair<Color, Color>, val onClick: () -> Unit)
 
 @Composable
 private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
@@ -235,7 +234,6 @@ private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
                             color = LocalPalette.current.ink,
                             maxLines = 1,
                         )
-                        DanishLine(t.danish, Modifier.padding(top = 1.dp), fontSize = 11.sp)
                     }
                 }
             }
@@ -244,13 +242,12 @@ private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
 }
 
 @Composable
-private fun WideTile(@DrawableRes icon: Int, title: String, danish: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
+private fun WideTile(@DrawableRes icon: Int, title: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
     TileCard(title, colors, wide = true, onClick = onClick, modifier = modifier) { pressed ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             TileIcon(icon, colors, pressed, size = 74)
             Column(Modifier.padding(start = 16.dp).weight(1f)) {
                 Text(title, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = LocalPalette.current.ink)
-                DanishLine(danish)
                 Text(subtitle, color = LocalPalette.current.muted, fontSize = 13.sp)
                 extra()
             }

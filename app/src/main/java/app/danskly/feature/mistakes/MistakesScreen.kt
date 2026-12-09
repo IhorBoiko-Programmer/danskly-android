@@ -51,7 +51,7 @@ fun MistakesScreen(graph: AppGraph) {
     val due = repo.dueMistakes()
     val color = TileColors.exercises.first
     ScreenColumn {
-        LargeTitle("Мої помилки", danish = "Mine fejl")
+        LargeTitle("Мої помилки")
         Subtitle("Неправильні відповіді з вправ і тестів повертаються через 1, 3 і 7 днів. Три правильні відповіді поспіль — і помилка зникає.")
         if (all.isEmpty()) {
             EmptyState("🎯", "Поки що помилок немає 🎉", "Вони з’являться тут після вправ і тестів тем.")
@@ -66,7 +66,7 @@ fun MistakesScreen(graph: AppGraph) {
                     running = all.sortedBy { it.due }.map { it.question }
                 }
             }
-            SectionTitle("Усі помилки · ${all.size}", "Alle fejl")
+            SectionTitle("Усі помилки · ${all.size}")
             // A row opens just that question; the dots show how far it has come (●●○ = two right answers).
             GroupedList(all.sortedBy { it.due }.take(SHOWN)) { m ->
                 val days = repo.daysUntil(m)

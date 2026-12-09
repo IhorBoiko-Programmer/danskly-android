@@ -2,54 +2,58 @@ package app.danskly.ui
 
 import app.danskly.core.navigation.Route
 import app.danskly.support.UiTest
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Danish names under the Ukrainian headings. */
+/** Danish names stand only under page titles (and on topic tiles); section headings, rows and home tiles stay quiet. */
 class DanishTitlesScreenTest : UiTest() {
 
-
     @Test
-    fun homeTilesAndMainScreens() {
+    fun homeHasNoDanishLines() {
         launch()
         listOf("I dag", "Læsning", "Grammatik", "Udtale", "Skrivning", "Lynquiz", "AI-træner")
-            .forEach { assertTrue(it, has("da:$it")) }
+            .forEach { assertFalse(it, has("da:$it")) }
         click("Граматика")
         assertTrue(has("da:Grammatik"))
-        assertTrue(has("da:Udsagnsord"))
+        assertFalse(has("da:Udsagnsord"))
         click("Типові помилки")
         assertTrue(has("da:Typiske fejl"))
-        assertTrue(has("da:hvis eller om"))
+        assertFalse(has("da:hvis eller om"))
     }
 
     @Test
-    fun wordsTopicsAndGroups() {
+    fun wordsKeepTopicNamesButNotGroups() {
         launch(Route.Topics)
         assertTrue(has("da:Ord"))
-        assertTrue(has("da:Hverdagsliv"))
+        assertFalse(has("da:Hverdagsliv"))
         assertTrue(has("da:Sundhed"))
         clickTag("topic:Здоров’я")
         assertTrue(has("da:Sundhed"))
     }
 
     @Test
-    fun readingAndWriting() {
+    fun readingAndWritingTitlesOnly() {
         launch(Route.ReadingList)
         assertTrue(has("da:Læsning"))
+        assertFalse(has("da:Besked fra sprogskolen"))
+        graph.navigator.open(Route.Reading(0))
+        compose.waitForIdle()
         assertTrue(has("da:Besked fra sprogskolen"))
         graph.navigator.open(Route.WritingList)
         compose.waitForIdle()
         assertTrue(has("da:Skrivning"))
-        assertTrue(has("da:Formelt brev"))
+        assertFalse(has("da:Formelt brev"))
     }
 
     @Test
-    fun exercisesAndPronunciation() {
+    fun exercisesAndExam() {
         launch(Route.Exercises)
-        listOf("Opgaver", "Mine fejl", "Prøve", "Prøve i Dansk 2", "Øvelser", "Lidt af det hele", "Diktat", "Lytning og tale", "Tal på dansk", "Tal højt")
-            .forEach { assertTrue(it, has("da:$it")) }
+        assertTrue(has("da:Opgaver"))
+        listOf("Mine fejl", "Prøve", "Øvelser", "Lidt af det hele", "Tal højt").forEach { assertFalse(it, has("da:$it")) }
         click("Іспит PD2")
-        listOf("Sådan foregår prøven", "Øveprøve", "Læsning 1", "Skriftlig fremstilling", "Mundtlig prøve med AI").forEach { assertTrue(it, has("da:$it")) }
+        assertTrue(has("da:Prøve i Dansk 2"))
+        listOf("Sådan foregår prøven", "Øveprøve", "Læsning 1", "Mundtlig prøve med AI").forEach { assertFalse(it, has("da:$it")) }
         graph.navigator.open(Route.Pronunciation)
         compose.waitForIdle()
         assertTrue(has("da:Udtale"))

@@ -139,7 +139,7 @@ fun TopicsScreen(graph: AppGraph) {
             }
         }
         repo.topicGroups.forEachIndexed { g, group ->
-            SectionTitle(group.name, group.danish)
+            SectionTitle(group.name)
             TopicGrid(group.topics, { groupColor(g) }) { topic, color ->
                 TopicTile(topic, repo.wordsIn(topic.name), progress, color) { graph.navigator.open(Route.Topic(topic.name)) }
             }

@@ -118,10 +118,6 @@ class OralExamTest {
             OralPart.entries.forEach { assertTrue(it.subtitle(level).isNotBlank()) }
         }
         assertTrue(OralPart.PRESENTATION.subtitle(ExamLevel.PD2).contains("1,5 хв"))
-        assertEquals("Del 1 · Præsentation", OralPart.PRESENTATION.danish(ExamLevel.PD3))
-        assertEquals("Del 2 · Samtale ud fra et billede", OralPart.PICTURES.danish(ExamLevel.PD2))
-        assertEquals("Del 2 · Samtale ud fra to billeder", OralPart.PICTURES.danish(ExamLevel.PD3))
-        assertEquals("Del 3 · Samtale i par", OralPart.PAIR.danish(ExamLevel.PD2))
         assertTrue(OralPart.PICTURES.subtitle(ExamLevel.PD2).contains("6 хв"))
     }
 }

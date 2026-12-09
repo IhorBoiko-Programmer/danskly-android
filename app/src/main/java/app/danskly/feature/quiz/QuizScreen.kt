@@ -119,7 +119,7 @@ private fun QuizSetup(
         LargeTitle("Тест теми", danish = "Emnetest")
         Subtitle("$topic · $questions питань, по одному на кожне слово")
         Text("Склади тест на $PASS_PERCENT% — і тему буде пройдено ✓", color = p.ok, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
-        SectionTitle("Формат тесту", "Testform")
+        SectionTitle("Формат тесту")
         // Even cards, two by two, each saying what the learner will do, instead of a wrapping row of chips.
         modes.chunked(2).forEach { row ->
             Row(Modifier.padding(bottom = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -267,7 +267,7 @@ private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onNe
         // The topic turns green only when its words are learned too.
         if (round.passed && toLearn > 0) Subtitle("Щоб пройти тему, вивчи в картках решту слів: $toLearn", center = true)
         if (round.mistakes.isNotEmpty()) {
-            SectionTitle("Повтори ці слова", "Gentag disse ord")
+            SectionTitle("Повтори ці слова")
             Glass {
                 round.mistakes.distinct().forEachIndexed { i, q ->
                     if (i > 0) RowDivider()

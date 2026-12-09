@@ -88,7 +88,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         TodayItem(DailyTask.READING, "📖", "Текст дня", repo.content.reading[text].title, Route.Reading(text)),
     )
     ScreenColumn {
-        LargeTitle("Сьогодні", danish = "I dag")
+        LargeTitle("Сьогодні")
         Subtitle(date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("uk"))))
         // One card for the day: the goal is the four tasks below; the ring fills with each of them.
         val left = remember(progress) { repo.tasksLeft() }
@@ -127,9 +127,9 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         // Yesterday's mistakes, when there are some to go over today.
         val mistakes = remember(progress) { repo.dueMistakes().size }
         if (mistakes > 0) {
-            SectionTitle("Ще на сьогодні", "Mere i dag")
+            SectionTitle("Ще на сьогодні")
             GroupedList(listOf(mistakes)) { n ->
-                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first, danish = "Mine fejl") { graph.navigator.open(Route.Mistakes) }
+                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first) { graph.navigator.open(Route.Mistakes) }
             }
         }
     }

@@ -125,16 +125,16 @@ fun SettingsScreen(graph: AppGraph) {
     }
 
     ScreenColumn {
-        LargeTitle("Налаштування", danish = "Indstillinger")
+        LargeTitle("Налаштування")
 
-        SectionTitle("Мій рівень", "Mit niveau")
+        SectionTitle("Мій рівень")
         Segmented(Level.entries.map { it to "${it.number} · ${it.cefr}" }, s.level) { repo.setLevel(it) }
         Text(s.level.description, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
 
-        SectionTitle("Для чого вчу данську", "Hvorfor lærer jeg dansk")
+        SectionTitle("Для чого вчу данську")
         Picker("goal", LearningGoal.entries.map { Option(it, it.emoji, it.title) }, s.goal, "Слова й теми підбираються під мету") { repo.setGoal(it) }
 
-        SectionTitle("Вигляд", "Udseende")
+        SectionTitle("Вигляд")
         Segmented(ThemeMode.entries.map { it to it.title }, s.theme) { mode -> repo.updateSettings { it.copy(theme = mode) } }
         Text("Колір акценту: ${s.accent.title.lowercase()}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
         AccentPicker(s.accent) { color -> repo.updateSettings { it.copy(accent = color) } }
@@ -144,7 +144,7 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
 
-        SectionTitle("Голос", "Stemme")
+        SectionTitle("Голос")
         if (voices.isEmpty()) {
             Note("Данських голосів на телефоні не знайдено. $VOICE_HELP")
         } else {
@@ -182,7 +182,7 @@ fun SettingsScreen(graph: AppGraph) {
         }
         PrimaryButton("Перевірити голос", Modifier.fillMaxWidth().padding(top = 12.dp)) { speaker.speak(VoiceSelector.SAMPLE) }
 
-        SectionTitle("Навчання", "Læring")
+        SectionTitle("Навчання")
         val removed = progress.removedWords.size
         GroupedList(listOfNotNull(0, 3, 4, 1, 5.takeIf { removed > 0 }, 2)) { row ->
             when (row) {
@@ -201,7 +201,7 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
 
-        SectionTitle("Нагадування", "Påmindelser")
+        SectionTitle("Нагадування")
         val reminder = s.reminderMinutes
         GroupedList(listOf(0)) {
             ListRow(
@@ -229,7 +229,7 @@ fun SettingsScreen(graph: AppGraph) {
         reminderNote?.let { Note(it, Modifier.padding(top = 10.dp)) }
         backupNote?.let { Note(it, Modifier.padding(top = 10.dp).testTag("backup-note")) }
 
-        SectionTitle("Про застосунок", "Om appen")
+        SectionTitle("Про застосунок")
         Glass(padding = 16.dp) {
             LabeledValue("Версія", graph.updates.appVersion)
             LabeledValue("Матеріали", graph.updates.contentVersion?.let { "оновлено · $it" } ?: "вбудовані", Modifier.padding(top = 8.dp))

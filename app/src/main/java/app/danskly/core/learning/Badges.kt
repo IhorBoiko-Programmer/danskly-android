@@ -17,32 +17,33 @@ object Badges {
         val known = repo.allWords.count { p.isKnown(it) }
         val topics = repo.topics.count { repo.isTopicPassed(it.name) }
         return listOf(
-            Badge("streak3", "🔥", "3 дні поспіль", "Займайся 3 дні поспіль", p.bestStreak, 3),
-            Badge("streak7", "🔥", "Тиждень поспіль", "Займайся 7 днів поспіль", p.bestStreak, 7),
-            Badge("streak30", "🔥", "Місяць поспіль", "Займайся 30 днів поспіль", p.bestStreak, 30),
-            Badge("streak100", "🔥", "100 днів поспіль", "Займайся 100 днів поспіль", p.bestStreak, 100),
-            Badge("words50", "📚", "50 слів", "Вивчи 50 слів", known, 50),
-            Badge("words200", "📚", "200 слів", "Вивчи 200 слів", known, 200),
-            Badge("words500", "📚", "500 слів", "Вивчи 500 слів", known, 500),
-            Badge("words1000", "📚", "1000 слів", "Вивчи 1000 слів", known, 1000),
-            Badge("topics1", "🏆", "Перша тема", "Пройди тест однієї теми", topics, 1),
-            Badge("topics5", "🏆", "5 тем", "Пройди тести 5 тем", topics, 5),
-            Badge("topics15", "🏆", "15 тем", "Пройди тести 15 тем", topics, 15),
-            Badge("topics30", "🏆", "30 тем", "Пройди тести 30 тем", topics, 30),
-            Badge("reading5", "📖", "5 текстів", "Прочитай 5 текстів і дай відповіді", p.readingScores.size, 5),
-            Badge("reading15", "📖", "15 текстів", "Прочитай 15 текстів і дай відповіді", p.readingScores.size, 15),
-            Badge("blitz10", "⚡", "Бліц: 10", "Набери 10 у Бліці", p.blitzBest, 10),
-            Badge("blitz20", "⚡", "Бліц: 20", "Набери 20 у Бліці", p.blitzBest, 20),
-            Badge("blitz30", "⚡", "Бліц: 30", "Набери 30 у Бліці", p.blitzBest, 30),
-            Badge("fixed10", "🩹", "10 виправлень", "Виправ 10 помилок у «Мої помилки»", p.mistakesFixed, 10),
-            Badge("fixed50", "🩹", "50 виправлень", "Виправ 50 помилок у «Мої помилки»", p.mistakesFixed, 50),
-            Badge("exam", "🎓", "Перший пробний іспит", "Здай будь-яку частину пробного читання", p.examBest.size, 1),
+            // Each badge says what the milestone means for real life, not just the number.
+            Badge("streak3", "🔥", "3 дні поспіль", "Звичка почала складатися", p.bestStreak, 3),
+            Badge("streak7", "🔥", "Тиждень поспіль", "Тиждень без пропусків — і заморозка серії в запас", p.bestStreak, 7),
+            Badge("streak30", "🔥", "Місяць поспіль", "Данська стала щоденною звичкою", p.bestStreak, 30),
+            Badge("streak100", "🔥", "100 днів поспіль", "Сто днів — це вже характер", p.bestStreak, 100),
+            Badge("words50", "📚", "50 слів", "Привітатися, подякувати, замовити каву", known, 50),
+            Badge("words200", "📚", "200 слів", "Прості розмови про себе й побут", known, 200),
+            Badge("words500", "📚", "500 слів", "Магазин, лікар, комуна — без перекладача", known, 500),
+            Badge("words1000", "📚", "1000 слів", "Розумієш більшість простих текстів і оголошень", known, 1000),
+            Badge("topics1", "🏆", "Перша тема", "Тема вивчена й тест складено", topics, 1),
+            Badge("topics5", "🏆", "5 тем", "Основа щоденного життя закрита", topics, 5),
+            Badge("topics15", "🏆", "15 тем", "Третина всіх тем пройдена", topics, 15),
+            Badge("topics30", "🏆", "30 тем", "Більше половини тем — ти вже далеко", topics, 30),
+            Badge("reading5", "📖", "5 текстів", "Читаєш листи й оголошення з відповідями", p.readingScores.size, 5),
+            Badge("reading15", "📖", "15 текстів", "Читання — твоя сильна сторона на іспиті", p.readingScores.size, 15),
+            Badge("blitz10", "⚡", "Бліц: 10", "10 слів за хвилину — слова приходять самі", p.blitzBest, 10),
+            Badge("blitz20", "⚡", "Бліц: 20", "20 слів за хвилину — швидко, як у розмові", p.blitzBest, 20),
+            Badge("blitz30", "⚡", "Бліц: 30", "30 слів за хвилину — рівень майстра", p.blitzBest, 30),
+            Badge("fixed10", "🩹", "10 виправлень", "10 помилок більше не повторюються", p.mistakesFixed, 10),
+            Badge("fixed50", "🩹", "50 виправлень", "50 слабких місць перетворено на сильні", p.mistakesFixed, 50),
+            Badge("exam", "🎓", "Перший пробний іспит", "Перше знайомство з форматом PD", p.examBest.size, 1),
         ) + ExamLevel.entries.flatMap { level ->
             // A badge for every reading part answered without a mistake.
             repo.content.mockExams[level.key]?.reading.orEmpty().mapIndexed { i, part ->
                 val total = part.sheet().size
                 val key = scoreKey(level, i)
-                Badge("exam:$key", "🎓", "${level.short} · ${part.title} без помилок", "Усі $total відповідей у «${part.title}» ${level.short}", p.examBest[key] ?: 0, total)
+                Badge("exam:$key", "🎓", "${level.short} · ${part.title} без помилок", "Усі $total відповідей правильно — ця частина іспиту під контролем", p.examBest[key] ?: 0, total)
             }
         }
     }

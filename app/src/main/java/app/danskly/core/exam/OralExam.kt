@@ -20,13 +20,6 @@ enum class OralPart(val answers: Int) {
         PAIR -> "Частина 3 · Розмова в парі"
     }
 
-    /** The heading in Danish, shown under the Ukrainian one. */
-    fun danish(level: ExamLevel): String = when (this) {
-        PRESENTATION -> "Del 1 · Præsentation"
-        PICTURES -> if (level == ExamLevel.PD2) "Del 2 · Samtale ud fra et billede" else "Del 2 · Samtale ud fra to billeder"
-        PAIR -> "Del 3 · Samtale i par"
-    }
-
     /** What happens in this part of [level]'s exam and how long it takes. */
     fun subtitle(level: ExamLevel): String = when (this) {
         PRESENTATION -> if (level == ExamLevel.PD2) {

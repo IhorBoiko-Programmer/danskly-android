@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
 fun WritingListScreen(graph: AppGraph) {
     val tasks = graph.repository.content.writingTasks
     ScreenColumn {
-        LargeTitle("Письмо", danish = "Skrivning")
+        LargeTitle("Письмо")
         Subtitle("Обери завдання: прочитай умову, напиши свій текст і отримай перевірку")
         // The learner's level first, then the others.
         val mine = graph.repository.level
@@ -59,7 +59,7 @@ fun WritingListScreen(graph: AppGraph) {
         levels.forEach { (level, list) ->
             SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
             GroupedList(list) { (i, t) ->
-                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first, danish = t.titleDanish) {
+                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first) {
                     graph.navigator.open(Route.Writing(i))
                 }
             }
@@ -112,9 +112,9 @@ fun WritingScreen(graph: AppGraph, index: Int) {
                 Text(task.tips, color = p.ink, modifier = Modifier.padding(top = 10.dp))
             }
         }
-        SectionTitle("Готові фрази для листа", "Faste vendinger")
+        SectionTitle("Готові фрази для листа")
         Glass(padding = 16.dp) { content.writingPhrases.forEach { Text(it, color = p.ink, modifier = Modifier.padding(vertical = 3.dp)) } }
-        SectionTitle("Твій текст", "Din tekst")
+        SectionTitle("Твій текст")
         OutlinedTextField(
             value = draft,
             onValueChange = { draft = it },

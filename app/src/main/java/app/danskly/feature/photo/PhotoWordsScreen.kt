@@ -148,7 +148,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("photo-text"),
         )
         if (found.isNotEmpty()) {
-            SectionTitle("Слова в тексті", "Ord i teksten")
+            SectionTitle("Слова в тексті")
             Text("Натисни на нові слова, щоб вибрати їх. ✓ — слово вже є в словнику: натисни, щоб відкрити.", color = p.muted, fontSize = 13.sp, lineHeight = 17.sp)
             FlowRow(
                 Modifier.fillMaxWidth().padding(vertical = 10.dp),
@@ -193,7 +193,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
             }
         }
         if (proposals.isNotEmpty()) {
-            SectionTitle("Перевір переклад", "Tjek oversættelsen")
+            SectionTitle("Перевір переклад")
             Glass(Modifier.fillMaxWidth(), padding = 4.dp) {
                 proposals.forEach { w ->
                     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {

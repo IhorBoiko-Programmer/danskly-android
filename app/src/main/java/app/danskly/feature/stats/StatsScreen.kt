@@ -73,7 +73,7 @@ fun StatsScreen(graph: AppGraph) {
     val badges = remember(progress) { Badges.of(repo) }
 
     ScreenColumn {
-        LargeTitle("Мій прогрес", danish = "Mine fremskridt")
+        LargeTitle("Мій прогрес")
         Subtitle(repo.level.label)
         // The three tiles are one height; in each the icon, the number and its label stand centred, one above the other.
         Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -82,7 +82,7 @@ fun StatsScreen(graph: AppGraph) {
             StatBox({ Text("🎯", fontSize = 20.sp, lineHeight = 24.sp) }, quiz, "%", "правильно в тестах")
         }
 
-        SectionTitle("Останні 7 днів", "De sidste 7 dage")
+        SectionTitle("Останні 7 днів")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
             WeekChart(week, goalDays)
             Text(
@@ -94,24 +94,23 @@ fun StatsScreen(graph: AppGraph) {
         }
 
         Text(
-            "🧊 Заморозки серії: ${progress.freezes} з ${LearningRepository.MAX_FREEZES} · нова за кожні ${LearningRepository.FREEZE_EVERY} днів поспіль. " +
-                "Заморозка рятує серію, якщо пропустиш день. Найдовша серія: ${progress.bestStreak} дн.",
+            "🧊 Заморозки ${progress.freezes} з ${LearningRepository.MAX_FREEZES} — врятують серію в пропущений день · 🏆 рекорд ${progress.bestStreak} дн.",
             Modifier.padding(top = 10.dp).testTag("freezes"),
             color = p.muted,
             fontSize = 13.sp,
         )
 
-        SectionTitle("Нагороди · ${badges.count { it.earned }} з ${badges.size}", "Mærker")
+        SectionTitle("Нагороди · ${badges.count { it.earned }} з ${badges.size}")
         BadgeGrid(badges)
 
-        SectionTitle("Слова твого рівня", "Ord på dit niveau")
+        SectionTitle("Слова твого рівня")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
             ProgressLine(if (words.isEmpty()) 0f else known / words.size.toFloat(), TileColors.words.first, TileColors.words.second)
             Text("Вивчено $known з ${words.size} · почато $started", Modifier.padding(top = 8.dp), color = p.ink)
             Text("Тексти: прочитано ${progress.readingScores.size} з ${repo.content.reading.size}", Modifier.padding(top = 4.dp), color = p.muted, fontSize = 13.sp)
         }
 
-        SectionTitle("Важкі слова", "Svære ord")
+        SectionTitle("Важкі слова")
         if (hard.isEmpty()) {
             EmptyState("🌱", "Поки що важких слів немає", "Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
         } else {

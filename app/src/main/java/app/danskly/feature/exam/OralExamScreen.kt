@@ -85,7 +85,7 @@ private fun OralMenu(graph: AppGraph, level: ExamLevel, onStart: (OralExam, Pict
     val color = TileColors.exam.first
     val pd2 = level == ExamLevel.PD2
     ScreenColumn {
-        LargeTitle("Усна частина · ${level.short}", danish = "Mundtlig prøve")
+        LargeTitle("Усна частина · ${level.short}")
         Subtitle("Екзаменатор — ШІ. Говори в мікрофон або пиши, а наприкінці отримаєш відгук і орієнтовну оцінку.")
         if (!graph.isAiConfigured) Note("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 10.dp))
         PartTitle(OralPart.PRESENTATION, level)
@@ -109,7 +109,7 @@ private fun OralMenu(graph: AppGraph, level: ExamLevel, onStart: (OralExam, Pict
 
 @Composable
 private fun PartTitle(part: OralPart, level: ExamLevel) {
-    SectionTitle(part.title(level), part.danish(level))
+    SectionTitle(part.title(level))
     Text(part.subtitle(level), color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
 }
 

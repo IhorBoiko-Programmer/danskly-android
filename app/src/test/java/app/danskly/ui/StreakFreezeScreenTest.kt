@@ -48,8 +48,8 @@ class StreakFreezeScreenTest : UiTest() {
     @Test
     fun statsShowFreezesAndBadges() {
         launch(Route.Stats, weekThenSkip(0))
-        assertTrue(exists("🧊 Заморозки серії: 1 з ${LearningRepository.MAX_FREEZES}", substring = true))
-        assertTrue(exists("Найдовша серія: 7 дн.", substring = true))
+        assertTrue(exists("🧊 Заморозки 1 з ${LearningRepository.MAX_FREEZES}", substring = true))
+        assertTrue(exists("🏆 рекорд 7 дн.", substring = true))
         assertTrue(exists("Нагороди · 2 з 24"))
         assertTrue(has("badge:streak7"))
         assertTrue(exists("Тиждень поспіль"))

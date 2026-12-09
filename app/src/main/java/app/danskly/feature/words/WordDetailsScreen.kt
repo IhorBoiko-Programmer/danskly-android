@@ -81,11 +81,11 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         when {
             forms != null -> {
-                SectionTitle(if (forms.kind == FormsKind.VERB) "Усі часи й форми" else "Форми", if (forms.kind == FormsKind.VERB) "Alle tider og former" else "Former")
+                SectionTitle(if (forms.kind == FormsKind.VERB) "Усі часи й форми" else "Форми")
                 FormTable(forms.rows)
             }
             details != null && details.forms.isNotEmpty() -> {
-                SectionTitle("Форми", "Former")
+                SectionTitle("Форми")
                 FormTable(details.forms.map { (label, form) -> FormRow(label, form, WordFormsBuilder.TENSE_HINTS[label]) })
             }
         }
@@ -100,7 +100,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         val local = graph.forms.examplesWith(forms?.spellings ?: listOf(word.verbBase.substringBefore(" ")))
         if (local.isNotEmpty()) {
-            SectionTitle("Приклади з граматики", "Eksempler fra grammatikken")
+            SectionTitle("Приклади з граматики")
             Glass(padding = 12.dp) { local.forEach { ExampleRow(it.example.danish, it.example.ukrainian, tag = it.section) } }
         }
         SecondaryButton("Видалити це слово", Modifier.fillMaxWidth().padding(top = 16.dp), tint = LocalPalette.current.bad) { confirmDelete = true }
@@ -136,13 +136,13 @@ private fun FormTable(rows: List<FormRow>) {
 private fun AiDetails(d: WordDetails) {
     val p = LocalPalette.current
     if (d.usage.isNotBlank()) {
-        SectionTitle("Коли вживається", "Hvornår bruges det")
+        SectionTitle("Коли вживається")
         Glass(padding = 16.dp) { Text(d.usage, color = p.ink) }
     }
-    SectionTitle("Приклади речень", "Eksempelsætninger")
+    SectionTitle("Приклади речень")
     Glass(padding = 12.dp) { d.examples.forEach { ExampleRow(it.danish, it.ukrainian, tag = it.label.ifBlank { null }) } }
     if (d.phrases.isNotEmpty()) {
-        SectionTitle("Сталі вирази", "Faste udtryk")
+        SectionTitle("Сталі вирази")
         Glass(padding = 12.dp) { d.phrases.forEach { ExampleRow(it.danish, it.ukrainian) } }
     }
 }

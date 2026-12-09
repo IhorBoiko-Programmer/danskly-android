@@ -42,10 +42,10 @@ import app.danskly.ui.theme.TileColors
 fun GrammarScreen(graph: AppGraph) {
     val sections = graph.repository.content.grammar
     ScreenColumn {
-        LargeTitle("Граматика", danish = "Grammatik")
+        LargeTitle("Граматика")
         Subtitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
-            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first, danish = s.danish) { graph.navigator.open(Route.GrammarSection(i)) }
+            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
         }
     }
 }
@@ -60,7 +60,6 @@ fun GrammarSectionScreen(graph: AppGraph, index: Int) {
         section.rules.forEach { rule ->
             Glass(Modifier.padding(bottom = 12.dp), padding = 16.dp) {
                 Text(rule.title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = p.ink)
-                DanishLine(rule.danish)
                 HighlightedText(rule.body, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
                 rule.examples.forEach { ExampleRow(it.danish, it.ukrainian) }
             }
@@ -79,7 +78,7 @@ fun PronunciationScreen(graph: AppGraph) {
     val p = LocalPalette.current
     val voice = VoiceSelector.choose(voices, progress.settings)
     ScreenColumn {
-        LargeTitle("Вимова", danish = "Udtale")
+        LargeTitle("Вимова")
         // The voice and the slow button explain themselves; only a missing voice needs a word here.
         when {
             !available -> Subtitle("На цьому телефоні не працює синтез мовлення. Перевір налаштування системи.")
@@ -87,11 +86,11 @@ fun PronunciationScreen(graph: AppGraph) {
             else -> Subtitle("Слухай літери й звуки, а потім перевір себе вголос")
         }
         Glass(Modifier.padding(top = 6.dp)) {
-            ListRow("🎤", "Перевір свою вимову", "Скажи слово — телефон підкаже, чи тебе зрозуміло", p.accent, danish = "Tal højt") {
+            ListRow("🎤", "Перевір свою вимову", "Скажи слово — телефон підкаже, чи тебе зрозуміло", p.accent) {
                 graph.navigator.open(Route.Speaking)
             }
         }
-        SectionTitle("Алфавіт", "Alfabetet")
+        SectionTitle("Алфавіт")
         content.alphabet.chunked(LETTERS_PER_ROW).forEach { row ->
             Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { l ->
@@ -114,7 +113,7 @@ fun PronunciationScreen(graph: AppGraph) {
                 repeat(LETTERS_PER_ROW - row.size) { Column(Modifier.weight(1f)) {} }
             }
         }
-        SectionTitle("Звуки, які варто знати", "Lyde, du skal kende")
+        SectionTitle("Звуки, які варто знати")
         content.sounds.forEach { sound ->
             Glass(Modifier.padding(bottom = 12.dp), padding = 16.dp) {
                 Text(sound.title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = p.ink)

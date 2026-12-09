@@ -196,15 +196,9 @@ fun Subtitle(text: String, modifier: Modifier = Modifier, center: Boolean = fals
 }
 
 @Composable
-fun SectionTitle(text: String, danish: String = "") {
-    if (danish.isEmpty()) {
-        Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
-    } else {
-        Column(Modifier.padding(top = 18.dp, bottom = 8.dp)) {
-            Text(text, fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
-            DanishLine(danish)
-        }
-    }
+fun SectionTitle(text: String) {
+    // Only page titles carry a Danish name; section headings stay short and quiet.
+    Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = LocalPalette.current.ink)
 }
 
 /** A heading's name in Danish, in small italics under the Ukrainian one. */
@@ -233,7 +227,7 @@ fun Note(text: String, modifier: Modifier = Modifier) {
 
 /** A row in a grouped list: coloured icon, title, optional subtitle and a chevron. */
 @Composable
-fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF5E5CE6), trailing: String = "›", danish: String = "", onClick: () -> Unit) {
+fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF5E5CE6), trailing: String = "›", onClick: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -249,7 +243,6 @@ fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color 
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, color = p.ink)
-            if (danish.isNotEmpty()) DanishLine(danish)
             if (subtitle != null) Text(subtitle, color = p.muted, fontSize = 13.sp)
         }
         Text(trailing, color = p.muted, fontSize = 22.sp)
