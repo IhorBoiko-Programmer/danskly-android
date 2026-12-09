@@ -576,6 +576,331 @@
    ]
   },
   {
+   "icon": "🛒",
+   "title": "I supermarkedet",
+   "uk": "У супермаркеті",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Undskyld, hvor finder jeg mælk?",
+     "uk": "Перепрошую, де знайти молоко?"
+    },
+    {
+     "who": "B",
+     "da": "Mælken står helt nede bagved, ved siden af osten.",
+     "uk": "Молоко стоїть у самому кінці, біля сиру."
+    },
+    {
+     "who": "A",
+     "da": "Tak. Har I også glutenfrit brød?",
+     "uk": "Дякую. А у вас є хліб без глютену?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, det ligger på hylden ved kassen.",
+     "uk": "Так, він на полиці біля каси."
+    },
+    {
+     "who": "A",
+     "da": "Skal jeg betale for en pose?",
+     "uk": "Пакет треба оплачувати?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, en pose koster fire kroner.",
+     "uk": "Так, пакет коштує чотири крони."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Де стоїть молоко?",
+     "options": [
+      "Біля каси",
+      "Біля сиру",
+      "Біля хліба"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Де лежить хліб без глютену?",
+     "options": [
+      "Біля каси",
+      "Біля входу",
+      "У холодильнику"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Скільки коштує пакет?",
+     "options": [
+      "2 крони",
+      "4 крони",
+      "Безкоштовно"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "👋",
+   "title": "Den nye nabo",
+   "uk": "Новий сусід",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, jeg hedder Peter. Jeg bor lige ved siden af.",
+     "uk": "Привіт, мене звати Петер. Я живу просто поруч."
+    },
+    {
+     "who": "B",
+     "da": "Hej Peter, jeg hedder Iryna. Vi er lige flyttet ind.",
+     "uk": "Привіт, Петере, я Ірина. Ми щойно переїхали."
+    },
+    {
+     "who": "A",
+     "da": "Velkommen! Hvor kommer I fra?",
+     "uk": "Ласкаво просимо! Звідки ви?"
+    },
+    {
+     "who": "B",
+     "da": "Vi kommer fra Lviv i Ukraine. Jeg bor her med min mand og to børn.",
+     "uk": "Ми зі Львова в Україні. Я живу тут з чоловіком і двома дітьми."
+    },
+    {
+     "who": "A",
+     "da": "Hvis I mangler noget, så bare bank på.",
+     "uk": "Якщо вам щось знадобиться, просто постукайте."
+    },
+    {
+     "who": "B",
+     "da": "Tusind tak, det er meget venligt.",
+     "uk": "Щиро дякую, це дуже люб'язно."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Де живе Петер?",
+     "options": [
+      "Поверхом вище",
+      "Просто поруч",
+      "На іншій вулиці"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Звідки Ірина?",
+     "options": [
+      "З Києва",
+      "Зі Львова",
+      "З Одеси"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки в Ірини дітей?",
+     "options": [
+      "Одна дитина",
+      "Двоє",
+      "Троє"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🚌",
+   "title": "I bussen",
+   "uk": "В автобусі",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, kører den her bus til hospitalet?",
+     "uk": "Привіт, цей автобус їде до лікарні?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, det gør den. Det er syv stop herfra.",
+     "uk": "Так. Це сім зупинок звідси."
+    },
+    {
+     "who": "A",
+     "da": "Kan jeg købe en billet hos dig?",
+     "uk": "Можна купити квиток у вас?"
+    },
+    {
+     "who": "B",
+     "da": "Nej, du skal købe den i appen eller med rejsekort.",
+     "uk": "Ні, його треба купити в застосунку або з Rejsekort."
+    },
+    {
+     "who": "A",
+     "da": "Okay, så bruger jeg appen. Tak for hjælpen.",
+     "uk": "Гаразд, тоді скористаюся застосунком. Дякую за допомогу."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Куди їде пасажир?",
+     "options": [
+      "До вокзалу",
+      "До лікарні",
+      "До школи"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки зупинок їхати?",
+     "options": [
+      "П'ять",
+      "Сім",
+      "Десять"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Де можна купити квиток?",
+     "options": [
+      "У водія",
+      "У застосунку або з Rejsekort",
+      "У кіоску"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🥐",
+   "title": "Hos bageren",
+   "uk": "У пекарні",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Godmorgen. Jeg vil gerne have fire rundstykker.",
+     "uk": "Доброго ранку. Мені чотири булочки, будь ласка."
+    },
+    {
+     "who": "B",
+     "da": "Med eller uden kerner?",
+     "uk": "З насінням чи без?"
+    },
+    {
+     "who": "A",
+     "da": "Med kerner, tak. Og et rugbrød.",
+     "uk": "З насінням, дякую. І житній хліб."
+    },
+    {
+     "who": "B",
+     "da": "Skal rugbrødet skæres?",
+     "uk": "Нарізати хліб?"
+    },
+    {
+     "who": "A",
+     "da": "Ja tak.",
+     "uk": "Так, будь ласка."
+    },
+    {
+     "who": "B",
+     "da": "Det bliver 58 kroner i alt.",
+     "uk": "Разом 58 крон."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Скільки булочок купує покупець?",
+     "options": [
+      "Дві",
+      "Чотири",
+      "Шість"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Які булочки він вибирає?",
+     "options": [
+      "Без насіння",
+      "З насінням",
+      "Солодкі"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки все коштує?",
+     "options": [
+      "48 крон",
+      "58 крон",
+      "85 крон"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "☀️",
+   "title": "Vejret i dag",
+   "uk": "Погода сьогодні",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Sikke et dejligt vejr i dag!",
+     "uk": "Яка сьогодні чудова погода!"
+    },
+    {
+     "who": "B",
+     "da": "Ja, endelig sol. Men i morgen skal det regne igen.",
+     "uk": "Так, нарешті сонце. Але завтра знову буде дощ."
+    },
+    {
+     "who": "A",
+     "da": "Hvor varmt bliver det i dag?",
+     "uk": "Наскільки тепло буде сьогодні?"
+    },
+    {
+     "who": "B",
+     "da": "Omkring tyve grader, siger de.",
+     "uk": "Кажуть, близько двадцяти градусів."
+    },
+    {
+     "who": "A",
+     "da": "Så tager vi børnene med til stranden i eftermiddag.",
+     "uk": "Тоді по обіді поведемо дітей на пляж."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Яка погода сьогодні?",
+     "options": [
+      "Дощ",
+      "Сонце",
+      "Сніг"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Якою буде погода завтра?",
+     "options": [
+      "Знову дощ",
+      "Тепло й сонячно",
+      "Вітряно"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Куди вони підуть по обіді?",
+     "options": [
+      "До парку",
+      "На пляж",
+      "У басейн"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
    "icon": "🩺",
    "title": "Hos lægen",
    "uk": "У лікаря",
@@ -725,6 +1050,527 @@
    ]
   },
   {
+   "icon": "📞",
+   "title": "En aftale",
+   "uk": "Домовленість",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej Mette, har du lyst til at gå i biografen i aften?",
+     "uk": "Привіт, Метте, хочеш піти в кіно сьогодні ввечері?"
+    },
+    {
+     "who": "B",
+     "da": "I aften kan jeg ikke, jeg skal arbejde. Hvad med fredag?",
+     "uk": "Сьогодні не можу, я працюю. Як щодо п'ятниці?"
+    },
+    {
+     "who": "A",
+     "da": "Fredag er fint. Filmen starter klokken halv otte.",
+     "uk": "П'ятниця підходить. Фільм починається о пів на восьму."
+    },
+    {
+     "who": "B",
+     "da": "Skal vi spise noget først?",
+     "uk": "Може, спершу щось поїмо?"
+    },
+    {
+     "who": "A",
+     "da": "God idé. Vi mødes ved restauranten klokken seks.",
+     "uk": "Гарна ідея. Зустрінемося біля ресторану о шостій."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Чому Метте не може сьогодні?",
+     "options": [
+      "Вона хвора",
+      "Вона працює",
+      "Вона в гостях"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли починається фільм?",
+     "options": [
+      "О 7:30",
+      "О 8:30",
+      "О 6:00"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Де вони зустрінуться?",
+     "options": [
+      "Біля кінотеатру",
+      "Біля ресторану",
+      "Удома"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "💊",
+   "title": "På apoteket",
+   "uk": "В аптеці",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, jeg skal hente noget medicin. Min læge har sendt en recept.",
+     "uk": "Привіт, мені треба забрати ліки. Мій лікар надіслав рецепт."
+    },
+    {
+     "who": "B",
+     "da": "Må jeg se dit sundhedskort?",
+     "uk": "Можна ваш sundhedskort?"
+    },
+    {
+     "who": "A",
+     "da": "Ja, værsgo.",
+     "uk": "Так, прошу."
+    },
+    {
+     "who": "B",
+     "da": "Tak. Du skal tage én tablet morgen og aften efter maden.",
+     "uk": "Дякую. Приймайте одну таблетку вранці й увечері після їжі."
+    },
+    {
+     "who": "A",
+     "da": "Hvor længe skal jeg tage dem?",
+     "uk": "Скільки часу їх приймати?"
+    },
+    {
+     "who": "B",
+     "da": "I ti dage, også selvom du får det bedre.",
+     "uk": "Десять днів, навіть якщо вам стане краще."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Що показує пацієнт?",
+     "options": [
+      "Паспорт",
+      "Картку здоров'я",
+      "Банківську картку"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Як приймати таблетки?",
+     "options": [
+      "Одну вранці й увечері після їжі",
+      "Дві перед сном",
+      "Одну на день до їжі"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Скільки днів пити ліки?",
+     "options": [
+      "П'ять",
+      "Сім",
+      "Десять"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "icon": "🏛️",
+   "title": "På borgerservice",
+   "uk": "У Borgerservice",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, jeg er lige flyttet og skal skifte adresse.",
+     "uk": "Привіт, я щойно переїхав і маю змінити адресу."
+    },
+    {
+     "who": "B",
+     "da": "Det kan du gøre på borger.dk med MitID. Har du MitID?",
+     "uk": "Це можна зробити на borger.dk через MitID. У вас є MitID?"
+    },
+    {
+     "who": "A",
+     "da": "Nej, ikke endnu.",
+     "uk": "Ні, ще немає."
+    },
+    {
+     "who": "B",
+     "da": "Så kan jeg hjælpe dig her. Har du pas og lejekontrakt med?",
+     "uk": "Тоді я можу допомогти тут. Маєте з собою паспорт і договір оренди?"
+    },
+    {
+     "who": "A",
+     "da": "Ja, jeg har begge dele.",
+     "uk": "Так, маю обидва."
+    },
+    {
+     "who": "B",
+     "da": "Fint. Du får et nyt sundhedskort med posten om cirka to uger.",
+     "uk": "Добре. Нову картку здоров'я отримаєте поштою приблизно за два тижні."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Навіщо прийшов чоловік?",
+     "options": [
+      "Змінити адресу",
+      "Отримати паспорт",
+      "Знайти роботу"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Чого в нього ще немає?",
+     "options": [
+      "Паспорта",
+      "MitID",
+      "Договору оренди"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли прийде нова картка здоров'я?",
+     "options": [
+      "Завтра",
+      "Приблизно за два тижні",
+      "За місяць"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🧸",
+   "title": "I børnehaven",
+   "uk": "У дитячому садку",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, jeg henter Sofia i dag i stedet for hendes far.",
+     "uk": "Привіт, сьогодні Софію заберу я замість її тата."
+    },
+    {
+     "who": "B",
+     "da": "Det er i orden. Hun har haft en god dag, men hun har ikke spist meget.",
+     "uk": "Добре. У неї був гарний день, але вона мало їла."
+    },
+    {
+     "who": "A",
+     "da": "Hun er lidt forkølet. Har hun sovet til middag?",
+     "uk": "Вона трохи застуджена. Вона спала вдень?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, i en time. Husk, at vi holder lukket på fredag.",
+     "uk": "Так, годину. Пам'ятайте, що в п'ятницю ми зачинені."
+    },
+    {
+     "who": "A",
+     "da": "Tak, det havde jeg glemt.",
+     "uk": "Дякую, я про це забула."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Хто зазвичай забирає Софію?",
+     "options": [
+      "Бабуся",
+      "Тато",
+      "Сусідка"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки Софія спала вдень?",
+     "options": [
+      "Пів години",
+      "Годину",
+      "Дві години"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли садок зачинений?",
+     "options": [
+      "У понеділок",
+      "У середу",
+      "У п'ятницю"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "icon": "🤒",
+   "title": "Syg fra arbejde",
+   "uk": "Хворий, не на роботі",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej Lars, det er Olga. Jeg er desværre syg i dag.",
+     "uk": "Привіт, Ларсе, це Ольга. На жаль, сьогодні я захворіла."
+    },
+    {
+     "who": "B",
+     "da": "Åh nej. Hvad er der galt?",
+     "uk": "Ой. Що сталося?"
+    },
+    {
+     "who": "A",
+     "da": "Jeg har feber og ondt i maven.",
+     "uk": "У мене температура й болить живіт."
+    },
+    {
+     "who": "B",
+     "da": "Så bliv hjemme og bliv rask. Tror du, du kommer i morgen?",
+     "uk": "Тоді лишайся вдома й одужуй. Думаєш, завтра прийдеш?"
+    },
+    {
+     "who": "A",
+     "da": "Det ved jeg ikke. Jeg ringer i morgen tidlig.",
+     "uk": "Не знаю. Я зателефоную завтра зранку."
+    },
+    {
+     "who": "B",
+     "da": "Fint. Jeg beder Mette tage dine opgaver i dag.",
+     "uk": "Добре. Я попрошу Метте взяти твої завдання сьогодні."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Що болить в Ольги?",
+     "options": [
+      "Голова",
+      "Живіт",
+      "Спина"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли вона зателефонує?",
+     "options": [
+      "Сьогодні ввечері",
+      "Завтра зранку",
+      "У понеділок"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Хто виконає її завдання?",
+     "options": [
+      "Ларс",
+      "Метте",
+      "Ніхто"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🦷",
+   "title": "Tid hos tandlægen",
+   "uk": "Запис до стоматолога",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Tandlægerne på Torvet, det er Hanne.",
+     "uk": "Стоматологія на Торвет, Ганне слухає."
+    },
+    {
+     "who": "B",
+     "da": "Hej, jeg vil gerne bestille en tid. Jeg har tandpine.",
+     "uk": "Привіт, я хотів би записатися. У мене болить зуб."
+    },
+    {
+     "who": "A",
+     "da": "Vi har en ledig tid i morgen klokken 14.30. Passer det?",
+     "uk": "Є вільний час завтра о 14:30. Підходить?"
+    },
+    {
+     "who": "B",
+     "da": "Det passer fint. Hvad koster en undersøgelse?",
+     "uk": "Чудово підходить. Скільки коштує огляд?"
+    },
+    {
+     "who": "A",
+     "da": "Omkring 400 kroner, men det afhænger af behandlingen.",
+     "uk": "Близько 400 крон, але це залежить від лікування."
+    },
+    {
+     "who": "B",
+     "da": "Okay. Mit navn er Andrij Kovalenko.",
+     "uk": "Гаразд. Мене звати Андрій Коваленко."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Чому чоловік телефонує?",
+     "options": [
+      "Болить зуб",
+      "Хоче скасувати запис",
+      "Питає про ціну окулярів"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Коли його запис?",
+     "options": [
+      "Сьогодні о 14:30",
+      "Завтра о 14:30",
+      "Завтра о 16:00"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки приблизно коштує огляд?",
+     "options": [
+      "200 крон",
+      "400 крон",
+      "1000 крон"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🏦",
+   "title": "I banken",
+   "uk": "У банку",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Jeg vil gerne oprette en konto.",
+     "uk": "Я хотів би відкрити рахунок."
+    },
+    {
+     "who": "B",
+     "da": "Selvfølgelig. Har du et CPR-nummer og MitID?",
+     "uk": "Звісно. У вас є номер CPR і MitID?"
+    },
+    {
+     "who": "A",
+     "da": "Ja. Jeg har også brug for et betalingskort.",
+     "uk": "Так. Мені також потрібна платіжна картка."
+    },
+    {
+     "who": "B",
+     "da": "Kortet kommer med posten om en uge. Din løn kan gå direkte ind på kontoen.",
+     "uk": "Картка прийде поштою за тиждень. Зарплата може надходити прямо на рахунок."
+    },
+    {
+     "who": "A",
+     "da": "Godt. Koster det noget at have en konto?",
+     "uk": "Добре. Чи платне обслуговування рахунку?"
+    },
+    {
+     "who": "B",
+     "da": "Kontoen er gratis, men kortet koster 300 kroner om året.",
+     "uk": "Рахунок безкоштовний, але картка коштує 300 крон на рік."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Що потрібно для рахунку?",
+     "options": [
+      "Тільки паспорт",
+      "CPR і MitID",
+      "Договір оренди"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли прийде картка?",
+     "options": [
+      "Завтра",
+      "За тиждень",
+      "За місяць"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки коштує картка на рік?",
+     "options": [
+      "Безкоштовно",
+      "300 крон",
+      "500 крон"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "💬",
+   "title": "Ferie og planer",
+   "uk": "Відпустка й плани",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Skal du noget i sommerferien?",
+     "uk": "Ти кудись їдеш улітку у відпустку?"
+    },
+    {
+     "who": "B",
+     "da": "Vi tager til Bornholm i en uge og cykler rundt på øen.",
+     "uk": "Ми їдемо на Борнгольм на тиждень і кататимемося островом на велосипедах."
+    },
+    {
+     "who": "A",
+     "da": "Hvor skal I bo?",
+     "uk": "Де ви житимете?"
+    },
+    {
+     "who": "B",
+     "da": "Vi har lejet et lille sommerhus tæt på stranden.",
+     "uk": "Ми орендували маленький літній будиночок біля пляжу."
+    },
+    {
+     "who": "A",
+     "da": "Hvor lyder det dejligt. Vi bliver hjemme i år, fordi vi skal spare op.",
+     "uk": "Звучить чудово. Ми цього року лишаємося вдома, бо треба заощадити."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Куди їде B у відпустку?",
+     "options": [
+      "На Борнгольм",
+      "До Швеції",
+      "До Копенгагена"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Де вони житимуть?",
+     "options": [
+      "У готелі",
+      "У літньому будиночку",
+      "У наметі"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Чому A лишається вдома?",
+     "options": [
+      "Треба заощадити",
+      "Багато роботи",
+      "Хворіє"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
    "icon": "💼",
    "title": "Jobsamtale",
    "uk": "Співбесіда",
@@ -792,62 +1638,129 @@
    ]
   },
   {
-   "icon": "📞",
-   "title": "En aftale",
-   "uk": "Домовленість",
-   "level": 2,
+   "icon": "🔊",
+   "title": "Larm fra naboen",
+   "uk": "Шум від сусіда",
+   "level": 3,
    "lines": [
     {
      "who": "A",
-     "da": "Hej Mette, har du lyst til at gå i biografen i aften?",
-     "uk": "Привіт, Метте, хочеш піти в кіно сьогодні ввечері?"
+     "da": "Undskyld, jeg bor nedenunder. Må jeg tale med dig et øjeblik?",
+     "uk": "Перепрошую, я живу поверхом нижче. Можна вас на хвилинку?"
     },
     {
      "who": "B",
-     "da": "I aften kan jeg ikke, jeg skal arbejde. Hvad med fredag?",
-     "uk": "Сьогодні не можу, я працюю. Як щодо п'ятниці?"
+     "da": "Ja, selvfølgelig. Er der noget galt?",
+     "uk": "Так, звісно. Щось трапилося?"
     },
     {
      "who": "A",
-     "da": "Fredag er fint. Filmen starter klokken halv otte.",
-     "uk": "П'ятниця підходить. Фільм починається о пів на восьму."
+     "da": "Der har været høj musik efter midnat flere gange i denne uge.",
+     "uk": "Цього тижня кілька разів після півночі гучно грала музика."
     },
     {
      "who": "B",
-     "da": "Skal vi spise noget først?",
-     "uk": "Може, спершу щось поїмо?"
+     "da": "Det beklager jeg. Min søn har haft venner på besøg.",
+     "uk": "Перепрошую. До мого сина приходили друзі."
     },
     {
      "who": "A",
-     "da": "God idé. Vi mødes ved restauranten klokken seks.",
-     "uk": "Гарна ідея. Зустрінемося біля ресторану о шостій."
+     "da": "Jeg forstår det godt, men jeg skal op klokken fem.",
+     "uk": "Я розумію, але мені вставати о п'ятій."
+    },
+    {
+     "who": "B",
+     "da": "Jeg taler med ham. Det sker ikke igen.",
+     "uk": "Я з ним поговорю. Це не повториться."
     }
    ],
    "questions": [
     {
-     "q": "Чому Метте не може сьогодні?",
+     "q": "Що заважає сусідові?",
      "options": [
-      "Вона хвора",
-      "Вона працює",
-      "Вона в гостях"
+      "Собака гавкає",
+      "Гучна музика вночі",
+      "Ремонт"
      ],
      "answer": 1
     },
     {
-     "q": "Коли починається фільм?",
+     "q": "Хто вмикав музику?",
      "options": [
-      "О 7:30",
-      "О 8:30",
-      "О 6:00"
+      "Сусідка",
+      "Син сусіда й друзі",
+      "Діти на подвір'ї"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
-     "q": "Де вони зустрінуться?",
+     "q": "О котрій сусід має вставати?",
      "options": [
-      "Біля кінотеатру",
-      "Біля ресторану",
-      "Удома"
+      "О п'ятій",
+      "О шостій",
+      "О сьомій"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "icon": "🎓",
+   "title": "Samtale på sprogskolen",
+   "uk": "Розмова в мовній школі",
+   "level": 3,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Du har gjort store fremskridt. Har du tænkt over, hvornår du vil gå op til Prøve i Dansk 3?",
+     "uk": "Ти добре просунувся. Ти думав, коли складатимеш Prøve i Dansk 3?"
+    },
+    {
+     "who": "B",
+     "da": "Jeg vil gerne til sommer, men jeg er nervøs for den mundtlige del.",
+     "uk": "Я хотів би влітку, але хвилююся через усну частину."
+    },
+    {
+     "who": "A",
+     "da": "Det er helt normalt. Du kan øve dig ved at tale dansk med dine kolleger hver dag.",
+     "uk": "Це цілком нормально. Можна тренуватися, щодня розмовляючи з колегами данською."
+    },
+    {
+     "who": "B",
+     "da": "Det er svært, fordi de ofte skifter til engelsk.",
+     "uk": "Це складно, бо вони часто переходять на англійську."
+    },
+    {
+     "who": "A",
+     "da": "Så bed dem om at blive ved med at tale dansk. De fleste gør det gerne.",
+     "uk": "Тоді попроси їх і далі говорити данською. Більшість охоче це зробить."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Коли учень хоче складати іспит?",
+     "options": [
+      "Навесні",
+      "Влітку",
+      "Восени"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Через що він хвилюється?",
+     "options": [
+      "Через письмо",
+      "Через усну частину",
+      "Через читання"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Яка проблема з колегами?",
+     "options": [
+      "Вони мало говорять",
+      "Переходять на англійську",
+      "Працюють в іншому місті"
      ],
      "answer": 1
     }

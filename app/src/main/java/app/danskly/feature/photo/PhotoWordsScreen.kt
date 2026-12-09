@@ -212,7 +212,6 @@ fun PhotoWordsScreen(graph: AppGraph) {
                     busy = false
                 }
             }
-        }
             if (inDictionary.isNotEmpty()) {
                 Text("Уже в словнику · ${inDictionary.size}", color = p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 20.dp))
                 FlowRow(
@@ -226,6 +225,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
                     }
                 }
             }
+        }
         if (proposals.isNotEmpty()) {
             SectionTitle("Перевір переклад")
             Glass(Modifier.fillMaxWidth(), padding = 4.dp) {

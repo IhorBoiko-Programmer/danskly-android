@@ -39,7 +39,8 @@ class ContentParserTest {
         l.pairs.forEach { group -> assertTrue(group.size in 2..3 && group.map { it.danish }.toSet().size == group.size) }
         assertTrue(l.shadow.size >= 20)
         assertEquals(setOf(1, 2, 3), l.shadow.map { it.level }.toSet())
-        assertTrue(l.dialogues.size >= 6)
+        assertTrue(l.dialogues.size >= 20)
+        assertEquals(setOf(1, 2, 3), l.dialogues.map { it.level }.toSet())
         l.dialogues.forEach { d ->
             assertTrue(d.title, d.lines.size >= 4 && d.lines.all { it.who in setOf("A", "B") && it.ukrainian.isNotBlank() })
             assertTrue(d.title, d.questions.size == 3 && d.questions.all { it.options.size == 3 && it.answer in 0..2 })

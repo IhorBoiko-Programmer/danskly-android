@@ -33,6 +33,7 @@ import app.danskly.core.exercise.ShadowCheck
 import app.danskly.core.exercise.Shadowing
 import app.danskly.core.exercise.SoundDrill
 import app.danskly.core.learning.Skill
+import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.Spoken
 import app.danskly.feature.exercises.OptionButton
@@ -221,9 +222,14 @@ fun DialoguesScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Діалоги на слух", danish = "Samtaler")
         Subtitle("Послухай розмову й дай відповідь на питання. Текст відкриється після відповідей.")
-        GroupedList(dialogues.withIndex().toList()) { (i, d) ->
-            ListRow(d.icon, d.ukrainian, "Рівень ${d.level} · ${d.questions.size} питання", TileColors.exercises.first) {
-                graph.navigator.open(Route.Dialogue(i))
+        // By level, the learner's own level first.
+        val mine = graph.repository.level.number
+        dialogues.withIndex().groupBy { it.value.level }.toList().sortedBy { (level, _) -> if (level == mine) 0 else level }.forEach { (level, list) ->
+            SectionTitle(Level.of(level).let { "${it.title} · ${it.cefr}" } + if (level == mine) " · твій рівень" else "")
+            GroupedList(list) { (i, d) ->
+                ListRow(d.icon, d.ukrainian, "${d.title} · ${d.questions.size} питання", TileColors.exercises.first) {
+                    graph.navigator.open(Route.Dialogue(i))
+                }
             }
         }
     }

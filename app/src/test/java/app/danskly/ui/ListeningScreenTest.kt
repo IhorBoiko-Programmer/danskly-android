@@ -35,6 +35,8 @@ class ListeningScreenTest : UiTest() {
         compose.waitForIdle()
         click("Діалоги на слух")
         assertEquals(Route.Dialogues, graph.navigator.current)
+        assertTrue(exists("Середній · A2–B1 · твій рівень"))
+        assertTrue(exists("Початківець · A1–A2"))
         click(listening.dialogues[1].ukrainian)
         assertEquals(Route.Dialogue(1), graph.navigator.current)
         assertEquals(listening.dialogues[1].ukrainian, titleOf(Route.Dialogue(1), graph))
