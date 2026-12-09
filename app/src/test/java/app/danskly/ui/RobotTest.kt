@@ -41,7 +41,7 @@ class RobotTest(private val name: String, private val route: Route) : UiTest() {
                 Route.Home, Route.Today, Route.Review, Route.Topics, Route.Topic(topic), Route.Topic("Сполучники"), Route.Topic(null),
                 Route.Cards(topic), Route.WordDetails(c.words.first { it.danish.startsWith("at ") }.danish),
                 Route.WordDetails(c.words.first { it.danish.startsWith("en ") }.danish), Route.AddWord(null), Route.AddWord(topic),
-                Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(topic),
+                Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Hear, Route.Shadow, Route.Dialogues, Route.Dialogue(0), Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(topic),
                 Route.Exercises, Route.ReadingList, Route.Reading(0), Route.Reading(c.reading.lastIndex), Route.Grammar,
                 Route.GrammarSection(0), Route.Rule(0, 0), Route.Pronunciation, Route.WritingList, Route.Writing(0), Route.Tutor, Route.Settings,
             ) + ExerciseType.entries.map { Route.Exercise(it) } +

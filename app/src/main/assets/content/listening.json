@@ -1,0 +1,857 @@
+{
+ "pairs": [
+  [
+   {
+    "da": "by",
+    "uk": "місто"
+   },
+   {
+    "da": "bi",
+    "uk": "бджола"
+   },
+   {
+    "da": "bo",
+    "uk": "жити"
+   }
+  ],
+  [
+   {
+    "da": "tre",
+    "uk": "три"
+   },
+   {
+    "da": "træ",
+    "uk": "дерево"
+   }
+  ],
+  [
+   {
+    "da": "ti",
+    "uk": "десять"
+   },
+   {
+    "da": "te",
+    "uk": "чай"
+   },
+   {
+    "da": "tid",
+    "uk": "час"
+   }
+  ],
+  [
+   {
+    "da": "hun",
+    "uk": "вона"
+   },
+   {
+    "da": "hund",
+    "uk": "собака"
+   }
+  ],
+  [
+   {
+    "da": "tak",
+    "uk": "дякую"
+   },
+   {
+    "da": "tag",
+    "uk": "дах"
+   },
+   {
+    "da": "tog",
+    "uk": "потяг"
+   }
+  ],
+  [
+   {
+    "da": "dag",
+    "uk": "день"
+   },
+   {
+    "da": "dog",
+    "uk": "однак"
+   }
+  ],
+  [
+   {
+    "da": "mad",
+    "uk": "їжа"
+   },
+   {
+    "da": "med",
+    "uk": "з"
+   }
+  ],
+  [
+   {
+    "da": "hus",
+    "uk": "будинок"
+   },
+   {
+    "da": "hos",
+    "uk": "у (когось)"
+   }
+  ],
+  [
+   {
+    "da": "ven",
+    "uk": "друг"
+   },
+   {
+    "da": "vin",
+    "uk": "вино"
+   }
+  ],
+  [
+   {
+    "da": "far",
+    "uk": "тато"
+   },
+   {
+    "da": "for",
+    "uk": "для"
+   }
+  ],
+  [
+   {
+    "da": "mor",
+    "uk": "мама"
+   },
+   {
+    "da": "mod",
+    "uk": "мужність"
+   }
+  ],
+  [
+   {
+    "da": "år",
+    "uk": "рік"
+   },
+   {
+    "da": "øre",
+    "uk": "вухо"
+   }
+  ],
+  [
+   {
+    "da": "ost",
+    "uk": "сир"
+   },
+   {
+    "da": "øst",
+    "uk": "схід"
+   }
+  ],
+  [
+   {
+    "da": "lys",
+    "uk": "світло"
+   },
+   {
+    "da": "lus",
+    "uk": "воша"
+   }
+  ],
+  [
+   {
+    "da": "sød",
+    "uk": "солодкий"
+   },
+   {
+    "da": "syd",
+    "uk": "південь"
+   }
+  ],
+  [
+   {
+    "da": "rød",
+    "uk": "червоний"
+   },
+   {
+    "da": "råd",
+    "uk": "порада"
+   }
+  ],
+  [
+   {
+    "da": "vej",
+    "uk": "дорога"
+   },
+   {
+    "da": "vejr",
+    "uk": "погода"
+   }
+  ],
+  [
+   {
+    "da": "seng",
+    "uk": "ліжко"
+   },
+   {
+    "da": "sang",
+    "uk": "пісня"
+   }
+  ],
+  [
+   {
+    "da": "fisk",
+    "uk": "риба"
+   },
+   {
+    "da": "frisk",
+    "uk": "свіжий"
+   }
+  ],
+  [
+   {
+    "da": "læse",
+    "uk": "читати"
+   },
+   {
+    "da": "løse",
+    "uk": "розв'язувати"
+   }
+  ],
+  [
+   {
+    "da": "køre",
+    "uk": "їхати"
+   },
+   {
+    "da": "kære",
+    "uk": "дорогий"
+   }
+  ],
+  [
+   {
+    "da": "spise",
+    "uk": "їсти"
+   },
+   {
+    "da": "spille",
+    "uk": "грати"
+   }
+  ],
+  [
+   {
+    "da": "bage",
+    "uk": "пекти"
+   },
+   {
+    "da": "bade",
+    "uk": "купатися"
+   }
+  ],
+  [
+   {
+    "da": "huske",
+    "uk": "пам'ятати"
+   },
+   {
+    "da": "hoste",
+    "uk": "кашляти"
+   }
+  ],
+  [
+   {
+    "da": "kage",
+    "uk": "торт"
+   },
+   {
+    "da": "kaffe",
+    "uk": "кава"
+   }
+  ],
+  [
+   {
+    "da": "bil",
+    "uk": "машина"
+   },
+   {
+    "da": "bål",
+    "uk": "багаття"
+   }
+  ],
+  [
+   {
+    "da": "tretten",
+    "uk": "тринадцять"
+   },
+   {
+    "da": "tredive",
+    "uk": "тридцять"
+   }
+  ],
+  [
+   {
+    "da": "fjorten",
+    "uk": "чотирнадцять"
+   },
+   {
+    "da": "fyrre",
+    "uk": "сорок"
+   }
+  ],
+  [
+   {
+    "da": "femten",
+    "uk": "п'ятнадцять"
+   },
+   {
+    "da": "halvtreds",
+    "uk": "п'ятдесят"
+   }
+  ],
+  [
+   {
+    "da": "syv",
+    "uk": "сім"
+   },
+   {
+    "da": "sjov",
+    "uk": "веселий"
+   }
+  ]
+ ],
+ "shadow": [
+  {
+   "da": "Jeg hedder Anna.",
+   "uk": "Мене звати Анна.",
+   "level": 1
+  },
+  {
+   "da": "Hvor kommer du fra?",
+   "uk": "Звідки ти?",
+   "level": 1
+  },
+  {
+   "da": "Jeg kommer fra Ukraine.",
+   "uk": "Я з України.",
+   "level": 1
+  },
+  {
+   "da": "Jeg bor i Odense.",
+   "uk": "Я живу в Оденсе.",
+   "level": 1
+  },
+  {
+   "da": "Hvad koster det?",
+   "uk": "Скільки це коштує?",
+   "level": 1
+  },
+  {
+   "da": "Jeg vil gerne have en kop kaffe.",
+   "uk": "Я хотів би чашку кави.",
+   "level": 1
+  },
+  {
+   "da": "Kan du tale lidt langsommere?",
+   "uk": "Можеш говорити трохи повільніше?",
+   "level": 1
+  },
+  {
+   "da": "Jeg forstår det ikke.",
+   "uk": "Я цього не розумію.",
+   "level": 1
+  },
+  {
+   "da": "Hvad er klokken?",
+   "uk": "Котра година?",
+   "level": 1
+  },
+  {
+   "da": "Toget kører klokken otte.",
+   "uk": "Потяг відходить о восьмій.",
+   "level": 1
+  },
+  {
+   "da": "Jeg har ondt i hovedet.",
+   "uk": "У мене болить голова.",
+   "level": 1
+  },
+  {
+   "da": "Vi ses i morgen.",
+   "uk": "Побачимось завтра.",
+   "level": 1
+  },
+  {
+   "da": "Hvor er stationen?",
+   "uk": "Де вокзал?",
+   "level": 1
+  },
+  {
+   "da": "Jeg arbejder på et hospital.",
+   "uk": "Я працюю в лікарні.",
+   "level": 2
+  },
+  {
+   "da": "Min datter går i skole.",
+   "uk": "Моя донька ходить до школи.",
+   "level": 2
+  },
+  {
+   "da": "I weekenden går jeg en tur i skoven.",
+   "uk": "На вихідних я гуляю в лісі.",
+   "level": 2
+  },
+  {
+   "da": "Jeg skal til lægen på torsdag.",
+   "uk": "У четвер мені до лікаря.",
+   "level": 2
+  },
+  {
+   "da": "Det regner meget i dag.",
+   "uk": "Сьогодні йде сильний дощ.",
+   "level": 2
+  },
+  {
+   "da": "Jeg har boet i Danmark i to år.",
+   "uk": "Я живу в Данії два роки.",
+   "level": 2
+  },
+  {
+   "da": "Kan jeg betale med kort?",
+   "uk": "Можна заплатити карткою?",
+   "level": 2
+  },
+  {
+   "da": "Jeg lærer dansk, fordi jeg vil have et job.",
+   "uk": "Я вчу данську, бо хочу знайти роботу.",
+   "level": 3
+  },
+  {
+   "da": "Da jeg kom til Danmark, kunne jeg ikke tale dansk.",
+   "uk": "Коли я приїхав до Данії, я не говорив данською.",
+   "level": 3
+  },
+  {
+   "da": "Hvis vejret er godt, cykler jeg på arbejde.",
+   "uk": "Якщо погода гарна, я їду на роботу велосипедом.",
+   "level": 3
+  },
+  {
+   "da": "Jeg synes, at det er svært at forstå tal på dansk.",
+   "uk": "Мені здається, що данські числа важко зрозуміти.",
+   "level": 3
+  }
+ ],
+ "dialogues": [
+  {
+   "icon": "☕",
+   "title": "På caféen",
+   "uk": "У кав'ярні",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, hvad må det være?",
+     "uk": "Привіт, що бажаєте?"
+    },
+    {
+     "who": "B",
+     "da": "Jeg vil gerne have en stor kaffe og et stykke kage.",
+     "uk": "Я хотіла б велику каву й шматок торта."
+    },
+    {
+     "who": "A",
+     "da": "Skal det være med mælk?",
+     "uk": "З молоком?"
+    },
+    {
+     "who": "B",
+     "da": "Nej tak, bare sort.",
+     "uk": "Ні, дякую, просто чорну."
+    },
+    {
+     "who": "A",
+     "da": "Det bliver 65 kroner.",
+     "uk": "З вас 65 крон."
+    },
+    {
+     "who": "B",
+     "da": "Kan jeg betale med kort?",
+     "uk": "Можна карткою?"
+    },
+    {
+     "who": "A",
+     "da": "Ja, selvfølgelig.",
+     "uk": "Так, звісно."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Що замовляє жінка?",
+     "options": [
+      "Велику каву й торт",
+      "Чай і булочку",
+      "Каву з молоком"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Скільки це коштує?",
+     "options": [
+      "56 крон",
+      "65 крон",
+      "75 крон"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Як вона платить?",
+     "options": [
+      "Готівкою",
+      "Карткою",
+      "Телефоном"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🚆",
+   "title": "På stationen",
+   "uk": "На вокзалі",
+   "level": 1,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Undskyld, hvornår kører næste tog til Aarhus?",
+     "uk": "Перепрошую, коли наступний потяг до Орхуса?"
+    },
+    {
+     "who": "B",
+     "da": "Det kører klokken kvart over ti fra spor tre.",
+     "uk": "Він відходить о чверть на одинадцяту з колії три."
+    },
+    {
+     "who": "A",
+     "da": "Hvor lang tid tager det?",
+     "uk": "Скільки триває поїздка?"
+    },
+    {
+     "who": "B",
+     "da": "Cirka tre timer.",
+     "uk": "Приблизно три години."
+    },
+    {
+     "who": "A",
+     "da": "Og hvad koster en billet?",
+     "uk": "А скільки коштує квиток?"
+    },
+    {
+     "who": "B",
+     "da": "Den koster 400 kroner.",
+     "uk": "Він коштує 400 крон."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Куди їде пасажир?",
+     "options": [
+      "До Оденсе",
+      "До Орхуса",
+      "До Ольборга"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "З якої колії потяг?",
+     "options": [
+      "З другої",
+      "З третьої",
+      "З четвертої"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки триває поїздка?",
+     "options": [
+      "Близько двох годин",
+      "Близько трьох годин",
+      "Чотири години"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "icon": "🩺",
+   "title": "Hos lægen",
+   "uk": "У лікаря",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, hvad kan jeg hjælpe med?",
+     "uk": "Добрий день, чим можу допомогти?"
+    },
+    {
+     "who": "B",
+     "da": "Jeg har haft ondt i halsen i tre dage.",
+     "uk": "У мене три дні болить горло."
+    },
+    {
+     "who": "A",
+     "da": "Har du også feber?",
+     "uk": "У вас також температура?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, lidt. I går havde jeg 38 grader.",
+     "uk": "Так, трохи. Учора було 38 градусів."
+    },
+    {
+     "who": "A",
+     "da": "Du skal drikke meget vand og blive hjemme et par dage.",
+     "uk": "Пийте багато води й побудьте вдома кілька днів."
+    },
+    {
+     "who": "B",
+     "da": "Skal jeg have medicin?",
+     "uk": "Мені потрібні ліки?"
+    },
+    {
+     "who": "A",
+     "da": "Nej, ikke nu. Ring igen, hvis det ikke bliver bedre.",
+     "uk": "Ні, поки що ні. Зателефонуйте ще раз, якщо не покращиться."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Що болить у пацієнта?",
+     "options": [
+      "Голова",
+      "Горло",
+      "Живіт"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки днів болить?",
+     "options": [
+      "Два дні",
+      "Три дні",
+      "Тиждень"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Що радить лікар?",
+     "options": [
+      "Пити воду й побути вдома",
+      "Купити ліки",
+      "Піти на роботу"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "icon": "🏠",
+   "title": "Ny lejlighed",
+   "uk": "Нова квартира",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej, jeg ringer om lejligheden på Vestergade.",
+     "uk": "Привіт, я телефоную щодо квартири на Вестерґаде."
+    },
+    {
+     "who": "B",
+     "da": "Ja, den er stadig ledig. Den har to værelser og en altan.",
+     "uk": "Так, вона ще вільна. Там дві кімнати й балкон."
+    },
+    {
+     "who": "A",
+     "da": "Hvad er huslejen?",
+     "uk": "Яка орендна плата?"
+    },
+    {
+     "who": "B",
+     "da": "Den er 7.500 kroner om måneden, plus varme.",
+     "uk": "7 500 крон на місяць, плюс опалення."
+    },
+    {
+     "who": "A",
+     "da": "Må man have kæledyr?",
+     "uk": "Можна тримати тварин?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, en kat er fint, men ikke en hund.",
+     "uk": "Так, кіт — це нормально, але не собака."
+    },
+    {
+     "who": "A",
+     "da": "Kan jeg se den på lørdag?",
+     "uk": "Можна подивитися її в суботу?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, kom klokken elleve.",
+     "uk": "Так, приходьте об одинадцятій."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Скільки кімнат у квартирі?",
+     "options": [
+      "Одна",
+      "Дві",
+      "Три"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Яку тварину можна тримати?",
+     "options": [
+      "Собаку",
+      "Кота",
+      "Жодну"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли огляд квартири?",
+     "options": [
+      "У суботу об 11",
+      "У неділю о 10",
+      "У п'ятницю о 12"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "icon": "💼",
+   "title": "Jobsamtale",
+   "uk": "Співбесіда",
+   "level": 3,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Velkommen. Fortæl lidt om dig selv.",
+     "uk": "Ласкаво просимо. Розкажіть трохи про себе."
+    },
+    {
+     "who": "B",
+     "da": "Jeg hedder Olena, og jeg har arbejdet som sygeplejerske i Ukraine i otte år.",
+     "uk": "Мене звати Олена, я вісім років працювала медсестрою в Україні."
+    },
+    {
+     "who": "A",
+     "da": "Hvorfor søger du jobbet hos os?",
+     "uk": "Чому ви хочете працювати в нас?"
+    },
+    {
+     "who": "B",
+     "da": "Fordi jeg kan lide at arbejde med ældre mennesker.",
+     "uk": "Бо мені подобається працювати з літніми людьми."
+    },
+    {
+     "who": "A",
+     "da": "Kan du arbejde om aftenen og i weekenden?",
+     "uk": "Ви можете працювати ввечері й на вихідних?"
+    },
+    {
+     "who": "B",
+     "da": "Ja, om aftenen er fint, men helst ikke om søndagen.",
+     "uk": "Так, увечері — добре, але краще не в неділю."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Ким працювала Олена?",
+     "options": [
+      "Лікаркою",
+      "Медсестрою",
+      "Вчителькою"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Скільки років вона працювала?",
+     "options": [
+      "Шість",
+      "Вісім",
+      "Десять"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли вона не хоче працювати?",
+     "options": [
+      "Увечері",
+      "У суботу",
+      "У неділю"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "icon": "📞",
+   "title": "En aftale",
+   "uk": "Домовленість",
+   "level": 2,
+   "lines": [
+    {
+     "who": "A",
+     "da": "Hej Mette, har du lyst til at gå i biografen i aften?",
+     "uk": "Привіт, Метте, хочеш піти в кіно сьогодні ввечері?"
+    },
+    {
+     "who": "B",
+     "da": "I aften kan jeg ikke, jeg skal arbejde. Hvad med fredag?",
+     "uk": "Сьогодні не можу, я працюю. Як щодо п'ятниці?"
+    },
+    {
+     "who": "A",
+     "da": "Fredag er fint. Filmen starter klokken halv otte.",
+     "uk": "П'ятниця підходить. Фільм починається о пів на восьму."
+    },
+    {
+     "who": "B",
+     "da": "Skal vi spise noget først?",
+     "uk": "Може, спершу щось поїмо?"
+    },
+    {
+     "who": "A",
+     "da": "God idé. Vi mødes ved restauranten klokken seks.",
+     "uk": "Гарна ідея. Зустрінемося біля ресторану о шостій."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Чому Метте не може сьогодні?",
+     "options": [
+      "Вона хвора",
+      "Вона працює",
+      "Вона в гостях"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Коли починається фільм?",
+     "options": [
+      "О 7:30",
+      "О 8:30",
+      "О 6:00"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Де вони зустрінуться?",
+     "options": [
+      "Біля кінотеатру",
+      "Біля ресторану",
+      "Удома"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

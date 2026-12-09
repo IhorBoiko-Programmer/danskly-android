@@ -19,6 +19,12 @@ sealed interface Route {
     data object PhotoWords : Route
     data object Speaking : Route
     data object Numbers : Route
+    /** «Що ти почув?»: words that sound alike. */
+    data object Hear : Route
+    /** «Повтори за диктором». */
+    data object Shadow : Route
+    data object Dialogues : Route
+    data class Dialogue(val index: Int) : Route
     data object Mistakes : Route
     data class Exam(val level: ExamLevel) : Route
     data class Oral(val level: ExamLevel) : Route

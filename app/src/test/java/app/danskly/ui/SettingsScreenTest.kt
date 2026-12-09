@@ -49,6 +49,12 @@ class SettingsScreenTest : UiTest() {
     }
 
     @Test
+    fun saysTheProgressIsBackedUpByItself() {
+        launch(Route.Settings)
+        assertTrue(has("auto-backup"))
+    }
+
+    @Test
     fun speedPresetsSlidersAndTest() {
         launch(Route.Settings)
         click("Швидко")

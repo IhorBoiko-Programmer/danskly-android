@@ -106,19 +106,21 @@ fun ExercisesScreen(graph: AppGraph) {
             ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }
         }
         SectionTitle("Слухання й говоріння")
-        GroupedList(listOf(0, 1)) { i ->
-            if (i == 0) {
-                ListRow("🔢", "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", TileColors.exercises.first) {
-                    graph.navigator.open(Route.Numbers)
-                }
-            } else {
-                ListRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", TileColors.exercises.first) {
-                    graph.navigator.open(Route.Speaking)
-                }
-            }
+        GroupedList(LISTENING_ROWS) { row ->
+            ListRow(row.icon, row.title, row.subtitle, TileColors.exercises.first) { graph.navigator.open(row.route) }
         }
     }
 }
+
+private class PracticeRow(val icon: String, val title: String, val subtitle: String, val route: Route)
+
+private val LISTENING_ROWS = listOf(
+    PracticeRow("👂", "Що ти почув?", "Слова, що звучать схоже: by, bi чи bo?", Route.Hear),
+    PracticeRow("🎧", "Діалоги на слух", "Коротка розмова й три питання до неї", Route.Dialogues),
+    PracticeRow("🔢", "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", Route.Numbers),
+    PracticeRow("🗣️", "Повтори за диктором", "Скажи речення так само — побачиш, які слова зрозуміло", Route.Shadow),
+    PracticeRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", Route.Speaking),
+)
 
 /** How an answer option looks: open to tap, picked (can still change), or graded. */
 enum class OptionState { OPEN, SELECTED, RIGHT, WRONG, DIMMED }

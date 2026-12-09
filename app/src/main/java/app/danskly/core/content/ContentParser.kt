@@ -14,6 +14,8 @@ import app.danskly.core.json.strings
 import app.danskly.core.model.AdjectiveEntry
 import app.danskly.core.model.Article
 import app.danskly.core.model.Content
+import app.danskly.core.model.Dialogue
+import app.danskly.core.model.DialogueLine
 import app.danskly.core.model.ExamQuestion
 import app.danskly.core.model.ExamText
 import app.danskly.core.model.ExamWriting
@@ -23,6 +25,8 @@ import app.danskly.core.model.GapText
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
+import app.danskly.core.model.ListenQuestion
+import app.danskly.core.model.Listening
 import app.danskly.core.model.Level
 import app.danskly.core.model.MockExam
 import app.danskly.core.model.NounEntry
@@ -35,6 +39,7 @@ import app.danskly.core.model.ReadingPart
 import app.danskly.core.model.ReadingQuestion
 import app.danskly.core.model.ReadingTask
 import app.danskly.core.model.ReadingText
+import app.danskly.core.model.ShadowSentence
 import app.danskly.core.model.SoundTopic
 import app.danskly.core.model.Topic
 import app.danskly.core.model.VerbEntry
@@ -55,7 +60,8 @@ object ContentFiles {
     const val DETAILS = "details.json"
     const val ORAL = "oral.json"
     const val EXAM = "exam.json"
-    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL, EXAM)
+    const val LISTENING = "listening.json"
+    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL, EXAM, LISTENING)
 }
 
 /** Turns the bundled JSON files into a [Content] model. `read` returns a file's text by name. */
@@ -107,8 +113,23 @@ object ContentParser {
                 }
             },
             mockExams = Json.parse(read(ContentFiles.EXAM)).obj().fields.mapValues { (key, exam) -> exam.obj().toMockExam(key) },
+            listening = Json.parse(read(ContentFiles.LISTENING)).obj().toListening(),
         )
     }
+
+    private fun JsonValue.Obj.toListening() = Listening(
+        pairs = list("pairs").map { group -> group.arr().map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } } },
+        shadow = list("shadow").map { it.obj().let { o -> ShadowSentence(o.str("da"), o.str("uk"), o.int("level", 1)) } },
+        dialogues = list("dialogues").map {
+            it.obj().let { o ->
+                Dialogue(
+                    o.str("icon"), o.str("title"), o.str("uk"), o.int("level", 1),
+                    o.list("lines").map { l -> l.obj().let { x -> DialogueLine(x.str("who"), x.str("da"), x.str("uk")) } },
+                    o.list("questions").map { q -> q.obj().let { x -> ListenQuestion(x.str("q"), x.strings("options"), x.int("answer")) } },
+                )
+            }
+        },
+    )
 
     private fun JsonValue.Obj.toMockExam(key: String): MockExam {
         val writing = part("writing")

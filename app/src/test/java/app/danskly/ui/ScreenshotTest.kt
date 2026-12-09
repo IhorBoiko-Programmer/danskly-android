@@ -142,6 +142,18 @@ class ScreenshotTest : UiTest() {
         tag("number-answer").performTextInput("12")
         click("Перевірити")
     }
+    @Test fun hear() = shoot("10h_hear", Route.Hear) { clickTag("option:${speaker.last}") }
+    @Test fun shadow() = shoot("10i_shadow", Route.Shadow) {
+        activityResults.answer = { input ->
+            val said = (input as android.content.Intent).getStringExtra(android.speech.RecognizerIntent.EXTRA_PROMPT)!!
+            androidx.activity.result.ActivityResult(android.app.Activity.RESULT_OK, android.content.Intent().putStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS, arrayListOf(said.substringBeforeLast(" "))))
+        }
+        click("🎤 Повторити")
+    }
+    @Test fun dialogues() = shoot("10j_dialogues", Route.Dialogues)
+    @Test fun dialogue() = shoot("10k_dialogue", Route.Dialogue(0)) {
+        graph.repository.content.listening.dialogues[0].questions.forEach { q -> clickTag("option:${q.options[q.answer]}") }
+    }
     @Test fun exam() = shoot("10e_exam", Route.Exam(app.danskly.core.exam.ExamLevel.PD3))
     @Test fun oralMenu() = shoot("10f_oral_menu", Route.Oral(app.danskly.core.exam.ExamLevel.PD3))
     @Test fun oralTalk() = shoot("10g_oral_pictures", Route.Oral(app.danskly.core.exam.ExamLevel.PD3)) {

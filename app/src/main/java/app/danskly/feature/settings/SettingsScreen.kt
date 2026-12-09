@@ -183,6 +183,8 @@ fun SettingsScreen(graph: AppGraph) {
         PrimaryButton("Перевірити голос", Modifier.fillMaxWidth().padding(top = 12.dp)) { speaker.speak(VoiceSelector.SAMPLE) }
 
         SectionTitle("Навчання")
+        // Android's own backup already carries the progress (see backup_rules.xml); saying so saves worry.
+        Note("☁️ Прогрес сам зберігається в Google-акаунті телефона й повертається на новому телефоні, якщо в Android увімкнено резервне копіювання.", Modifier.padding(bottom = 8.dp).testTag("auto-backup"))
         val removed = progress.removedWords.size
         GroupedList(listOfNotNull(0, 3, 4, 1, 5.takeIf { removed > 0 }, 2)) { row ->
             when (row) {

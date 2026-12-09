@@ -71,6 +71,10 @@ import app.danskly.feature.grammar.PronunciationScreen
 import app.danskly.feature.home.HomeScreen
 import app.danskly.feature.intro.IntroScreen
 import app.danskly.feature.mistakes.MistakesScreen
+import app.danskly.feature.listening.DialogueScreen
+import app.danskly.feature.listening.DialoguesScreen
+import app.danskly.feature.listening.HearScreen
+import app.danskly.feature.listening.ShadowScreen
 import app.danskly.feature.numbers.NumbersScreen
 import app.danskly.feature.onboarding.OnboardingScreen
 import app.danskly.feature.photo.PhotoWordsScreen
@@ -304,6 +308,10 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     Route.PhotoWords -> PhotoWordsScreen(graph)
     Route.Speaking -> SpeakingScreen(graph)
     Route.Numbers -> NumbersScreen(graph)
+    Route.Hear -> HearScreen(graph)
+    Route.Shadow -> ShadowScreen(graph)
+    Route.Dialogues -> DialoguesScreen(graph)
+    is Route.Dialogue -> DialogueScreen(graph, route.index)
     Route.Mistakes -> MistakesScreen(graph)
     is Route.Exam -> ExamScreen(graph, route.level)
     is Route.Oral -> OralExamScreen(graph, route.level)
@@ -340,6 +348,10 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.PhotoWords -> "Слова з фото"
         Route.Speaking -> "Говоримо вголос"
         Route.Numbers -> "Числа на слух"
+        Route.Hear -> "Що ти почув?"
+        Route.Shadow -> "Повтори за диктором"
+        Route.Dialogues -> "Діалоги на слух"
+        is Route.Dialogue -> content.listening.dialogues.getOrNull(route.index)?.ukrainian ?: "Діалог"
         Route.Mistakes -> "Мої помилки"
         is Route.Exam -> "Іспит ${route.level.short}"
         is Route.Oral -> "Усна частина ${route.level.short}"

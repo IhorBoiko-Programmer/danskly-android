@@ -29,7 +29,21 @@ class ContentParserTest {
         assertTrue(content.adjectives.isNotEmpty())
         assertEquals(29, content.alphabet.size)
         assertEquals(18, content.sounds.size)
-        assertEquals(9, ContentFiles.ALL.size)
+        assertEquals(10, ContentFiles.ALL.size)
+    }
+
+    @Test
+    fun listeningHasSoundAlikeWordsSentencesAndDialogues() {
+        val l = content.listening
+        assertTrue(l.pairs.size >= 25)
+        l.pairs.forEach { group -> assertTrue(group.size in 2..3 && group.map { it.danish }.toSet().size == group.size) }
+        assertTrue(l.shadow.size >= 20)
+        assertEquals(setOf(1, 2, 3), l.shadow.map { it.level }.toSet())
+        assertTrue(l.dialogues.size >= 6)
+        l.dialogues.forEach { d ->
+            assertTrue(d.title, d.lines.size >= 4 && d.lines.all { it.who in setOf("A", "B") && it.ukrainian.isNotBlank() })
+            assertTrue(d.title, d.questions.size == 3 && d.questions.all { it.options.size == 3 && it.answer in 0..2 })
+        }
     }
 
     @Test

@@ -187,6 +187,35 @@ data class Content(
     val mockExams: Map<String, MockExam> = emptyMap(),
     val pd2Topics: List<OralTopic> = emptyList(),
     val pairTasks: List<PairTask> = emptyList(),
+    val listening: Listening = Listening(),
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }
+
+/** A line of a dialogue to listen to: who says it (A or B), the Danish and its translation. */
+data class DialogueLine(val who: String, val danish: String, val ukrainian: String)
+
+/** A question about what was heard, in Ukrainian, with the index of the right option. */
+data class ListenQuestion(val question: String, val options: List<String>, val answer: Int)
+
+data class Dialogue(
+    val icon: String,
+    val title: String,
+    val ukrainian: String,
+    val level: Int,
+    val lines: List<DialogueLine>,
+    val questions: List<ListenQuestion>,
+)
+
+/** A sentence to say after the speaker, with the level it suits. */
+data class ShadowSentence(val danish: String, val ukrainian: String, val level: Int)
+
+/**
+ * Listening practice from `listening.json`: groups of words that sound alike («Що ти почув?»),
+ * sentences to repeat after the speaker and short dialogues with questions.
+ */
+data class Listening(
+    val pairs: List<List<Example>> = emptyList(),
+    val shadow: List<ShadowSentence> = emptyList(),
+    val dialogues: List<Dialogue> = emptyList(),
+)
