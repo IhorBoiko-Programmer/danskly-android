@@ -4,6 +4,9 @@ name: Robot
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write # publishes what the robot saw to the ci-robot branch
+
 jobs:
   robot:
     runs-on: ubuntu-latest
@@ -27,3 +30,6 @@ jobs:
           path: |
             app/build/robot
             app/build/test-results
+      - name: Publish to the ci-robot branch
+        if: always()
+        run: scripts/publish-ci-output.sh robot app/build/robot app/build/test-results

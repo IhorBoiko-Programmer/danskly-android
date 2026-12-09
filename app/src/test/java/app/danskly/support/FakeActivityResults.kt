@@ -16,13 +16,18 @@ class FakeActivityResults : ActivityResultRegistry() {
     var noApp = false
     /** When true, launches wait for [finish] instead of being answered at once, like an app that is still open. */
     var hold = false
+    /** When true, every launch comes back cancelled, as if the learner closed the camera or said no. */
+    var cancel = false
     val inputs = mutableListOf<Any?>()
     private var waiting: (() -> Unit)? = null
 
     override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
         if (noApp) throw ActivityNotFoundException()
         inputs += input
-        val reply: () -> Unit = { dispatchResult(requestCode, answer?.invoke(input) ?: result) }
+        val reply: () -> Unit = {
+            if (cancel) dispatchResult(requestCode, contract.parseResult(android.app.Activity.RESULT_CANCELED, null))
+            else dispatchResult(requestCode, answer?.invoke(input) ?: result)
+        }
         if (hold) waiting = reply else reply()
     }
 

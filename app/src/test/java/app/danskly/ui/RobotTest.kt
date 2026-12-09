@@ -92,6 +92,7 @@ class RobotTest(private val name: String, private val route: Route) : UiTest() {
         // Slow, so it runs only in its own workflow (ROBOT=1), not on every push.
         org.junit.Assume.assumeTrue(System.getenv("ROBOT") != null)
         compose.mainClock.autoAdvance = false
+        activityResults.cancel = true
         val g = testGraph()
         // A learner with a bit of history: some words seen, one wrong, a custom word.
         g.repository.content.words.take(15).forEachIndexed { i, w -> g.repository.grade(w, i % 3 != 0) }
