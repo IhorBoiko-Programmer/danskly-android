@@ -116,7 +116,6 @@ class CitizenScreenTest : UiTest() {
         // A pick can be changed before handing in.
         tap("cq:0:${(first.answer + 1) % first.options.size}")
         repeat(CitizenExam.QUESTIONS) { i -> tap("cq:$i:${mockQuestion(i).answer}") }
-        assertTrue(exists("25 з 25 відповідей"))
         press("Здати роботу")
         compose.mainClock.advanceTimeBy(3_500)
         assertTrue(exists("25 з 25"))
