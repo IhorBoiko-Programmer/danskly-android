@@ -255,7 +255,12 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
             color = p.muted,
             fontSize = 14.sp,
         )
-        steps.forEachIndexed { i, step -> SessionStepRow(i + 1, step, current = step == next) }
+        // The four daily tasks are numbered like «Завдання дня: N з 4»; mistakes due today come after them as an extra.
+        steps.filter { it.task != null }.forEachIndexed { i, step -> SessionStepRow("${i + 1}", step, current = step == next) }
+        steps.firstOrNull { it.task == null }?.let { extra ->
+            Text("ДОДАТКОВО", color = p.muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp).testTag("session-extra"))
+            SessionStepRow("+", extra, current = extra == next)
+        }
         // How much of the day is done, with the streak beside it.
         Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Завдання дня: ${tasks - left} з $tasks", Modifier.weight(1f).testTag("tasks-done"), color = p.muted, fontSize = 13.sp)
@@ -270,9 +275,9 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
     }
 }
 
-/** One step of the session: a numbered circle (a tick once done), its name and what it holds. */
+/** One step of the session: a numbered circle (or + for an extra; a tick once done), its name and what it holds. */
 @Composable
-private fun SessionStepRow(number: Int, step: app.danskly.core.learning.SessionStep, current: Boolean) {
+private fun SessionStepRow(mark: String, step: app.danskly.core.learning.SessionStep, current: Boolean) {
     val p = LocalPalette.current
     val edge = when {
         step.done -> p.ok
@@ -281,7 +286,7 @@ private fun SessionStepRow(number: Int, step: app.danskly.core.learning.SessionS
     }
     Row(Modifier.fillMaxWidth().padding(vertical = 5.dp).testTag("step:${step.title}"), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(28.dp).clip(CircleShape).border(1.5.dp, edge, CircleShape), contentAlignment = Alignment.Center) {
-            Text(if (step.done) "✓" else "$number", color = if (step.done) p.ok else if (current) p.accent else p.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text(if (step.done) "✓" else mark, color = if (step.done) p.ok else if (current) p.accent else p.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
         }
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
             Text(step.title, color = p.ink, fontSize = 15.sp, fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal)

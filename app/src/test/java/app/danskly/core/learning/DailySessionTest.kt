@@ -57,7 +57,8 @@ class DailySessionTest {
     fun mistakesDueTodayAreAStep() {
         repo.recordMistake(ChoiceQuestion("Встав слово", "Hun ___ tre sprog.", "Вона знає три мови.", listOf("kan", "ved"), "kan", "Hun kan tre sprog."))
         clock.advanceDays(1)
-        val mistakes = session.steps()[1]
+        val mistakes = session.steps().last()
+        assertEquals(5, session.steps().size)
         assertEquals("Мої помилки", mistakes.title)
         assertEquals("Сьогодні повертається: 1", mistakes.subtitle)
         assertEquals(Route.Mistakes, mistakes.route)

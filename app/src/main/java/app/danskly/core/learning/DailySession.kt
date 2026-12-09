@@ -34,10 +34,11 @@ class DailySession(private val repo: LearningRepository, private val navigator: 
                 if (due + fresh > 0) "$due на повторення · $fresh нових" else "На сьогодні все повторено",
                 Route.Review, DailyTask.REVIEW !in left,
             ),
-            mistakes.takeIf { it > 0 }?.let { SessionStep(null, "Мої помилки", "Сьогодні повертається: $it", Route.Mistakes, false) },
             SessionStep(DailyTask.RULE, "Правило дня", repo.content.grammar[section].rules[rule].title, Route.Rule(section, rule), DailyTask.RULE !in left),
             SessionStep(DailyTask.EXERCISE, "Вправа дня", "10 завдань різних типів", Route.Exercise(ExerciseType.MIX), DailyTask.EXERCISE !in left),
             SessionStep(DailyTask.READING, "Текст дня", repo.content.reading[text].title, Route.Reading(text), DailyTask.READING !in left),
+            // Not one of the four daily tasks: an extra step after them, as under «Ще на сьогодні».
+            mistakes.takeIf { it > 0 }?.let { SessionStep(null, "Мої помилки", "Сьогодні повертається: $it", Route.Mistakes, false) },
         )
     }
 

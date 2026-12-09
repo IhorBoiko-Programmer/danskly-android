@@ -21,6 +21,23 @@ import org.junit.Test
 class HomeScreenTest : UiTest() {
 
     @Test
+    fun mistakesDueTodayAreAnExtraAfterTheFourTasks() {
+        val clock = app.danskly.core.time.FixedClock(20_000 * app.danskly.core.time.FixedClock.DAY_MILLIS)
+        val g = testGraph(clock = clock)
+        g.repository.recordMistake(
+            app.danskly.core.exercise.ChoiceQuestion("Встав слово", "Hun ___ tre sprog.", "Вона знає три мови.", listOf("kan", "ved"), "kan", "Hun kan tre sprog."),
+        )
+        clock.advanceDays(1)
+        launch(g = g)
+        assertTrue(has("session-extra"))
+        assertTrue(has("step:Мої помилки"))
+        assertTrue(exists("Завдання дня: 0 з 4"))
+        // The four tasks keep the numbers 1–4; the extra has a plus.
+        assertTrue(exists("4"))
+        assertTrue(exists("+"))
+    }
+
+    @Test
     fun aQuietNoteWhenTheDailyGoalIsReached() {
         val g = testGraph()
         // Three of the four tasks: the goal is reached with the last one.
