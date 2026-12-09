@@ -120,4 +120,13 @@ class WordFormsBuilderTest {
         )
         assertEquals(listOf("Førnutid / førdatid", "Førnutid / førdatid", "Робота"), WordFormsBuilder.trimVerbExamples(ex).map { it.label })
     }
+
+    @Test
+    fun joinedLinesAreReadInFull() {
+        assertEquals("har spist, havde spist", WordFormsBuilder.spoken("har / havde spist"))
+        assertEquals("har/er rejst, havde/var rejst", WordFormsBuilder.spoken("har/er / havde/var rejst"))
+        assertEquals("gik", WordFormsBuilder.spoken("gik"))
+        assertEquals("har / havde", WordFormsBuilder.spoken("har / havde"))
+        assertEquals("a / b / c", WordFormsBuilder.spoken("a / b / c"))
+    }
 }

@@ -128,7 +128,7 @@ private fun FormTable(rows: List<FormRow>) {
                     Text(row.form, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = p.ink)
                     row.hint?.let { Text(it, color = p.muted, fontSize = 13.sp) }
                 }
-                SpeakButton(row.form.removeSuffix(" …"))
+                SpeakButton(WordFormsBuilder.spoken(row.form.removeSuffix(" …")))
             }
         }
     }

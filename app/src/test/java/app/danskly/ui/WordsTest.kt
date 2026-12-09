@@ -398,12 +398,12 @@ class WordDetailsScreenTest : UiTest() {
     fun verbShowsAllTensesAiDetailsAndGrammarExamples() {
         launch(Route.WordDetails("at gå"), aiGraph())
         assertTrue(exists("Часи"))
-        assertTrue(exists("er gået"))
+        assertTrue(exists("er / var gået"))
         assertTrue(exists("Завершена дія з точним часом (i går, sidste år)."))
         assertTrue(exists("Вживається в подорожах."))
         assertTrue(exists("Приклади з граматики"))
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: er gået")).performClick()
-        assertEquals("er gået", speaker.last)
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: er gået, var gået")).performClick()
+        assertEquals("er gået, var gået", speaker.last)
         val before = ai.requests.size
         click("Інші приклади")
         assertEquals(before + 1, ai.requests.size)

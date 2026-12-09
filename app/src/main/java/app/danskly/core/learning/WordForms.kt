@@ -155,6 +155,15 @@ class WordFormsBuilder(private val content: Content) {
             return if (a.isNotEmpty() && a == b) "${perfect.substringBefore(' ')} / ${pluperfect.substringBefore(' ')} $a" else "$perfect / $pluperfect"
         }
 
+        /** How a joined line is read aloud: "har / havde spist" → "har spist, havde spist". */
+        fun spoken(form: String): String {
+            val (auxes, rest) = form.split(" / ").let { parts ->
+                if (parts.size != 2) return form
+                listOf(parts[0], parts[1].substringBefore(' ')) to parts[1].substringAfter(' ', "")
+            }
+            return if (rest.isEmpty()) form else auxes.joinToString(", ") { "$it $rest" }
+        }
+
         /** Example labels that name a tense we no longer show are dropped; the pluperfect joins the perfect. */
         fun trimVerbExamples(examples: List<LabeledExample>): List<LabeledExample> =
             examples.filter { it.label !in DROPPED_TENSES }.map { if (it.label == OLD_PLUPERFECT || it.label == "Перфект") it.copy(label = PERFECT) else it }
