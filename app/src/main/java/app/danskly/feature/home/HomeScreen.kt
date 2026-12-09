@@ -255,11 +255,8 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
             fontSize = 14.sp,
         )
         steps.forEachIndexed { i, step -> SessionStepRow(i + 1, step, current = step == next) }
-        // How much of the day is done, as a thin bar with the count and the streak under it.
-        Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
-            Box(Modifier.fillMaxHeight().fillMaxWidth((tasks - left) / tasks.toFloat()).clip(RoundedCornerShape(50)).background(if (left == 0) p.ok else p.accent))
-        }
-        Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // How much of the day is done, with the streak beside it.
+        Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Завдання дня: ${tasks - left} з $tasks", Modifier.weight(1f).testTag("tasks-done"), color = p.muted, fontSize = 13.sp)
             if (streak > 0) {
                 Flame(streak, 14.sp)
