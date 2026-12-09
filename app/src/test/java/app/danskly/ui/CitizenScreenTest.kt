@@ -3,6 +3,7 @@ package app.danskly.ui
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import app.danskly.core.exam.CitizenExam
 import app.danskly.core.model.CitizenQuestion
@@ -43,7 +44,11 @@ class CitizenScreenTest : UiTest() {
     private fun startMock() {
         launch(Route.CitizenTest(null))
         compose.mainClock.autoAdvance = false
-        press("Почати · 30 хв")
+        // As in the PD exam tests: scroll there and let the scroll settle before tapping.
+        text("Почати · 30 хв").scrollIfPossible()
+        compose.mainClock.advanceTimeBy(500)
+        text("Почати · 30 хв").performClick()
+        compose.mainClock.advanceTimeBy(100)
     }
 
     @Test
