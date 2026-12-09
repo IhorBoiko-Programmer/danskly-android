@@ -173,8 +173,7 @@ private fun TopicCount(known: Int, total: Int, others: Int, level: String, allLe
         }
         if (others > 0) {
             Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Ще ${plural(others, "слово", "слова", "слів")} — на інших рівнях", Modifier.weight(1f), color = p.muted, fontSize = 14.sp)
-                Text("Усі рівні", Modifier.padding(horizontal = 8.dp), color = p.ink, fontSize = 14.sp)
+                Text("Показати слова всіх рівнів", Modifier.weight(1f).padding(end = 8.dp), color = p.ink, fontSize = 14.sp)
                 Switch(
                     checked = allLevels,
                     onCheckedChange = onAllLevels,

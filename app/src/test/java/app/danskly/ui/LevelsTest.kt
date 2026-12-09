@@ -123,9 +123,7 @@ class LevelsScreensTest : UiTest() {
         val easy = graph.repository.allWords.first { it.topic == "Подорожі" && it.level == 1 }
         assertFalse(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
         // «Усі рівні» shows the words of the other levels too.
-        val others = graph.repository.allWords.count { it.topic == "Подорожі" } - words.size
-        assertTrue(exists("на інших рівнях", substring = true))
-        assertTrue(exists("Ще $others", substring = true))
+        assertTrue(exists("Показати слова всіх рівнів"))
         clickTag("all-levels")
         compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasTestTag("word:${easy.danish}"))
         assertTrue(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
