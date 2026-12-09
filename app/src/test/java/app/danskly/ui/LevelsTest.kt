@@ -3,6 +3,8 @@ package app.danskly.ui
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
@@ -81,9 +83,17 @@ class LevelsScreensTest : UiTest() {
         launch(Route.Topic("Подорожі"))
         val words = graph.repository.wordsIn("Подорожі")
         assertTrue(words.all { it.level == Level.INTERMEDIATE.number })
-        assertTrue(exists("${words.size} слів · вивчено 0 · ${Level.INTERMEDIATE.label}"))
+        assertTrue(exists("0 з ${words.size}"))
+        assertTrue(exists(" вивчено · ${Level.INTERMEDIATE.label}"))
         val easy = graph.repository.allWords.first { it.topic == "Подорожі" && it.level == 1 }
         assertFalse(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
+        // «Усі рівні» shows the words of the other levels too.
+        val others = graph.repository.allWords.count { it.topic == "Подорожі" } - words.size
+        assertTrue(exists("на інших рівнях", substring = true))
+        assertTrue(exists("Ще $others", substring = true))
+        clickTag("all-levels")
+        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasTestTag("word:${easy.danish}"))
+        assertTrue(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test

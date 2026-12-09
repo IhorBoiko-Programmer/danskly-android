@@ -34,6 +34,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -152,6 +154,36 @@ fun plural(n: Int, one: String, few: String, many: String): String = "$n " + whe
     n % 10 == 1 && n % 100 != 11 -> one
     n % 10 in 2..4 && n % 100 !in 12..14 -> few
     else -> many
+}
+
+/**
+ * How far the learner is in a topic on their level («12 з 19»), as a number and a bar; when the topic has words on
+ * other levels too, a switch shows them all in the list.
+ */
+@Composable
+private fun TopicCount(known: Int, total: Int, others: Int, level: String, allLevels: Boolean, onAllLevels: (Boolean) -> Unit) {
+    val p = LocalPalette.current
+    Glass(Modifier.padding(top = 4.dp, bottom = 12.dp).testTag("topic-count"), padding = 16.dp) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text("$known з $total", color = p.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Text(" вивчено · $level", Modifier.padding(bottom = 4.dp), color = p.muted, fontSize = 14.sp)
+        }
+        Box(Modifier.padding(top = 10.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
+            if (total > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(known / total.toFloat()).clip(RoundedCornerShape(50)).background(p.accent))
+        }
+        if (others > 0) {
+            Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Ще ${plural(others, "слово", "слова", "слів")} — на інших рівнях", Modifier.weight(1f), color = p.muted, fontSize = 14.sp)
+                Text("Усі рівні", Modifier.padding(horizontal = 8.dp), color = p.ink, fontSize = 14.sp)
+                Switch(
+                    checked = allLevels,
+                    onCheckedChange = onAllLevels,
+                    modifier = Modifier.testTag("all-levels"),
+                    colors = SwitchDefaults.colors(checkedTrackColor = p.accent, checkedThumbColor = Color.White),
+                )
+            }
+        }
+    }
 }
 
 /** A glass pill that opens the search, like the search field of a store app. */
@@ -314,6 +346,16 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     var loading by remember { mutableStateOf(false) }
     // Read here, not only inside the list, so words added or deleted show up at once.
     val words = remember(progress) { repo.wordsIn(topic) }
+    // The same topic on every level, for the «Усі рівні» switch; status and tests stay with the learner's level.
+    val everyLevel = remember(progress) {
+        when (topic) {
+            null -> repo.activeWords
+            LearningRepository.HARD_WORDS -> words
+            else -> repo.activeWords.filter { it.topic == topic }
+        }
+    }
+    var allLevels by remember { mutableStateOf(false) }
+    val shown = if (allLevels) everyLevel else words
     var toDelete by remember { mutableStateOf<Word?>(null) }
 
     val list = rememberKeptList()
@@ -330,7 +372,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 },
                 fontSize = 16.sp,
             )
-            Subtitle("${words.size} слів · вивчено ${words.count { progress.isKnown(it) }} · ${repo.level.label}")
+            TopicCount(words.count { progress.isKnown(it) }, words.size, everyLevel.size - words.size, repo.level.label, allLevels) { allLevels = it }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
                 SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
@@ -387,8 +429,8 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             if (loading) Thinking("Підбираю слова й вирази", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
         }
-        if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
-        items(words, key = { it.danish }) { word ->
+        if (shown.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
+        items(shown, key = { it.danish }) { word ->
             WordRow(word, progress, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
         }
