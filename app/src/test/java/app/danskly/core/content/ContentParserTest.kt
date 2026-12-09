@@ -109,4 +109,12 @@ class ContentParserTest {
         assertEquals("børn", content.nouns.getValue("barn").plural)
         assertEquals("bedre", content.adjectives.getValue("god").comparative)
     }
+
+    @Test
+    fun conjunctionsHoldNoPlainAdverbs() {
+        // Words that are only adverbs (desuden, derfor…) belong in «Прислівники», not in «Сполучники».
+        val adverbs = content.words.filter { it.topic == "Сполучники" && content.details[it.display]?.partOfSpeech == "прислівник" }
+        assertTrue(adverbs.map { it.danish }.toString(), adverbs.isEmpty())
+        assertTrue(content.words.filter { it.topic == "Прислівники" }.map { it.danish }.containsAll(listOf("desuden", "derfor", "ellers", "dog")))
+    }
 }
