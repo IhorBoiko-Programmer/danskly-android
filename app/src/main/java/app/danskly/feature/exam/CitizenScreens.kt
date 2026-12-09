@@ -159,7 +159,8 @@ private fun CitizenMock(graph: AppGraph) {
     fun handIn(late: Boolean) {
         timeUp = late
         handedIn = true
-        repo.saveExamScore(CitizenExam.SCORE_KEY, score)
+        // Counted now, from the answers as they are, not from the last drawn screen (the clock calls this too).
+        repo.saveExamScore(CitizenExam.SCORE_KEY, CitizenExam.score(questions, chosen))
     }
     Countdown(started && !handedIn, left, onTick = { left-- }, onTimeUp = { handIn(true) })
 
