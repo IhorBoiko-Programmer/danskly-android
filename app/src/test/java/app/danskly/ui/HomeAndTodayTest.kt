@@ -348,4 +348,41 @@ class TabBarTest : UiTest() {
         compose.waitForIdle()
         small.assertTextEquals("Граматика")
     }
+
+    @Test
+    fun oneButtonLeadsThroughTheDay() {
+        launch()
+        assertTrue(has("step:Повторити слова"))
+        assertTrue(exists("Почати"))
+        clickTag("session-start")
+        assertEquals(Route.Review, graph.navigator.current)
+        // Still on the step: no «Далі» yet.
+        assertFalse(has("session-next"))
+        graph.repository.markDone(app.danskly.core.model.DailyTask.REVIEW)
+        compose.waitForIdle()
+        assertTrue(exists("Далі: Правило дня  ›"))
+        clickTag("session-next")
+        assertTrue(graph.navigator.current is Route.Rule)
+        graph.repository.finishDay()
+        compose.waitForIdle()
+        assertTrue(exists("🎉 Сесію завершено · На головну"))
+        clickTag("session-next")
+        assertEquals(Route.Home, graph.navigator.current)
+        assertFalse(graph.session.active.value)
+        assertTrue(exists("🎉 Мету дня виконано!"))
+        assertFalse(has("session-start"))
+    }
+
+    @Test
+    fun continueOnceAStepIsDoneAndHomeEndsTheSession() {
+        val g = testGraph()
+        g.repository.markDone(app.danskly.core.model.DailyTask.RULE)
+        launch(g = g)
+        assertTrue(exists("Продовжити"))
+        clickTag("session-start")
+        assertTrue(g.session.active.value)
+        clickTag("back")
+        assertEquals(Route.Home, g.navigator.current)
+        assertFalse(g.session.active.value)
+    }
 }

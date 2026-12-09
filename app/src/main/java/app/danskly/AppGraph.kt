@@ -50,6 +50,7 @@ class AppGraph(
     val reminders: ReminderAlarm = ReminderAlarm.NONE,
 ) {
     val forms = WordFormsBuilder(repository.content)
+    val session = app.danskly.core.learning.DailySession(repository, navigator)
     val search = WordSearch({ repository.activeWords }, forms)
     val lookup = WordLookup({ repository.allWords }, forms, repository.content.details)
 

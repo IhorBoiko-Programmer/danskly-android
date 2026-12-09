@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,12 +65,12 @@ import app.danskly.core.content.AppRelease
 import app.danskly.core.learning.Season
 import app.danskly.core.learning.Seasons
 import app.danskly.core.model.DailyTask
+import app.danskly.core.model.Progress
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
-import app.danskly.ui.components.GoalRing
 import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
@@ -118,8 +120,6 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
     val p = LocalPalette.current
     val content = repo.content
     val log = repo.todayLog()
-    val due = repo.dueWords().size
-    val fresh = repo.newWordsToday().size
     val (da, uk) = greetingFor(hour)
     val open: (Route) -> Unit = { graph.navigator.open(it) }
     val intro = playIntro()
@@ -168,31 +168,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         newApp?.let { release -> NewVersionCard(release, graph.installer, onLater = graph.updates::dismissNewApp) }
         if (!progress.settings.tipsSeen) GettingStarted { repo.updateSettings { it.copy(tipsSeen = true) } }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            val todaySubtitle = if (due + fresh > 0) "$due на повторення · $fresh нових" else "Повторення на сьогодні виконано"
-            WideTile(R.drawable.ic_section_sun, "Сьогодні", todaySubtitle, TileColors.today, Modifier.appear(0, intro), onClick = { open(Route.Today) }) {
-                // The daily goal is the four tasks of «Сьогодні»: the ring fills with each and closes with a pulse.
-                val left = remember(progress) { repo.tasksLeft().size }
-                val tasks = DailyTask.entries.size
-                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    GoalRing(tasks - left, tasks, TileColors.today.first, p.ok, size = 56.dp)
-                    Column(Modifier.padding(start = 12.dp)) {
-                        Text(
-                            if (left == 0) "🎉 Мету дня виконано!" else "Завдання дня: ${tasks - left} з $tasks",
-                            color = if (left == 0) p.ok else p.muted,
-                            fontSize = 13.sp,
-                            fontWeight = if (left == 0) FontWeight.SemiBold else FontWeight.Normal,
-                            modifier = Modifier.testTag("tasks-done"),
-                        )
-                        // The streak on its own line, so it never squeezes into a narrow corner of the tile.
-                        if (streak > 0) {
-                            Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Flame(streak, 14.sp)
-                                Text(" серія ${streak} дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
-                            }
-                        }
-                    }
-                }
-            }
+            SessionCard(graph, progress, streak, Modifier.appear(0, intro)) { open(Route.Today) }
             WordOfDay(repo.wordOfDay(), Modifier.appear(1, intro)) { open(Route.WordDetails(it.danish)) }
             // The sections that are not in the tab bar, as a calm grid of three with no heading: icons carry the colour.
             TileRow(
@@ -241,16 +217,71 @@ private fun TileRow(first: Int, intro: Boolean, vararg tiles: Tile) {
     }
 }
 
+/**
+ * Today's plan as one card: the steps with their state, how far along the day is, and one «Продовжити» button
+ * that opens the next step (the session then offers each following step in turn).
+ */
 @Composable
-private fun WideTile(@DrawableRes icon: Int, title: String, subtitle: String, colors: Pair<Color, Color>, modifier: Modifier, onClick: () -> Unit, extra: @Composable () -> Unit) {
-    TileCard(title, colors, wide = true, onClick = onClick, modifier = modifier) { pressed ->
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TileIcon(icon, colors, pressed, size = 74)
-            Column(Modifier.padding(start = 16.dp).weight(1f)) {
-                Text(title, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = LocalPalette.current.ink)
-                Text(subtitle, color = LocalPalette.current.muted, fontSize = 13.sp)
-                extra()
+private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifier: Modifier, openToday: () -> Unit) {
+    val p = LocalPalette.current
+    val steps = remember(progress) { graph.session.steps() }
+    val next = steps.firstOrNull { !it.done }
+    val left = remember(progress) { graph.repository.tasksLeft().size }
+    val tasks = DailyTask.entries.size
+    Glass(modifier, radius = 24.dp, padding = 20.dp) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .clickable(onClickLabel = "Сьогодні", onClick = openToday)
+                .testTag("tile:Сьогодні"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("СЬОГОДНІ", Modifier.weight(1f), color = p.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("Усі завдання ›", color = p.muted, fontSize = 13.sp)
+        }
+        Text(
+            if (left == 0) "🎉 Мету дня виконано!" else "Твоя сесія на сьогодні",
+            Modifier.padding(top = 6.dp, bottom = 10.dp),
+            color = if (left == 0) p.ok else p.ink,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        steps.forEachIndexed { i, step -> SessionStepRow(i + 1, step, current = step == next) }
+        // How much of the day is done, as a thin bar with the count and the streak under it.
+        Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
+            Box(Modifier.fillMaxHeight().fillMaxWidth((tasks - left) / tasks.toFloat()).clip(RoundedCornerShape(50)).background(if (left == 0) p.ok else p.accent))
+        }
+        Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Завдання дня: ${tasks - left} з $tasks", Modifier.weight(1f).testTag("tasks-done"), color = p.muted, fontSize = 13.sp)
+            if (streak > 0) {
+                Flame(streak, 14.sp)
+                Text(" серія $streak дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
             }
+        }
+        if (next != null) {
+            PrimaryButton(if (steps.none { it.done }) "Почати" else "Продовжити", Modifier.fillMaxWidth().padding(top = 14.dp).testTag("session-start")) { graph.session.start() }
+        }
+    }
+}
+
+/** One step of the session: a numbered circle (a tick once done), its name and what it holds. */
+@Composable
+private fun SessionStepRow(number: Int, step: app.danskly.core.learning.SessionStep, current: Boolean) {
+    val p = LocalPalette.current
+    val edge = when {
+        step.done -> p.ok
+        current -> p.accent
+        else -> p.line
+    }
+    Row(Modifier.fillMaxWidth().padding(vertical = 5.dp).testTag("step:${step.title}"), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(28.dp).clip(CircleShape).border(1.5.dp, edge, CircleShape), contentAlignment = Alignment.Center) {
+            Text(if (step.done) "✓" else "$number", color = if (step.done) p.ok else if (current) p.accent else p.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        }
+        Column(Modifier.padding(start = 12.dp).weight(1f)) {
+            Text(step.title, color = if (step.done) p.muted else p.ink, fontSize = 15.sp, fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal)
+            Text(step.subtitle, color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

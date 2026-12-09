@@ -13,6 +13,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -49,6 +50,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import app.danskly.AppGraph
@@ -98,6 +100,7 @@ import app.danskly.ui.components.LocalPageMemory
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.LocalTitleState
 import app.danskly.ui.components.PageMemory
+import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.QuietToast
 import app.danskly.ui.components.Snowfall
 import app.danskly.ui.components.TitleState
@@ -204,6 +207,7 @@ private fun MainScreen(graph: AppGraph) {
                     Box(Modifier.weight(1f).fillMaxWidth().then(if (tab) tabInsets else Modifier)) {
                         ScreenTransition(stack, route) { RouteScreen(it, graph) }
                     }
+                    if (!tab) SessionNextBar(graph, route)
                     if (tab) BottomBar(route) { graph.navigator.switchTab(it) }
                 }
             }
@@ -212,6 +216,34 @@ private fun MainScreen(graph: AppGraph) {
         }
     }
 }
+
+/**
+ * While the daily session runs, a bar under a finished step offers the next one («Далі: Правило дня»), or the
+ * way home once everything is done. Coming back to the home screen ends the session.
+ */
+@Composable
+private fun SessionNextBar(graph: AppGraph, route: Route) {
+    val running by graph.session.active.collectAsState()
+    val progress by graph.repository.progress.collectAsState()
+    if (route == Route.Home) LaunchedEffect(Unit) { graph.session.stop() }
+    if (!running) return
+    val next = remember(progress, route) { graph.session.next() }
+    if (next?.route == route) return
+    val p = LocalPalette.current
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(p.background.copy(alpha = BAR_ALPHA))
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        PrimaryButton(next?.let { "Далі: ${it.title}  ›" } ?: "🎉 Сесію завершено · На головну", Modifier.fillMaxWidth().testTag("session-next")) {
+            graph.session.advance()
+        }
+    }
+}
+
+private const val BAR_ALPHA = 0.94f
 
 /** A screen on the back stack: its depth tells whether the learner went in or came back. */
 private data class Shown(val depth: Int, val route: Route)
