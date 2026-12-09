@@ -3,6 +3,7 @@ package app.danskly.ui
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import app.danskly.core.exam.CitizenExam
 import app.danskly.core.model.CitizenQuestion
 import app.danskly.core.navigation.Route
