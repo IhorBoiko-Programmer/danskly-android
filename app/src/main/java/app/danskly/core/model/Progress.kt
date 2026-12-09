@@ -120,6 +120,8 @@ data class Progress(
     val goalDays: Set<String> = emptySet(),
     /** Words the learner deleted from their lists (by Danish form); «Повернути видалені слова» brings them back. */
     val removedWords: Set<String> = emptySet(),
+    /** The last answers per skill (Skill name → "1101…", right = '1'), for «Мої навички». */
+    val skillLog: Map<String, String> = emptyMap(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX

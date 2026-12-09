@@ -2,6 +2,7 @@ package app.danskly.feature.stats
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -27,6 +29,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +42,7 @@ import app.danskly.AppGraph
 import app.danskly.core.learning.Badge
 import app.danskly.core.learning.Badges
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.Skills
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.EmptyState
@@ -81,6 +86,8 @@ fun StatsScreen(graph: AppGraph) {
             StatBox({ Text("📚", fontSize = 20.sp, lineHeight = 24.sp) }, known, "", "слів вивчено")
             StatBox({ Text("🎯", fontSize = 20.sp, lineHeight = 24.sp) }, quiz, "%", "правильно в тестах")
         }
+
+        SkillsCard(graph, progress)
 
         SectionTitle("Останні 7 днів")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
@@ -126,6 +133,71 @@ fun StatsScreen(graph: AppGraph) {
         }
     }
 }
+
+/**
+ * «Мої навички»: the six skills as bars from the recent answers in cards, exercises, tests and texts, an overall
+ * ring, and the two that need work most, each one tap away from practice.
+ */
+@Composable
+private fun SkillsCard(graph: AppGraph, progress: app.danskly.core.model.Progress) {
+    val p = LocalPalette.current
+    val scores = remember(progress) { Skills.scores(progress) }
+    val overall = Skills.overall(scores)
+    SectionTitle("Мої навички")
+    Glass(Modifier.fillMaxWidth().testTag("skills"), radius = 24.dp, padding = 18.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(84.dp), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val stroke = Stroke(10.dp.toPx(), cap = StrokeCap.Round)
+                    drawArc(p.line, 0f, FULL_TURN, false, style = stroke)
+                    drawArc(p.accent, START_ANGLE, FULL_TURN * (overall ?: 0) / PERCENT, false, style = stroke)
+                }
+                Text(overall?.let { "$it%" } ?: "—", color = p.ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
+            Column(Modifier.padding(start = 16.dp).weight(1f)) {
+                Text("Загалом", color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (overall == null) "Пройди картки чи вправу — і тут з'явиться картина" else "З останніх відповідей у картках, вправах, тестах і текстах",
+                    color = p.muted,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                )
+            }
+        }
+        scores.forEach { s ->
+            Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                Text(s.skill.title, Modifier.weight(1f), color = p.ink, fontSize = 15.sp)
+                Text(s.percent?.let { "$it%" } ?: "—", color = if (s.percent == null) p.muted else p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Box(Modifier.padding(top = 5.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line).testTag("skill:${s.skill.name}")) {
+                Box(Modifier.fillMaxHeight().fillMaxWidth((s.percent ?: 0) / PERCENT.toFloat()).clip(RoundedCornerShape(50)).background(skillColor(s.percent, p)))
+            }
+        }
+    }
+    SectionTitle("Чого бракує найбільше")
+    GroupedList(Skills.weakest(scores)) { s ->
+        ListRow(
+            "🎯",
+            "${s.skill.title} · ${s.skill.practice}",
+            if (s.percent == null) "Ще не пробував" else "${s.percent}% правильно останнім часом",
+            TileColors.stats.first,
+        ) { graph.navigator.open(s.skill.route) }
+    }
+}
+
+/** Green from 75%, amber from 50%, red below: the bar says at a glance how a skill is going. */
+private fun skillColor(percent: Int?, p: app.danskly.ui.theme.Palette) = when {
+    percent == null -> p.line
+    percent >= GOOD -> p.ok
+    percent >= FAIR -> FAIR_COLOR
+    else -> p.bad
+}
+
+private const val GOOD = 75
+private const val FAIR = 50
+private val FAIR_COLOR = androidx.compose.ui.graphics.Color(0xFFD18A00)
+private const val FULL_TURN = 360f
+private const val START_ANGLE = -90f
 
 @Composable
 private fun RowScope.StatBox(icon: @Composable () -> Unit, value: Int?, unit: String, label: String) {

@@ -156,8 +156,17 @@ class LearningRepository(
             val mistakes = if (correct) p.mistakes else p.mistakes + (word.danish to (p.mistakes[word.danish] ?: 0) + 1)
             p.copy(cards = p.cards + (word.danish to srs.grade(p.cards[word.danish], correct, clock.nowMillis())), mistakes = mistakes)
         }
+        recordSkill(Skill.WORDS, correct)
         recordAction()
     }
+
+    /** One answer towards «Мої навички». */
+    fun recordSkill(skill: Skill, correct: Boolean) = update { p ->
+        p.copy(skillLog = p.skillLog + (skill.name to Skills.add(p.skillLog[skill.name].orEmpty(), correct)))
+    }
+
+    /** A whole sheet at once, such as a text's questions: [right] of [total]. */
+    fun recordSkill(skill: Skill, right: Int, total: Int) = repeat(total) { recordSkill(skill, it < right) }
 
     /** Counts one learning action for today's goal; optionally ticks a daily task (which may complete the day). */
     fun recordAction(task: DailyTask? = null) {
@@ -206,6 +215,7 @@ class LearningRepository(
 
     fun saveReadingScore(textIndex: Int, score: Int) {
         update { it.copy(readingScores = it.readingScores + (textIndex to score)) }
+        recordSkill(Skill.READING, score, content.reading[textIndex].questions.size)
         recordAction(DailyTask.READING)
     }
 

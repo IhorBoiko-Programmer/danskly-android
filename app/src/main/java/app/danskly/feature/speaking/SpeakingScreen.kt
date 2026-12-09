@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.learning.Skill
 import app.danskly.core.speech.SpeakingCheck
 import app.danskly.core.speech.SpeakingPractice
 import app.danskly.core.speech.Spoken
@@ -66,6 +67,7 @@ fun SpeakingScreen(graph: AppGraph) {
         if (result.resultCode == Activity.RESULT_OK && word != null) {
             val checked = SpeakingPractice.check(word.display, heard)
             if (check == null && checked.result == Spoken.RIGHT) right++
+            if (check == null) repo.recordSkill(Skill.SPEAKING, checked.result == Spoken.RIGHT)
             if (check == null) repo.recordAction()
             check = checked
         }

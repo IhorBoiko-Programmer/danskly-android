@@ -67,6 +67,7 @@ object ProgressCodec {
             "exam" to p.examBest,
             "goalDays" to p.goalDays.sorted(),
             "removed" to p.removedWords.sorted(),
+            "skills" to p.skillLog,
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -142,6 +143,7 @@ object ProgressCodec {
             examBest = counts(o.child("exam")).mapKeys { (k, _) -> LEGACY_EXAM_KEYS[k] ?: k },
             goalDays = o.strings("goalDays").toSet(),
             removedWords = o.strings("removed").toSet(),
+            skillLog = o.child("skills")?.fields.orEmpty().mapNotNull { (k, v) -> (v as? JsonValue.Str)?.let { k to it.value } }.toMap(),
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),

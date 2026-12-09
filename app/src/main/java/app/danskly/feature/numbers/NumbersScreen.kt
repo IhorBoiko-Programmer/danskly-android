@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.exercise.NumberDrill
 import app.danskly.core.exercise.NumberKind
+import app.danskly.core.learning.Skill
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.Glass
@@ -73,6 +74,7 @@ fun NumbersScreen(graph: AppGraph) {
         verdict = ok
         done++
         if (ok) right++
+        graph.repository.recordSkill(Skill.LISTENING, ok)
         graph.repository.recordAction()
     }
 

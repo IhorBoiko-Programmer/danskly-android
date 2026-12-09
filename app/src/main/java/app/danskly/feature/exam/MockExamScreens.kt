@@ -50,6 +50,7 @@ import app.danskly.core.exam.minutesText
 import app.danskly.core.exam.scoreKey
 import app.danskly.core.exam.sheet
 import app.danskly.core.exam.wordCount
+import app.danskly.core.learning.Skill
 import app.danskly.core.model.ExamText
 import app.danskly.core.model.ExamWriting
 import app.danskly.core.model.GapTask
@@ -123,6 +124,7 @@ private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, par
         timeUp = late
         handedIn = true
         graph.repository.saveExamScore(scoreKey(level, index), sheet.score(questions))
+        graph.repository.recordSkill(Skill.READING, sheet.score(questions), questions.size)
     }
     Countdown(started && !handedIn, left, onTick = { left-- }, onTimeUp = { handIn(true) })
 

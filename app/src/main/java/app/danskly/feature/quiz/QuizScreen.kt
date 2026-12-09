@@ -46,6 +46,7 @@ import app.danskly.core.exercise.QuizGenerator
 import app.danskly.core.exercise.QuizMode
 import app.danskly.core.exercise.QuizRound
 import app.danskly.core.exercise.asChoice
+import app.danskly.core.learning.Skill
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
@@ -97,6 +98,7 @@ fun QuizScreen(graph: AppGraph, topic: String) {
                 val q = current.current
                 repo.grade(q.word, option == q.answer)
                 repo.recordQuizAnswer(option == q.answer)
+                if (q.mode == QuizMode.LISTEN) repo.recordSkill(Skill.LISTENING, option == q.answer)
                 if (option != q.answer) repo.recordMistake(q.asChoice())
                 round = next
             },
