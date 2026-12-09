@@ -123,9 +123,10 @@ class CitizenScreenTest : UiTest() {
         assertTrue(exists(first.ukrainian))
         assertFalse(has("exam-clock"))
         assertEquals(25, graph.repository.progress.value.examBest[CitizenExam.SCORE_KEY])
-        press("Ще раз")
-        assertTrue(exists("Почати · 30 хв"))
+        // The clock has stopped, so the usual taps work again.
         compose.mainClock.autoAdvance = true
+        click("Ще раз")
+        assertTrue(exists("Почати · 30 хв"))
         graph.navigator.replace(Route.Citizen)
         compose.waitForIdle()
         assertTrue(exists("Найкращий результат: 25 з 25 · склав ✓"))
