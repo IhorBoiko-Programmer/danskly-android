@@ -27,6 +27,7 @@ import org.robolectric.annotation.Config
  * picture under build/robot for a human to look through.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h820dp-xxhdpi")
 class RobotTest(private val name: String, private val route: Route) : UiTest() {
 
@@ -64,7 +65,7 @@ class RobotTest(private val name: String, private val route: Route) : UiTest() {
     /** Saves a picture of each screen the first time the robot reaches it. */
     private fun snap() {
         val where = graph.navigator.current.toString()
-        if (seen.add(where) && seen.size <= 12) {
+        if (seen.add(where) && seen.size <= 8) {
             compose.onRoot().captureRoboImage("build/robot/$name/${seen.size}.png")
         }
     }
