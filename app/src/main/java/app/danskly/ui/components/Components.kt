@@ -162,9 +162,12 @@ fun TopBar(title: String, showBack: Boolean, onBack: () -> Unit) {
     }
 }
 
-/** A frosted-glass card. */
+/** How strongly a tile's outline shows its colour; every tile in a grid uses it, so the app looks alike everywhere. */
+const val TILE_EDGE = 0.45f
+
+/** A frosted-glass card. Tiles in a grid pass their [edge] colour for a coloured outline. */
 @Composable
-fun Glass(modifier: Modifier = Modifier, radius: Dp = 18.dp, padding: Dp = 0.dp, content: @Composable ColumnScope.() -> Unit) {
+fun Glass(modifier: Modifier = Modifier, radius: Dp = 18.dp, padding: Dp = 0.dp, edge: Color? = null, content: @Composable ColumnScope.() -> Unit) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(radius)
     Column(
@@ -172,7 +175,7 @@ fun Glass(modifier: Modifier = Modifier, radius: Dp = 18.dp, padding: Dp = 0.dp,
             .fillMaxWidth()
             .clip(shape)
             .background(p.glass)
-            .border(1.dp, p.line, shape)
+            .border(1.dp, edge?.copy(alpha = TILE_EDGE) ?: p.line, shape)
             .padding(padding),
         content = content,
     )

@@ -69,6 +69,7 @@ import app.danskly.core.model.Progress
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.TILE_EDGE
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.ICON_TINT
@@ -373,7 +374,7 @@ private fun TileCard(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.95f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "tile")
-    // Under the finger the outline lights up in the tile's colour.
+    // An outline in the tile's colour, as on every tile; under the finger it lights up fully.
     val glow by animateFloatAsState(if (pressed) 1f else 0f, tween(GLOW_MS), label = "glow")
     val shape = RoundedCornerShape(if (wide) 26.dp else 22.dp)
     Box(
@@ -384,7 +385,7 @@ private fun TileCard(
             .clip(shape)
             // Plain frosted glass; only a calm outline in the tile's colour tells the sections apart.
             .background(p.glass)
-            .border((1f + glow).dp, lerp(p.line, colors.first, glow), shape)
+            .border((1f + glow).dp, lerp(colors.first.copy(alpha = TILE_EDGE), colors.first, glow), shape)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onClick)
             .padding(if (wide) 16.dp else 12.dp)
             .testTag("tile:$label"),
