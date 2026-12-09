@@ -105,12 +105,14 @@ class HomeScreenTest : UiTest() {
         // Practice alone does not reach the goal: the four tasks of «Сьогодні» do.
         repeat(25) { g.repository.recordAction() }
         launch(g = g)
-        assertFalse(exists("🎉 Мету дня виконано!"))
+        assertFalse(exists("Мету дня виконано"))
         assertFalse(exists(" серія 1 дн."))
         assertTrue(exists("Завдання дня: 0 з 4"))
+        assertTrue(exists("Крок за кроком — близько 15 хвилин"))
         g.repository.finishDay()
         compose.waitForIdle()
-        assertTrue(exists("🎉 Мету дня виконано!"))
+        assertTrue(exists("Мету дня виконано"))
+        assertTrue(exists("Усі завдання зроблено — день іде в серію"))
         assertTrue(exists(" серія 1 дн."))
     }
 
@@ -368,7 +370,7 @@ class TabBarTest : UiTest() {
         clickTag("session-next")
         assertEquals(Route.Home, graph.navigator.current)
         assertFalse(graph.session.active.value)
-        assertTrue(exists("🎉 Мету дня виконано!"))
+        assertTrue(exists("Мету дня виконано"))
         assertFalse(has("session-start"))
     }
 

@@ -241,12 +241,18 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
             Text("Усі завдання ›", color = p.muted, fontSize = 13.sp)
         }
         Text(
-            if (left == 0) "🎉 Мету дня виконано!" else "Твоя сесія на сьогодні",
-            Modifier.padding(top = 6.dp, bottom = 10.dp),
-            color = if (left == 0) p.ok else p.ink,
+            if (left == 0) "Мету дня виконано" else "Твоя сесія на сьогодні",
+            Modifier.padding(top = 6.dp),
+            color = p.ink,
             fontSize = 22.sp,
             lineHeight = 28.sp,
             fontWeight = FontWeight.Bold,
+        )
+        Text(
+            if (left == 0) "Усі завдання зроблено — день іде в серію" else "Крок за кроком — близько 15 хвилин",
+            Modifier.padding(top = 2.dp, bottom = 10.dp).testTag("session-note"),
+            color = p.muted,
+            fontSize = 14.sp,
         )
         steps.forEachIndexed { i, step -> SessionStepRow(i + 1, step, current = step == next) }
         // How much of the day is done, as a thin bar with the count and the streak under it.
@@ -280,7 +286,7 @@ private fun SessionStepRow(number: Int, step: app.danskly.core.learning.SessionS
             Text(if (step.done) "✓" else "$number", color = if (step.done) p.ok else if (current) p.accent else p.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
         }
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
-            Text(step.title, color = if (step.done) p.muted else p.ink, fontSize = 15.sp, fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal)
+            Text(step.title, color = p.ink, fontSize = 15.sp, fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal)
             Text(step.subtitle, color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
