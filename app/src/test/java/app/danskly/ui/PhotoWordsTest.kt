@@ -30,6 +30,16 @@ class PhotoWordsTest : UiTest() {
     private fun hasTag(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 
     @Test
+    fun aTextOfKnownWordsOnlyHasNothingToPick() {
+        launch(Route.PhotoWords)
+        tag("photo-text").performTextInput("mandag")
+        compose.waitForIdle()
+        assertTrue(hasTag("known:mandag"))
+        assertFalse(hasTag("select-all"))
+        assertTrue(exists("Уже в словнику · 1"))
+    }
+
+    @Test
     fun wordsSectionOpensTheScreen() {
         launch(Route.Topics)
         clickTag("action:З фото")
