@@ -1,0 +1,29 @@
+name: Robot
+
+# A pretend learner taps every button on every screen (see RobotTest). Slow, so it runs only on request.
+on:
+  workflow_dispatch:
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tap everything
+        env:
+          ROBOT: "1"
+        run: ./gradlew --continue testDebugUnitTest --tests 'app.danskly.ui.RobotTest'
+      - name: Upload what the robot saw
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot
+          path: |
+            app/build/robot
+            app/build/test-results
