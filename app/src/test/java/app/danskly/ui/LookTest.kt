@@ -84,13 +84,13 @@ class LookTest : UiTest() {
 
     @Test
     fun theGoalRingCloses() {
-        launch()
+        launch(Route.Today)
         assertTrue(has("goal-ring"))
         assertTrue(exists("0/4"))
         graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("✓"))
-        assertTrue(exists("🎉 Мету дня виконано!"))
+        assertTrue(exists("Денну мету виконано!"))
     }
 
     @Test

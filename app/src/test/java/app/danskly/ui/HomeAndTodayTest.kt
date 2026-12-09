@@ -108,7 +108,6 @@ class HomeScreenTest : UiTest() {
         assertFalse(exists("🎉 Мету дня виконано!"))
         assertFalse(exists(" серія 1 дн."))
         assertTrue(exists("Завдання дня: 0 з 4"))
-        assertTrue(exists("0/4"))
         g.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("🎉 Мету дня виконано!"))
@@ -159,7 +158,7 @@ class HomeScreenTest : UiTest() {
         val g = testGraph()
         g.repository.newWordsToday().forEach { g.repository.grade(it, true) }
         launch(g = g)
-        assertTrue(exists("Повторення на сьогодні виконано"))
+        assertTrue(exists("На сьогодні все повторено"))
     }
 
     @Test

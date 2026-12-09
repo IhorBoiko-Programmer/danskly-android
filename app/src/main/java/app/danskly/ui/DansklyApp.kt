@@ -173,6 +173,8 @@ private fun MainScreen(graph: AppGraph) {
         val stack by graph.navigator.backStack.collectAsState()
         val route = stack.last()
         BackHandler(enabled = stack.size > 1) { graph.navigator.back() }
+        // Coming back to the home screen ends the daily session.
+        LaunchedEffect(route) { if (route == Route.Home) graph.session.stop() }
         // Confetti the moment the daily goal is reached or a topic becomes learned, on whatever screen.
         val progress by graph.repository.progress.collectAsState()
         val achieved = remember(progress) { Milestones.of(graph.repository) }
@@ -225,7 +227,6 @@ private fun MainScreen(graph: AppGraph) {
 private fun SessionNextBar(graph: AppGraph, route: Route) {
     val running by graph.session.active.collectAsState()
     val progress by graph.repository.progress.collectAsState()
-    if (route == Route.Home) LaunchedEffect(Unit) { graph.session.stop() }
     if (!running) return
     val next = remember(progress, route) { graph.session.next() }
     if (next?.route == route) return
