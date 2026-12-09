@@ -114,13 +114,13 @@ class ScreenshotTest : UiTest() {
     @Test fun addWord() = shoot("08_add_word", Route.AddWord(null))
     @Test fun photoWords() = shoot("08b_photo_words", Route.PhotoWords) {
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         clickTag("pick:beboere")
         clickTag("pick:ulejligheden")
     }
     @Test fun photoWordsDark() = shoot("08b_photo_words", Route.PhotoWords, dark = true) {
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         clickTag("pick:beboere")
         click("✨ Перекласти вибрані (1)")
     }

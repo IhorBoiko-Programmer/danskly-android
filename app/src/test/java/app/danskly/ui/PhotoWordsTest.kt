@@ -41,7 +41,7 @@ class PhotoWordsTest : UiTest() {
     fun photoFromTheCameraBecomesWordsToPickTranslateAndAdd() {
         launch(Route.PhotoWords)
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(reader.images.single().startsWith("content://"))
         assertTrue(hasTag("pick:beboere"))
         assertTrue(hasTag("known:mandag"))
@@ -50,6 +50,16 @@ class PhotoWordsTest : UiTest() {
         clickTag("pick:ulejligheden")
         clickTag("pick:beklager")
         tag("pick:beboere").assertIsSelected()
+        // «Вибрати всі» picks every new word; «Зняти вибір» clears them.
+        clickTag("select-all")
+        assertTrue(exists("Зняти вибір"))
+        clickTag("select-all")
+        assertTrue(exists("Вибрати всі"))
+        clickTag("pick:beboere")
+        clickTag("pick:ulejligheden")
+        clickTag("pick:beklager")
+        assertTrue(exists("✓ beboere"))
+        assertTrue(exists("Уже в словнику", substring = true))
         click("✨ Перекласти вибрані (3)")
         val prompt = ai.requests.last().last().content
         assertTrue(prompt.contains("beboere, beklager, ulejligheden"))
@@ -87,7 +97,7 @@ class PhotoWordsTest : UiTest() {
     fun photoFromTheGallery() {
         launch(Route.PhotoWords)
         activityResults.result = Uri.parse("content://media/photo/1")
-        click("🖼️ Галерея")
+        clickTag("source:gallery")
         assertEquals(listOf("content://media/photo/1"), reader.images)
         assertTrue(hasTag("pick:beboere"))
     }
@@ -96,9 +106,9 @@ class PhotoWordsTest : UiTest() {
     fun cancelledCameraOrGalleryChangesNothing() {
         launch(Route.PhotoWords)
         activityResults.result = false
-        click("📷 Камера")
+        clickTag("source:camera")
         activityResults.result = null
-        click("🖼️ Галерея")
+        clickTag("source:gallery")
         assertTrue(reader.images.isEmpty())
         assertEquals(2, activityResults.inputs.size)
     }
@@ -107,7 +117,7 @@ class PhotoWordsTest : UiTest() {
     fun phoneWithoutACameraApp() {
         launch(Route.PhotoWords)
         activityResults.noApp = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists(NO_APP))
     }
 
@@ -115,11 +125,11 @@ class PhotoWordsTest : UiTest() {
     fun unreadableOrEmptyPhotos() {
         launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(error = IOException("blurry"))))
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists("$CANNOT_READ\n(blurry)"))
         reader.error = null
         reader.text = "  "
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists(NO_TEXT))
     }
 
@@ -151,7 +161,7 @@ class PhotoWordsTest : UiTest() {
         val misread = FakeTextReader.SAMPLE.replace("æ", "ae").replace("å", "a")
         launch(Route.PhotoWords, testGraph(textReader = FakeTextReader(text = misread)))
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists(FIXED))
         assertTrue(ai.requests.last().last().content.contains("Kaere beboere!\nPa mandag"))
         assertTrue(hasTag("pick:ulejligheden"))
@@ -162,7 +172,7 @@ class PhotoWordsTest : UiTest() {
     fun anAiAnswerThatIsNoCorrectionIsIgnored() {
         launch(Route.PhotoWords, testGraph(ai = FakeAiClient(reply = { "   " }), textReader = FakeTextReader(text = "Bornene leger")))
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists("Bornene leger"))
         assertFalse(exists(FIXED))
     }
@@ -172,7 +182,7 @@ class PhotoWordsTest : UiTest() {
         val reader = FakeTextReader(text = "Bornene leger")
         launch(Route.PhotoWords, testGraph(ai = FakeAiClient(error = AiErrorKind.UNAVAILABLE), textReader = reader))
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists("Bornene leger"))
         assertFalse(exists(FIXED))
         assertTrue(hasTag("known:børnene"))
@@ -182,7 +192,7 @@ class PhotoWordsTest : UiTest() {
     fun withoutAServerTheRecognizedTextIsKept() {
         launch(Route.PhotoWords, testGraph(serverUrl = "", textReader = FakeTextReader(text = "Bornene leger")))
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists("Bornene leger"))
         assertTrue(ai.requests.isEmpty())
     }

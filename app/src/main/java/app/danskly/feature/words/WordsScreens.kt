@@ -78,6 +78,7 @@ import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.NewWordResult
 import app.danskly.core.learning.WordKind
+import app.danskly.core.learning.WordLevels
 import app.danskly.core.learning.WordSearch
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
@@ -527,6 +528,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     }
     var word by remember { mutableStateOf(pick(null)) }
     var flipped by remember { mutableStateOf(false) }
+    // What happened to the word answered last (its new level), shown under the buttons.
+    var lastAnswer by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     var exampleError by remember { mutableStateOf<String?>(null) }
     var loadingExample by remember { mutableStateOf(false) }
     val auto = progress.settings.autoSpeak
@@ -577,6 +580,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 4.dp)) {
             val next = { correct: Boolean ->
                 repo.grade(word, correct)
+                lastAnswer = WordLevels.after(word.display, repo.progress.value.boxOf(word), correct) to correct
                 word = pick(word)
                 flipped = false
                 exampleError = null
@@ -584,34 +588,39 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = p.bad) { next(false) }
             SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) { next(true) }
         }
+        lastAnswer?.let { (text, correct) ->
+            Text(text, Modifier.fillMaxWidth().padding(top = 12.dp).testTag("last-answer"), color = if (correct) p.ok else p.bad, fontSize = 13.sp, textAlign = TextAlign.Center)
+        }
         WordLevel(progress.boxOf(word), color)
         Subtitle("Вивчено ${pool.count { progress.isKnown(it) }} з ${pool.size}", Modifier.padding(top = 4.dp), center = true)
     }
 }
 
-/** How well the word is known: four dots, filled in the topic's colour (the word counts as learned from three). */
+/** How well the word is known: four dots in the topic's colour, and what that level means. */
 @Composable
 private fun WordLevel(box: Int, color: Color) {
     val p = LocalPalette.current
-    Row(
-        Modifier.fillMaxWidth().padding(top = 14.dp).semantics(mergeDescendants = true) { contentDescription = "Рівень слова: $box з $MAX_BOX" },
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+    Column(
+        Modifier.fillMaxWidth().padding(top = 10.dp).semantics(mergeDescendants = true) { contentDescription = "Рівень слова: $box з $MAX_BOX" },
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Рівень слова", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(end = 10.dp))
-        repeat(MAX_BOX) { i ->
-            Box(
-                Modifier
-                    .padding(horizontal = 3.dp)
-                    .size(14.dp)
-                    .clip(CircleShape)
-                    .background(if (i < box) color else p.line),
-            )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Рівень слова", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(end = 10.dp))
+            repeat(MAX_BOX) { i ->
+                Box(
+                    Modifier
+                        .padding(horizontal = 3.dp)
+                        .size(14.dp)
+                        .clip(CircleShape)
+                        .background(if (i < box) color else p.line),
+                )
+            }
         }
+        Text(WordLevels.hint(box), color = p.muted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp).testTag("level-hint"))
     }
 }
 
-private const val MAX_BOX = 4
+private const val MAX_BOX = WordLevels.MAX
 
 /** Form for adding the learner's own word. */
 @Composable

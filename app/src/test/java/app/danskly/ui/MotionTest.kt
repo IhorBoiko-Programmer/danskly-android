@@ -184,7 +184,7 @@ class MotionTest : UiTest() {
         val misread = FakeTextReader.SAMPLE.replace("æ", "ae").replace("å", "a")
         launch(Route.PhotoWords, testGraph(ai = slow, textReader = FakeTextReader(text = misread)))
         activityResults.result = true
-        click("📷 Камера")
+        clickTag("source:camera")
         assertTrue(exists("Виправляю помилки розпізнавання"))
         release()
         assertTrue(exists(FIXED))

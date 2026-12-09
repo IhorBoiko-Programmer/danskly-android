@@ -6,15 +6,23 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,10 +34,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
@@ -44,7 +57,6 @@ import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.core.photo.PhotoText
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.Chip
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
@@ -124,15 +136,15 @@ fun PhotoWordsScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Слова з фото", danish = "Ord fra et foto")
         Subtitle("Сфотографуй лист, оголошення чи сторінку підручника, а потім вибери слова для свого словника.")
-        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            PrimaryButton("📷 Камера", Modifier.weight(1f), enabled = !busy) {
+        Row(Modifier.padding(top = 14.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            SourceTile("📷", "Камера", "Сфотографувати текст", "source:camera", !busy, Modifier.weight(1f)) {
                 start {
                     val uri = newPhotoUri(context)
                     photoUri = uri
                     camera.launch(uri)
                 }
             }
-            SecondaryButton("🖼️ Галерея", Modifier.weight(1f), enabled = !busy) {
+            SourceTile("🖼️", "Галерея", "Вибрати готове фото", "source:gallery", !busy, Modifier.weight(1f)) {
                 start { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             }
         }
@@ -148,19 +160,28 @@ fun PhotoWordsScreen(graph: AppGraph) {
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("photo-text"),
         )
         if (found.isNotEmpty()) {
-            SectionTitle("Слова в тексті")
-            Text("Натисни на нові слова, щоб вибрати їх. ✓ — слово вже є в словнику: натисни, щоб відкрити.", color = p.muted, fontSize = 13.sp, lineHeight = 17.sp)
-            FlowRow(
-                Modifier.fillMaxWidth().padding(vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                found.forEach { w ->
-                    val known = w.known
-                    if (known != null) {
-                        Chip("✓ ${w.text}", modifier = Modifier.testTag("known:${w.text}")) { graph.navigator.open(Route.WordDetails(known.danish)) }
-                    } else {
-                        Chip(w.text, selected = w.text in selected, modifier = Modifier.testTag("pick:${w.text}")) {
+            val fresh = found.filter { it.known == null }
+            val inDictionary = found.filter { it.known != null }
+            if (fresh.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth().padding(top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Нові слова · ${fresh.size}", Modifier.weight(1f), color = p.ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    val all = fresh.all { it.text in selected }
+                    Text(
+                        if (all) "Зняти вибір" else "Вибрати всі",
+                        Modifier.clip(RoundedCornerShape(8.dp)).clickable { selected = if (all) emptySet() else fresh.map { it.text }.toSet() }.padding(6.dp).testTag("select-all"),
+                        color = p.accent,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+                Text("Торкнись слів, які хочеш вивчити — ШІ перекладе їх і додасть у теми.", color = p.muted, fontSize = 13.sp, lineHeight = 17.sp)
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    fresh.forEach { w ->
+                        WordChip(w.text, picked = w.text in selected, tag = "pick:${w.text}") {
                             selected = if (w.text in selected) selected - w.text else selected + w.text
                         }
                     }
@@ -192,6 +213,19 @@ fun PhotoWordsScreen(graph: AppGraph) {
                 }
             }
         }
+            if (inDictionary.isNotEmpty()) {
+                Text("Уже в словнику · ${inDictionary.size}", color = p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 20.dp))
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    inDictionary.forEach { w ->
+                        val known = w.known!!
+                        WordChip(w.text, picked = false, quiet = true, tag = "known:${w.text}") { graph.navigator.open(Route.WordDetails(known.danish)) }
+                    }
+                }
+            }
         if (proposals.isNotEmpty()) {
             SectionTitle("Перевір переклад")
             Glass(Modifier.fillMaxWidth(), padding = 4.dp) {
@@ -228,6 +262,56 @@ fun PhotoWordsScreen(graph: AppGraph) {
             }
         }
     }
+}
+
+/** Camera or gallery: a big emoji, a name and a line about it, all centred. */
+@Composable
+private fun SourceTile(icon: String, title: String, about: String, tag: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier
+            .fillMaxHeight()
+            .alpha(if (enabled) 1f else 0.5f)
+            .clip(shape)
+            .background(p.glass)
+            .border(1.dp, p.line, shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(vertical = 18.dp, horizontal = 10.dp)
+            .testTag(tag),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(52.dp).clip(CircleShape).background(p.accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+            Text(icon, fontSize = 26.sp)
+        }
+        Text(title, color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
+        Text(about, color = p.muted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
+    }
+}
+
+/** A word of the text: picked ones get an accent outline and a tick; words already in the dictionary are quieter. */
+@Composable
+private fun WordChip(text: String, picked: Boolean, tag: String, quiet: Boolean = false, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(50)
+    Text(
+        if (picked) "✓ $text" else text,
+        Modifier
+            .clip(shape)
+            .background(p.glass)
+            .border(if (picked) 1.5.dp else 1.dp, if (picked) p.accent else p.line, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { selected = picked }
+            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .testTag(tag),
+        color = when {
+            picked -> p.accent
+            quiet -> p.muted
+            else -> p.ink
+        },
+        fontSize = if (quiet) 14.sp else 15.sp,
+        fontWeight = if (picked) FontWeight.SemiBold else FontWeight.Normal,
+    )
 }
 
 /** A fresh file the camera app writes the photo into, shared through the app's FileProvider. */
