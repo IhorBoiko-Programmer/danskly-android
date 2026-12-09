@@ -154,6 +154,11 @@ class ScreenshotTest : UiTest() {
     @Test fun dialogue() = shoot("10k_dialogue", Route.Dialogue(0)) {
         graph.repository.content.listening.dialogues[0].questions.forEach { q -> clickTag("option:${q.options[q.answer]}") }
     }
+    @Test fun citizen() = shoot("10l_citizen", Route.Citizen)
+    @Test fun citizenPractice() = shoot("10m_citizen_practice", Route.CitizenTest("democracy")) {
+        val q = graph.repository.content.citizen.questions.first { it.topic == "democracy" && exists(it.danish) }
+        clickTag("option:${q.options[q.answer].danish}")
+    }
     @Test fun exam() = shoot("10e_exam", Route.Exam(app.danskly.core.exam.ExamLevel.PD3))
     @Test fun oralMenu() = shoot("10f_oral_menu", Route.Oral(app.danskly.core.exam.ExamLevel.PD3))
     @Test fun oralTalk() = shoot("10g_oral_pictures", Route.Oral(app.danskly.core.exam.ExamLevel.PD3)) {

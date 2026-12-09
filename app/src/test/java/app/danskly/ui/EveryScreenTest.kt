@@ -21,7 +21,7 @@ class EveryScreenTest : UiTest() {
         val content = repo.content
         return listOf(
             Route.Home, Route.Today, Route.Review, Route.Topics, Route.Topic(null), Route.Cards(null), Route.AddWord(null),
-            Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Hear, Route.Shadow, Route.Dialogues, Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(null),
+            Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Hear, Route.Shadow, Route.Dialogues, Route.Citizen, Route.CitizenTest(null), Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(null),
             Route.Exercises, Route.ReadingList, Route.Grammar, Route.Pronunciation, Route.WritingList, Route.Tutor, Route.Settings,
         ) +
             repo.topics.flatMap { listOf(Route.Topic(it.name), Route.Cards(it.name), Route.Quiz(it.name)) } +
@@ -32,6 +32,7 @@ class EveryScreenTest : UiTest() {
             content.grammar.flatMapIndexed { s, section -> section.rules.indices.map { Route.Rule(s, it) } } +
             content.writingTasks.indices.map { Route.Writing(it) } +
             content.listening.dialogues.indices.map { Route.Dialogue(it) } +
+            content.citizen.topics.map { Route.CitizenTest(it.key) } +
             ExamLevel.entries.flatMap { level ->
                 val exam = content.mockExams.getValue(level.key)
                 listOf(Route.Exam(level), Route.Oral(level)) + (0..exam.reading.size).map { Route.MockExam(level, it) }

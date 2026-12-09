@@ -28,6 +28,10 @@ sealed interface Route {
     data object Mistakes : Route
     data class Exam(val level: ExamLevel) : Route
     data class Oral(val level: ExamLevel) : Route
+    /** «Medborgerskabsprøven»: about the test, practice and the mock test. */
+    data object Citizen : Route
+    /** Practice of a topic, or the timed mock test when [topic] is null. */
+    data class CitizenTest(val topic: String?) : Route
     /** A part of a practice exam: a reading part by its index, or the writing part after them. */
     data class MockExam(val level: ExamLevel, val part: Int) : Route
     data object Search : Route

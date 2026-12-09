@@ -188,6 +188,7 @@ data class Content(
     val pd2Topics: List<OralTopic> = emptyList(),
     val pairTasks: List<PairTask> = emptyList(),
     val listening: Listening = Listening(),
+    val citizen: Citizen = Citizen(),
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }
@@ -219,3 +220,19 @@ data class Listening(
     val shadow: List<ShadowSentence> = emptyList(),
     val dialogues: List<Dialogue> = emptyList(),
 )
+
+/** A part of the citizenship test's material: democracy, everyday life, culture or history. */
+data class CitizenTopic(val key: String, val icon: String, val title: String, val danish: String)
+
+/** A question of «Medborgerskabsprøven» in Danish with its translation; options carry translations too. */
+data class CitizenQuestion(
+    val topic: String,
+    val danish: String,
+    val ukrainian: String,
+    val options: List<Example>,
+    val answer: Int,
+    val why: String,
+)
+
+/** Practice for «Medborgerskabsprøven» from `citizen.json`. */
+data class Citizen(val topics: List<CitizenTopic> = emptyList(), val questions: List<CitizenQuestion> = emptyList())

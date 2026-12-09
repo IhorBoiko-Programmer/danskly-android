@@ -1,0 +1,1455 @@
+{
+ "topics": [
+  {
+   "key": "democracy",
+   "icon": "🏛️",
+   "title": "Демократія",
+   "da": "Folkestyret"
+  },
+  {
+   "key": "everyday",
+   "icon": "🏠",
+   "title": "Повсякдення",
+   "da": "Hverdagsliv"
+  },
+  {
+   "key": "culture",
+   "icon": "🎨",
+   "title": "Культура",
+   "da": "Kultur"
+  },
+  {
+   "key": "history",
+   "icon": "📜",
+   "title": "Історія",
+   "da": "Historie"
+  }
+ ],
+ "questions": [
+  {
+   "topic": "democracy",
+   "da": "Hvor mange medlemmer har Folketinget?",
+   "uk": "Скільки членів у Фолькетингу?",
+   "options": [
+    {
+     "da": "101",
+     "uk": "101"
+    },
+    {
+     "da": "179",
+     "uk": "179"
+    },
+    {
+     "da": "349",
+     "uk": "349"
+    }
+   ],
+   "answer": 1,
+   "why": "У Фолькетингу 179 місць: 175 від Данії, по 2 від Гренландії та Фарерських островів."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvor ofte skal der mindst være folketingsvalg?",
+   "uk": "Як часто мають бути вибори до Фолькетингу щонайменше?",
+   "options": [
+    {
+     "da": "Hvert 4. år",
+     "uk": "Кожні 4 роки"
+    },
+    {
+     "da": "Hvert 5. år",
+     "uk": "Кожні 5 років"
+    },
+    {
+     "da": "Hvert 6. år",
+     "uk": "Кожні 6 років"
+    }
+   ],
+   "answer": 0,
+   "why": "Вибори мають відбутися щонайменше раз на 4 роки, але прем'єр може оголосити їх раніше."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvor gammel skal man være for at stemme til folketingsvalg?",
+   "uk": "Скільки років треба мати, щоб голосувати на виборах до Фолькетингу?",
+   "options": [
+    {
+     "da": "16 år",
+     "uk": "16 років"
+    },
+    {
+     "da": "18 år",
+     "uk": "18 років"
+    },
+    {
+     "da": "21 år",
+     "uk": "21 рік"
+    }
+   ],
+   "answer": 1,
+   "why": "Право голосу на виборах до Фолькетингу мають громадяни Данії з 18 років."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvornår fik Danmark sin første grundlov?",
+   "uk": "Коли Данія отримала першу конституцію?",
+   "options": [
+    {
+     "da": "1660",
+     "uk": "1660"
+    },
+    {
+     "da": "1849",
+     "uk": "1849"
+    },
+    {
+     "da": "1915",
+     "uk": "1915"
+    }
+   ],
+   "answer": 1,
+   "why": "Перша конституція (Grundloven) підписана 5 червня 1849 року — цей день святкують як Grundlovsdag."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvem leder regeringen?",
+   "uk": "Хто очолює уряд?",
+   "options": [
+    {
+     "da": "Kongen",
+     "uk": "Король"
+    },
+    {
+     "da": "Statsministeren",
+     "uk": "Прем'єр-міністр"
+    },
+    {
+     "da": "Folketingets formand",
+     "uk": "Голова Фолькетингу"
+    }
+   ],
+   "answer": 1,
+   "why": "Уряд очолює прем'єр-міністр (statsminister). Король — глава держави, але не керує урядом."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvem er Danmarks statsoverhoved?",
+   "uk": "Хто глава Данської держави?",
+   "options": [
+    {
+     "da": "Statsministeren",
+     "uk": "Прем'єр-міністр"
+    },
+    {
+     "da": "Monarken",
+     "uk": "Монарх"
+    },
+    {
+     "da": "Højesterets præsident",
+     "uk": "Голова Верховного суду"
+    }
+   ],
+   "answer": 1,
+   "why": "Данія — конституційна монархія. З 14 січня 2024 року глава держави — король Фредерік X."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvem har den dømmende magt i Danmark?",
+   "uk": "Хто має судову владу в Данії?",
+   "options": [
+    {
+     "da": "Domstolene",
+     "uk": "Суди"
+    },
+    {
+     "da": "Regeringen",
+     "uk": "Уряд"
+    },
+    {
+     "da": "Folketinget",
+     "uk": "Фолькетинг"
+    }
+   ],
+   "answer": 0,
+   "why": "Влада поділена на три частини: законодавча (Фолькетинг), виконавча (уряд) і судова (суди)."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvem vedtager lovene i Danmark?",
+   "uk": "Хто ухвалює закони в Данії?",
+   "options": [
+    {
+     "da": "Kommunerne",
+     "uk": "Комуни"
+    },
+    {
+     "da": "Folketinget",
+     "uk": "Фолькетинг"
+    },
+    {
+     "da": "Domstolene",
+     "uk": "Суди"
+    }
+   ],
+   "answer": 1,
+   "why": "Закони ухвалює Фолькетинг; після цього їх підписує монарх і контрасигнує міністр."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvor mange kommuner er der i Danmark?",
+   "uk": "Скільки комун у Данії?",
+   "options": [
+    {
+     "da": "48",
+     "uk": "48"
+    },
+    {
+     "da": "98",
+     "uk": "98"
+    },
+    {
+     "da": "275",
+     "uk": "275"
+    }
+   ],
+   "answer": 1,
+   "why": "Після реформи 2007 року в Данії 98 комун."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvor mange procent af stemmerne skal et parti mindst have for at komme i Folketinget?",
+   "uk": "Скільки відсотків голосів потрібно партії, щоб пройти до Фолькетингу?",
+   "options": [
+    {
+     "da": "2 procent",
+     "uk": "2 відсотки"
+    },
+    {
+     "da": "5 procent",
+     "uk": "5 відсотків"
+    },
+    {
+     "da": "10 procent",
+     "uk": "10 відсотків"
+    }
+   ],
+   "answer": 0,
+   "why": "Прохідний бар'єр (spærregrænse) у Данії — 2 % голосів."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvilke lande er en del af Rigsfællesskabet?",
+   "uk": "Які країни входять до Rigsfællesskabet (Співдружності королівства)?",
+   "options": [
+    {
+     "da": "Danmark, Norge og Sverige",
+     "uk": "Данія, Норвегія і Швеція"
+    },
+    {
+     "da": "Danmark, Grønland og Færøerne",
+     "uk": "Данія, Гренландія і Фарерські острови"
+    },
+    {
+     "da": "Danmark, Island og Færøerne",
+     "uk": "Данія, Ісландія і Фарерські острови"
+    }
+   ],
+   "answer": 1,
+   "why": "Співдружність королівства — це Данія, Гренландія та Фарерські острови."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvornår blev Danmark medlem af EF (i dag EU)?",
+   "uk": "Коли Данія вступила до ЄЕС (тепер ЄС)?",
+   "options": [
+    {
+     "da": "1957",
+     "uk": "1957"
+    },
+    {
+     "da": "1973",
+     "uk": "1973"
+    },
+    {
+     "da": "1995",
+     "uk": "1995"
+    }
+   ],
+   "answer": 1,
+   "why": "Данія вступила до ЄЕС 1 січня 1973 року після референдуму 1972 року."
+  },
+  {
+   "topic": "democracy",
+   "da": "Har Danmark euro som valuta?",
+   "uk": "Чи є євро валютою Данії?",
+   "options": [
+    {
+     "da": "Ja",
+     "uk": "Так"
+    },
+    {
+     "da": "Nej",
+     "uk": "Ні"
+    }
+   ],
+   "answer": 1,
+   "why": "Ні. На референдумі 2000 року данці проголосували проти євро, тож валюта — данська крона."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvad laver Folketingets Ombudsmand?",
+   "uk": "Чим займається омбудсман Фолькетингу?",
+   "options": [
+    {
+     "da": "Kontrollerer, at myndighederne følger loven",
+     "uk": "Стежить, щоб органи влади дотримувалися закону"
+    },
+    {
+     "da": "Dømmer i straffesager",
+     "uk": "Судить у кримінальних справах"
+    },
+    {
+     "da": "Leder politiet",
+     "uk": "Керує поліцією"
+    }
+   ],
+   "answer": 0,
+   "why": "Омбудсман розглядає скарги громадян і перевіряє, чи державні органи діють за законом."
+  },
+  {
+   "topic": "democracy",
+   "da": "Står ytringsfriheden i grundloven?",
+   "uk": "Чи записана свобода слова в конституції?",
+   "options": [
+    {
+     "da": "Ja",
+     "uk": "Так"
+    },
+    {
+     "da": "Nej",
+     "uk": "Ні"
+    }
+   ],
+   "answer": 0,
+   "why": "Так, свобода висловлювань захищена конституцією (§ 77)."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvem kan stemme til kommunalvalg?",
+   "uk": "Хто може голосувати на муніципальних виборах?",
+   "options": [
+    {
+     "da": "Kun danske statsborgere",
+     "uk": "Лише громадяни Данії"
+    },
+    {
+     "da": "Også udlændinge, der har boet i Danmark i en vis tid",
+     "uk": "Також іноземці, які прожили в Данії певний час"
+    },
+    {
+     "da": "Kun personer over 25 år",
+     "uk": "Лише люди, старші за 25 років"
+    }
+   ],
+   "answer": 1,
+   "why": "На місцевих виборах можуть голосувати й іноземці з 18 років, якщо прожили в Данії достатньо довго (громадяни ЄС — одразу)."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvornår fik kvinder stemmeret til Folketinget?",
+   "uk": "Коли жінки отримали право голосу на виборах до Фолькетингу?",
+   "options": [
+    {
+     "da": "1849",
+     "uk": "1849"
+    },
+    {
+     "da": "1915",
+     "uk": "1915"
+    },
+    {
+     "da": "1953",
+     "uk": "1953"
+    }
+   ],
+   "answer": 1,
+   "why": "Жінки отримали право голосу на виборах до Фолькетингу після зміни конституції 1915 року."
+  },
+  {
+   "topic": "democracy",
+   "da": "Hvornår blev Danmark medlem af NATO?",
+   "uk": "Коли Данія стала членом НАТО?",
+   "options": [
+    {
+     "da": "1949",
+     "uk": "1949"
+    },
+    {
+     "da": "1969",
+     "uk": "1969"
+    },
+    {
+     "da": "1989",
+     "uk": "1989"
+    }
+   ],
+   "answer": 0,
+   "why": "Данія — одна із засновниць НАТО з 1949 року."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvor mange ugers ferie med løn har de fleste lønmodtagere ret til?",
+   "uk": "На скільки тижнів оплачуваної відпустки мають право більшість працівників?",
+   "options": [
+    {
+     "da": "2 uger",
+     "uk": "2 тижні"
+    },
+    {
+     "da": "3 uger",
+     "uk": "3 тижні"
+    },
+    {
+     "da": "5 uger",
+     "uk": "5 тижнів"
+    }
+   ],
+   "answer": 2,
+   "why": "За законом про відпустки працівник має право на 25 днів, тобто 5 тижнів відпустки."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad giver medlemskab af en a-kasse adgang til?",
+   "uk": "До чого дає доступ членство в a-kasse (фонді страхування від безробіття)?",
+   "options": [
+    {
+     "da": "Dagpenge",
+     "uk": "Допомога з безробіття (dagpenge)"
+    },
+    {
+     "da": "Folkepension",
+     "uk": "Державна пенсія"
+    },
+    {
+     "da": "Gratis tandlæge",
+     "uk": "Безкоштовний стоматолог"
+    }
+   ],
+   "answer": 0,
+   "why": "Якщо ти член a-kasse і втратив роботу, ти можеш отримувати dagpenge."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvordan betales det meste af sundhedsvæsenet i Danmark?",
+   "uk": "Як оплачується більша частина охорони здоров'я в Данії?",
+   "options": [
+    {
+     "da": "Via skatter",
+     "uk": "Через податки"
+    },
+    {
+     "da": "Patienterne betaler selv",
+     "uk": "Пацієнти платять самі"
+    },
+    {
+     "da": "Via privat forsikring",
+     "uk": "Через приватне страхування"
+    }
+   ],
+   "answer": 0,
+   "why": "Лікування у лікаря загальної практики й у лікарні оплачується з податків."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvem fastsætter som regel lønnen i Danmark?",
+   "uk": "Хто зазвичай визначає зарплату в Данії?",
+   "options": [
+    {
+     "da": "Staten ved lov",
+     "uk": "Держава законом"
+    },
+    {
+     "da": "Fagforeninger og arbejdsgivere i overenskomster",
+     "uk": "Профспілки й роботодавці в колективних договорах"
+    },
+    {
+     "da": "Kommunen",
+     "uk": "Комуна"
+    }
+   ],
+   "answer": 1,
+   "why": "Це «данська модель»: зарплату й умови праці узгоджують профспілки та роботодавці. Мінімальної зарплати за законом немає."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvilket nummer ringer man til ved brand, ulykke eller akut sygdom?",
+   "uk": "На який номер дзвонити при пожежі, аварії чи раптовій хворобі?",
+   "options": [
+    {
+     "da": "112",
+     "uk": "112"
+    },
+    {
+     "da": "114",
+     "uk": "114"
+    },
+    {
+     "da": "1813",
+     "uk": "1813"
+    }
+   ],
+   "answer": 0,
+   "why": "112 — екстрений номер. 114 — поліція в неекстрених випадках, 1813 — медична довідка в Копенгагені."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvor mange års undervisningspligt har børn i Danmark?",
+   "uk": "Скільки років обов'язкового навчання мають діти в Данії?",
+   "options": [
+    {
+     "da": "7 år",
+     "uk": "7 років"
+    },
+    {
+     "da": "10 år",
+     "uk": "10 років"
+    },
+    {
+     "da": "12 år",
+     "uk": "12 років"
+    }
+   ],
+   "answer": 1,
+   "why": "Діти мають 10 років обов'язкового навчання: від нульового до 9-го класу."
+  },
+  {
+   "topic": "everyday",
+   "da": "Er det skolegang eller undervisning, der er pligt i Danmark?",
+   "uk": "Що обов'язкове в Данії — ходити до школи чи навчатися?",
+   "options": [
+    {
+     "da": "Skolegang",
+     "uk": "Ходити до школи"
+    },
+    {
+     "da": "Undervisning",
+     "uk": "Навчатися"
+    }
+   ],
+   "answer": 1,
+   "why": "Обов'язкове навчання, а не школа: дитину можна навчати й удома, якщо рівень такий самий."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvor mange procent er momsen i Danmark?",
+   "uk": "Скільки відсотків становить ПДВ (moms) у Данії?",
+   "options": [
+    {
+     "da": "15 procent",
+     "uk": "15 відсотків"
+    },
+    {
+     "da": "20 procent",
+     "uk": "20 відсотків"
+    },
+    {
+     "da": "25 procent",
+     "uk": "25 відсотків"
+    }
+   ],
+   "answer": 2,
+   "why": "ПДВ у Данії — 25 % майже на всі товари й послуги."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad bruger man det gule sundhedskort til?",
+   "uk": "Для чого потрібна жовта картка здоров'я?",
+   "options": [
+    {
+     "da": "Til at vise, at man har ret til gratis lægehjælp",
+     "uk": "Щоб показати право на безкоштовну медичну допомогу"
+    },
+    {
+     "da": "Til at køre bus",
+     "uk": "Щоб їздити автобусом"
+    },
+    {
+     "da": "Til at stemme",
+     "uk": "Щоб голосувати"
+    }
+   ],
+   "answer": 0,
+   "why": "На жовтій картці (sundhedskort) є твій CPR-номер і лікар; її показують у лікаря й аптеці."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvor mange cifre har et CPR-nummer?",
+   "uk": "Скільки цифр у номері CPR?",
+   "options": [
+    {
+     "da": "8",
+     "uk": "8"
+    },
+    {
+     "da": "10",
+     "uk": "10"
+    },
+    {
+     "da": "12",
+     "uk": "12"
+    }
+   ],
+   "answer": 1,
+   "why": "CPR-номер має 10 цифр: дата народження (6) і ще 4."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad er SU?",
+   "uk": "Що таке SU?",
+   "options": [
+    {
+     "da": "Statens støtte til studerende",
+     "uk": "Державна допомога студентам"
+    },
+    {
+     "da": "En fagforening",
+     "uk": "Профспілка"
+    },
+    {
+     "da": "En skat på biler",
+     "uk": "Податок на авто"
+    }
+   ],
+   "answer": 0,
+   "why": "SU (Statens Uddannelsesstøtte) — державна стипендія для студентів від 18 років."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvor gammel skal man være for at købe cigaretter i Danmark?",
+   "uk": "Зі скількох років можна купувати сигарети в Данії?",
+   "options": [
+    {
+     "da": "16 år",
+     "uk": "16 років"
+    },
+    {
+     "da": "18 år",
+     "uk": "18 років"
+    },
+    {
+     "da": "21 år",
+     "uk": "21 рік"
+    }
+   ],
+   "answer": 1,
+   "why": "З 2019 року тютюн у Данії продають лише з 18 років."
+  },
+  {
+   "topic": "everyday",
+   "da": "Må to mænd eller to kvinder gifte sig med hinanden i Danmark?",
+   "uk": "Чи можуть двоє чоловіків або дві жінки одружитися в Данії?",
+   "options": [
+    {
+     "da": "Ja",
+     "uk": "Так"
+    },
+    {
+     "da": "Nej",
+     "uk": "Ні"
+    }
+   ],
+   "answer": 0,
+   "why": "Так. Одностатеві шлюби в Данії дозволені з 2012 року."
+  },
+  {
+   "topic": "everyday",
+   "da": "Må man være gift med to personer på samme tid i Danmark?",
+   "uk": "Чи можна в Данії бути одруженим із двома людьми одночасно?",
+   "options": [
+    {
+     "da": "Ja",
+     "uk": "Так"
+    },
+    {
+     "da": "Nej",
+     "uk": "Ні"
+    }
+   ],
+   "answer": 1,
+   "why": "Ні, багатоженство (bigami) заборонене."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad er pant?",
+   "uk": "Що таке pant?",
+   "options": [
+    {
+     "da": "Penge, man får tilbage for tomme flasker og dåser",
+     "uk": "Гроші, які повертають за порожні пляшки й банки"
+    },
+    {
+     "da": "En skat på mad",
+     "uk": "Податок на їжу"
+    },
+    {
+     "da": "En slags bankkonto",
+     "uk": "Вид банківського рахунку"
+    }
+   ],
+   "answer": 0,
+   "why": "За пляшки й банки зі значком pant у магазині повертають гроші через автомат."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad skal en cykel have, når det er mørkt?",
+   "uk": "Що повинен мати велосипед, коли темно?",
+   "options": [
+    {
+     "da": "Lygter",
+     "uk": "Ліхтарі"
+    },
+    {
+     "da": "En kurv",
+     "uk": "Кошик"
+    },
+    {
+     "da": "En klokke i to farver",
+     "uk": "Дзвінок двох кольорів"
+    }
+   ],
+   "answer": 0,
+   "why": "У темряві велосипед мусить мати увімкнені передній і задній ліхтарі, інакше буде штраф."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad er folkepension?",
+   "uk": "Що таке folkepension?",
+   "options": [
+    {
+     "da": "En pension fra staten, når man er gammel",
+     "uk": "Державна пенсія за віком"
+    },
+    {
+     "da": "Løn under barsel",
+     "uk": "Зарплата в декреті"
+    },
+    {
+     "da": "Hjælp til husleje",
+     "uk": "Допомога з оплатою житла"
+    }
+   ],
+   "answer": 0,
+   "why": "Folkepension — державна пенсія, яку отримують після досягнення пенсійного віку."
+  },
+  {
+   "topic": "everyday",
+   "da": "Hvad hedder den årlige opgørelse af ens skat?",
+   "uk": "Як називається щорічний розрахунок податку?",
+   "options": [
+    {
+     "da": "Årsopgørelsen",
+     "uk": "Årsopgørelsen"
+    },
+    {
+     "da": "Lønsedlen",
+     "uk": "Lønsedlen (розрахунковий лист)"
+    },
+    {
+     "da": "Budgettet",
+     "uk": "Budgettet (бюджет)"
+    }
+   ],
+   "answer": 0,
+   "why": "Навесні Skattestyrelsen надсилає årsopgørelse — розрахунок, чи ти переплатив або недоплатив податок."
+  },
+  {
+   "topic": "everyday",
+   "da": "Har både mor og far ret til orlov, når de får et barn?",
+   "uk": "Чи мають і мама, і тато право на відпустку по догляду за дитиною?",
+   "options": [
+    {
+     "da": "Ja",
+     "uk": "Так"
+    },
+    {
+     "da": "Nej, kun moren",
+     "uk": "Ні, лише мама"
+    }
+   ],
+   "answer": 0,
+   "why": "Так. Кожен з батьків має право на відпустку, частину якої не можна передати іншому."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvem skrev eventyret ”Den grimme ælling”?",
+   "uk": "Хто написав казку «Гидке каченя»?",
+   "options": [
+    {
+     "da": "Karen Blixen",
+     "uk": "Карен Бліксен"
+    },
+    {
+     "da": "H.C. Andersen",
+     "uk": "Г. К. Андерсен"
+    },
+    {
+     "da": "Søren Kierkegaard",
+     "uk": "Сьорен К'єркегор"
+    }
+   ],
+   "answer": 1,
+   "why": "Ганс Крістіан Андерсен (1805–1875) написав понад 150 казок."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad var Søren Kierkegaard?",
+   "uk": "Ким був Сьорен К'єркегор?",
+   "options": [
+    {
+     "da": "Filosof",
+     "uk": "Філософ"
+    },
+    {
+     "da": "Maler",
+     "uk": "Художник"
+    },
+    {
+     "da": "Fodboldspiller",
+     "uk": "Футболіст"
+    }
+   ],
+   "answer": 0,
+   "why": "Сьорен К'єркегор (1813–1855) — відомий данський філософ."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvem fik Nobelprisen i fysik i 1922 for sin forskning i atomer?",
+   "uk": "Хто отримав Нобелівську премію з фізики 1922 року за дослідження атома?",
+   "options": [
+    {
+     "da": "Niels Bohr",
+     "uk": "Нільс Бор"
+    },
+    {
+     "da": "Tycho Brahe",
+     "uk": "Тихо Браге"
+    },
+    {
+     "da": "H.C. Ørsted",
+     "uk": "Г. К. Ерстед"
+    }
+   ],
+   "answer": 0,
+   "why": "Нільс Бор отримав Нобелівську премію з фізики в 1922 році."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvilken by kommer LEGO fra?",
+   "uk": "З якого міста походить LEGO?",
+   "options": [
+    {
+     "da": "Billund",
+     "uk": "Біллунн"
+    },
+    {
+     "da": "Aarhus",
+     "uk": "Орхус"
+    },
+    {
+     "da": "Esbjerg",
+     "uk": "Есб'єрг"
+    }
+   ],
+   "answer": 0,
+   "why": "LEGO заснували в Біллунні в Ютландії у 1932 році."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad producerer virksomheden Novo Nordisk hovedsageligt?",
+   "uk": "Що переважно виробляє компанія Novo Nordisk?",
+   "options": [
+    {
+     "da": "Medicin",
+     "uk": "Ліки"
+    },
+    {
+     "da": "Vindmøller",
+     "uk": "Вітряки"
+    },
+    {
+     "da": "Legetøj",
+     "uk": "Іграшки"
+    }
+   ],
+   "answer": 0,
+   "why": "Novo Nordisk виробляє ліки, насамперед інсулін і препарати від діабету та ожиріння."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad laver Vestas?",
+   "uk": "Що виробляє Vestas?",
+   "options": [
+    {
+     "da": "Vindmøller",
+     "uk": "Вітряки"
+    },
+    {
+     "da": "Skibe",
+     "uk": "Кораблі"
+    },
+    {
+     "da": "Øl",
+     "uk": "Пиво"
+    }
+   ],
+   "answer": 0,
+   "why": "Vestas — один з найбільших у світі виробників вітрових турбін."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvilken bygning tegnede arkitekten Jørn Utzon?",
+   "uk": "Яку будівлю спроєктував архітектор Йорн Утзон?",
+   "options": [
+    {
+     "da": "Operahuset i Sydney",
+     "uk": "Оперний театр у Сіднеї"
+    },
+    {
+     "da": "Eiffeltårnet",
+     "uk": "Ейфелеву вежу"
+    },
+    {
+     "da": "Rundetårn",
+     "uk": "Круглу вежу"
+    }
+   ],
+   "answer": 0,
+   "why": "Йорн Утзон спроєктував Сіднейський оперний театр."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvem grundlagde idéen om folkehøjskolen?",
+   "uk": "Хто започаткував ідею народних вищих шкіл (folkehøjskole)?",
+   "options": [
+    {
+     "da": "N.F.S. Grundtvig",
+     "uk": "Н. Ф. С. Грундтвіг"
+    },
+    {
+     "da": "H.C. Andersen",
+     "uk": "Г. К. Андерсен"
+    },
+    {
+     "da": "Christian 4.",
+     "uk": "Крістіан IV"
+    }
+   ],
+   "answer": 0,
+   "why": "Грундтвіг вважав, що освіта має бути «для життя» і для всіх — так виникли народні вищі школи."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad hedder den danske nationalkirke?",
+   "uk": "Як називається данська національна церква?",
+   "options": [
+    {
+     "da": "Folkekirken",
+     "uk": "Folkekirken"
+    },
+    {
+     "da": "Den katolske kirke",
+     "uk": "Католицька церква"
+    },
+    {
+     "da": "Statskirken af 1849",
+     "uk": "Державна церква 1849"
+    }
+   ],
+   "answer": 0,
+   "why": "Folkekirken — євангелічно-лютеранська церква, до якої належить більшість данців."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvornår fejrer man sankthans med bål?",
+   "uk": "Коли святкують Сент-Ганс із багаттям?",
+   "options": [
+    {
+     "da": "Den 23. juni om aftenen",
+     "uk": "23 червня ввечері"
+    },
+    {
+     "da": "Den 24. december",
+     "uk": "24 грудня"
+    },
+    {
+     "da": "Den 5. juni",
+     "uk": "5 червня"
+    }
+   ],
+   "answer": 0,
+   "why": "Увечері 23 червня палять багаття, часто з лялькою-відьмою, і співають «Midsommervisen»."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad gør børn til fastelavn?",
+   "uk": "Що роблять діти на Фастелавн?",
+   "options": [
+    {
+     "da": "Klæder sig ud og slår katten af tønden",
+     "uk": "Перевдягаються й б'ють «кота з бочки»"
+    },
+    {
+     "da": "Tænder bål",
+     "uk": "Палять багаття"
+    },
+    {
+     "da": "Finder påskeæg i haven",
+     "uk": "Шукають великодні яйця в саду"
+    }
+   ],
+   "answer": 0,
+   "why": "На Фастелавн діти перевдягаються, б'ють по бочці з цукерками й їдять fastelavnsboller."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad hedder Danmarks flag?",
+   "uk": "Як називається прапор Данії?",
+   "options": [
+    {
+     "da": "Dannebrog",
+     "uk": "Даннеброг"
+    },
+    {
+     "da": "Unionsflaget",
+     "uk": "Юніон-флаг"
+    },
+    {
+     "da": "Korsflaget",
+     "uk": "Хрестовий прапор"
+    }
+   ],
+   "answer": 0,
+   "why": "Даннеброг — червоний прапор з білим хрестом; за легендою, він упав з неба у 1219 році."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvornår holder danskerne juleaften?",
+   "uk": "Коли данці святкують Святвечір?",
+   "options": [
+    {
+     "da": "Den 24. december",
+     "uk": "24 грудня"
+    },
+    {
+     "da": "Den 25. december",
+     "uk": "25 грудня"
+    },
+    {
+     "da": "Den 6. januar",
+     "uk": "6 січня"
+    }
+   ],
+   "answer": 0,
+   "why": "Головне свято — juleaften 24 грудня: вечеря, танці навколо ялинки й подарунки."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvem var Carl Nielsen?",
+   "uk": "Ким був Карл Нільсен?",
+   "options": [
+    {
+     "da": "Komponist",
+     "uk": "Композитор"
+    },
+    {
+     "da": "Statsminister",
+     "uk": "Прем'єр-міністр"
+    },
+    {
+     "da": "Opfinder",
+     "uk": "Винахідник"
+    }
+   ],
+   "answer": 0,
+   "why": "Карл Нільсен (1865–1931) — найвідоміший данський композитор, автор симфоній і пісень."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvem skrev bogen ”Den afrikanske farm”?",
+   "uk": "Хто написав книжку «З Африки» («Den afrikanske farm»)?",
+   "options": [
+    {
+     "da": "Karen Blixen",
+     "uk": "Карен Бліксен"
+    },
+    {
+     "da": "Tove Ditlevsen",
+     "uk": "Тове Ділевсен"
+    },
+    {
+     "da": "H.C. Andersen",
+     "uk": "Г. К. Андерсен"
+    }
+   ],
+   "answer": 0,
+   "why": "Карен Бліксен описала своє життя на фермі в Кенії."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvilken by ligger Roskilde Festival i?",
+   "uk": "У якому місті проходить Roskilde Festival?",
+   "options": [
+    {
+     "da": "Roskilde",
+     "uk": "Роскілле"
+    },
+    {
+     "da": "Odense",
+     "uk": "Оденсе"
+    },
+    {
+     "da": "Aalborg",
+     "uk": "Ольборг"
+    }
+   ],
+   "answer": 0,
+   "why": "Roskilde Festival — один з найбільших музичних фестивалів Європи, щоліта в Роскілле."
+  },
+  {
+   "topic": "culture",
+   "da": "Hvad er Mærsk kendt for?",
+   "uk": "Чим відома компанія Mærsk?",
+   "options": [
+    {
+     "da": "Skibsfart og containere",
+     "uk": "Морські перевезення й контейнери"
+    },
+    {
+     "da": "Mobiltelefoner",
+     "uk": "Мобільні телефони"
+    },
+    {
+     "da": "Smør",
+     "uk": "Масло"
+    }
+   ],
+   "answer": 0,
+   "why": "A.P. Møller-Mærsk — одна з найбільших судноплавних компаній світу."
+  },
+  {
+   "topic": "history",
+   "da": "I hvilken periode levede vikingerne i Danmark?",
+   "uk": "У який період у Данії жили вікінги?",
+   "options": [
+    {
+     "da": "Ca. 800–1050",
+     "uk": "Приблизно 800–1050"
+    },
+    {
+     "da": "Ca. 1300–1500",
+     "uk": "Приблизно 1300–1500"
+    },
+    {
+     "da": "Ca. 1600–1700",
+     "uk": "Приблизно 1600–1700"
+    }
+   ],
+   "answer": 0,
+   "why": "Епоха вікінгів тривала приблизно з 800 до 1050 року."
+  },
+  {
+   "topic": "history",
+   "da": "Hvilken konge rejste den store Jellingsten?",
+   "uk": "Який король поставив великий камінь у Єллінгу?",
+   "options": [
+    {
+     "da": "Harald Blåtand",
+     "uk": "Гаральд Синьозубий"
+    },
+    {
+     "da": "Christian 4.",
+     "uk": "Крістіан IV"
+    },
+    {
+     "da": "Frederik 7.",
+     "uk": "Фредерік VII"
+    }
+   ],
+   "answer": 0,
+   "why": "Гаральд Синьозубий поставив камінь близько 965 року; його називають «свідоцтвом про хрещення» Данії."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev Danmark protestantisk (reformationen)?",
+   "uk": "Коли Данія стала протестантською (Реформація)?",
+   "options": [
+    {
+     "da": "1536",
+     "uk": "1536"
+    },
+    {
+     "da": "1660",
+     "uk": "1660"
+    },
+    {
+     "da": "1814",
+     "uk": "1814"
+    }
+   ],
+   "answer": 0,
+   "why": "У 1536 році Данія перейшла до лютеранства."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev enevælden indført i Danmark?",
+   "uk": "Коли в Данії запровадили абсолютну монархію?",
+   "options": [
+    {
+     "da": "1536",
+     "uk": "1536"
+    },
+    {
+     "da": "1660",
+     "uk": "1660"
+    },
+    {
+     "da": "1849",
+     "uk": "1849"
+    }
+   ],
+   "answer": 1,
+   "why": "Абсолютизм запровадили в 1660 році, а скасували конституцією 1849 року."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev stavnsbåndet ophævet?",
+   "uk": "Коли скасували stavnsbånd (прикріплення селян до землі)?",
+   "options": [
+    {
+     "da": "1788",
+     "uk": "1788"
+    },
+    {
+     "da": "1849",
+     "uk": "1849"
+    },
+    {
+     "da": "1901",
+     "uk": "1901"
+    }
+   ],
+   "answer": 0,
+   "why": "Stavnsbåndet скасували в 1788 році — селяни отримали право вільно переїжджати."
+  },
+  {
+   "topic": "history",
+   "da": "Hvilket land mistede Danmark i 1814?",
+   "uk": "Яку країну Данія втратила в 1814 році?",
+   "options": [
+    {
+     "da": "Norge",
+     "uk": "Норвегію"
+    },
+    {
+     "da": "Sverige",
+     "uk": "Швецію"
+    },
+    {
+     "da": "Island",
+     "uk": "Ісландію"
+    }
+   ],
+   "answer": 0,
+   "why": "У 1814 році Данія мусила віддати Норвегію Швеції."
+  },
+  {
+   "topic": "history",
+   "da": "Hvad mistede Danmark efter krigen i 1864?",
+   "uk": "Що Данія втратила після війни 1864 року?",
+   "options": [
+    {
+     "da": "Slesvig og Holsten",
+     "uk": "Шлезвіг і Гольштейн"
+    },
+    {
+     "da": "Skåne",
+     "uk": "Сконе"
+    },
+    {
+     "da": "Grønland",
+     "uk": "Гренландію"
+    }
+   ],
+   "answer": 0,
+   "why": "Після поразки від Пруссії й Австрії в 1864 році Данія втратила Шлезвіг і Гольштейн."
+  },
+  {
+   "topic": "history",
+   "da": "Hvad skete der i 1920?",
+   "uk": "Що сталося в 1920 році?",
+   "options": [
+    {
+     "da": "Sønderjylland blev genforenet med Danmark",
+     "uk": "Південна Ютландія знову об'єдналася з Данією"
+    },
+    {
+     "da": "Danmark blev medlem af EU",
+     "uk": "Данія вступила до ЄС"
+    },
+    {
+     "da": "Kvinder fik stemmeret",
+     "uk": "Жінки отримали право голосу"
+    }
+   ],
+   "answer": 0,
+   "why": "Після референдуму 1920 року Північний Шлезвіг (Sønderjylland) повернувся до Данії — Genforeningen."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev Danmark besat af Tyskland?",
+   "uk": "Коли Німеччина окупувала Данію?",
+   "options": [
+    {
+     "da": "9. april 1940",
+     "uk": "9 квітня 1940"
+    },
+    {
+     "da": "1. september 1939",
+     "uk": "1 вересня 1939"
+    },
+    {
+     "da": "5. maj 1945",
+     "uk": "5 травня 1945"
+    }
+   ],
+   "answer": 0,
+   "why": "Окупація почалася 9 квітня 1940 року і тривала до звільнення 5 травня 1945 року."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev Danmark befriet fra den tyske besættelse?",
+   "uk": "Коли Данію звільнили від німецької окупації?",
+   "options": [
+    {
+     "da": "1940",
+     "uk": "1940"
+    },
+    {
+     "da": "1943",
+     "uk": "1943"
+    },
+    {
+     "da": "1945",
+     "uk": "1945"
+    }
+   ],
+   "answer": 2,
+   "why": "Данію звільнили 5 травня 1945 року; ввечері 4 травня данці ставили свічки у вікнах."
+  },
+  {
+   "topic": "history",
+   "da": "Hvad skete der med de fleste danske jøder i oktober 1943?",
+   "uk": "Що сталося з більшістю данських євреїв у жовтні 1943 року?",
+   "options": [
+    {
+     "da": "De blev hjulpet til Sverige",
+     "uk": "Їм допомогли втекти до Швеції"
+    },
+    {
+     "da": "De flyttede til Norge",
+     "uk": "Вони переїхали до Норвегії"
+    },
+    {
+     "da": "De blev i Danmark uden problemer",
+     "uk": "Вони спокійно лишилися в Данії"
+    }
+   ],
+   "answer": 0,
+   "why": "Звичайні данці таємно переправили близько 7 000 євреїв човнами до Швеції."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev Island selvstændigt fra Danmark?",
+   "uk": "Коли Ісландія стала незалежною від Данії?",
+   "options": [
+    {
+     "da": "1918",
+     "uk": "1918"
+    },
+    {
+     "da": "1944",
+     "uk": "1944"
+    },
+    {
+     "da": "1979",
+     "uk": "1979"
+    }
+   ],
+   "answer": 1,
+   "why": "Ісландія проголосила повну незалежність у 1944 році."
+  },
+  {
+   "topic": "history",
+   "da": "Hvad blev indført med grundloven i 1953?",
+   "uk": "Що запровадила конституція 1953 року?",
+   "options": [
+    {
+     "da": "At en kvinde kan arve tronen",
+     "uk": "Що жінка може успадкувати трон"
+    },
+    {
+     "da": "Stemmeret for kvinder",
+     "uk": "Право голосу для жінок"
+    },
+    {
+     "da": "Enevælde",
+     "uk": "Абсолютну монархію"
+    }
+   ],
+   "answer": 0,
+   "why": "Конституція 1953 року дозволила жінкам успадковувати трон і скасувала другу палату (Landstinget)."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev Frederik 10. konge?",
+   "uk": "Коли Фредерік X став королем?",
+   "options": [
+    {
+     "da": "2020",
+     "uk": "2020"
+    },
+    {
+     "da": "2024",
+     "uk": "2024"
+    },
+    {
+     "da": "2026",
+     "uk": "2026"
+    }
+   ],
+   "answer": 1,
+   "why": "Королева Маргрете II зреклася трону, і 14 січня 2024 року королем став Фредерік X."
+  },
+  {
+   "topic": "history",
+   "da": "Hvornår blev velfærdsstaten for alvor bygget op i Danmark?",
+   "uk": "Коли в Данії по-справжньому розбудували державу загального добробуту?",
+   "options": [
+    {
+     "da": "Efter Anden Verdenskrig",
+     "uk": "Після Другої світової війни"
+    },
+    {
+     "da": "I vikingetiden",
+     "uk": "В епоху вікінгів"
+    },
+    {
+     "da": "I 1600-tallet",
+     "uk": "У XVII столітті"
+    }
+   ],
+   "answer": 0,
+   "why": "Державу добробуту з безкоштовною освітою, медициною й соціальною допомогою розбудували в 1950–1970-х."
+  }
+ ]
+}

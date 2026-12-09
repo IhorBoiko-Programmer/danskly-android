@@ -13,6 +13,9 @@ import app.danskly.core.json.strOrNull
 import app.danskly.core.json.strings
 import app.danskly.core.model.AdjectiveEntry
 import app.danskly.core.model.Article
+import app.danskly.core.model.Citizen
+import app.danskly.core.model.CitizenQuestion
+import app.danskly.core.model.CitizenTopic
 import app.danskly.core.model.Content
 import app.danskly.core.model.Dialogue
 import app.danskly.core.model.DialogueLine
@@ -61,7 +64,8 @@ object ContentFiles {
     const val ORAL = "oral.json"
     const val EXAM = "exam.json"
     const val LISTENING = "listening.json"
-    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL, EXAM, LISTENING)
+    const val CITIZEN = "citizen.json"
+    val ALL = listOf(WORDS, GRAMMAR, WRITING, READING, FORMS, PRONUNCIATION, DETAILS, ORAL, EXAM, LISTENING, CITIZEN)
 }
 
 /** Turns the bundled JSON files into a [Content] model. `read` returns a file's text by name. */
@@ -114,8 +118,16 @@ object ContentParser {
             },
             mockExams = Json.parse(read(ContentFiles.EXAM)).obj().fields.mapValues { (key, exam) -> exam.obj().toMockExam(key) },
             listening = Json.parse(read(ContentFiles.LISTENING)).obj().toListening(),
+            citizen = Json.parse(read(ContentFiles.CITIZEN)).obj().toCitizen(),
         )
     }
+
+    private fun JsonValue.Obj.toCitizen() = Citizen(
+        topics = list("topics").map { it.obj().let { o -> CitizenTopic(o.str("key"), o.str("icon"), o.str("title"), o.str("da")) } },
+        questions = list("questions").map {
+            it.obj().let { o -> CitizenQuestion(o.str("topic"), o.str("da"), o.str("uk"), o.pairs("options"), o.int("answer"), o.str("why")) }
+        },
+    )
 
     private fun JsonValue.Obj.toListening() = Listening(
         pairs = list("pairs").map { group -> group.arr().map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } } },

@@ -96,9 +96,15 @@ fun ExercisesScreen(graph: AppGraph) {
             ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
         }
         SectionTitle("Іспит")
-        GroupedList(ExamLevel.entries) { level ->
-            ListRow("🎓", "Іспит ${level.short}", "${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) {
-                graph.navigator.open(Route.Exam(level))
+        GroupedList(ExamLevel.entries.map<ExamLevel, ExamLevel?> { it } + null) { level ->
+            if (level == null) {
+                ListRow("🇩🇰", "Тест про Данію", "Medborgerskabsprøven: суспільство, культура й історія", TileColors.exam.first) {
+                    graph.navigator.open(Route.Citizen)
+                }
+            } else {
+                ListRow("🎓", "Іспит ${level.short}", "${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) {
+                    graph.navigator.open(Route.Exam(level))
+                }
             }
         }
         SectionTitle("Вправи")
@@ -127,7 +133,7 @@ enum class OptionState { OPEN, SELECTED, RIGHT, WRONG, DIMMED }
 
 /** An answer option. After answering it turns green (right), red (chosen wrong) or fades. */
 @Composable
-fun OptionButton(text: String, state: OptionState, onClick: () -> Unit) {
+fun OptionButton(text: String, state: OptionState, tag: String = "option:$text", onClick: () -> Unit) {
     val p = LocalPalette.current
     val color = when (state) {
         OptionState.RIGHT -> p.ok
@@ -167,7 +173,7 @@ fun OptionButton(text: String, state: OptionState, onClick: () -> Unit) {
             .clickable(enabled = state == OptionState.OPEN || state == OptionState.SELECTED, role = Role.Button, onClick = onClick)
             .semantics { selected = state == OptionState.SELECTED }
             .padding(14.dp)
-            .testTag("option:$text"),
+            .testTag(tag),
         color = if (state == OptionState.RIGHT || state == OptionState.WRONG) color else p.ink,
         fontWeight = FontWeight.SemiBold,
     )

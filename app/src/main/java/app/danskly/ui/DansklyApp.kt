@@ -60,6 +60,8 @@ import app.danskly.core.learning.Seasons
 import app.danskly.core.model.ThemeMode
 import app.danskly.core.navigation.Route
 import app.danskly.core.navigation.TABS
+import app.danskly.feature.exam.CitizenScreen
+import app.danskly.feature.exam.CitizenTestScreen
 import app.danskly.feature.exam.ExamScreen
 import app.danskly.feature.exam.MockExamScreen
 import app.danskly.feature.exam.OralExamScreen
@@ -315,6 +317,8 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     Route.Mistakes -> MistakesScreen(graph)
     is Route.Exam -> ExamScreen(graph, route.level)
     is Route.Oral -> OralExamScreen(graph, route.level)
+    Route.Citizen -> CitizenScreen(graph)
+    is Route.CitizenTest -> CitizenTestScreen(graph, route.topic)
     is Route.MockExam -> MockExamScreen(graph, route.level, route.part)
     Route.Search -> SearchScreen(graph)
     Route.Stats -> StatsScreen(graph)
@@ -355,6 +359,8 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.Mistakes -> "Мої помилки"
         is Route.Exam -> "Іспит ${route.level.short}"
         is Route.Oral -> "Усна частина ${route.level.short}"
+        Route.Citizen -> "Тест про Данію"
+        is Route.CitizenTest -> content.citizen.topics.firstOrNull { it.key == route.topic }?.title ?: "Пробний тест"
         is Route.MockExam -> "Пробний іспит ${route.level.short}"
         Route.Search -> "Пошук"
         Route.Stats -> "Мій прогрес"

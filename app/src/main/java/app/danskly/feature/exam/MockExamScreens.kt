@@ -86,7 +86,7 @@ private val examColor: Color get() = TileColors.exam.first
 
 /** Counts down once a second while [running]; calls [onTimeUp] at zero. */
 @Composable
-private fun Countdown(running: Boolean, left: Int, onTick: () -> Unit, onTimeUp: () -> Unit) {
+internal fun Countdown(running: Boolean, left: Int, onTick: () -> Unit, onTimeUp: () -> Unit) {
     LaunchedEffect(running) {
         if (running) {
             var l = left
@@ -101,7 +101,7 @@ private fun Countdown(running: Boolean, left: Int, onTick: () -> Unit, onTimeUp:
 }
 
 @Composable
-private fun ClockBar(left: Int, info: String) {
+internal fun ClockBar(left: Int, info: String) {
     val p = LocalPalette.current
     Glass(Modifier.fillMaxWidth().padding(top = 8.dp), padding = 12.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {

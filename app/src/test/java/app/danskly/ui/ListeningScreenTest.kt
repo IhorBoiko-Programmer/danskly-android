@@ -112,6 +112,15 @@ class ListeningScreenTest : UiTest() {
         activityResults.noApp = true
         click("🎤 Повторити")
         assertTrue(exists(NO_RECOGNIZER))
+        // While the recognizer is open, the screen shows that it listens.
+        activityResults.noApp = false
+        activityResults.hold = true
+        activityResults.result = heard("x", code = Activity.RESULT_CANCELED)
+        click("🎤 Повторити")
+        assertTrue(exists("Слухаю… повторюй данською"))
+        activityResults.finish()
+        compose.waitForIdle()
+        activityResults.hold = false
         repeat(6) {
             activityResults.noApp = false
             activityResults.result = heard("x")
