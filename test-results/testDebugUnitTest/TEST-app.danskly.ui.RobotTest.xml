@@ -1,0 +1,2700 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.RobotTest" tests="48" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:38:53.756Z" hostname="runnervmr193z" time="48.307">
+  <properties/>
+  <testcase name="tapEverything[Home]" classname="app.danskly.ui.RobotTest" time="11.961"/>
+  <testcase name="tapEverything[Today]" classname="app.danskly.ui.RobotTest" time="1.134"/>
+  <testcase name="tapEverything[Review]" classname="app.danskly.ui.RobotTest" time="0.658"/>
+  <testcase name="tapEverything[Topics]" classname="app.danskly.ui.RobotTest" time="3.955"/>
+  <testcase name="tapEverything[Topic_name]" classname="app.danskly.ui.RobotTest" time="1.564"/>
+  <testcase name="tapEverything[Topic_name]" classname="app.danskly.ui.RobotTest" time="1.2"/>
+  <testcase name="tapEverything[Topic_name_null]" classname="app.danskly.ui.RobotTest" time="1.411"/>
+  <testcase name="tapEverything[Cards_topic]" classname="app.danskly.ui.RobotTest" time="1.101"/>
+  <testcase name="tapEverything[WordDetails_danish_at_k_be]" classname="app.danskly.ui.RobotTest" time="0.556"/>
+  <testcase name="tapEverything[WordDetails_danish_en_anden]" classname="app.danskly.ui.RobotTest" time="0.628"/>
+  <testcase name="tapEverything[AddWord_topic_null]" classname="app.danskly.ui.RobotTest" time="0.565"/>
+  <testcase name="tapEverything[AddWord_topic]" classname="app.danskly.ui.RobotTest" time="0.492"/>
+  <testcase name="tapEverything[PhotoWords]" classname="app.danskly.ui.RobotTest" time="0.384"/>
+  <testcase name="tapEverything[Speaking]" classname="app.danskly.ui.RobotTest" time="0.316"/>
+  <testcase name="tapEverything[Numbers]" classname="app.danskly.ui.RobotTest" time="0.388"/>
+  <testcase name="tapEverything[Mistakes]" classname="app.danskly.ui.RobotTest" time="0.31"/>
+  <testcase name="tapEverything[Search]" classname="app.danskly.ui.RobotTest" time="0.521"/>
+  <testcase name="tapEverything[Stats]" classname="app.danskly.ui.RobotTest" time="1.117"/>
+  <testcase name="tapEverything[Quiz_topic]" classname="app.danskly.ui.RobotTest" time="0.36"/>
+  <testcase name="tapEverything[Exercises]" classname="app.danskly.ui.RobotTest" time="1.081"/>
+  <testcase name="tapEverything[ReadingList]" classname="app.danskly.ui.RobotTest" time="1.396"/>
+  <testcase name="tapEverything[Reading_index_0]" classname="app.danskly.ui.RobotTest" time="0.569"/>
+  <testcase name="tapEverything[Reading_index_39]" classname="app.danskly.ui.RobotTest" time="0.569"/>
+  <testcase name="tapEverything[Grammar]" classname="app.danskly.ui.RobotTest" time="0.977"/>
+  <testcase name="tapEverything[GrammarSection_index_0]" classname="app.danskly.ui.RobotTest" time="0.402"/>
+  <testcase name="tapEverything[Rule_section_0_rule_0]" classname="app.danskly.ui.RobotTest" time="0.537"/>
+  <testcase name="tapEverything[Pronunciation]" classname="app.danskly.ui.RobotTest" time="0.525"/>
+  <testcase name="tapEverything[WritingList]" classname="app.danskly.ui.RobotTest" time="1.061"/>
+  <testcase name="tapEverything[Writing_index_0]" classname="app.danskly.ui.RobotTest" time="0.482"/>
+  <testcase name="tapEverything[Tutor]" classname="app.danskly.ui.RobotTest" time="0.661"/>
+  <testcase name="tapEverything[Settings]" classname="app.danskly.ui.RobotTest" time="0.652"/>
+  <testcase name="tapEverything[Exercise_type_MIX]" classname="app.danskly.ui.RobotTest" time="0.51"/>
+  <testcase name="tapEverything[Exercise_type_GAP]" classname="app.danskly.ui.RobotTest" time="0.382"/>
+  <testcase name="tapEverything[Exercise_type_BUILD]" classname="app.danskly.ui.RobotTest" time="0.502"/>
+  <testcase name="tapEverything[Exercise_type_WRITE]" classname="app.danskly.ui.RobotTest" time="0.37"/>
+  <testcase name="tapEverything[Exercise_type_VERB]" classname="app.danskly.ui.RobotTest" time="0.501"/>
+  <testcase name="tapEverything[Exercise_type_NOUN]" classname="app.danskly.ui.RobotTest" time="0.364"/>
+  <testcase name="tapEverything[Exercise_type_DICTATION]" classname="app.danskly.ui.RobotTest" time="0.387"/>
+  <testcase name="tapEverything[Exam_level_PD2]" classname="app.danskly.ui.RobotTest" time="0.719"/>
+  <testcase name="tapEverything[Oral_level_PD2]" classname="app.danskly.ui.RobotTest" time="0.342"/>
+  <testcase name="tapEverything[MockExam_level_PD2_part_0]" classname="app.danskly.ui.RobotTest" time="0.332"/>
+  <testcase name="tapEverything[MockExam_level_PD2_part_1]" classname="app.danskly.ui.RobotTest" time="0.391"/>
+  <testcase name="tapEverything[MockExam_level_PD2_part_2]" classname="app.danskly.ui.RobotTest" time="0.337"/>
+  <testcase name="tapEverything[Exam_level_PD3]" classname="app.danskly.ui.RobotTest" time="0.649"/>
+  <testcase name="tapEverything[Oral_level_PD3]" classname="app.danskly.ui.RobotTest" time="0.333"/>
+  <testcase name="tapEverything[MockExam_level_PD3_part_0]" classname="app.danskly.ui.RobotTest" time="0.375"/>
+  <testcase name="tapEverything[MockExam_level_PD3_part_1]" classname="app.danskly.ui.RobotTest" time="0.383"/>
+  <testcase name="tapEverything[MockExam_level_PD3_part_2]" classname="app.danskly.ui.RobotTest" time="0.311"/>
+  <system-out><![CDATA[Home #0
+  Налаштування → Settings
+  ‹ Назад → Home
+  Сьогодні ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ I dag 5 на повторення · 10 нових 0/4 → Today
+Home #1
+  Рівень 2 · A2–B1 → Settings
+  ✓ → Settings
+  accent:PURPLE → Settings
+Home #2
+  Зрозуміло → Home
+  Прогрес → Stats
+  Слова → Topics
+Home #3
+  СЛОВО ДНЯ at gå en tur гуляти Дозвілля й спорт · н → WordDetails(danish=at gå en tur)
+  Прослухати: gå en tur i parken → WordDetails(danish=at gå en tur)
+  Прослухати: gå en tur sammen → WordDetails(danish=at gå en tur)
+Home #4
+  Прослухати: at gå en tur → Home
+  Завдання → Exercises
+  Прогрес → Stats
+Home #5
+  Читання ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning → ReadingList
+  ]]>&#x1f6b2;<![CDATA[ Стаття: датчани та велосипед ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Danskerne og  → Reading(index=34)
+  i → Reading(index=34)
+Home #6
+  Граматика ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Grammatik → Grammar
+  ]]>&#x1f3c3;<![CDATA[ Дієслова ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Udsagnsord 27 правил з прикладами → GrammarSection(index=2)
+  Прослухати: Jeg er ved at lave mad. → GrammarSection(index=2)
+Home #7
+  Вимова ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Udtale → Pronunciation
+  Прослухати: hvid → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Home #8
+  Письмо ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Skrivning → WritingList
+  ]]>&#x1f44b;<![CDATA[ Про себе ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Om mig selv Skriv om dig selv: hv → Writing(index=6)
+  Перевірити мій текст → Writing(index=6)
+Home #9
+  Бліц ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lynquiz → Quiz(topic=null)
+  Старт → Quiz(topic=null)
+  ‹ Назад → Home
+Home #10
+  ШІ-тренер ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ AI-træner → Tutor
+  ‹ Назад → Home
+  Завдання → Exercises
+Home #11
+  Головна → Home
+  Сьогодні ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ I dag 5 на повторення · 10 нових 0/4 → Today
+  ‹ Назад → Home
+Home #12
+  Слова → Topics
+  ]]>&#x1f4bc;<![CDATA[ Робота й навчання Arbejde og uddannelse 0/37 → Topic(name=Робота й навчання)
+  Прослухати: en arbejdsplads → Topic(name=Робота й навчання)
+Home #13
+  Завдання → Exercises
+  ]]>&#x1f3a4;<![CDATA[ Говоримо вголос ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Tal højt Скажи слово — тел → Speaking
+  ]]>&#x1f422;<![CDATA[ → Speaking
+Home #14
+  Прогрес → Stats
+  Завдання → Exercises
+  ]]>&#x1f9f1;<![CDATA[ Збери речення ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Byg sætningen Переклад з укр → Exercise(type=BUILD)
+Home #15
+
+Today #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Today #1
+  ]]>&#x1f501;<![CDATA[ Повторити слова 5 на повторення · 10 нових › → Review
+  en regning торкнись, щоб побачити переклад → Review
+  ]]>&#x1f422;<![CDATA[ → Review
+Today #2
+  ]]>&#x1f9e9;<![CDATA[ Правило дня hvis чи om › → Rule(section=10, rule=5)
+  Прослухати: Jeg ved ikke, om han kommer. → Rule(section=10, rule=5)
+  Потренуватися: встав слово → Exercise(type=GAP)
+Today #3
+  ]]>&#x1f3b2;<![CDATA[ Вправа дня 10 завдань різних типів › → Exercise(type=MIX)
+  ‹ Назад → Today
+  ]]>&#x1f4d6;<![CDATA[ Текст дня Інтерв'ю з волонтеркою › → Reading(index=20)
+Today #4
+  ]]>&#x1f4d6;<![CDATA[ Текст дня Інтерв'ю з волонтеркою › → Reading(index=20)
+  et → Reading(index=20)
+  veninde → Reading(index=20)
+Today #5
+
+Review #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Review #1
+  et ord торкнись, щоб побачити переклад → Review
+  ‹ Назад → Home
+  Бліц ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lynquiz → Quiz(topic=null)
+Review #2
+  Прослухати: en regning → Review
+  Прослухати: en regning → Review
+Review #3
+  ]]>&#x1f422;<![CDATA[ → Review
+  ]]>&#x1f422;<![CDATA[ → Review
+  ‹ Назад → Home
+Review #4
+  en by торкнись, щоб побачити переклад → Review
+Review #5
+  ✗ Не знаю → Review
+  Прослухати: et ord → Review
+Review #6
+
+Topics #0
+  Пошук данською чи українською → Search
+  ‹ Назад → Topics
+  Усі слова 834 → Topic(name=null)
+Topics #1
+  Додати своє слово → AddWord(topic=null)
+  Іменник et et hus → AddWord(topic=null)
+  Мої слова Натисни, щоб змінити ▾ → AddWord(topic=null)
+Topics #2
+  З фото нові слова → PhotoWords
+  ]]>&#x1f5bc;<![CDATA[️ Галерея → PhotoWords
+  ]]>&#x1f4f7;<![CDATA[ Камера → PhotoWords
+Topics #3
+  Усі слова 834 → Topic(name=null)
+  Видалити: alligevel → Topic(name=null)
+  Видалити: en rejse → Topic(name=null)
+Topics #4
+  Мої слова порожньо → Topic(name=Мої слова)
+  Додати своє слово Слово чи вираз у цю тему › → AddWord(topic=Мої слова)
+  Іменник et et hus → AddWord(topic=Мої слова)
+Topics #5
+  ✉️ Листи й повідомлення Breve og beskeder 0/10 → Topic(name=Листи й повідомлення)
+  Прослухати: Jeg håber, du har det godt → Topic(name=Листи й повідомлення)
+  Прослухати: Tak for dit svar → Topic(name=Листи й повідомлення)
+Topics #6
+  ☕ Щоденні розмови Hverdagssamtaler 0/20 → Topic(name=Щоденні розмови)
+  Видалити: Jeg har boet her i to år → Topic(name=Щоденні розмови)
+  Видалити: Jeg arbejder som… → Topic(name=Щоденні розмови)
+Topics #7
+  ]]>&#x1f4de;<![CDATA[ Телефон і запис Telefon og tidsbestilling 0/11 → Topic(name=Телефон і запис)
+  Додати своє слово Слово чи вираз у цю тему › → AddWord(topic=Телефон і запис)
+  наприклад: en bog → AddWord(topic=Телефон і запис)
+Topics #8
+  ]]>&#x1f4a1;<![CDATA[ Думка й аргументи Mening og argumenter 0/20 → Topic(name=Думка й аргументи)
+  Видалити: Jeg er uenig → Topic(name=Думка й аргументи)
+  Видалити: Det afhænger af → Topic(name=Думка й аргументи)
+Topics #9
+  ]]>&#x1f198;<![CDATA[ Прохання й проблеми Ønsker og problemer 0/17 → Topic(name=Прохання й проблеми)
+  Jeg skal til lægen Мені треба до лікаря → WordDetails(danish=Jeg skal til lægen)
+  Прослухати: Jeg har feber, så jeg skal til lægen. → WordDetails(danish=Jeg skal til lægen)
+Topics #10
+  ]]>&#x1f5e3;<![CDATA[️ Спілкування Kommunikation 0/24 → Topic(name=Спілкування)
+  Картки → Cards(topic=Спілкування)
+  ]]>&#x1f422;<![CDATA[ → Cards(topic=Спілкування)
+Topics #11
+  ]]>&#x1f46a;<![CDATA[ Сім’я й люди Familie og mennesker 0/16 → Topic(name=Сім’я й люди)
+  en tante тітка → WordDetails(danish=tante)
+  ‹ Назад → Topic(name=Сім’я й люди)
+Topics #12
+  ]]>&#x1f642;<![CDATA[ Почуття й характер Følelser og personlighed 0/3 → Topic(name=Почуття й характер)
+  Прослухати: doven → Topic(name=Почуття й характер)
+  Прослухати: flittig → Topic(name=Почуття й характер)
+Topics #13
+  ]]>&#x1f4aa;<![CDATA[ Тіло Kroppen 0/11 → Topic(name=Тіло)
+  Видалити: et knæ → Topic(name=Тіло)
+  Тест → Quiz(topic=Тіло)
+Topics #14
+  ]]>&#x1fa7a;<![CDATA[ Здоров’я Sundhed 0/27 → Topic(name=Здоров’я)
+  Прослухати: en recept → Topic(name=Здоров’я)
+  Прослухати: en hovedpine → Topic(name=Здоров’я)
+Topics #15
+  ]]>&#x1f956;<![CDATA[ Продукти Madvarer 0/7 → Topic(name=Продукти)
+  Видалити: en pølse → Topic(name=Продукти)
+  Видалити: en agurk → Topic(name=Продукти)
+Topics #16
+  ☕ Напої й кухня Drikkevarer og køkken 0/6 → Topic(name=Напої й кухня)
+  mæt ситий → WordDetails(danish=mæt)
+  Прослухати: Barnet er blevet mæt og sover nu. → WordDetails(danish=mæt)
+Topics #17
+  ]]>&#x1f37d;<![CDATA[️ Ресторан På restaurant 0/6 → Topic(name=Ресторан)
+  Підібрати слова й вирази ШІ додасть нові до теми › → Topic(name=Ресторан)
+  Тест → Quiz(topic=Ресторан)
+Topics #18
+  ]]>&#x1f6d2;<![CDATA[ Покупки й гроші Indkøb og penge 0/24 → Topic(name=Покупки й гроші)
+  et tilbud пропозиція, акція → WordDetails(danish=tilbud)
+  Прослухати: Tak for dit tilbud, men jeg siger nej  → WordDetails(danish=tilbud)
+Topics #19
+  ]]>&#x1f6cb;<![CDATA[️ Дім і побут Hjem og hverdag 0/11 → Topic(name=Дім і побут)
+  Прослухати: en elevator → Topic(name=Дім і побут)
+  Прослухати: et tæppe → Topic(name=Дім і побут)
+Topics #20
+  ]]>&#x1f455;<![CDATA[ Одяг Tøj 0/11 → Topic(name=Одяг)
+  Тест → Quiz(topic=Одяг)
+  Почати тест → Quiz(topic=Одяг)
+Topics #21
+  ]]>&#x1f3d9;<![CDATA[️ Місто Byen 0/22 → Topic(name=Місто)
+  Прослухати: en husleje → Topic(name=Місто)
+  Прослухати: at flytte → Topic(name=Місто)
+Topics #22
+  ]]>&#x1f68c;<![CDATA[ Транспорт Transport 0/13 → Topic(name=Транспорт)
+  Видалити: at skifte → Topic(name=Транспорт)
+  Видалити: at parkere → Topic(name=Транспорт)
+Topics #23
+  ✈️ Подорожі Rejser 0/32 → Topic(name=Подорожі)
+  ‹ Назад → Topics
+  ✋ Відчуття й якість Sanser og kvalitet 0/13 → Topic(name=Відчуття й якість)
+Topics #24
+  ]]>&#x1f3e6;<![CDATA[ Банк і пошта Bank og post 0/11 → Topic(name=Банк і пошта)
+  Видалити: et kreditkort → Topic(name=Банк і пошта)
+  Видалити: en betaling → Topic(name=Банк і пошта)
+Topics #25
+  ]]>&#x1f4bc;<![CDATA[ Робота й навчання Arbejde og uddannelse 0/37 → Topic(name=Робота й навчання)
+  en eksamen іспит → WordDetails(danish=eksamen)
+  Інші приклади → WordDetails(danish=eksamen)
+Topics #26
+  ]]>&#x1f477;<![CDATA[ Професії Erhverv 0/15 → Topic(name=Професії)
+  Прослухати: en pædagog → Topic(name=Професії)
+  Картки → Cards(topic=Професії)
+Topics #27
+  ]]>&#x1f393;<![CDATA[ Освіта Uddannelse 0/24 → Topic(name=Освіта)
+  et klasseværelse клас (кімната) → WordDetails(danish=klasseværelse)
+  Прослухати: Hvor er klasseværelse 12? → WordDetails(danish=klasseværelse)
+Topics #28
+  ]]>&#x1f3db;<![CDATA[️ Суспільство й держава Samfund og stat 0/20 → Topic(name=Суспільство й держава)
+  Прослухати: en opholdstilladelse → Topic(name=Суспільство й держава)
+  Прослухати: et valg → Topic(name=Суспільство й держава)
+Topics #29
+  ]]>&#x1f4bb;<![CDATA[ Техніка й інтернет Teknik og internet 0/17 → Topic(name=Техніка й інтернет)
+  Видалити: en oplader → Topic(name=Техніка й інтернет)
+  Видалити: en printer → Topic(name=Техніка й інтернет)
+Topics #30
+  ]]>&#x1f4c5;<![CDATA[ Дні й дати Dage og datoer 0/7 → Topic(name=Дні й дати)
+  Додати своє слово Слово чи вираз у цю тему › → AddWord(topic=Дні й дати)
+  Інше god, her, og → AddWord(topic=Дні й дати)
+Topics #31
+  ⏰ Коли й як часто Hvornår og hvor tit 0/26 → Topic(name=Коли й як часто)
+  Видалити: for nylig → Topic(name=Коли й як часто)
+  Видалити: pludselig → Topic(name=Коли й як часто)
+Topics #32
+  ]]>&#x1f522;<![CDATA[ Числа Tal 0/7 → Topic(name=Числа)
+  halvfems дев’яносто → WordDetails(danish=halvfems)
+  Прослухати: Halvfems er et lige tal. → WordDetails(danish=halvfems)
+Topics #33
+  ]]>&#x1f3a8;<![CDATA[ Кольори Farver 0/5 → Topic(name=Кольори)
+  lilla фіолетовий → WordDetails(danish=lilla)
+  Прослухати: lilla → WordDetails(danish=lilla)
+Topics #34
+  ]]>&#x1f324;<![CDATA[️ Погода Vejret 0/13 → Topic(name=Погода)
+  en tåge туман → WordDetails(danish=tåge)
+  Прослухати: en tåge → WordDetails(danish=tåge)
+
+Topic(name=Листи й повідомлення) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Topic(name=Листи й повідомлення) #1
+  Картки → Cards(topic=Листи й повідомлення)
+  ‹ Назад → Topic(name=Листи й повідомлення)
+  Видалити: Jeg henvender mig, fordi… → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #2
+  Тест → Quiz(topic=Листи й повідомлення)
+  Почати тест → Quiz(topic=Листи й повідомлення)
+  ✍️ Укр → данська Бачиш українське — згадуєш данськ → Quiz(topic=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #3
+  Додати своє слово Слово чи вираз у цю тему › → AddWord(topic=Листи й повідомлення)
+  Інше god, her, og → AddWord(topic=Листи й повідомлення)
+  ‹ Назад → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #4
+  Підібрати слова й вирази ШІ додасть нові до теми › → Topic(name=Листи й повідомлення)
+  Jeg henvender mig, fordi… Звертаюся до вас, тому щ → WordDetails(danish=Jeg henvender mig, fordi…)
+  Прослухати: Jeg henvender mig, fordi… → WordDetails(danish=Jeg henvender mig, fordi…)
+Topic(name=Листи й повідомлення) #5
+  Hermed sender jeg… Надсилаю … → WordDetails(danish=Hermed sender jeg…)
+  Прослухати: Hermed sender jeg kvitteringen for bet → WordDetails(danish=Hermed sender jeg…)
+  Інші приклади → WordDetails(danish=Hermed sender jeg…)
+Topic(name=Листи й повідомлення) #6
+  Прослухати: Hermed sender jeg… → Topic(name=Листи й повідомлення)
+  Видалити: På forhånd tak → Topic(name=Листи й повідомлення)
+  Видалити: Som aftalt… → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #7
+  Видалити: Hermed sender jeg… → Topic(name=Листи й повідомлення)
+  Скасувати → Topic(name=Листи й повідомлення)
+  Тест → Quiz(topic=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #8
+  Jeg henvender mig, fordi… Звертаюся до вас, тому щ → WordDetails(danish=Jeg henvender mig, fordi…)
+  Прослухати: Jeg kender dig. → WordDetails(danish=Jeg henvender mig, fordi…)
+  Видалити це слово → WordDetails(danish=Jeg henvender mig, fordi…)
+Topic(name=Листи й повідомлення) #9
+  Прослухати: Jeg henvender mig, fordi… → Topic(name=Листи й повідомлення)
+  På forhånd tak Заздалегідь дякую → WordDetails(danish=På forhånd tak)
+  Прослухати: På forhånd tak for hjælpen → WordDetails(danish=På forhånd tak)
+Topic(name=Листи й повідомлення) #10
+  Видалити: Jeg henvender mig, fordi… → Topic(name=Листи й повідомлення)
+  Картки → Cards(topic=Листи й повідомлення)
+  ]]>&#x1f422;<![CDATA[ → Cards(topic=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #11
+  Jeg vil gerne gøre opmærksom på, at… Хочу звернути → WordDetails(danish=Jeg vil gerne gøre opmærksom på, at…)
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=Jeg vil gerne gøre opmærksom på, at…)
+  Прослухати: Jeg vil gerne gøre opmærksom på, at ma → WordDetails(danish=Jeg vil gerne gøre opmærksom på, at…)
+Topic(name=Листи й повідомлення) #12
+  Прослухати: Jeg vil gerne gøre opmærksom på, at… → Topic(name=Листи й повідомлення)
+  Прослухати: Jeg vil gerne klage over… → Topic(name=Листи й повідомлення)
+  Прослухати: På forhånd tak → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #13
+  Видалити: Jeg vil gerne gøre opmærksom på, at… → Topic(name=Листи й повідомлення)
+  Видалити: Som aftalt… → Topic(name=Листи й повідомлення)
+  Видалити: På forhånd tak → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #14
+  Jeg vil gerne klage over… Я хочу поскаржитися на … → WordDetails(danish=Jeg vil gerne klage over…)
+  Інші приклади → WordDetails(danish=Jeg vil gerne klage over…)
+  Прослухати: en kuffert → WordDetails(danish=Jeg vil gerne klage over…)
+Topic(name=Листи й повідомлення) #15
+  Прослухати: Jeg vil gerne klage over… → Topic(name=Листи й повідомлення)
+  Видалити: Jeg vil gerne gøre opmærksom på, at… → Topic(name=Листи й повідомлення)
+  Видалити: Jeg vil gerne klage over… → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #16
+  Видалити: Jeg vil gerne klage over… → Topic(name=Листи й повідомлення)
+  Прослухати: Jeg vil gerne gøre opmærksom på, at… → Topic(name=Листи й повідомлення)
+  Прослухати: Jeg vil gerne klage over… → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #17
+  På forhånd tak Заздалегідь дякую → WordDetails(danish=På forhånd tak)
+  Видалити це слово → WordDetails(danish=På forhånd tak)
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=På forhånd tak)
+Topic(name=Листи й повідомлення) #18
+  Прослухати: På forhånd tak → Topic(name=Листи й повідомлення)
+  Jeg vil gerne gøre opmærksom på, at… Хочу звернути → WordDetails(danish=Jeg vil gerne gøre opmærksom på, at…)
+  Прослухати: Jeg drikker vand. → WordDetails(danish=Jeg vil gerne gøre opmærksom på, at…)
+Topic(name=Листи й повідомлення) #19
+  Видалити: På forhånd tak → Topic(name=Листи й повідомлення)
+  Прослухати: På forhånd tak → Topic(name=Листи й повідомлення)
+  Jeg vil gerne gøre opmærksom på, at… Хочу звернути → WordDetails(danish=Jeg vil gerne gøre opmærksom på, at…)
+Topic(name=Листи й повідомлення) #20
+  Som aftalt… Як ми домовлялися … → WordDetails(danish=Som aftalt…)
+  Прослухати: Som aftalt starter jeg den 1. februar. → WordDetails(danish=Som aftalt…)
+  Інші приклади → WordDetails(danish=Som aftalt…)
+Topic(name=Листи й повідомлення) #21
+  Прослухати: Som aftalt… → Topic(name=Листи й повідомлення)
+  Прослухати: Jeg henvender mig, fordi… → Topic(name=Листи й повідомлення)
+  Прослухати: Jeg vil gerne gøre opmærksom på, at… → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #22
+  Видалити: Som aftalt… → Topic(name=Листи й повідомлення)
+  Видалити: Jeg vil gerne klage over… → Topic(name=Листи й повідомлення)
+  Видалити: Hermed sender jeg… → Topic(name=Листи й повідомлення)
+Topic(name=Листи й повідомлення) #23
+  Видалити → Topic(name=Листи й повідомлення)
+  ‹ Назад → Home
+  СЛОВО ДНЯ en fordøjelse травлення Тіло · натисни,  → WordDetails(danish=fordøjelse)
+Topic(name=Листи й повідомлення) #24
+
+Topic(name=Сполучники) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Topic(name=Сполучники) #1
+  Картки → Cards(topic=Сполучники)
+  ‹ Назад → Topic(name=Сполучники)
+  Прослухати: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #2
+  Тест → Quiz(topic=Сполучники)
+  Почати тест → Quiz(topic=Сполучники)
+  ✍️ Укр → данська Бачиш українське — згадуєш данськ → Quiz(topic=Сполучники)
+Topic(name=Сполучники) #3
+  Правила: Сполучники Коротко й з прикладами › → GrammarSection(index=6)
+  Прослухати: Vi spiser, før vi går. → GrammarSection(index=6)
+  Прослухати: Siden jeg flyttede til Danmark, har je → GrammarSection(index=6)
+Topic(name=Сполучники) #4
+  Додати своє слово Слово чи вираз у цю тему › → AddWord(topic=Сполучники)
+  наприклад: en bog → AddWord(topic=Сполучники)
+  Іменник et et hus → AddWord(topic=Сполучники)
+Topic(name=Сполучники) #5
+  Підібрати слова й вирази ШІ додасть нові до теми › → Topic(name=Сполучники)
+  Видалити: medmindre → Topic(name=Сполучники)
+  Тест → Quiz(topic=Сполучники)
+Topic(name=Сполучники) #6
+  desuden крім того → WordDetails(danish=desuden)
+  Прослухати: Desuden virker løsningen mere praktisk → WordDetails(danish=desuden)
+  Прослухати: desuden har vi → WordDetails(danish=desuden)
+Topic(name=Сполучники) #7
+  Прослухати: desuden → Topic(name=Сполучники)
+  Прослухати: desuden → Topic(name=Сполучники)
+  Прослухати: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #8
+  Видалити: desuden → Topic(name=Сполучники)
+  Видалити: såvel som → Topic(name=Сполучники)
+  Прослухати: såvel som → Topic(name=Сполучники)
+Topic(name=Сполучники) #9
+  dog однак → WordDetails(danish=dog)
+  Прослухати: Det er ikke billigt, men det er dog go → WordDetails(danish=dog)
+  Прослухати: Kom dog ind, før det regner! → WordDetails(danish=dog)
+Topic(name=Сполучники) #10
+  Прослухати: dog → Topic(name=Сполучники)
+  Прослухати: desuden → Topic(name=Сполучники)
+  Прослухати: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #11
+  Видалити: dog → Topic(name=Сполучники)
+  Видалити: såvel som → Topic(name=Сполучники)
+  Видалити: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #12
+  såvel som так само як і → WordDetails(danish=såvel som)
+  Прослухати: Hun taler dansk såvel som engelsk. → WordDetails(danish=såvel som)
+  Прослухати: Du skal medbringe billedlegitimation s → WordDetails(danish=såvel som)
+Topic(name=Сполучники) #13
+  Прослухати: såvel som → Topic(name=Сполучники)
+  Прослухати: desuden → Topic(name=Сполучники)
+  Прослухати: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #14
+  Видалити: såvel som → Topic(name=Сполучники)
+  Видалити: såvel som → Topic(name=Сполучники)
+  dog однак → WordDetails(danish=dog)
+Topic(name=Сполучники) #15
+  medmindre якщо не, хіба що → WordDetails(danish=medmindre)
+  Прослухати: medmindre andet er aftalt → WordDetails(danish=medmindre)
+  Прослухати: medmindre jeg tager fejl → WordDetails(danish=medmindre)
+Topic(name=Сполучники) #16
+  Прослухати: medmindre → Topic(name=Сполучники)
+  Прослухати: desuden → Topic(name=Сполучники)
+  Прослухати: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #17
+  Видалити: medmindre → Topic(name=Сполучники)
+  Видалити: såvel som → Topic(name=Сполучники)
+  Прослухати: desuden → Topic(name=Сполучники)
+Topic(name=Сполучники) #18
+  eftersom оскільки → WordDetails(danish=eftersom)
+  Інші приклади → WordDetails(danish=eftersom)
+  Прослухати: en kuffert → WordDetails(danish=eftersom)
+Topic(name=Сполучники) #19
+  Прослухати: eftersom → Topic(name=Сполучники)
+  Прослухати: desuden → Topic(name=Сполучники)
+  Прослухати: dog → Topic(name=Сполучники)
+Topic(name=Сполучники) #20
+  Видалити: eftersom → Topic(name=Сполучники)
+  Видалити: såvel som → Topic(name=Сполучники)
+  Підібрати слова й вирази ШІ додасть нові до теми › → Topic(name=Сполучники)
+Topic(name=Сполучники) #21
+
+Topic(name=null) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Topic(name=null) #1
+  Картки → Cards(topic=null)
+  ‹ Назад → Topic(name=null)
+  at overveje обмірковувати → WordDetails(danish=at overveje)
+Topic(name=null) #2
+  Тест → Quiz(topic=null)
+  ‹ Назад → Topic(name=null)
+  Прослухати: desuden → Topic(name=null)
+Topic(name=null) #3
+  Додати своє слово Слово чи вираз у цю тему › → AddWord(topic=null)
+  Інше god, her, og → AddWord(topic=null)
+  ‹ Назад → Topic(name=null)
+Topic(name=null) #4
+  en regering уряд → WordDetails(danish=regering)
+  Прослухати: Efter valget skal partierne danne en n → WordDetails(danish=regering)
+  Прослухати: Regeringen vil hæve skatten næste år. → WordDetails(danish=regering)
+Topic(name=null) #5
+  Прослухати: en regering → Topic(name=null)
+  at udvikle розвивати → WordDetails(danish=at udvikle)
+  Прослухати: udvikles → WordDetails(danish=at udvikle)
+Topic(name=null) #6
+  Видалити: en regering → Topic(name=null)
+  Прослухати: at udsætte → Topic(name=null)
+  Видалити: at udsætte → Topic(name=null)
+Topic(name=null) #7
+  at udvikle розвивати → WordDetails(danish=at udvikle)
+  Прослухати: udvikle nye produkter → WordDetails(danish=at udvikle)
+  Інші приклади → WordDetails(danish=at udvikle)
+Topic(name=null) #8
+  Прослухати: at udvikle → Topic(name=null)
+  ‹ Назад → Home
+  ШІ-тренер ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ AI-træner → Tutor
+Topic(name=null) #9
+  Видалити: at udvikle → Topic(name=null)
+  at udvikle розвивати → WordDetails(danish=at udvikle)
+  Прослухати: en kuffert → WordDetails(danish=at udvikle)
+Topic(name=null) #10
+  at overveje обмірковувати → WordDetails(danish=at overveje)
+  Прослухати: Vi overvejede forslaget i lang tid. → WordDetails(danish=at overveje)
+  Прослухати: Vi vil overveje sagen i morgen. → WordDetails(danish=at overveje)
+Topic(name=null) #11
+  Прослухати: at overveje → Topic(name=null)
+  Видалити: dog → Topic(name=null)
+  Видалити: et demokrati → Topic(name=null)
+Topic(name=null) #12
+  Видалити: at overveje → Topic(name=null)
+  Видалити: et demokrati → Topic(name=null)
+  Видалити: en integration → Topic(name=null)
+Topic(name=null) #13
+  at udsætte відкладати → WordDetails(danish=at udsætte)
+  Прослухати: havde udsat → WordDetails(danish=at udsætte)
+  Прослухати: udsæt → WordDetails(danish=at udsætte)
+Topic(name=null) #14
+  Прослухати: at udsætte → Topic(name=null)
+  Прослухати: at udsætte → Topic(name=null)
+  Прослухати: desuden → Topic(name=null)
+Topic(name=null) #15
+  Видалити: at udsætte → Topic(name=null)
+  Видалити: dog → Topic(name=null)
+  Видалити: desuden → Topic(name=null)
+Topic(name=null) #16
+  desuden крім того → WordDetails(danish=desuden)
+  Прослухати: desuden er det vigtigt → WordDetails(danish=desuden)
+  Прослухати: desuden er der → WordDetails(danish=desuden)
+Topic(name=null) #17
+  Прослухати: desuden → Topic(name=null)
+  at udvikle розвивати → WordDetails(danish=at udvikle)
+  Прослухати: Min kuffert er tung. → WordDetails(danish=at udvikle)
+Topic(name=null) #18
+  Видалити: desuden → Topic(name=null)
+  Прослухати: at udsætte → Topic(name=null)
+  Видалити: at udvikle → Topic(name=null)
+Topic(name=null) #19
+  dog однак → WordDetails(danish=dog)
+  Інші приклади → WordDetails(danish=dog)
+  Прослухати: dog → WordDetails(danish=dog)
+Topic(name=null) #20
+  Прослухати: dog → Topic(name=null)
+  ‹ Назад → Home
+  Прогрес → Stats
+Topic(name=null) #21
+  Видалити: dog → Topic(name=null)
+  at udvikle розвивати → WordDetails(danish=at udvikle)
+  Прослухати: pakke kufferten → WordDetails(danish=at udvikle)
+Topic(name=null) #22
+  et demokrati демократія → WordDetails(danish=demokrati)
+  Прослухати: demokratiets spilleregler → WordDetails(danish=demokrati)
+  Прослухати: det danske demokrati → WordDetails(danish=demokrati)
+Topic(name=null) #23
+  Прослухати: et demokrati → Topic(name=null)
+  Видалити: dog → Topic(name=null)
+  Видалити: et demokrati → Topic(name=null)
+Topic(name=null) #24
+  Видалити: et demokrati → Topic(name=null)
+  Видалити: desuden → Topic(name=null)
+  Видалити: dog → Topic(name=null)
+Topic(name=null) #25
+  en integration інтеграція → WordDetails(danish=integration)
+  Прослухати: integration af flygtninge → WordDetails(danish=integration)
+  Інші приклади → WordDetails(danish=integration)
+Topic(name=null) #26
+  Прослухати: en integration → Topic(name=null)
+  Прослухати: at udsætte → Topic(name=null)
+  Прослухати: desuden → Topic(name=null)
+Topic(name=null) #27
+  Видалити: en integration → Topic(name=null)
+  Видалити: dog → Topic(name=null)
+  Видалити: at overveje → Topic(name=null)
+Topic(name=null) #28
+  Видалити → Topic(name=null)
+  ‹ Назад → Home
+  Граматика ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Grammatik → Grammar
+Topic(name=null) #29
+
+Cards(topic=Листи й повідомлення) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Cards(topic=Листи й повідомлення) #1
+  Jeg vil sætte stor pris på… торкнись, щоб побачити → Cards(topic=Листи й повідомлення)
+  ‹ Назад → Home
+  Бліц ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lynquiz → Quiz(topic=null)
+Cards(topic=Листи й повідомлення) #2
+  Прослухати: Jeg vil sætte stor pris på… → Cards(topic=Листи й повідомлення)
+  ‹ Назад → Home
+  Рівень 3 · B2+ → Settings
+Cards(topic=Листи й повідомлення) #3
+  ]]>&#x1f422;<![CDATA[ → Cards(topic=Листи й повідомлення)
+  ‹ Назад → Home
+  Вимова ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Udtale → Pronunciation
+Cards(topic=Листи й повідомлення) #4
+  Автоозвучення → Cards(topic=Листи й повідомлення)
+  ‹ Назад → Home
+  Прогрес → Stats
+Cards(topic=Листи й повідомлення) #5
+  ‹ Назад → Home
+  Читання ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning → ReadingList
+Cards(topic=Листи й повідомлення) #6
+  ‹ Назад → Home
+  Слова → Topics
+Cards(topic=Листи й повідомлення) #7
+
+WordDetails(danish=at købe) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+WordDetails(danish=at købe) #1
+  Прослухати: at købe → WordDetails(danish=at købe)
+  Прослухати: havde købt → WordDetails(danish=at købe)
+  Прослухати: køb! → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #2
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=at købe)
+  Прослухати: Jeg har købt en gave til min ven. → WordDetails(danish=at købe)
+  Прослухати: Jeg ville købe huset, hvis jeg havde p → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #3
+  Прослухати: at købe → WordDetails(danish=at købe)
+  Прослухати: købe en gave → WordDetails(danish=at købe)
+  Прослухати: købe brugt → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #4
+  Прослухати: køber → WordDetails(danish=at købe)
+  Прослухати: de købte varer → WordDetails(danish=at købe)
+  Прослухати: at købe → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #5
+  Прослухати: købte → WordDetails(danish=at købe)
+  Прослухати: købte → WordDetails(danish=at købe)
+  Прослухати: vil, skal købe → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #6
+  Прослухати: har købt → WordDetails(danish=at købe)
+  Прослухати: Jeg køber altid økologisk mælk. → WordDetails(danish=at købe)
+  Прослухати: Jeg havde købt billetter, før koncerte → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #7
+  Прослухати: havde købt → WordDetails(danish=at købe)
+  Прослухати: Billetterne købes online. → WordDetails(danish=at købe)
+  Прослухати: købe billetter → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #8
+  Прослухати: vil, skal købe → WordDetails(danish=at købe)
+  Прослухати: at købe, vi køber → WordDetails(danish=at købe)
+  Видалити це слово → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #9
+  Прослухати: ville købe → WordDetails(danish=at købe)
+  Скасувати → WordDetails(danish=at købe)
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #10
+  Прослухати: køb! → WordDetails(danish=at købe)
+  Прослухати: køb! → WordDetails(danish=at købe)
+  Прослухати: Jeg købte en ny cykel i sidste uge. → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #11
+  Прослухати: Det er rart at købe friske grøntsager. → WordDetails(danish=at købe)
+  Прослухати: Jeg ville købe huset, hvis jeg havde p → WordDetails(danish=at købe)
+  Прослухати: købe ind → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #12
+  Прослухати: Jeg køber altid økologisk mælk. → WordDetails(danish=at købe)
+  Прослухати: købe brugt → WordDetails(danish=at købe)
+  Прослухати: Hun købte en bog. → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #13
+  Прослухати: Jeg købte en ny cykel i sidste uge. → WordDetails(danish=at købe)
+  Прослухати: at købe → WordDetails(danish=at købe)
+  Прослухати: køber → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #14
+  Прослухати: Jeg har købt en gave til min ven. → WordDetails(danish=at købe)
+  Прослухати: vil, skal købe → WordDetails(danish=at købe)
+  Прослухати: Det er rart at købe friske grøntsager. → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #15
+  Прослухати: Jeg havde købt billetter, før koncerte → WordDetails(danish=at købe)
+  Прослухати: Jeg havde købt billetter, før koncerte → WordDetails(danish=at købe)
+  Прослухати: Køb noget frugt på vejen hjem! → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #16
+  Прослухати: Jeg vil købe en ny computer næste måne → WordDetails(danish=at købe)
+  Прослухати: købe billetter → WordDetails(danish=at købe)
+  Інші приклади → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #17
+  Видалити це слово → WordDetails(danish=at købe)
+  Прослухати: Min kuffert er tung. → WordDetails(danish=at købe)
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=at købe)
+WordDetails(danish=at købe) #18
+  Видалити → Home
+  Завдання → Exercises
+  ]]>&#x1f393;<![CDATA[ Іспит PD2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Prøve i Dansk 2 A2–B1: пробне чи → Exam(level=PD2)
+WordDetails(danish=at købe) #19
+
+WordDetails(danish=en anden) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+WordDetails(danish=en anden) #1
+  Прослухати: en anden → WordDetails(danish=en anden)
+  Прослухати: på en anden måde → WordDetails(danish=en anden)
+  Прослухати: en kvinde, et barn → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #2
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=en anden)
+  Видалити це слово → WordDetails(danish=en anden)
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #3
+  Прослухати: Kan vi tage det en anden dag? → WordDetails(danish=en anden)
+  Прослухати: Spørg en anden. → WordDetails(danish=en anden)
+  Прослухати: på en anden måde → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #4
+  Прослухати: Spørg en anden. → WordDetails(danish=en anden)
+  Прослухати: en bog, bogen → WordDetails(danish=en anden)
+  Видалити це слово → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #5
+  Прослухати: Han har fået en anden stilling. → WordDetails(danish=en anden)
+  Прослухати: en anden → WordDetails(danish=en anden)
+  Прослухати: Spørg en anden. → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #6
+  Прослухати: en anden gang → WordDetails(danish=en anden)
+  Інші приклади → WordDetails(danish=en anden)
+  Видалити це слово → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #7
+  Інші приклади → WordDetails(danish=en anden)
+  Прослухати: en anden → WordDetails(danish=en anden)
+  Прослухати: kufferter → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #8
+  Прослухати: en bog → WordDetails(danish=en anden)
+  Прослухати: en bog → WordDetails(danish=en anden)
+  Прослухати: en pige, pigen → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #9
+  Прослухати: en kvinde, et barn → WordDetails(danish=en anden)
+  Скасувати → WordDetails(danish=en anden)
+  ]]>&#x1f422;<![CDATA[ → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #10
+  Прослухати: en bog, bogen → WordDetails(danish=en anden)
+  ‹ Назад → Home
+  Письмо ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Skrivning → WritingList
+WordDetails(danish=en anden) #11
+  Прослухати: en pige, pigen → WordDetails(danish=en anden)
+  Інші приклади → WordDetails(danish=en anden)
+  Прослухати: en bog, bogen → WordDetails(danish=en anden)
+WordDetails(danish=en anden) #12
+  Прослухати: en dag, dage → WordDetails(danish=en anden)
+  ‹ Назад → Home
+  Граматика ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Grammatik → Grammar
+WordDetails(danish=en anden) #13
+  Видалити це слово → WordDetails(danish=en anden)
+  Інші приклади → WordDetails(danish=en anden)
+  Видалити → Home
+WordDetails(danish=en anden) #14
+
+AddWord(topic=null) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+AddWord(topic=null) #1
+  æ → AddWord(topic=null)
+  Іменник et et hus → AddWord(topic=null)
+  Мої слова Натисни, щоб змінити ▾ → AddWord(topic=null)
+AddWord(topic=null) #2
+  ø → AddWord(topic=null)
+  Щоденні розмови → AddWord(topic=null)
+  наприклад: книга → AddWord(topic=null)
+AddWord(topic=null) #3
+  å → AddWord(topic=null)
+  Інше god, her, og → AddWord(topic=null)
+  ‹ Назад → Home
+AddWord(topic=null) #4
+  наприклад: en bog → AddWord(topic=null)
+  наприклад: en bog → AddWord(topic=null)
+  Іменник et et hus → AddWord(topic=null)
+AddWord(topic=null) #5
+  наприклад: книга → AddWord(topic=null)
+  Зберегти слово → AddWord(topic=null)
+  ø → AddWord(topic=null)
+AddWord(topic=null) #6
+  Іменник en en bog → AddWord(topic=null)
+  Іменник en en bog → AddWord(topic=null)
+  Інше god, her, og → AddWord(topic=null)
+AddWord(topic=null) #7
+  Іменник et et hus → AddWord(topic=null)
+  æ → AddWord(topic=null)
+  field-danish → AddWord(topic=null)
+AddWord(topic=null) #8
+  Дієслово at gå → AddWord(topic=null)
+  Дієслово at gå → AddWord(topic=null)
+  Зберегти слово → AddWord(topic=null)
+AddWord(topic=null) #9
+  Інше god, her, og → AddWord(topic=null)
+  å → AddWord(topic=null)
+  Іменник en en bog → AddWord(topic=null)
+AddWord(topic=null) #10
+  Мої слова Натисни, щоб змінити ▾ → AddWord(topic=null)
+  Іменник et et hus → AddWord(topic=null)
+  Мої слова Натисни, щоб змінити ▾ → AddWord(topic=null)
+AddWord(topic=null) #11
+  Зберегти слово → AddWord(topic=null)
+  Щоденні розмови → AddWord(topic=null)
+  Дієслово at gå → AddWord(topic=null)
+AddWord(topic=null) #12
+
+AddWord(topic=Листи й повідомлення) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+AddWord(topic=Листи й повідомлення) #1
+  æ → AddWord(topic=Листи й повідомлення)
+  Іменник et et hus → AddWord(topic=Листи й повідомлення)
+  Листи й повідомлення Натисни, щоб змінити ▾ → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #2
+  ø → AddWord(topic=Листи й повідомлення)
+  Щоденні розмови → AddWord(topic=Листи й повідомлення)
+  наприклад: книга → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #3
+  å → AddWord(topic=Листи й повідомлення)
+  Інше god, her, og → AddWord(topic=Листи й повідомлення)
+  ‹ Назад → Home
+AddWord(topic=Листи й повідомлення) #4
+  наприклад: en bog → AddWord(topic=Листи й повідомлення)
+  наприклад: en bog → AddWord(topic=Листи й повідомлення)
+  Іменник et et hus → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #5
+  наприклад: книга → AddWord(topic=Листи й повідомлення)
+  Зберегти слово → AddWord(topic=Листи й повідомлення)
+  ø → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #6
+  Іменник en en bog → AddWord(topic=Листи й повідомлення)
+  Іменник en en bog → AddWord(topic=Листи й повідомлення)
+  Інше god, her, og → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #7
+  Іменник et et hus → AddWord(topic=Листи й повідомлення)
+  æ → AddWord(topic=Листи й повідомлення)
+  field-danish → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #8
+  Дієслово at gå → AddWord(topic=Листи й повідомлення)
+  Дієслово at gå → AddWord(topic=Листи й повідомлення)
+  Зберегти слово → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #9
+  Інше god, her, og → AddWord(topic=Листи й повідомлення)
+  å → AddWord(topic=Листи й повідомлення)
+  Іменник en en bog → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #10
+  Листи й повідомлення Натисни, щоб змінити ▾ → AddWord(topic=Листи й повідомлення)
+  Іменник et et hus → AddWord(topic=Листи й повідомлення)
+  Листи й повідомлення Натисни, щоб змінити ▾ → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #11
+  Зберегти слово → AddWord(topic=Листи й повідомлення)
+  Щоденні розмови → AddWord(topic=Листи й повідомлення)
+  Дієслово at gå → AddWord(topic=Листи й повідомлення)
+AddWord(topic=Листи й повідомлення) #12
+
+PhotoWords #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+PhotoWords #1
+  ]]>&#x1f4f7;<![CDATA[ Камера → PhotoWords
+  Текст → PhotoWords
+  ]]>&#x1f5bc;<![CDATA[️ Галерея → PhotoWords
+PhotoWords #2
+  ]]>&#x1f5bc;<![CDATA[️ Галерея → PhotoWords
+  ]]>&#x1f5bc;<![CDATA[️ Галерея → PhotoWords
+  ]]>&#x1f4f7;<![CDATA[ Камера → PhotoWords
+PhotoWords #3
+  Текст …або встав сюди будь-який данський текст → PhotoWords
+  ]]>&#x1f4f7;<![CDATA[ Камера → PhotoWords
+  ‹ Назад → Home
+PhotoWords #4
+
+Speaking #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Speaking #1
+  Прослухати: en højtid → Speaking
+  ]]>&#x1f3a4;<![CDATA[ Сказати → Speaking
+  ]]>&#x1f422;<![CDATA[ → Speaking
+Speaking #2
+  ]]>&#x1f422;<![CDATA[ → Speaking
+  ]]>&#x1f422;<![CDATA[ → Speaking
+  Прослухати: en højtid → Speaking
+Speaking #3
+  ]]>&#x1f3a4;<![CDATA[ Сказати → Speaking
+  Прослухати: en højtid → Speaking
+  ‹ Назад → Home
+Speaking #4
+
+Numbers #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Numbers #1
+  Усе → Numbers
+  Роки → Numbers
+  Відповідь → Numbers
+Numbers #2
+  Числа → Numbers
+  Числа → Numbers
+  Дати → Numbers
+Numbers #3
+  Ціни → Numbers
+  ]]>&#x1f422;<![CDATA[ → Numbers
+  ‹ Назад → Home
+Numbers #4
+  Час → Numbers
+  Час → Numbers
+  Роки → Numbers
+Numbers #5
+  Дати → Numbers
+  Числа → Numbers
+Numbers #6
+  Телефон → Numbers
+  Телефон → Numbers
+  ]]>&#x1f422;<![CDATA[ → Numbers
+Numbers #7
+  Роки → Numbers
+  Усе → Numbers
+  Час → Numbers
+Numbers #8
+  Прослухати: tyve minutter over seks → Numbers
+  Прослухати: tyve minutter over seks → Numbers
+Numbers #9
+  ]]>&#x1f422;<![CDATA[ → Numbers
+  Ціни → Numbers
+  Телефон → Numbers
+Numbers #10
+  Відповідь → Numbers
+  Відповідь → Numbers
+  Усе → Numbers
+Numbers #11
+  Дати → Numbers
+  Прослухати: den femtende november → Numbers
+Numbers #12
+
+Mistakes #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Mistakes #1
+
+Search #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Search #1
+  Данською чи українською → Search
+  Данською чи українською → Search
+  ‹ Назад → Home
+Search #2
+
+Stats #0
+  Повторити важкі слова (5) → Cards(topic=Важкі слова)
+  ‹ Назад → Stats
+  ❗ en by місто · помилок: 1 › → WordDetails(danish=by)
+Stats #1
+  ❗ en bog книга · помилок: 1 › → WordDetails(danish=bog)
+  Прослухати: Jeg låner en bog på biblioteket. → WordDetails(danish=bog)
+  Прослухати: Jeg købte bogen i går. → WordDetails(danish=bog)
+Stats #2
+  ❗ et job робота · помилок: 1 › → WordDetails(danish=job)
+  Прослухати: at søge et job → WordDetails(danish=job)
+  Прослухати: fuldtidsjob → WordDetails(danish=job)
+Stats #3
+  ❗ en by місто · помилок: 1 › → WordDetails(danish=by)
+  Прослухати: den store by → WordDetails(danish=by)
+  Видалити це слово → WordDetails(danish=by)
+Stats #4
+  ❗ et ord слово · помилок: 1 › → WordDetails(danish=ord)
+  Прослухати: Jeg lærer ti nye ord hver dag. → WordDetails(danish=ord)
+  Прослухати: Med andre ord, vi skal skynde os. → WordDetails(danish=ord)
+Stats #5
+  ❗ en regning рахунок · помилок: 1 › → WordDetails(danish=regning)
+  Прослухати: at sende en regning → WordDetails(danish=regning)
+  Інші приклади → WordDetails(danish=regning)
+Stats #6
+  Головна → Home
+  Бліц ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lynquiz → Quiz(topic=null)
+  Старт → Quiz(topic=null)
+Stats #7
+  Слова → Topics
+  ❓ Питальні й відносні слова Spørgeord og henførend → Topic(name=Питальні й відносні слова)
+  Прослухати: hvor langt → Topic(name=Питальні й відносні слова)
+Stats #8
+  Завдання → Exercises
+  ]]>&#x1f3e0;<![CDATA[ Рід і множина ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Køn og flertal en чи et, мно → Exercise(type=NOUN)
+  et → Exercise(type=NOUN)
+Stats #9
+  Прогрес → Stats
+  ❗ en by місто · помилок: 1 › → WordDetails(danish=by)
+  Прослухати: by og land → WordDetails(danish=by)
+Stats #10
+
+Quiz(topic=Листи й повідомлення) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Quiz(topic=Листи й повідомлення) #1
+  ]]>&#x1f4d6;<![CDATA[ Данська → укр Бачиш данське слово — обираєш пер → Quiz(topic=Листи й повідомлення)
+  ✍️ Укр → данська Бачиш українське — згадуєш данськ → Quiz(topic=Листи й повідомлення)
+  ‹ Назад → Home
+Quiz(topic=Листи й повідомлення) #2
+  ✍️ Укр → данська Бачиш українське — згадуєш данськ → Quiz(topic=Листи й повідомлення)
+  Почати тест → Quiz(topic=Листи й повідомлення)
+Quiz(topic=Листи й повідомлення) #3
+  Jeg vil gerne gøre opmærksom på, at… → Quiz(topic=Листи й повідомлення)
+  ‹ Назад → Home
+Quiz(topic=Листи й повідомлення) #4
+  Почати тест → Quiz(topic=Листи й повідомлення)
+  ]]>&#x1f3a7;<![CDATA[ На слух Чуєш слово — обираєш переклад → Quiz(topic=Листи й повідомлення)
+  Як ми домовлялися … → Quiz(topic=Листи й повідомлення)
+Quiz(topic=Листи й повідомлення) #5
+  Далі → Quiz(topic=Листи й повідомлення)
+  Далі → Quiz(topic=Листи й повідомлення)
+  Надсилаю … → Quiz(topic=Листи й повідомлення)
+Quiz(topic=Листи й повідомлення) #6
+
+Exercises #0
+  ]]>&#x1f501;<![CDATA[ Мої помилки ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Mine fejl Тут збираються непра → Mistakes
+  ‹ Назад → Exercises
+  ]]>&#x1f3b2;<![CDATA[ Мікс ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lidt af det hele Усього потроху › → Exercise(type=MIX)
+Exercises #1
+  ]]>&#x1f393;<![CDATA[ Іспит PD2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Prøve i Dansk 2 A2–B1: пробне чи → Exam(level=PD2)
+  ]]>&#x1f4d6;<![CDATA[ Читання 2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 2 Пропущені слова, речен → MockExam(level=PD2, part=1)
+  ‹ Назад → Exam(level=PD2)
+Exercises #2
+  ]]>&#x1f393;<![CDATA[ Іспит PD3 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Prøve i Dansk 3 B1–B2: пробне чи → Exam(level=PD3)
+  ]]>&#x1f3a4;<![CDATA[ Усна частина з ШІ ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Mundtlig prøve med AI Пр → Oral(level=PD3)
+  ]]>&#x1f475;<![CDATA[ Ældre Літні люди › → Oral(level=PD3)
+Exercises #3
+  ]]>&#x1f3b2;<![CDATA[ Мікс ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lidt af det hele Усього потроху › → Exercise(type=MIX)
+  er oplevet → Exercise(type=MIX)
+Exercises #4
+  ]]>&#x1f9e9;<![CDATA[ Встав слово ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Indsæt ordet Речення з пропуск → Exercise(type=GAP)
+  for → Exercise(type=GAP)
+  Далі → Exercise(type=GAP)
+Exercises #5
+  ]]>&#x1f9f1;<![CDATA[ Збери речення ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Byg sætningen Переклад з укр → Exercise(type=BUILD)
+  for → Exercise(type=BUILD)
+Exercises #6
+  ⌨️ Напиши данською ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Skriv på dansk Переклад сл → Exercise(type=WRITE)
+  ‹ Назад → Exercises
+  Слова → Topics
+Exercises #7
+  ]]>&#x1f3c3;<![CDATA[ Форми дієслів ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Udsagnsordenes former Тепері → Exercise(type=VERB)
+  forbød → Exercise(type=VERB)
+Exercises #8
+  ]]>&#x1f3e0;<![CDATA[ Рід і множина ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Køn og flertal en чи et, мно → Exercise(type=NOUN)
+  et → Exercise(type=NOUN)
+  Далі → Exercise(type=NOUN)
+Exercises #9
+  ]]>&#x1f3a7;<![CDATA[ Диктант ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Diktat Послухай і запиши › → Exercise(type=DICTATION)
+  Перевірити → Exercise(type=DICTATION)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=DICTATION)
+Exercises #10
+  ]]>&#x1f522;<![CDATA[ Числа на слух ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Tal på dansk Ціни, час, дати → Numbers
+  Відповідь → Numbers
+  Усе → Numbers
+Exercises #11
+  ]]>&#x1f3a4;<![CDATA[ Говоримо вголос ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Tal højt Скажи слово — тел → Speaking
+  Прослухати: en regning → Speaking
+  ‹ Назад → Exercises
+Exercises #12
+  Головна → Home
+  СЛОВО ДНЯ at gå en tur гуляти Дозвілля й спорт · н → WordDetails(danish=at gå en tur)
+  Прослухати: at gå, gik, gået → WordDetails(danish=at gå en tur)
+Exercises #13
+  Слова → Topics
+  ]]>&#x1f522;<![CDATA[ Числа Tal 0/7 → Topic(name=Числа)
+  Тест → Quiz(topic=Числа)
+Exercises #14
+  Завдання → Exercises
+  ]]>&#x1f393;<![CDATA[ Іспит PD3 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Prøve i Dansk 3 B1–B2: пробне чи → Exam(level=PD3)
+  ]]>&#x1f4d6;<![CDATA[ Читання 1 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 1 Знайди текст: 15 питан → MockExam(level=PD3, part=0)
+Exercises #15
+  Прогрес → Stats
+  ❗ en regning рахунок · помилок: 1 › → WordDetails(danish=regning)
+  Прослухати: Jeg har fået en høj regning fra telese → WordDetails(danish=regning)
+Exercises #16
+
+ReadingList #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+ReadingList #1
+  ]]>&#x1f4bc;<![CDATA[ Данська культура праці ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Dansk arbejdskultur → Reading(index=18)
+  arbejde → Reading(index=18)
+  bliver → Reading(index=18)
+ReadingList #2
+  ♻️ Нові правила сортування сміття ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Nye regler  → Reading(index=19)
+  ti → Reading(index=19)
+  blandt → Reading(index=19)
+ReadingList #3
+  ]]>&#x1f91d;<![CDATA[ Інтерв'ю з волонтеркою ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Interview med en fr → Reading(index=20)
+  savnede → Reading(index=20)
+  være → Reading(index=20)
+ReadingList #4
+  ]]>&#x1f3e1;<![CDATA[ Думка: робота з дому ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Debat: hjemmearbejde  → Reading(index=21)
+  Fordelene → Reading(index=21)
+  Man → Reading(index=21)
+ReadingList #5
+  ]]>&#x1f5f3;<![CDATA[️ Як працює данська демократія ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Sådan funger → Reading(index=22)
+  ofte → Reading(index=22)
+  flere → Reading(index=22)
+ReadingList #6
+  ]]>&#x1f6b2;<![CDATA[ Стаття: датчани та велосипед ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Danskerne og  → Reading(index=34)
+  bølger → Reading(index=34)
+  og → Reading(index=34)
+ReadingList #7
+  ]]>&#x1f9c1;<![CDATA[ Інтерв'ю: як я відкрив свою справу ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Intervi → Reading(index=35)
+  og → Reading(index=35)
+  dansk. → Reading(index=35)
+ReadingList #8
+  ]]>&#x1f5d3;<![CDATA[️ Думка: чи потрібна чотириденка? ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Debat: Fi → Reading(index=36)
+  kan → Reading(index=36)
+  løse → Reading(index=36)
+ReadingList #9
+  ]]>&#x1f955;<![CDATA[ Новина: менше харчових відходів ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Nyhed: Min → Reading(index=37)
+  er → Reading(index=37)
+  den → Reading(index=37)
+ReadingList #10
+  ]]>&#x1f3a7;<![CDATA[ Подкаст: як вивчити данську ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Podcast: Sådan → Reading(index=38)
+  på → Reading(index=38)
+  så → Reading(index=38)
+ReadingList #11
+  ]]>&#x1f4e6;<![CDATA[ Лист-скарга до інтернет-магазину ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Klage til → Reading(index=39)
+  svar → Reading(index=39)
+  en → Reading(index=39)
+ReadingList #12
+  ]]>&#x1f44b;<![CDATA[ Привіт, я Олена ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Hej, jeg hedder Olena Розп → Reading(index=6)
+  Otte år. → Reading(index=6)
+  Hun går på sprogskole. → Reading(index=6)
+ReadingList #13
+  ]]>&#x1f4ac;<![CDATA[ Повідомлення від друга ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Besked fra en ven П → Reading(index=7)
+  du → Reading(index=7)
+  Skriv → Reading(index=7)
+ReadingList #14
+  ☕ Меню в кафе ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Menukort på caféen Меню › → Reading(index=8)
+  retter → Reading(index=8)
+  fås → Reading(index=8)
+ReadingList #15
+  ]]>&#x1f4da;<![CDATA[ Бібліотека: години роботи ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Biblioteket: åbn → Reading(index=9)
+  bog → Reading(index=9)
+  Hver → Reading(index=9)
+ReadingList #16
+  ]]>&#x1f326;<![CDATA[️ Погода на сьогодні ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Dagens vejr Новина › → Reading(index=10)
+  I → Reading(index=10)
+  det → Reading(index=10)
+ReadingList #17
+  ]]>&#x1f4dd;<![CDATA[ Записка від сусіда ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Seddel fra naboen Повід → Reading(index=11)
+  Du → Reading(index=11)
+  meget → Reading(index=11)
+ReadingList #18
+  ]]>&#x1f6d2;<![CDATA[ У супермаркеті ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ I supermarkedet Діалог › → Reading(index=23)
+  ved → Reading(index=23)
+  Har → Reading(index=23)
+ReadingList #19
+  ]]>&#x1f468;<![CDATA[‍]]>&#x1f469;<![CDATA[‍]]>&#x1f467;<![CDATA[ Моя родина ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Min familie Розповідь › → Reading(index=24)
+  vi → Reading(index=24)
+  taler → Reading(index=24)
+ReadingList #20
+  ]]>&#x1f4f1;<![CDATA[ SMS: запізнюся ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Sms: Jeg er forsinket Повід → Reading(index=25)
+  jeg → Reading(index=25)
+  næste. → Reading(index=25)
+ReadingList #21
+  ]]>&#x1f686;<![CDATA[ Квиток на потяг ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ En togbillet Діалог › → Reading(index=26)
+  kroner. → Reading(index=26)
+  det → Reading(index=26)
+ReadingList #22
+  ]]>&#x1f333;<![CDATA[ Вихідні в парку ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ En weekend i parken Розпов → Reading(index=27)
+  legepladsen, → Reading(index=27)
+  sad → Reading(index=27)
+ReadingList #23
+  ]]>&#x1f4cc;<![CDATA[ Оголошення в мовній школі ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Besked fra sprog → Reading(index=0)
+  om → Reading(index=0)
+  lærerne → Reading(index=0)
+ReadingList #24
+  ✉️ Лист від орендодавця ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Brev fra udlejeren Ли → Reading(index=1)
+  VVS-mand, → Reading(index=1)
+  kan → Reading(index=1)
+ReadingList #25
+  ]]>&#x1f4bc;<![CDATA[ Оголошення про роботу ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Jobannonce Вакансія  → Reading(index=2)
+  A → Reading(index=2)
+ReadingList #26
+  ]]>&#x1fa7a;<![CDATA[ Дзвінок до лікаря ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Opkald til lægen Діалог  → Reading(index=3)
+  feber → Reading(index=3)
+  dage. → Reading(index=3)
+ReadingList #27
+  ]]>&#x1f68c;<![CDATA[ Новини: зміна маршруту автобуса ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Nyheder: n → Reading(index=4)
+  ‹ Назад → ReadingList
+  ❄️ Блог Марії: моя перша зима ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Marias blog: mi → Reading(index=5)
+ReadingList #28
+  ❄️ Блог Марії: моя перша зима ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Marias blog: mi → Reading(index=5)
+  næsten → Reading(index=5)
+  Jeg → Reading(index=5)
+ReadingList #29
+  ]]>&#x1f3db;<![CDATA[️ Лист з комуни ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Brev fra kommunen Лист › → Reading(index=12)
+  har → Reading(index=12)
+  en → Reading(index=12)
+ReadingList #30
+  ]]>&#x1f3eb;<![CDATA[ Повідомлення зі школи (Aula) ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Besked fra sk → Reading(index=13)
+  kl. → Reading(index=13)
+  tilbage → Reading(index=13)
+ReadingList #31
+  ]]>&#x1f3e0;<![CDATA[ Оголошення: квартира в оренду ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Annonce: lej → Reading(index=14)
+  varme → Reading(index=14)
+  tre → Reading(index=14)
+ReadingList #32
+  ]]>&#x1f48a;<![CDATA[ В аптеці ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ På apoteket Діалог › → Reading(index=15)
+  sendt → Reading(index=15)
+  Må → Reading(index=15)
+ReadingList #33
+  ]]>&#x1f4e7;<![CDATA[ Запрошення на співбесіду ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Invitation til jo → Reading(index=16)
+  vores → Reading(index=16)
+  Holm, → Reading(index=16)
+ReadingList #34
+  ]]>&#x1f6b2;<![CDATA[ Новина: нова велодоріжка ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Nyhed: ny cykelst → Reading(index=17)
+  en → Reading(index=17)
+  især → Reading(index=17)
+
+Reading(index=0) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Reading(index=0) #1
+  A → Reading(index=0)
+  er → Reading(index=0)
+  undervisning → Reading(index=0)
+Reading(index=0) #2
+  A → Reading(index=0)
+  lærerne → Reading(index=0)
+  kursus. → Reading(index=0)
+Reading(index=0) #3
+  Kære → Reading(index=0)
+  vi → Reading(index=0)
+  lektion → Reading(index=0)
+Reading(index=0) #4
+  kursister → Reading(index=0)
+  til → Reading(index=0)
+  modulprøven → Reading(index=0)
+Reading(index=0) #5
+  Næste → Reading(index=0)
+  Hvis → Reading(index=0)
+  kan → Reading(index=0)
+Reading(index=0) #6
+  uge → Reading(index=0)
+  skal → Reading(index=0)
+  besked → Reading(index=0)
+Reading(index=0) #7
+  er → Reading(index=0)
+  den → Reading(index=0)
+  kan → Reading(index=0)
+Reading(index=0) #8
+  der → Reading(index=0)
+  os → Reading(index=0)
+  Прослухати: os → Reading(index=0)
+Reading(index=0) #9
+  ingen → Reading(index=0)
+  hilsen → Reading(index=0)
+  ]]>&#x1f422;<![CDATA[ → Reading(index=0)
+Reading(index=0) #10
+  undervisning → Reading(index=0)
+  Lærerne skal på kursus. → Reading(index=0)
+  Onsdag kl. 13–15. → Reading(index=0)
+Reading(index=0) #11
+  om → Reading(index=0)
+  A → Reading(index=0)
+Reading(index=0) #12
+  onsdagen, → Reading(index=0)
+  uge → Reading(index=0)
+  ingen → Reading(index=0)
+Reading(index=0) #13
+  fordi → Reading(index=0)
+  fordi → Reading(index=0)
+  stedet → Reading(index=0)
+Reading(index=0) #14
+  lærerne → Reading(index=0)
+  holder → Reading(index=0)
+  ekstra → Reading(index=0)
+Reading(index=0) #15
+  skal → Reading(index=0)
+  kl. → Reading(index=0)
+  at → Reading(index=0)
+Reading(index=0) #16
+  på → Reading(index=0)
+  december. → Reading(index=0)
+  ikke → Reading(index=0)
+Reading(index=0) #17
+  kursus. → Reading(index=0)
+  prøven, → Reading(index=0)
+  give → Reading(index=0)
+Reading(index=0) #18
+  I → Reading(index=0)
+  senest → Reading(index=0)
+  Du → Reading(index=0)
+Reading(index=0) #19
+  stedet → Reading(index=0)
+  til → Reading(index=0)
+  mail. → Reading(index=0)
+Reading(index=0) #20
+  holder → Reading(index=0)
+  Venlig → Reading(index=0)
+  Прослухати: Kære kursister
+
+Næste uge er der ingen → Reading(index=0)
+Reading(index=0) #21
+  vi → Reading(index=0)
+  Skolen er lukket på grund af sne. → Reading(index=0)
+  Torsdag kl. 15. → Reading(index=0)
+Reading(index=0) #22
+  en → Reading(index=0)
+  Ringe til læreren om morgenen. → Reading(index=0)
+  A → Reading(index=0)
+Reading(index=0) #23
+  ekstra → Reading(index=0)
+  Næste → Reading(index=0)
+  der → Reading(index=0)
+Reading(index=0) #24
+  lektion → Reading(index=0)
+  onsdagen, → Reading(index=0)
+  skal → Reading(index=0)
+Reading(index=0) #25
+  fredag → Reading(index=0)
+  stedet → Reading(index=0)
+  en → Reading(index=0)
+Reading(index=0) #26
+  fra → Reading(index=0)
+  fra → Reading(index=0)
+  Hvis → Reading(index=0)
+Reading(index=0) #27
+  kl. → Reading(index=0)
+  den → Reading(index=0)
+  du → Reading(index=0)
+Reading(index=0) #28
+  til → Reading(index=0)
+  til → Reading(index=0)
+  du → Reading(index=0)
+Reading(index=0) #29
+  Husk, → Reading(index=0)
+  kontoret → Reading(index=0)
+  december. → Reading(index=0)
+Reading(index=0) #30
+  at → Reading(index=0)
+  skrive → Reading(index=0)
+  på → Reading(index=0)
+Reading(index=0) #31
+  modulprøven → Reading(index=0)
+  Сторінка слова › → WordDetails(danish=på)
+  Прослухати: Der er en bank på hjørnet. → WordDetails(danish=på)
+Reading(index=0) #32
+  er → Reading(index=0)
+  A → Reading(index=0)
+Reading(index=0) #33
+  den → Reading(index=0)
+  Komme en anden dag uden at sige det. → Reading(index=0)
+  ‹ Назад → Home
+Reading(index=0) #34
+  december. → Reading(index=0)
+  fordi → Reading(index=0)
+  er → Reading(index=0)
+
+Reading(index=39) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Reading(index=39) #1
+  A → Reading(index=39)
+  bestilte → Reading(index=39)
+  støvsuger → Reading(index=39)
+Reading(index=39) #2
+  A → Reading(index=39)
+  Ifølge → Reading(index=39)
+  skulle → Reading(index=39)
+Reading(index=39) #3
+  Til → Reading(index=39)
+  for → Reading(index=39)
+  men → Reading(index=39)
+Reading(index=39) #4
+  kundeservice → Reading(index=39)
+  efter → Reading(index=39)
+  Da → Reading(index=39)
+Reading(index=39) #5
+  Den → Reading(index=39)
+  viste → Reading(index=39)
+  desuden, → Reading(index=39)
+Reading(index=39) #6
+  marts → Reading(index=39)
+  beskadiget, → Reading(index=39)
+  ikke → Reading(index=39)
+Reading(index=39) #7
+  bestilte → Reading(index=39)
+  har → Reading(index=39)
+  af → Reading(index=39)
+Reading(index=39) #8
+  jeg → Reading(index=39)
+  enten → Reading(index=39)
+  en → Reading(index=39)
+Reading(index=39) #9
+  en → Reading(index=39)
+  pengene → Reading(index=39)
+  jeg → Reading(index=39)
+Reading(index=39) #10
+  støvsuger → Reading(index=39)
+  betaler → Reading(index=39)
+  ser → Reading(index=39)
+Reading(index=39) #11
+  hos → Reading(index=39)
+  svar → Reading(index=39)
+  en → Reading(index=39)
+Reading(index=39) #12
+  jer → Reading(index=39)
+  Сторінка слова › → WordDetails(danish=en)
+  Прослухати: Jeg har kun en bror. → WordDetails(danish=en)
+Reading(index=39) #13
+  (ordrenummer → Reading(index=39)
+  Pakken kom til en forkert adresse. → Reading(index=39)
+  Pakken kom til en forkert adresse. → Reading(index=39)
+Reading(index=39) #14
+  Ifølge → Reading(index=39)
+  Ledningen var beskadiget. → Reading(index=39)
+  En ny støvsuger eller pengene tilbage. → Reading(index=39)
+Reading(index=39) #15
+  jeres → Reading(index=39)
+  A → Reading(index=39)
+  Den → Reading(index=39)
+Reading(index=39) #16
+  hjemmeside → Reading(index=39)
+  en → Reading(index=39)
+  jer → Reading(index=39)
+Reading(index=39) #17
+  skulle → Reading(index=39)
+  hjemmeside → Reading(index=39)
+  leveres → Reading(index=39)
+Reading(index=39) #18
+  den → Reading(index=39)
+  hverdage, → Reading(index=39)
+  kom → Reading(index=39)
+Reading(index=39) #19
+  leveres → Reading(index=39)
+  uger. → Reading(index=39)
+  åbnede → Reading(index=39)
+Reading(index=39) #20
+  inden → Reading(index=39)
+  sig → Reading(index=39)
+  ledningen → Reading(index=39)
+Reading(index=39) #21
+  for → Reading(index=39)
+  støvsugeren → Reading(index=39)
+  bruges. → Reading(index=39)
+Reading(index=39) #22
+  tre → Reading(index=39)
+  billeder → Reading(index=39)
+  Jeg → Reading(index=39)
+Reading(index=39) #23
+  hverdage, → Reading(index=39)
+  få → Reading(index=39)
+  støvsuger → Reading(index=39)
+Reading(index=39) #24
+  men → Reading(index=39)
+  og → Reading(index=39)
+  at → Reading(index=39)
+Reading(index=39) #25
+  den → Reading(index=39)
+  Jeg → Reading(index=39)
+  til → Reading(index=39)
+Reading(index=39) #26
+  kom → Reading(index=39)
+  for → Reading(index=39)
+  Прослухати: for → Reading(index=39)
+Reading(index=39) #27
+  først → Reading(index=39)
+  venlig → Reading(index=39)
+  Kovalenko → Reading(index=39)
+Reading(index=39) #28
+  efter → Reading(index=39)
+  Han fik to støvsugere. → Reading(index=39)
+  Den larmede for meget. → Reading(index=39)
+Reading(index=39) #29
+  to → Reading(index=39)
+  At de ringer til ham. → Reading(index=39)
+  ‹ Назад → Home
+Reading(index=39) #30
+  uger. → Reading(index=39)
+  støvsuger → Reading(index=39)
+  bestilte → Reading(index=39)
+Reading(index=39) #31
+  Da → Reading(index=39)
+  hos → Reading(index=39)
+  Ifølge → Reading(index=39)
+Reading(index=39) #32
+  jeg → Reading(index=39)
+  den → Reading(index=39)
+  for → Reading(index=39)
+Reading(index=39) #33
+  åbnede → Reading(index=39)
+  den → Reading(index=39)
+  efter → Reading(index=39)
+Reading(index=39) #34
+  pakken, → Reading(index=39)
+  jeg → Reading(index=39)
+  viste → Reading(index=39)
+
+Grammar #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Grammar #1
+  ]]>&#x1f3e0;<![CDATA[ Іменники ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Navneord 10 правил з прикладами › → GrammarSection(index=0)
+  Прослухати: en dag, dage → GrammarSection(index=0)
+  Прослухати: en lærer, lærere → GrammarSection(index=0)
+Grammar #2
+  ]]>&#x1f464;<![CDATA[ Займенники ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Stedord 12 правил з прикладами  → GrammarSection(index=1)
+  Прослухати: Kvinden, der ringede, hedder Anne. → GrammarSection(index=1)
+  Прослухати: Jeg har noget at sige. → GrammarSection(index=1)
+Grammar #3
+  ]]>&#x1f3c3;<![CDATA[ Дієслова ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Udsagnsord 27 правил з прикладами → GrammarSection(index=2)
+  Прослухати: Du skal komme kl. 8. → GrammarSection(index=2)
+  Прослухати: Jeg rejser i morgen. → GrammarSection(index=2)
+Grammar #4
+  ]]>&#x1f3a8;<![CDATA[ Прикметники ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Tillægsord 10 правил з приклад → GrammarSection(index=3)
+  Прослухати: Maden er god. → GrammarSection(index=3)
+  Прослухати: Hvor mange penge? → GrammarSection(index=3)
+Grammar #5
+  ]]>&#x1f9ed;<![CDATA[ Прислівники ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Biord 7 правил з прикладами › → GrammarSection(index=4)
+  Прослухати: Jeg er ikke færdig endnu. → GrammarSection(index=4)
+  Прослухати: Jeg drikker altid kaffe om morgenen. → GrammarSection(index=4)
+Grammar #6
+  ]]>&#x1f4cd;<![CDATA[ Прийменники ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Forholdsord 8 правил з приклад → GrammarSection(index=5)
+  Прослухати: Vi ses på mandag. → GrammarSection(index=5)
+  Прослухати: Vi taler om arbejde. → GrammarSection(index=5)
+Grammar #7
+  ]]>&#x1f517;<![CDATA[ Сполучники ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Bindeord 10 правил з прикладами → GrammarSection(index=6)
+  Прослухати: Vi spiser, før vi går. → GrammarSection(index=6)
+  Прослухати: Siden jeg flyttede til Danmark, har je → GrammarSection(index=6)
+Grammar #8
+  ]]>&#x1f9f1;<![CDATA[ Порядок слів ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Ordstilling 11 правил з прикл → GrammarSection(index=7)
+  Прослухати: I dag bor jeg i Odense. → GrammarSection(index=7)
+  Прослухати: Jeg bor ikke her. → GrammarSection(index=7)
+Grammar #9
+  ]]>&#x1f522;<![CDATA[ Числа й час ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Tal og tid 5 правил з приклада → GrammarSection(index=8)
+  Прослухати: 49,95 kr. = niogfyrre femoghalvfems → GrammarSection(index=8)
+  Прослухати: halvtreds, tres → GrammarSection(index=8)
+Grammar #10
+  ]]>&#x1f4ac;<![CDATA[ Мовлення на іспиті ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ At tale til prøven 5 пр → GrammarSection(index=9)
+  Прослухати: Før arbejdede jeg som sygeplejerske i  → GrammarSection(index=9)
+  Прослухати: Jeg synes, at det er en god idé. → GrammarSection(index=9)
+Grammar #11
+  ⚠️ Типові помилки ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Typiske fejl 22 правил з пр → GrammarSection(index=10)
+  Прослухати: Hun spørger, om jeg vil med. → GrammarSection(index=10)
+  Прослухати: Jeg lærer dansk på sprogskolen. → GrammarSection(index=10)
+Grammar #12
+  ✏️ Правопис і кома ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Retskrivning og komma 3 пр → GrammarSection(index=11)
+  Прослухати: Han er dansker. → GrammarSection(index=11)
+  Прослухати: Hvis det regner, bliver vi hjemme. → GrammarSection(index=11)
+Grammar #13
+
+GrammarSection(index=0) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+GrammarSection(index=0) #1
+  Прослухати: en bog → GrammarSection(index=0)
+  Прослухати: en dag, dage → GrammarSection(index=0)
+  Прослухати: en lærer, lærere → GrammarSection(index=0)
+GrammarSection(index=0) #2
+  Прослухати: et hus → GrammarSection(index=0)
+  Прослухати: en mand, mænd → GrammarSection(index=0)
+  Прослухати: en sko, sko → GrammarSection(index=0)
+GrammarSection(index=0) #3
+  Прослухати: en kvinde, et barn → GrammarSection(index=0)
+  Прослухати: Jeg drikker vand. → GrammarSection(index=0)
+  Прослухати: bøger, bøgerne → GrammarSection(index=0)
+GrammarSection(index=0) #4
+  Прослухати: en bog, bogen → GrammarSection(index=0)
+  Прослухати: det nye hus → GrammarSection(index=0)
+  Прослухати: en mulighed → GrammarSection(index=0)
+GrammarSection(index=0) #5
+  Прослухати: et hus, huset → GrammarSection(index=0)
+  Прослухати: en bog → GrammarSection(index=0)
+  Прослухати: en bog, bogen → GrammarSection(index=0)
+GrammarSection(index=0) #6
+  Прослухати: en pige, pigen → GrammarSection(index=0)
+  Прослухати: en bog, bøger → GrammarSection(index=0)
+  Прослухати: Annes bil → GrammarSection(index=0)
+GrammarSection(index=0) #7
+  Прослухати: en dag, dage → GrammarSection(index=0)
+  Прослухати: en fod, fødder → GrammarSection(index=0)
+  Прослухати: et køkken + et bord, et køkkenbord → GrammarSection(index=0)
+GrammarSection(index=0) #8
+  Прослухати: en bog, bøger → GrammarSection(index=0)
+  Прослухати: Kan jeg få noget mælk? → GrammarSection(index=0)
+  Прослухати: huse, husene → GrammarSection(index=0)
+GrammarSection(index=0) #9
+  Прослухати: et barn, børn → GrammarSection(index=0)
+  Прослухати: de gamle biler → GrammarSection(index=0)
+  Прослухати: en oplevelse → GrammarSection(index=0)
+GrammarSection(index=0) #10
+  Прослухати: en lærer, lærere → GrammarSection(index=0)
+  Прослухати: et hus → GrammarSection(index=0)
+  Прослухати: et hus, huset → GrammarSection(index=0)
+GrammarSection(index=0) #11
+  Прослухати: Annes bil → GrammarSection(index=0)
+  Прослухати: et barn, børn → GrammarSection(index=0)
+  Прослухати: min vens hus → GrammarSection(index=0)
+GrammarSection(index=0) #12
+  Прослухати: min vens hus → GrammarSection(index=0)
+  Прослухати: et øje, øjne → GrammarSection(index=0)
+  Прослухати: et arbejde + en tid, en arbejdstid → GrammarSection(index=0)
+GrammarSection(index=0) #13
+  Прослухати: et barn, børn → GrammarSection(index=0)
+  Прослухати: Har du mange penge? → GrammarSection(index=0)
+  Прослухати: børn, børnene → GrammarSection(index=0)
+GrammarSection(index=0) #14
+  Прослухати: en mand, mænd → GrammarSection(index=0)
+  Прослухати: en forklaring → GrammarSection(index=0)
+  Прослухати: et venskab → GrammarSection(index=0)
+GrammarSection(index=0) #15
+  Прослухати: en fod, fødder → GrammarSection(index=0)
+  Прослухати: en kvinde, et barn → GrammarSection(index=0)
+  Прослухати: en pige, pigen → GrammarSection(index=0)
+GrammarSection(index=0) #16
+  Прослухати: et øje, øjne → GrammarSection(index=0)
+  Прослухати: en lærer, lærere → GrammarSection(index=0)
+  Прослухати: et barn, børn → GrammarSection(index=0)
+GrammarSection(index=0) #17
+  Прослухати: en sko, sko → GrammarSection(index=0)
+  Прослухати: en sko, sko → GrammarSection(index=0)
+  Прослухати: en skole + en lærer, en skolelærer → GrammarSection(index=0)
+GrammarSection(index=0) #18
+  Прослухати: et køkken + et bord, et køkkenbord → GrammarSection(index=0)
+  Прослухати: bøger, bøgerne → GrammarSection(index=0)
+  Прослухати: den store bog → GrammarSection(index=0)
+GrammarSection(index=0) #19
+  Прослухати: et arbejde + en tid, en arbejdstid → GrammarSection(index=0)
+  Прослухати: en mulighed → GrammarSection(index=0)
+  ‹ Назад → Home
+GrammarSection(index=0) #20
+  Прослухати: en skole + en lærer, en skolelærer → GrammarSection(index=0)
+  Прослухати: en bog, bogen → GrammarSection(index=0)
+  Прослухати: en dag, dage → GrammarSection(index=0)
+GrammarSection(index=0) #21
+  Прослухати: Jeg drikker vand. → GrammarSection(index=0)
+  Прослухати: Annes bil → GrammarSection(index=0)
+  Прослухати: en mand, mænd → GrammarSection(index=0)
+GrammarSection(index=0) #22
+  Прослухати: Kan jeg få noget mælk? → GrammarSection(index=0)
+  Прослухати: et køkken + et bord, et køkkenbord → GrammarSection(index=0)
+  Прослухати: Jeg drikker vand. → GrammarSection(index=0)
+GrammarSection(index=0) #23
+  Прослухати: Har du mange penge? → GrammarSection(index=0)
+  Прослухати: huse, husene → GrammarSection(index=0)
+  Прослухати: det nye hus → GrammarSection(index=0)
+GrammarSection(index=0) #24
+  Прослухати: bøger, bøgerne → GrammarSection(index=0)
+  Прослухати: en oplevelse → GrammarSection(index=0)
+  Прослухати: en bog → GrammarSection(index=0)
+GrammarSection(index=0) #25
+  Прослухати: huse, husene → GrammarSection(index=0)
+  Прослухати: et hus, huset → GrammarSection(index=0)
+  Прослухати: en bog, bøger → GrammarSection(index=0)
+GrammarSection(index=0) #26
+  Прослухати: børn, børnene → GrammarSection(index=0)
+  Прослухати: min vens hus → GrammarSection(index=0)
+  Прослухати: en fod, fødder → GrammarSection(index=0)
+GrammarSection(index=0) #27
+  Прослухати: den store bog → GrammarSection(index=0)
+  Прослухати: et arbejde + en tid, en arbejdstid → GrammarSection(index=0)
+  Прослухати: Kan jeg få noget mælk? → GrammarSection(index=0)
+GrammarSection(index=0) #28
+  Прослухати: det nye hus → GrammarSection(index=0)
+  Прослухати: børn, børnene → GrammarSection(index=0)
+  Прослухати: de gamle biler → GrammarSection(index=0)
+GrammarSection(index=0) #29
+  Прослухати: de gamle biler → GrammarSection(index=0)
+  Прослухати: et venskab → GrammarSection(index=0)
+  Прослухати: et hus → GrammarSection(index=0)
+GrammarSection(index=0) #30
+  Прослухати: en forklaring → GrammarSection(index=0)
+  Прослухати: en pige, pigen → GrammarSection(index=0)
+  Прослухати: et barn, børn → GrammarSection(index=0)
+GrammarSection(index=0) #31
+  Прослухати: en mulighed → GrammarSection(index=0)
+  Прослухати: et barn, børn → GrammarSection(index=0)
+  Прослухати: et øje, øjne → GrammarSection(index=0)
+GrammarSection(index=0) #32
+  Прослухати: en oplevelse → GrammarSection(index=0)
+  Прослухати: en skole + en lærer, en skolelærer → GrammarSection(index=0)
+  Прослухати: Har du mange penge? → GrammarSection(index=0)
+GrammarSection(index=0) #33
+  Прослухати: et venskab → GrammarSection(index=0)
+  Прослухати: den store bog → GrammarSection(index=0)
+  Прослухати: en forklaring → GrammarSection(index=0)
+GrammarSection(index=0) #34
+
+Rule(section=0, rule=0) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Rule(section=0, rule=0) #1
+  Прослухати: en bog → Rule(section=0, rule=0)
+  Прослухати: en bog → Rule(section=0, rule=0)
+  Усі правила розділу «Іменники» → GrammarSection(index=0)
+Rule(section=0, rule=0) #2
+  Прослухати: et hus → Rule(section=0, rule=0)
+  Прослухати: et hus → Rule(section=0, rule=0)
+  Потренуватися: встав слово → Exercise(type=GAP)
+Rule(section=0, rule=0) #3
+  Прослухати: en kvinde, et barn → Rule(section=0, rule=0)
+  Прослухати: en kvinde, et barn → Rule(section=0, rule=0)
+  ‹ Назад → Home
+Rule(section=0, rule=0) #4
+  Усі правила розділу «Іменники» → GrammarSection(index=0)
+  Прослухати: det nye hus → GrammarSection(index=0)
+  Прослухати: en mulighed → GrammarSection(index=0)
+Rule(section=0, rule=0) #5
+  Потренуватися: встав слово → Exercise(type=GAP)
+  ‹ Назад → Rule(section=0, rule=0)
+  Прослухати: et hus → Rule(section=0, rule=0)
+Rule(section=0, rule=0) #6
+
+Pronunciation #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Pronunciation #1
+  ]]>&#x1f3a4;<![CDATA[ Перевір свою вимову ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Tal højt Скажи слово — → Speaking
+  ]]>&#x1f3a4;<![CDATA[ Сказати → Speaking
+  ]]>&#x1f422;<![CDATA[ → Speaking
+Pronunciation #2
+  Aa and → Pronunciation
+  Mm mor → Pronunciation
+  Pp pige → Pronunciation
+Pronunciation #3
+  Bb bil → Pronunciation
+  Tt tog → Pronunciation
+  Ww weekend → Pronunciation
+Pronunciation #4
+  Cc cykel → Pronunciation
+  Ææ æble → Pronunciation
+  Прослухати: æble → Pronunciation
+Pronunciation #5
+  Dd dag → Pronunciation
+  Прослухати: øl → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #6
+  Ee elev → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: gade → Pronunciation
+Pronunciation #7
+  Ff fisk → Pronunciation
+  Прослухати: hvid → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #8
+  Gg gade → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: rød → Pronunciation
+Pronunciation #9
+  Hh hus → Pronunciation
+  Прослухати: mor → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #10
+  Ii is → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: mig → Pronunciation
+Pronunciation #11
+  Jj jakke → Pronunciation
+  Прослухати: hvor → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #12
+  Kk kat → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: jeg → Pronunciation
+Pronunciation #13
+  Ll lampe → Pronunciation
+  Прослухати: dig → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #14
+  Mm mor → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: chokolade → Pronunciation
+Pronunciation #15
+  Nn nat → Pronunciation
+  Прослухати: hund → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #16
+  Oo ost → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: hus → Pronunciation
+Pronunciation #17
+  Pp pige → Pronunciation
+  Прослухати: by → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #18
+  Qq quiz → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: dum → Pronunciation
+Pronunciation #19
+  Rr rød → Pronunciation
+  Прослухати: bukser → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #20
+  Ss sol → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: lærer → Pronunciation
+Pronunciation #21
+  Tt tog → Pronunciation
+  Прослухати: vinter → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #22
+  Uu ugle → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: høj → Pronunciation
+Pronunciation #23
+  Vv vand → Pronunciation
+  Прослухати: navn → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #24
+  Ww weekend → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: arbejde → Pronunciation
+Pronunciation #25
+  Xx xylofon → Pronunciation
+  Прослухати: universitet → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #26
+  Yy yoghurt → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Aa and → Pronunciation
+Pronunciation #27
+  Zz zoo → Pronunciation
+  Ee elev → Pronunciation
+  Hh hus → Pronunciation
+Pronunciation #28
+  Ææ æble → Pronunciation
+  Ll lampe → Pronunciation
+  Oo ost → Pronunciation
+Pronunciation #29
+  Øø øl → Pronunciation
+  Ss sol → Pronunciation
+  Vv vand → Pronunciation
+Pronunciation #30
+  Åå år → Pronunciation
+  Zz zoo → Pronunciation
+  Åå år → Pronunciation
+Pronunciation #31
+  Прослухати: æble → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: købe → Pronunciation
+Pronunciation #32
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: gå → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+Pronunciation #33
+  Прослухати: læse → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: mand → Pronunciation
+Pronunciation #34
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+  Прослухати: holde → Pronunciation
+  ]]>&#x1f422;<![CDATA[ → Pronunciation
+
+WritingList #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+WritingList #1
+  ]]>&#x1f4ad;<![CDATA[ Текст-думка ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Holdningstekst Hvad synes du o → Writing(index=2)
+  Перевірити мій текст → Writing(index=2)
+  Напиши свій текст данською… → Writing(index=2)
+WritingList #2
+  ]]>&#x1f4a1;<![CDATA[ Пропозиція ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Forslag Din sprogskole eller ar → Writing(index=5)
+  Напиши свій текст данською… → Writing(index=5)
+  Приклад відповіді → Writing(index=5)
+WritingList #3
+  ]]>&#x1f4f0;<![CDATA[ Лист у газету ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læserbrev Kommunen vil lukke → Writing(index=12)
+  Приклад відповіді → Writing(index=12)
+  ‹ Назад → WritingList
+WritingList #4
+  ]]>&#x1f30d;<![CDATA[ Данія та моя країна ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Danmark og mit hjemlan → Writing(index=13)
+  ‹ Назад → WritingList
+  ⭐ Відгук ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Anmeldelse Du har været på et kursus → Writing(index=11)
+WritingList #5
+  ]]>&#x1f393;<![CDATA[ Мотиваційний лист ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Motiveret ansøgning Du v → Writing(index=14)
+  Перевірити мій текст → Writing(index=14)
+  Напиши свій текст данською… → Writing(index=14)
+WritingList #6
+  ]]>&#x1f48c;<![CDATA[ Лист другу ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Brev til en ven Skriv en mail t → Writing(index=1)
+  Напиши свій текст данською… → Writing(index=1)
+  Приклад відповіді → Writing(index=1)
+WritingList #7
+  ]]>&#x1f44b;<![CDATA[ Про себе ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Om mig selv Skriv om dig selv: hv → Writing(index=6)
+  Приклад відповіді → Writing(index=6)
+  ‹ Назад → WritingList
+WritingList #8
+  ]]>&#x1f912;<![CDATA[ Повідомлення: я захворів ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Sygemelding Du er → Writing(index=7)
+  ‹ Назад → WritingList
+  ]]>&#x1f4e3;<![CDATA[ Скарга ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Klage Du har købt en cykel i en but → Writing(index=3)
+WritingList #9
+  ]]>&#x1f333;<![CDATA[ Мої вихідні ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Min weekend Skriv om din sidst → Writing(index=8)
+  Перевірити мій текст → Writing(index=8)
+  Напиши свій текст данською… → Writing(index=8)
+WritingList #10
+  ]]>&#x1f4e7;<![CDATA[ Формальний лист ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Formelt brev Du kan ikke k → Writing(index=0)
+  Напиши свій текст данською… → Writing(index=0)
+  Приклад відповіді → Writing(index=0)
+WritingList #11
+  ]]>&#x1f4e3;<![CDATA[ Скарга ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Klage Du har købt en cykel i en but → Writing(index=3)
+  Приклад відповіді → Writing(index=3)
+  ‹ Назад → WritingList
+WritingList #12
+  ]]>&#x1f4bc;<![CDATA[ Заява на роботу ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Jobansøgning Du vil søge e → Writing(index=4)
+  ‹ Назад → WritingList
+  ]]>&#x1f44b;<![CDATA[ Про себе ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Om mig selv Skriv om dig selv: hv → Writing(index=6)
+WritingList #13
+  ]]>&#x1f527;<![CDATA[ Лист орендодавцю ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Brev til udlejeren Der er → Writing(index=9)
+  Перевірити мій текст → Writing(index=9)
+  Напиши свій текст данською… → Writing(index=9)
+WritingList #14
+  ]]>&#x1f3eb;<![CDATA[ Лист учителю дитини ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Brev til barnets lærer → Writing(index=10)
+  Напиши свій текст данською… → Writing(index=10)
+  Приклад відповіді → Writing(index=10)
+WritingList #15
+  ⭐ Відгук ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Anmeldelse Du har været på et kursus → Writing(index=11)
+  Приклад відповіді → Writing(index=11)
+  ‹ Назад → WritingList
+WritingList #16
+
+Writing(index=0) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Writing(index=0) #1
+  Приклад відповіді → Writing(index=0)
+  Перевірити мій текст → Writing(index=0)
+  ]]>&#x1f422;<![CDATA[ → Writing(index=0)
+Writing(index=0) #2
+  Прослухати: Kære Anne,
+
+Jeg hedder Maria Hansen, o → Writing(index=0)
+  ‹ Назад → Home
+  Рівень 3 · B2+ → Settings
+Writing(index=0) #3
+  Перевірити мій текст → Writing(index=0)
+  Приклад відповіді → Writing(index=0)
+  ]]>&#x1f422;<![CDATA[ → Writing(index=0)
+Writing(index=0) #4
+  Переклад → Writing(index=0)
+  ‹ Назад → Home
+  Прогрес → Stats
+Writing(index=0) #5
+
+Tutor #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Tutor #1
+  ]]>&#x1f4ac;<![CDATA[ Розмова: подорожі Питання по одному, з виправле → Tutor
+  ⚑ Поскаржитися на відповідь → Tutor
+  ‹ Назад → Home
+Tutor #2
+  ]]>&#x1f501;<![CDATA[ Вправа на переклад 5 речень про роботу, потім п → Tutor
+  ⚑ Поскаржитися на відповідь → Tutor
+Tutor #3
+  Напиши повідомлення… → Tutor
+  Образливий або неприйнятний вміст → Tutor
+  ‹ Назад → Home
+Tutor #4
+  ]]>&#x1f3a4;<![CDATA[ Усний іспит Коротке інтерв’ю, як на іспиті → Tutor
+  Напиши повідомлення… → Tutor
+  ＋ Нова розмова → Tutor
+Tutor #5
+  Напиши повідомлення… → Tutor
+  ‹ Назад → Home
+  Читання ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning → ReadingList
+Tutor #6
+  ‹ Назад → Home
+  Слова → Topics
+Tutor #7
+
+Settings #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Settings #1
+  1 · A1–A2 → Settings
+  ✓ → Settings
+  accent:PURPLE → Settings
+Settings #2
+  2 · A2–B1 → Settings
+  Повільно → Settings
+  Перевірити голос → Settings
+Settings #3
+  3 · B2+ → Settings
+  ]]>&#x1f9f9;<![CDATA[ Очистити збережені приклади Збережено для 0 слі → Settings
+  ‹ Назад → Home
+Settings #4
+  ]]>&#x1f3af;<![CDATA[ Не вибрано Слова й теми підбираються під мету ▾ → Settings
+  ]]>&#x1f3af;<![CDATA[ Не вибрано Слова й теми підбираються під мету ▾ → Settings
+  accent:RED → Settings
+Settings #5
+  Світла → Settings
+  accent:ORANGE → Settings
+  Повільно → Settings
+Settings #6
+  Темна → Settings
+  ]]>&#x1f501;<![CDATA[ Автоозвучення в картках Вимкнено  → Settings
+  ]]>&#x1f9f9;<![CDATA[ Очистити збережені приклади Збережено для 0 слі → Settings
+Settings #7
+  accent:RED → Settings
+  1 · A1–A2 → Settings
+  ]]>&#x1f3af;<![CDATA[ Не вибрано Слова й теми підбираються під мету ▾ → Settings
+Settings #8
+  ]]>&#x1f4da;<![CDATA[ Навчання  → Settings
+  accent:BLUE → Settings
+  accent:ORANGE → Settings
+Settings #9
+  accent:GREEN → Settings
+  Нормально → Settings
+  ]]>&#x1f501;<![CDATA[ Автоозвучення в картках Увімкнено ✓ → Settings
+Settings #10
+  accent:PURPLE → Settings
+  ⚠️ Скинути прогрес Рівні слів, серія днів, результ → Settings
+  1 · A1–A2 → Settings
+Settings #11
+  accent:ORANGE → Settings
+  Скасувати → Settings
+  2 · A2–B1 → Settings
+Settings #12
+  ]]>&#x1f4f3;<![CDATA[ Вібрація при натисканні Увімкнено ✓ → Settings
+  ]]>&#x1f4f3;<![CDATA[ Вібрація при натисканні Вимкнено  → Settings
+  Нормально → Settings
+Settings #13
+  ]]>&#x1f50a;<![CDATA[ Magnus (Enhanced) Автоматично · чоловічий · які → Settings
+  ]]>&#x1f4be;<![CDATA[ Зберегти прогрес у файл Щоб перенести на інший  → Settings
+  ]]>&#x1f50a;<![CDATA[ Magnus (Enhanced) Автоматично · чоловічий · які → Settings
+Settings #14
+  Повільно → Settings
+  2 · A2–B1 → Settings
+  Світла → Settings
+Settings #15
+  Нормально → Settings
+  accent:GREEN → Settings
+  ]]>&#x1f4f3;<![CDATA[ Вібрація при натисканні Увімкнено ✓ → Settings
+Settings #16
+  Швидко → Settings
+  Швидко → Settings
+  ]]>&#x1f4be;<![CDATA[ Зберегти прогрес у файл Щоб перенести на інший  → Settings
+Settings #17
+  Перевірити голос → Settings
+  ]]>&#x1f514;<![CDATA[ Щоденне нагадування Вимкнено  → Settings
+  2 · A2–B1 → Settings
+Settings #18
+  ]]>&#x1f501;<![CDATA[ Автоозвучення в картках Вимкнено  → Settings
+  Темна → Settings
+  ✓ → Settings
+Settings #19
+  ]]>&#x1f4be;<![CDATA[ Зберегти прогрес у файл Щоб перенести на інший  → Settings
+  ]]>&#x1f50a;<![CDATA[ Magnus (Enhanced) Автоматично · чоловічий · які → Settings
+  Швидко → Settings
+Settings #20
+  Перевірити голос → Settings
+  accent:BLUE → Settings
+  accent:ORANGE → Settings
+Settings #21
+  ]]>&#x1f501;<![CDATA[ Автоозвучення в картках Увімкнено ✓ → Settings
+  ]]>&#x1f508;<![CDATA[ Magnus (Enhanced) чоловічий · якісний  → Settings
+  ‹ Назад → Home
+Settings #22
+  ⚠️ Скинути прогрес Рівні слів, серія днів, результ → Settings
+  ]]>&#x1f4da;<![CDATA[ Навчання Слова й теми підбираються під мету ▾ → Settings
+  ✈️ Подорожі й відпочинок  → Settings
+Settings #23
+  ]]>&#x1f514;<![CDATA[ Щоденне нагадування Щодня о 20:00 ✓ → Settings
+  Світла → Settings
+  accent:BLUE → Settings
+Settings #24
+  Скинути → Settings
+  ‹ Назад → Home
+  ШІ-тренер ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ AI-træner → Tutor
+Settings #25
+
+Exercise(type=MIX) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=MIX) #1
+  er samlet → Exercise(type=MIX)
+  ‹ Назад → Home
+  Бліц ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lynquiz → Quiz(topic=null)
+Exercise(type=MIX) #2
+  at → Exercise(type=MIX)
+  noget → Exercise(type=MIX)
+  vi → Exercise(type=MIX)
+Exercise(type=MIX) #3
+  vi → Exercise(type=MIX)
+  ‹ Назад → Home
+Exercise(type=MIX) #4
+  æ → Exercise(type=MIX)
+  æ → Exercise(type=MIX)
+  Перевірити → Exercise(type=MIX)
+Exercise(type=MIX) #5
+  ø → Exercise(type=MIX)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=MIX)
+  ø → Exercise(type=MIX)
+Exercise(type=MIX) #6
+  å → Exercise(type=MIX)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=MIX)
+  Прослухати: bortset fra → Exercise(type=MIX)
+Exercise(type=MIX) #7
+  ø → Exercise(type=MIX)
+  Прослухати: bortset fra → Exercise(type=MIX)
+Exercise(type=MIX) #8
+  Прослухати: bortset fra → Exercise(type=MIX)
+  Прослухати: bortset fra → Exercise(type=MIX)
+  æ → Exercise(type=MIX)
+Exercise(type=MIX) #9
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=MIX)
+  Прослухати: bortset fra → Exercise(type=MIX)
+  ‹ Назад → Home
+Exercise(type=MIX) #10
+
+Exercise(type=GAP) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=GAP) #1
+  ikke enig → Exercise(type=GAP)
+  Далі → Exercise(type=GAP)
+Exercise(type=GAP) #2
+  kan at → Exercise(type=GAP)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=GAP)
+Exercise(type=GAP) #3
+  Прослухати: Jeg kan ikke komme i morgen. → Exercise(type=GAP)
+  ‹ Назад → Home
+Exercise(type=GAP) #4
+  hurtigt → Exercise(type=GAP)
+  Далі → Exercise(type=GAP)
+Exercise(type=GAP) #5
+
+Exercise(type=BUILD) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=BUILD) #1
+  til → Exercise(type=BUILD)
+  går → Exercise(type=BUILD)
+  til → Exercise(type=BUILD)
+Exercise(type=BUILD) #2
+  til → Exercise(type=BUILD)
+  du → Exercise(type=BUILD)
+  fods → Exercise(type=BUILD)
+Exercise(type=BUILD) #3
+  du → Exercise(type=BUILD)
+  hvis → Exercise(type=BUILD)
+  ‹ Назад → Home
+Exercise(type=BUILD) #4
+  en → Exercise(type=BUILD)
+  for → Exercise(type=BUILD)
+  en → Exercise(type=BUILD)
+Exercise(type=BUILD) #5
+  en → Exercise(type=BUILD)
+  en → Exercise(type=BUILD)
+  en → Exercise(type=BUILD)
+Exercise(type=BUILD) #6
+  for → Exercise(type=BUILD)
+Exercise(type=BUILD) #7
+  Hun → Exercise(type=BUILD)
+  Перевірити → Exercise(type=BUILD)
+Exercise(type=BUILD) #8
+  ‹ Назад → Home
+  ШІ-тренер ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ AI-træner → Tutor
+Exercise(type=BUILD) #9
+
+Exercise(type=WRITE) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=WRITE) #1
+  Напиши данською… → Exercise(type=WRITE)
+  Напиши данською… → Exercise(type=WRITE)
+  å → Exercise(type=WRITE)
+Exercise(type=WRITE) #2
+  æ → Exercise(type=WRITE)
+  æ → Exercise(type=WRITE)
+  Перевірити → Exercise(type=WRITE)
+Exercise(type=WRITE) #3
+  ø → Exercise(type=WRITE)
+  ø → Exercise(type=WRITE)
+  Прослухати: jævnligt → Exercise(type=WRITE)
+Exercise(type=WRITE) #4
+  å → Exercise(type=WRITE)
+  å → Exercise(type=WRITE)
+Exercise(type=WRITE) #5
+  Далі → Exercise(type=WRITE)
+  æ → Exercise(type=WRITE)
+Exercise(type=WRITE) #6
+
+Exercise(type=VERB) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=VERB) #1
+  lå → Exercise(type=VERB)
+  ‹ Назад → Home
+  Бліц ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Lynquiz → Quiz(topic=null)
+Exercise(type=VERB) #2
+  har videt → Exercise(type=VERB)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=VERB)
+Exercise(type=VERB) #3
+  Прослухати: har vidst → Exercise(type=VERB)
+  ‹ Назад → Home
+Exercise(type=VERB) #4
+  boer → Exercise(type=VERB)
+  Далі → Exercise(type=VERB)
+Exercise(type=VERB) #5
+
+Exercise(type=NOUN) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=NOUN) #1
+  en → Exercise(type=NOUN)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=NOUN)
+Exercise(type=NOUN) #2
+  Далі → Exercise(type=NOUN)
+Exercise(type=NOUN) #3
+
+Exercise(type=DICTATION) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exercise(type=DICTATION) #1
+  Прослухати: Han bliver opereret i morgen. → Exercise(type=DICTATION)
+  Перевірити → Exercise(type=DICTATION)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #2
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=DICTATION)
+  å → Exercise(type=DICTATION)
+  Прослухати: Han bliver opereret i morgen. → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #3
+  answer-field → Exercise(type=DICTATION)
+  ø → Exercise(type=DICTATION)
+  ‹ Назад → Home
+Exercise(type=DICTATION) #4
+  æ → Exercise(type=DICTATION)
+  æ → Exercise(type=DICTATION)
+  Перевірити → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #5
+  ø → Exercise(type=DICTATION)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=DICTATION)
+  ø → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #6
+  å → Exercise(type=DICTATION)
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=DICTATION)
+  Прослухати: at misforstå → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #7
+  ø → Exercise(type=DICTATION)
+  Прослухати: at misforstå → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #8
+  Прослухати: at misforstå → Exercise(type=DICTATION)
+  Прослухати: at misforstå → Exercise(type=DICTATION)
+  æ → Exercise(type=DICTATION)
+Exercise(type=DICTATION) #9
+  ]]>&#x1f422;<![CDATA[ → Exercise(type=DICTATION)
+  Прослухати: at misforstå → Exercise(type=DICTATION)
+  ‹ Назад → Home
+Exercise(type=DICTATION) #10
+
+Exam(level=PD2) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exam(level=PD2) #1
+  ]]>&#x1f4d6;<![CDATA[ Читання 1 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 1 Збірка текстів і оголо → MockExam(level=PD2, part=0)
+  Почати · 30 хв → MockExam(level=PD2, part=0)
+  ‹ Назад → Exam(level=PD2)
+Exam(level=PD2) #2
+  ]]>&#x1f4d6;<![CDATA[ Читання 2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 2 Пропущені слова, речен → MockExam(level=PD2, part=1)
+  ‹ Назад → Exam(level=PD2)
+  ]]>&#x1f4d6;<![CDATA[ Читання 2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 2 Пропущені слова, речен → MockExam(level=PD2, part=1)
+Exam(level=PD2) #3
+  ✍️ Письмо ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Skriftlig fremstilling Завдання A а → MockExam(level=PD2, part=2)
+  Почати · 1,5 год → MockExam(level=PD2, part=2)
+  ‹ Назад → Exam(level=PD2)
+Exam(level=PD2) #4
+  ]]>&#x1f3a4;<![CDATA[ Усна частина з ШІ ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Mundtlig prøve med AI Пр → Oral(level=PD2)
+  ]]>&#x1f37d;<![CDATA[️ Måltider Їжа разом і поодинці › → Oral(level=PD2)
+  ]]>&#x1f6cd;<![CDATA[️ Indkøb Покупки › → Oral(level=PD2)
+Exam(level=PD2) #5
+
+Oral(level=PD2) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Oral(level=PD2) #1
+  ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Min første tid i Danmark Мій перший час у Дан → Oral(level=PD2)
+  ]]>&#x1f6a6;<![CDATA[ Transport Транспорт › → Oral(level=PD2)
+  ‹ Назад → Home
+Oral(level=PD2) #2
+  ]]>&#x1f468;<![CDATA[‍]]>&#x1f469;<![CDATA[‍]]>&#x1f467;<![CDATA[ Min familie Моя сім’я › → Oral(level=PD2)
+  ]]>&#x1f3d6;<![CDATA[️ Ferie Відпустка › → Oral(level=PD2)
+  Твоя відповідь → Oral(level=PD2)
+Oral(level=PD2) #3
+  ]]>&#x1f3a4;<![CDATA[ Говорити → Oral(level=PD2)
+  Прослухати: Nu skal vi tale om emnet Ferie. Se på  → Oral(level=PD2)
+Oral(level=PD2) #4
+  ]]>&#x1f3a4;<![CDATA[ Говорити → Oral(level=PD2)
+  Прослухати: Nu skal vi tale om emnet Ferie. Se på  → Oral(level=PD2)
+Oral(level=PD2) #5
+
+MockExam(level=PD2, part=0) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+MockExam(level=PD2, part=0) #1
+  Почати · 30 хв → MockExam(level=PD2, part=0)
+  Почати · 30 хв → MockExam(level=PD2, part=0)
+  A) Med kort → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #2
+  B) Kl. 21 → MockExam(level=PD2, part=0)
+  B) Betale 20 kr. → MockExam(level=PD2, part=0)
+  B) I caféen → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #3
+  C) Kl. 14 → MockExam(level=PD2, part=0)
+  C) Den er gratis → MockExam(level=PD2, part=0)
+  C) Værktøj → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #4
+  A) Hele dagen → MockExam(level=PD2, part=0)
+  D → MockExam(level=PD2, part=0)
+  G → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #5
+  B) Om formiddagen → MockExam(level=PD2, part=0)
+  C → MockExam(level=PD2, part=0)
+  F → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #6
+  C) Kun om lørdagen → MockExam(level=PD2, part=0)
+  B → MockExam(level=PD2, part=0)
+  E → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #7
+  A) 20 kr. → MockExam(level=PD2, part=0)
+  A → MockExam(level=PD2, part=0)
+  D → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #8
+  B) 45 kr. → MockExam(level=PD2, part=0)
+  H → MockExam(level=PD2, part=0)
+  C → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #9
+  C) Den er gratis → MockExam(level=PD2, part=0)
+  G → MockExam(level=PD2, part=0)
+  B → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #10
+  A) Med kort → MockExam(level=PD2, part=0)
+  F → MockExam(level=PD2, part=0)
+  Здати роботу → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #11
+MockExam(level=PD2, part=0) #12
+MockExam(level=PD2, part=0) #13
+MockExam(level=PD2, part=0) #14
+MockExam(level=PD2, part=0) #15
+MockExam(level=PD2, part=0) #16
+MockExam(level=PD2, part=0) #17
+MockExam(level=PD2, part=0) #18
+MockExam(level=PD2, part=0) #19
+MockExam(level=PD2, part=0) #20
+MockExam(level=PD2, part=0) #21
+  Ще раз → MockExam(level=PD2, part=0)
+MockExam(level=PD2, part=0) #22
+
+MockExam(level=PD2, part=1) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+MockExam(level=PD2, part=1) #1
+  Почати · 60 хв → MockExam(level=PD2, part=1)
+  Почати · 60 хв → MockExam(level=PD2, part=1)
+  står → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #2
+  billig → MockExam(level=PD2, part=1)
+  besøge → MockExam(level=PD2, part=1)
+  hjælper → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #3
+  fri → MockExam(level=PD2, part=1)
+  ringer → MockExam(level=PD2, part=1)
+  travlt → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #4
+  hjælper → MockExam(level=PD2, part=1)
+  billig → MockExam(level=PD2, part=1)
+  job → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #5
+  job → MockExam(level=PD2, part=1)
+  sover → MockExam(level=PD2, part=1)
+  træt → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #6
+  kører → MockExam(level=PD2, part=1)
+  fri → MockExam(level=PD2, part=1)
+  kører → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #7
+  lange → MockExam(level=PD2, part=1)
+  står → MockExam(level=PD2, part=1)
+  vindue → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #8
+  ringer → MockExam(level=PD2, part=1)
+  hjælper → MockExam(level=PD2, part=1)
+  lange → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #9
+  sover → MockExam(level=PD2, part=1)
+  travlt → MockExam(level=PD2, part=1)
+  besøge → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #10
+  står → MockExam(level=PD2, part=1)
+  job → MockExam(level=PD2, part=1)
+  ringer → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #11
+  travlt → MockExam(level=PD2, part=1)
+  træt → MockExam(level=PD2, part=1)
+  billig → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #12
+  træt → MockExam(level=PD2, part=1)
+  kører → MockExam(level=PD2, part=1)
+  sover → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #13
+  vindue → MockExam(level=PD2, part=1)
+  vindue → MockExam(level=PD2, part=1)
+  fri → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #14
+  besøge → MockExam(level=PD2, part=1)
+  lange → MockExam(level=PD2, part=1)
+  står → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #15
+  billig → MockExam(level=PD2, part=1)
+  A → MockExam(level=PD2, part=1)
+  D → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #16
+  fri → MockExam(level=PD2, part=1)
+  B → MockExam(level=PD2, part=1)
+  E → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #17
+  hjælper → MockExam(level=PD2, part=1)
+  C → MockExam(level=PD2, part=1)
+  F → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #18
+  job → MockExam(level=PD2, part=1)
+  D → MockExam(level=PD2, part=1)
+  A → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #19
+  kører → MockExam(level=PD2, part=1)
+  E → MockExam(level=PD2, part=1)
+  B → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #20
+  lange → MockExam(level=PD2, part=1)
+  F → MockExam(level=PD2, part=1)
+  B → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #21
+  ringer → MockExam(level=PD2, part=1)
+  F → MockExam(level=PD2, part=1)
+  B → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #22
+  sover → MockExam(level=PD2, part=1)
+  F → MockExam(level=PD2, part=1)
+  B → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #23
+  står → MockExam(level=PD2, part=1)
+  F → MockExam(level=PD2, part=1)
+  B → MockExam(level=PD2, part=1)
+MockExam(level=PD2, part=1) #24
+  travlt → MockExam(level=PD2, part=1)
+  F → MockExam(level=PD2, part=1)
+  ‹ Назад → Home
+MockExam(level=PD2, part=1) #25
+
+MockExam(level=PD2, part=2) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+MockExam(level=PD2, part=2) #1
+  Почати · 1,5 год → MockExam(level=PD2, part=2)
+  Почати · 1,5 год → MockExam(level=PD2, part=2)
+  Твій текст данською → MockExam(level=PD2, part=2)
+MockExam(level=PD2, part=2) #2
+  Opgave B mad → MockExam(level=PD2, part=2)
+  ‹ Назад → Home
+  Рівень 3 · B2+ → Settings
+MockExam(level=PD2, part=2) #3
+
+Exam(level=PD3) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Exam(level=PD3) #1
+  ]]>&#x1f4d6;<![CDATA[ Читання 1 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 1 Знайди текст: 15 питан → MockExam(level=PD3, part=0)
+  Почати · 25 хв → MockExam(level=PD3, part=0)
+  ‹ Назад → Exam(level=PD3)
+Exam(level=PD3) #2
+  ]]>&#x1f4d6;<![CDATA[ Читання 2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 2 Питання, пропущені абз → MockExam(level=PD3, part=1)
+  ‹ Назад → Exam(level=PD3)
+  ]]>&#x1f4d6;<![CDATA[ Читання 2 ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Læsning 2 Питання, пропущені абз → MockExam(level=PD3, part=1)
+Exam(level=PD3) #3
+  ✍️ Письмо ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Skriftlig fremstilling Лист і текст → MockExam(level=PD3, part=2)
+  Почати · 2,5 год → MockExam(level=PD3, part=2)
+  ‹ Назад → Exam(level=PD3)
+Exam(level=PD3) #4
+  ]]>&#x1f3a4;<![CDATA[ Усна частина з ШІ ]]>&#x1f1e9;<![CDATA[]]>&#x1f1f0;<![CDATA[ Mundtlig prøve med AI Пр → Oral(level=PD3)
+  ]]>&#x1f372;<![CDATA[ Mad og madvaner Їжа й харчові звички › → Oral(level=PD3)
+  ]]>&#x1f37d;<![CDATA[️ Måltider Їжа разом і поодинці › → Oral(level=PD3)
+Exam(level=PD3) #5
+
+Oral(level=PD3) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+Oral(level=PD3) #1
+  ]]>&#x1f4aa;<![CDATA[ Sundhed og motion Здоров’я й рух › → Oral(level=PD3)
+  ⚽ Fritid og foreningsliv Дозвілля й клуби › → Oral(level=PD3)
+  ‹ Назад → Home
+Oral(level=PD3) #2
+  ]]>&#x1f4bc;<![CDATA[ Arbejde og arbejdsliv Робота й робоче життя › → Oral(level=PD3)
+  ]]>&#x1f4bb;<![CDATA[ Arbejdsplads Місце роботи › → Oral(level=PD3)
+  Твоя відповідь → Oral(level=PD3)
+Oral(level=PD3) #3
+  ]]>&#x1f3a4;<![CDATA[ Говорити → Oral(level=PD3)
+  Прослухати: Nu skal vi tale om emnet Arbejdsplads. → Oral(level=PD3)
+Oral(level=PD3) #4
+  ]]>&#x1f3a4;<![CDATA[ Говорити → Oral(level=PD3)
+  Прослухати: Nu skal vi tale om emnet Arbejdsplads. → Oral(level=PD3)
+Oral(level=PD3) #5
+
+MockExam(level=PD3, part=0) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+MockExam(level=PD3, part=0) #1
+  Почати · 25 хв → MockExam(level=PD3, part=0)
+  Почати · 25 хв → MockExam(level=PD3, part=0)
+  B → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #2
+  B → MockExam(level=PD3, part=0)
+  F → MockExam(level=PD3, part=0)
+  A → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #3
+  C → MockExam(level=PD3, part=0)
+  E → MockExam(level=PD3, part=0)
+  H → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #4
+  D → MockExam(level=PD3, part=0)
+  D → MockExam(level=PD3, part=0)
+  G → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #5
+  E → MockExam(level=PD3, part=0)
+  C → MockExam(level=PD3, part=0)
+  F → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #6
+  F → MockExam(level=PD3, part=0)
+  B → MockExam(level=PD3, part=0)
+  E → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #7
+  G → MockExam(level=PD3, part=0)
+  A → MockExam(level=PD3, part=0)
+  D → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #8
+  H → MockExam(level=PD3, part=0)
+  H → MockExam(level=PD3, part=0)
+  C → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #9
+  A → MockExam(level=PD3, part=0)
+  G → MockExam(level=PD3, part=0)
+  B → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #10
+  B → MockExam(level=PD3, part=0)
+  F → MockExam(level=PD3, part=0)
+  A → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #11
+  C → MockExam(level=PD3, part=0)
+  E → MockExam(level=PD3, part=0)
+  H → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #12
+  D → MockExam(level=PD3, part=0)
+  D → MockExam(level=PD3, part=0)
+  G → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #13
+  E → MockExam(level=PD3, part=0)
+  C → MockExam(level=PD3, part=0)
+  F → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #14
+  F → MockExam(level=PD3, part=0)
+  B → MockExam(level=PD3, part=0)
+  E → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #15
+  G → MockExam(level=PD3, part=0)
+  A → MockExam(level=PD3, part=0)
+  D → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #16
+  H → MockExam(level=PD3, part=0)
+  H → MockExam(level=PD3, part=0)
+  C → MockExam(level=PD3, part=0)
+MockExam(level=PD3, part=0) #17
+  A → MockExam(level=PD3, part=0)
+  G → MockExam(level=PD3, part=0)
+  ‹ Назад → Home
+MockExam(level=PD3, part=0) #18
+
+MockExam(level=PD3, part=1) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+MockExam(level=PD3, part=1) #1
+  Почати · 65 хв → MockExam(level=PD3, part=1)
+  Почати · 65 хв → MockExam(level=PD3, part=1)
+  A → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #2
+  B) Fordi der er bedre cykelstier, og elcykler er b → MockExam(level=PD3, part=1)
+  E → MockExam(level=PD3, part=1)
+  A → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #3
+  C) Fordi kommunen betaler folk for at cykle. → MockExam(level=PD3, part=1)
+  E → MockExam(level=PD3, part=1)
+  A → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #4
+  A) At der er for mange cyklister om morgenen og fo → MockExam(level=PD3, part=1)
+  E → MockExam(level=PD3, part=1)
+  A → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #5
+  B) At cykelstierne er dårlige om vinteren. → MockExam(level=PD3, part=1)
+  E → MockExam(level=PD3, part=1)
+  A → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #6
+  C) At elcykler stadig er for dyre. → MockExam(level=PD3, part=1)
+  E → MockExam(level=PD3, part=1)
+  selvom → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #7
+  A) Bygge en ny station ved Nørreport. → MockExam(level=PD3, part=1)
+  laver → MockExam(level=PD3, part=1)
+  betaler → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #8
+  B) Gøre det billigere at købe en elcykel. → MockExam(level=PD3, part=1)
+  for → MockExam(level=PD3, part=1)
+  så meget → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #9
+  C) Lave bredere cykelstier og flere pladser til cy → MockExam(level=PD3, part=1)
+  åben → MockExam(level=PD3, part=1)
+  eller → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #10
+  A → MockExam(level=PD3, part=1)
+  lavere → MockExam(level=PD3, part=1)
+  nem → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #11
+  B → MockExam(level=PD3, part=1)
+  Здати роботу → MockExam(level=PD3, part=1)
+MockExam(level=PD3, part=1) #12
+MockExam(level=PD3, part=1) #13
+MockExam(level=PD3, part=1) #14
+MockExam(level=PD3, part=1) #15
+MockExam(level=PD3, part=1) #16
+MockExam(level=PD3, part=1) #17
+MockExam(level=PD3, part=1) #18
+MockExam(level=PD3, part=1) #19
+MockExam(level=PD3, part=1) #20
+MockExam(level=PD3, part=1) #21
+MockExam(level=PD3, part=1) #22
+MockExam(level=PD3, part=1) #23
+MockExam(level=PD3, part=1) #24
+MockExam(level=PD3, part=1) #25
+MockExam(level=PD3, part=1) #26
+MockExam(level=PD3, part=1) #27
+MockExam(level=PD3, part=1) #28
+MockExam(level=PD3, part=1) #29
+MockExam(level=PD3, part=1) #30
+MockExam(level=PD3, part=1) #31
+MockExam(level=PD3, part=1) #32
+MockExam(level=PD3, part=1) #33
+  ‹ Назад → Home
+MockExam(level=PD3, part=1) #34
+
+MockExam(level=PD3, part=2) #0
+  ‹ Назад → Home
+  Налаштування → Settings
+  3 · B2+ → Settings
+MockExam(level=PD3, part=2) #1
+  Почати · 2,5 год → MockExam(level=PD3, part=2)
+  Почати · 2,5 год → MockExam(level=PD3, part=2)
+  Opgave A diagram → MockExam(level=PD3, part=2)
+MockExam(level=PD3, part=2) #2
+  ‹ Назад → Home
+  Рівень 3 · B2+ → Settings
+MockExam(level=PD3, part=2) #3
+
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
