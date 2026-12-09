@@ -73,12 +73,15 @@ class PhotoText(private val words: List<Word>, private val forms: WordFormsBuild
             return if (clean.isNotEmpty() && clean.length <= original.length * 2 + 20) clean else original
         }
 
+        /** Short forms that are not words to learn: kl. 8, ca. 20, fx, dvs., osv., tlf. … */
+        val ABBREVIATIONS = setOf("kl", "ca", "fx", "dvs", "osv", "mv", "nr", "tlf", "bl", "mht", "pga", "evt", "jf", "ift", "inkl", "mm", "hhv", "vh")
+
         private val token = Regex("\\p{L}+(?:-\\p{L}+)*")
 
-        /** The distinct words of [text] in reading order, lower-cased, without numbers and one-letter words. */
+        /** The distinct words of [text] in reading order, lower-cased, without numbers, one-letter words and abbreviations. */
         fun split(text: String): List<String> = token.findAll(text.replace(lineBreakHyphen, ""))
             .map { it.value.lowercase() }
-            .filter { it.length >= 2 }
+            .filter { it.length >= 2 && it !in ABBREVIATIONS }
             .distinct()
             .take(MAX_WORDS)
             .toList()

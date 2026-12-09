@@ -17,9 +17,11 @@ class PhotoTextTest {
     @Test
     fun splitKeepsReadingOrderAndDropsNumbersAndRepeats() {
         assertEquals(
-            listOf("på", "mandag", "bliver", "vandet", "lukket", "fra", "kl", "til", "vand"),
+            listOf("på", "mandag", "bliver", "vandet", "lukket", "fra", "til", "vand"),
             PhotoText.split("På mandag bliver vandet lukket fra kl. 8 til 12. Vand, VAND! i"),
         )
+        // Abbreviations are not words to learn.
+        assertEquals(listOf("ring", "efter", "min"), PhotoText.split("Ring fx. efter ca. 20 min, dvs. osv."))
     }
 
     @Test

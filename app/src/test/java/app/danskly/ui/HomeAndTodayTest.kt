@@ -240,7 +240,7 @@ class TodayScreenTest : UiTest() {
         g.repository.markDone(app.danskly.core.model.DailyTask.READING)
         compose.waitForIdle()
         assertTrue(exists("Денну мету виконано!"))
-        assertTrue(exists("🔥 День зараховано в серію"))
+        assertTrue(exists("День зараховано в серію"))
         assertTrue(exists(" серія 1 дн."))
         assertTrue(exists("На сьогодні все повторено"))
     }

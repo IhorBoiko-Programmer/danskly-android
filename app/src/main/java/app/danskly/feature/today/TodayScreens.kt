@@ -104,7 +104,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        if (left.isEmpty()) "🔥 День зараховано в серію" else "Залишилось: ${left.size} · тоді день піде в серію",
+                        if (left.isEmpty()) "День зараховано в серію" else "Залишилось: ${left.size} · тоді день піде в серію",
                         color = if (left.isEmpty()) p.ok else p.muted,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(top = 2.dp).testTag("streak-rule"),
