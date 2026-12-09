@@ -55,7 +55,9 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
     var confirmDelete by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     // The learner's own (re)generated entry wins; otherwise the ready-made one shipped with the content.
-    val details = progress.wordDetails[word.danish] ?: repo.content.details[word.danish]
+    // Older entries (bundled or cached from the AI) may list every tense; only the four we teach are shown.
+    val details = (progress.wordDetails[word.danish] ?: repo.content.details[word.danish])
+        ?.let { it.copy(forms = WordFormsBuilder.trimVerbForms(it.forms), examples = WordFormsBuilder.trimVerbExamples(it.examples)) }
     val forms = graph.forms.formsOf(word)
 
     fun load() {
@@ -81,7 +83,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         }
         when {
             forms != null -> {
-                SectionTitle(if (forms.kind == FormsKind.VERB) "Усі часи й форми" else "Форми")
+                SectionTitle(if (forms.kind == FormsKind.VERB) "Часи" else "Форми")
                 FormTable(forms.rows)
             }
             details != null && details.forms.isNotEmpty() -> {

@@ -20,27 +20,21 @@ class WordFormsBuilderTest {
         assertEquals("at gå", f["Інфінітив"])
         assertEquals("går", f["Теперішній"])
         assertEquals("gik", f["Минулий"])
-        assertEquals("er gået", f["Перфект"])
-        assertEquals("var gået", f["Плюсквамперфект"])
-        assertEquals("vil/skal gå", f["Майбутній"])
-        assertEquals("ville gå", f["Умовний"])
-        assertEquals("gå!", f["Наказовий"])
+        assertEquals("er / var gået", f["Førnutid / førdatid"])
+        // Only the four tenses a learner needs.
+        assertEquals(4, f.size)
         assertEquals(FormsKind.VERB, builder.formsOf(Word("at gå", "йти", "T"))!!.kind)
     }
 
     @Test
     fun handlesMixedAuxiliaryReflexiveDeponentAndModalVerbs() {
-        assertEquals("har/er rejst", forms(Word("at rejse", "", "T"))["Перфект"])
-        assertEquals("havde/var rejst", forms(Word("at rejse", "", "T"))["Плюсквамперфект"])
+        assertEquals("har/er / havde/var rejst", forms(Word("at rejse", "", "T"))["Førnutid / førdatid"])
         val reflexive = forms(Word("at glæde sig", "", "T"))
         assertEquals("glæder sig", reflexive["Теперішній"])
-        assertEquals("har glædet sig", reflexive["Перфект"])
-        assertEquals("glæd dig!", reflexive["Наказовий"])
+        assertEquals("har / havde glædet sig", reflexive["Førnutid / førdatid"])
         val deponent = forms(Word("at synes", "", "T"))
         assertEquals("syntes", deponent["Минулий"])
-        assertNull(deponent["Наказовий"])
-        assertEquals("havde syntes", deponent["Плюсквамперфект"])
-        assertNull(forms(Word("at kunne", "", "T"))["Наказовий"])
+        assertEquals("har / havde syntes", deponent["Førnutid / førdatid"])
     }
 
     @Test
@@ -92,8 +86,38 @@ class WordFormsBuilderTest {
     @Test
     fun customVerbEntryWithErAuxiliary() {
         val rows = builder.conjugate(VerbEntry("vågne", "vågner", "vågnede", "vågnet", "er")).associate { it.label to it.form }
-        assertEquals("er vågnet", rows["Перфект"])
-        assertEquals("var vågnet", rows["Плюсквамперфект"])
-        assertEquals("vågn!", rows["Наказовий"])
+        assertEquals("er / var vågnet", rows["Førnutid / førdatid"])
+    }
+
+    @Test
+    fun oldEntriesAreCutToFourTenses() {
+        val old = listOf(
+            "Інфінітив" to "at smage til", "Теперішній" to "smager til", "Минулий" to "smagte til",
+            "Перфект" to "har smagt til", "Плюсквамперфект" to "havde smagt til", "Майбутній" to "vil smage til",
+            "Умовний" to "ville smage til", "Наказовий" to "smag til!", "Пасив" to "smages til",
+        )
+        assertEquals(
+            listOf("Інфінітив" to "at smage til", "Теперішній" to "smager til", "Минулий" to "smagte til", "Førnutid / førdatid" to "har / havde smagt til"),
+            WordFormsBuilder.trimVerbForms(old),
+        )
+        // Different endings stay whole; a lone perfect or an already joined line stays; nouns pass through.
+        assertEquals("Førnutid / førdatid" to "har set", WordFormsBuilder.trimVerbForms(listOf("Інфінітив" to "at se", "Перфект" to "har set")).last())
+        assertEquals("har / havde set", WordFormsBuilder.trimVerbForms(listOf("Інфінітив" to "at se", "Førnutid / førdatid" to "har / havde set", "Плюсквамперфект" to "havde set")).last().second)
+        assertEquals(listOf("Інфінітив" to "at se"), WordFormsBuilder.trimVerbForms(listOf("Інфінітив" to "at se", "Пасив" to "ses")))
+        val noun = listOf("Однина" to "en bog", "Множина" to "bøger")
+        assertEquals(noun, WordFormsBuilder.trimVerbForms(noun))
+        assertEquals("har x / havde y", WordFormsBuilder.trimVerbForms(listOf("Інфінітив" to "at x", "Перфект" to "har x", "Плюсквамперфект" to "havde y")).last().second)
+        assertEquals("har / havde", WordFormsBuilder.trimVerbForms(listOf("Інфінітив" to "at x", "Перфект" to "har", "Плюсквамперфект" to "havde")).last().second)
+    }
+
+    @Test
+    fun oldExampleLabelsFollow() {
+        val ex = listOf(
+            app.danskly.core.model.LabeledExample("Майбутній", "a", "b"),
+            app.danskly.core.model.LabeledExample("Плюсквамперфект", "c", "d"),
+            app.danskly.core.model.LabeledExample("Перфект", "e", "f"),
+            app.danskly.core.model.LabeledExample("Робота", "g", "h"),
+        )
+        assertEquals(listOf("Førnutid / førdatid", "Førnutid / førdatid", "Робота"), WordFormsBuilder.trimVerbExamples(ex).map { it.label })
     }
 }

@@ -88,7 +88,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         TodayItem(DailyTask.READING, "📖", "Текст дня", repo.content.reading[text].title, Route.Reading(text)),
     )
     ScreenColumn {
-        LargeTitle("Сьогодні")
+        LargeTitle("Сьогодні", danish = "I dag")
         Subtitle(date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("uk"))))
         // One card for the day: the goal is the four tasks below; the ring fills with each of them.
         val left = remember(progress) { repo.tasksLeft() }

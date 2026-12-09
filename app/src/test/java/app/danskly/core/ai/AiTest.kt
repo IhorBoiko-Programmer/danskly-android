@@ -73,7 +73,7 @@ class AiTasksTest {
     fun promptsMentionTheWordAndFormat() {
         assertTrue(AiTasks.wordDetailsPrompt(bog).contains("«en bog»"))
         assertTrue(AiTasks.wordDetailsPrompt(bog).contains("6 коротких речень"))
-        assertTrue(AiTasks.wordDetailsPrompt(gaa).contains("9 коротких речень"))
+        assertTrue(AiTasks.wordDetailsPrompt(gaa).contains("4 короткі речення"))
         assertTrue(AiTasks.newWordsPrompt("Подорожі", listOf(bog)).contains("en bog"))
         assertTrue(AiTasks.examplePrompt(bog).contains("en bog"))
         assertTrue(AiTasks.checkWritingPrompt(WritingTask("t", "Skriv", "s", "tips"), "Min tekst").contains("Min tekst"))

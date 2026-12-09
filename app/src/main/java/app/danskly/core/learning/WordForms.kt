@@ -2,6 +2,7 @@ package app.danskly.core.learning
 
 import app.danskly.core.model.Content
 import app.danskly.core.model.Example
+import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.VerbEntry
 import app.danskly.core.model.Word
 
@@ -61,28 +62,20 @@ class WordFormsBuilder(private val content: Content) {
         return null
     }
 
-    /** All tenses of a verb. `rest` is "" or "sig" for reflexive verbs such as "glæde sig". */
+    /**
+     * The tenses a learner needs: infinitive, present, past and one line for førnutid and førdatid together
+     * ("har / havde spist"). `rest` is "" or "sig" for reflexive verbs such as "glæde sig".
+     */
     fun conjugate(v: VerbEntry, rest: String = ""): List<FormRow> {
         val tail = if (rest.isEmpty()) "" else " $rest"
-        val noImperative = v.infinitive in MODALS || (v.infinitive.endsWith("s") && v.present == v.infinitive)
         val perfectAux = auxiliary(v.auxiliary, "har", "er")
         val pluperfectAux = auxiliary(v.auxiliary, "havde", "var")
-        val rows = mutableListOf(
+        return listOf(
             row(INFINITIVE, "at ${v.infinitive}$tail"),
             row(PRESENT, "${v.present}$tail"),
             row(PAST, "${v.past}$tail"),
-            row(PERFECT, "$perfectAux ${v.participle}$tail"),
+            row(PERFECT, "$perfectAux / $pluperfectAux ${v.participle}$tail"),
         )
-        if (noImperative) {
-            rows += row(PLUPERFECT, "havde ${v.participle}$tail")
-        } else {
-            val imperativeTail = if (rest == "sig") " dig" else tail
-            rows += row(PLUPERFECT, "$pluperfectAux ${v.participle}$tail")
-            rows += row(FUTURE, "vil/skal ${v.infinitive}$tail")
-            rows += row(CONDITIONAL, "ville ${v.infinitive}$tail")
-            rows += row(IMPERATIVE, "${imperative(v.infinitive)}$imperativeTail!")
-        }
-        return rows
     }
 
     /** "spise" → "spis", "komme" → "kom", "gå" → "gå". */
@@ -118,11 +111,7 @@ class WordFormsBuilder(private val content: Content) {
         const val INFINITIVE = "Інфінітив"
         const val PRESENT = "Теперішній"
         const val PAST = "Минулий"
-        const val PERFECT = "Перфект"
-        const val PLUPERFECT = "Плюсквамперфект"
-        const val FUTURE = "Майбутній"
-        const val CONDITIONAL = "Умовний"
-        const val IMPERATIVE = "Наказовий"
+        const val PERFECT = "Førnutid / førdatid"
         const val SINGULAR = "Однина"
         const val SINGULAR_DEFINITE = "Однина, означена"
         const val PLURAL = "Множина"
@@ -135,11 +124,41 @@ class WordFormsBuilder(private val content: Content) {
             INFINITIVE to "Словникова форма. Після модальних дієслів без at.",
             PRESENT to "Зараз, регулярно або найближчим часом.",
             PAST to "Завершена дія з точним часом (i går, sidste år).",
-            PERFECT to "Минуле, важливе зараз, без точного часу.",
-            PLUPERFECT to "Дія, що сталася до іншої дії в минулому.",
-            FUTURE to "Плани й наміри (vil, skal).",
-            CONDITIONAL to "Ввічливо або нереально: «я б…».",
-            IMPERATIVE to "Прохання чи команда.",
+            PERFECT to "har — минуле, важливе зараз; havde — дія ще раніше, до іншої в минулому.",
         )
+
+        /** Older names of the perfect tenses, as dictionary entries and the AI may still write them. */
+        private val OLD_PERFECT = setOf("Перфект", PERFECT)
+        private const val OLD_PLUPERFECT = "Плюсквамперфект"
+        private val KEPT = setOf(INFINITIVE, PRESENT, PAST)
+
+        /**
+         * A verb's form list cut down to the four tenses we teach, with perfect and pluperfect joined into one
+         * line ("har smagt / havde smagt" → "har / havde smagt"). Lists without verb tenses pass through as they are.
+         */
+        fun trimVerbForms(forms: List<Pair<String, String>>): List<Pair<String, String>> {
+            if (forms.none { it.first == INFINITIVE }) return forms
+            val perfect = forms.firstOrNull { it.first in OLD_PERFECT }?.second
+            val pluperfect = forms.firstOrNull { it.first == OLD_PLUPERFECT }?.second
+            val joined = when {
+                perfect == null -> null
+                pluperfect == null || perfect.contains(" / ") -> perfect
+                else -> joinPerfects(perfect, pluperfect)
+            }
+            return forms.filter { it.first in KEPT } + listOfNotNull(joined?.let { PERFECT to it })
+        }
+
+        /** "har smagt til" + "havde smagt til" → "har / havde smagt til"; different endings stay whole. */
+        private fun joinPerfects(perfect: String, pluperfect: String): String {
+            val a = perfect.substringAfter(' ', "")
+            val b = pluperfect.substringAfter(' ', "")
+            return if (a.isNotEmpty() && a == b) "${perfect.substringBefore(' ')} / ${pluperfect.substringBefore(' ')} $a" else "$perfect / $pluperfect"
+        }
+
+        /** Example labels that name a tense we no longer show are dropped; the pluperfect joins the perfect. */
+        fun trimVerbExamples(examples: List<LabeledExample>): List<LabeledExample> =
+            examples.filter { it.label !in DROPPED_TENSES }.map { if (it.label == OLD_PLUPERFECT || it.label == "Перфект") it.copy(label = PERFECT) else it }
+
+        private val DROPPED_TENSES = setOf("Майбутній", "Умовний", "Наказовий", "Пасив")
     }
 }

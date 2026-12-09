@@ -86,7 +86,7 @@ fun ExercisesScreen(graph: AppGraph) {
     val types = remember { graph.exerciseGenerator().availableTypes() }
     val progress by graph.repository.progress.collectAsState()
     ScreenColumn {
-        LargeTitle("Завдання")
+        LargeTitle("Завдання", danish = "Opgaver")
         // Mistakes first: what is due today is the most useful thing to practise.
         val due = remember(progress) { graph.repository.dueMistakes().size }
         val kept = progress.mistakeLog.size

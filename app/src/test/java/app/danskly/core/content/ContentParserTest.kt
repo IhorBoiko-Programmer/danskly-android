@@ -117,4 +117,11 @@ class ContentParserTest {
         assertTrue(adverbs.map { it.danish }.toString(), adverbs.isEmpty())
         assertTrue(content.words.filter { it.topic == "Прислівники" }.map { it.danish }.containsAll(listOf("desuden", "derfor", "ellers", "dog")))
     }
+
+    @Test
+    fun verbEntriesKeepOnlyFourTenses() {
+        val labels = content.details.values.filter { d -> d.forms.any { it.first == "Інфінітив" } }.flatMap { it.forms.map { f -> f.first } + it.examples.map { e -> e.label } }.toSet()
+        listOf("Плюсквамперфект", "Майбутній", "Умовний", "Наказовий", "Пасив", "Перфект").forEach { assertTrue(it, it !in labels) }
+        assertTrue("Førnutid / førdatid" in labels)
+    }
 }

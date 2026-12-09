@@ -125,7 +125,7 @@ fun SettingsScreen(graph: AppGraph) {
     }
 
     ScreenColumn {
-        LargeTitle("Налаштування")
+        LargeTitle("Налаштування", danish = "Indstillinger")
 
         SectionTitle("Мій рівень")
         Segmented(Level.entries.map { it to "${it.number} · ${it.cefr}" }, s.level) { repo.setLevel(it) }

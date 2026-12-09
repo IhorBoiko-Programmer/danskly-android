@@ -397,7 +397,7 @@ class WordDetailsScreenTest : UiTest() {
     @Test
     fun verbShowsAllTensesAiDetailsAndGrammarExamples() {
         launch(Route.WordDetails("at gå"), aiGraph())
-        assertTrue(exists("Усі часи й форми"))
+        assertTrue(exists("Часи"))
         assertTrue(exists("er gået"))
         assertTrue(exists("Завершена дія з точним часом (i går, sidste år)."))
         assertTrue(exists("Вживається в подорожах."))

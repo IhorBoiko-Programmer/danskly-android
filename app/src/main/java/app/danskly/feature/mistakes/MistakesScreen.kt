@@ -51,7 +51,7 @@ fun MistakesScreen(graph: AppGraph) {
     val due = repo.dueMistakes()
     val color = TileColors.exercises.first
     ScreenColumn {
-        LargeTitle("Мої помилки")
+        LargeTitle("Мої помилки", danish = "Mine fejl")
         Subtitle("Неправильні відповіді з вправ і тестів повертаються через 1, 3 і 7 днів. Три правильні відповіді поспіль — і помилка зникає.")
         if (all.isEmpty()) {
             EmptyState("🎯", "Поки що помилок немає 🎉", "Вони з’являться тут після вправ і тестів тем.")

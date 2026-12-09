@@ -42,7 +42,7 @@ import app.danskly.ui.theme.TileColors
 fun GrammarScreen(graph: AppGraph) {
     val sections = graph.repository.content.grammar
     ScreenColumn {
-        LargeTitle("Граматика")
+        LargeTitle("Граматика", danish = "Grammatik")
         Subtitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
             ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
@@ -78,7 +78,7 @@ fun PronunciationScreen(graph: AppGraph) {
     val p = LocalPalette.current
     val voice = VoiceSelector.choose(voices, progress.settings)
     ScreenColumn {
-        LargeTitle("Вимова")
+        LargeTitle("Вимова", danish = "Udtale")
         // The voice and the slow button explain themselves; only a missing voice needs a word here.
         when {
             !available -> Subtitle("На цьому телефоні не працює синтез мовлення. Перевір налаштування системи.")

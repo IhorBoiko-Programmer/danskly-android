@@ -73,7 +73,7 @@ fun StatsScreen(graph: AppGraph) {
     val badges = remember(progress) { Badges.of(repo) }
 
     ScreenColumn {
-        LargeTitle("Мій прогрес")
+        LargeTitle("Мій прогрес", danish = "Mine fremskridt")
         Subtitle(repo.level.label)
         // The three tiles are one height; in each the icon, the number and its label stand centred, one above the other.
         Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
 fun WritingListScreen(graph: AppGraph) {
     val tasks = graph.repository.content.writingTasks
     ScreenColumn {
-        LargeTitle("Письмо")
+        LargeTitle("Письмо", danish = "Skrivning")
         Subtitle("Обери завдання: прочитай умову, напиши свій текст і отримай перевірку")
         // The learner's level first, then the others.
         val mine = graph.repository.level
