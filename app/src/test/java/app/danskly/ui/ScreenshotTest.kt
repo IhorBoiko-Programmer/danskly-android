@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.finishDay
@@ -58,6 +59,20 @@ class ScreenshotTest : UiTest() {
         click("Далі")
         clickTag("choice:Рівень 2 · A2–B1 · Середній")
         compose.onRoot().captureRoboImage("screenshots/light/00c_onboarding_level.png")
+    }
+
+    @Test
+    fun onboardingLevelTest() {
+        launch(g = testGraph(onboarded = false))
+        clickTag("choice:Іспит Prøve i Dansk")
+        click("Далі")
+        clickTag("level-test")
+        compose.onRoot().captureRoboImage("screenshots/light/00d_level_test.png")
+        repeat(16) {
+            compose.onAllNodes(androidx.compose.ui.test.hasTestTag("level-option"))[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        compose.onRoot().captureRoboImage("screenshots/light/00e_level_result.png")
     }
 
     @Test fun home() = shoot("01_home", null)

@@ -117,7 +117,8 @@ class TopicScreenTest : UiTest() {
     @Test
     fun showsWordsAndActions() {
         launch(Route.Topic("Подорожі"), testGraph(level = Level.BEGINNER))
-        assertTrue(exists("вивчено 0", substring = true))
+        assertTrue(has("topic-count"))
+        assertTrue(exists("0 з", substring = true))
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:kuffert"))
         compose.onNodeWithTag("word:kuffert").assertExists()
         click("en kuffert")

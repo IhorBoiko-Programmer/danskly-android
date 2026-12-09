@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.navigation.Route
@@ -41,6 +42,40 @@ class OnboardingTest : UiTest() {
         assertEquals(Level.BEGINNER, settings.level)
         tag("my-level").assertExists()
         assertTrue(exists("💼 Робота · Рівень 1 · A1–A2"))
+    }
+
+    private fun answerLevelQuestions(n: Int) = repeat(n) {
+        compose.onAllNodesWithTag("level-option")[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun theLevelTestFindsTheLevel() {
+        launch(g = testGraph(onboarded = false))
+        clickTag("choice:Робота")
+        click("Далі")
+        clickTag("level-test")
+        assertTrue(exists("Перевіримо твій рівень"))
+        assertTrue(exists("1 / 16"))
+        assertTrue(has("level-prompt"))
+        answerLevelQuestions(1)
+        assertTrue(exists("2 / 16"))
+        // Leaving midway goes back to picking by hand.
+        click("Вибрати рівень самому")
+        assertTrue(exists("Крок 2 з 2"))
+        clickTag("level-test")
+        answerLevelQuestions(16)
+        assertTrue(exists("Твій рівень:", substring = true))
+        assertTrue(exists("Слова"))
+        assertTrue(exists("Граматика"))
+        click("Вибрати рівень самому")
+        assertTrue(exists("Крок 2 з 2"))
+        text("Почати").assertIsEnabled()
+        clickTag("level-test")
+        answerLevelQuestions(16)
+        clickTag("level-start")
+        assertTrue(settings.onboarded)
+        assertEquals(LearningGoal.WORK, settings.goal)
     }
 
     @Test
