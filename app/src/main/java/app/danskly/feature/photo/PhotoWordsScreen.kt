@@ -58,7 +58,7 @@ import app.danskly.core.navigation.Route
 import app.danskly.core.photo.PhotoText
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
-import app.danskly.ui.components.TILE_EDGE
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
@@ -276,7 +276,7 @@ private fun SourceTile(icon: String, title: String, about: String, tag: String, 
             .alpha(if (enabled) 1f else 0.5f)
             .clip(shape)
             .background(p.glass)
-            .border(1.dp, p.accent.copy(alpha = TILE_EDGE), shape)
+            .border(1.dp, tileEdge(), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(vertical = 18.dp, horizontal = 10.dp)
             .testTag(tag),

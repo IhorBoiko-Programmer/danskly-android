@@ -202,7 +202,7 @@ private const val START_ANGLE = -90f
 @Composable
 private fun RowScope.StatBox(icon: @Composable () -> Unit, value: Int?, unit: String, label: String) {
     val p = LocalPalette.current
-    Glass(Modifier.weight(1f).fillMaxHeight().testTag("stat:$label"), padding = 12.dp, edge = p.accent) {
+    Glass(Modifier.weight(1f).fillMaxHeight().testTag("stat:$label"), padding = 12.dp, tile = true) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             // The same circle as the badges below, so every icon sits at one size and place.
             Box(Modifier.size(BADGE_ICON.dp).clip(CircleShape).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
@@ -265,7 +265,7 @@ private fun BadgeGrid(badges: List<Badge>) {
             // Every tile in a row is as tall as the tallest one, and its lines sit at the same heights.
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { b ->
-                    Glass(Modifier.weight(1f).fillMaxHeight().alpha(if (b.earned) 1f else LOCKED_ALPHA).testTag("badge:${b.id}"), padding = 10.dp, edge = p.accent) {
+                    Glass(Modifier.weight(1f).fillMaxHeight().alpha(if (b.earned) 1f else LOCKED_ALPHA).testTag("badge:${b.id}"), padding = 10.dp, tile = true) {
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             Box(Modifier.size(BADGE_ICON.dp).clip(CircleShape).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
                                 Text(b.icon, fontSize = 20.sp, lineHeight = 24.sp, textAlign = TextAlign.Center)

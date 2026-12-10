@@ -86,7 +86,7 @@ import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.feature.today.FlipCard
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.TILE_EDGE
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.EmptyState
@@ -220,7 +220,7 @@ private fun RowScope.ActionTile(@DrawableRes icon: Int, title: String, note: Str
             .fillMaxHeight()
             .clip(shape)
             .background(p.glass)
-            .border(1.dp, color.copy(alpha = TILE_EDGE), shape)
+            .border(1.dp, tileEdge(), shape)
             .clickable(onClickLabel = title, role = Role.Button, onClick = onClick)
             .padding(vertical = 12.dp, horizontal = 4.dp)
             .testTag("action:$title"),
@@ -293,9 +293,9 @@ private fun RowScope.TopicTile(topic: Topic, words: List<Word>, progress: Progre
     val p = LocalPalette.current
     val nameScale = minOf(1f, MAX_NAME_SCALE / LocalDensity.current.fontScale)
     val shape = RoundedCornerShape(18.dp)
-    // An outline in the topic's colour, like the tiles above; once the test is passed it turns green (and thicker).
+    // An outline in the theme's colour, like every tile; once the test is passed it turns green (and thicker).
     val learned = progress.isTopicDone(topic.name, words)
-    val outline by animateColorAsState(if (learned) p.ok else color.copy(alpha = TILE_EDGE), tween(OUTLINE_MS), label = "outline")
+    val outline by animateColorAsState(if (learned) p.ok else tileEdge(), tween(OUTLINE_MS), label = "outline")
     val width by animateDpAsState(if (learned) 2.dp else 1.dp, tween(OUTLINE_MS), label = "width")
     Column(
         Modifier

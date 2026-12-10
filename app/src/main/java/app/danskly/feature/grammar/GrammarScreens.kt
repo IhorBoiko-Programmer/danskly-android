@@ -25,7 +25,7 @@ import app.danskly.AppGraph
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.VoiceSelector
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.TILE_EDGE
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
@@ -101,7 +101,7 @@ fun PronunciationScreen(graph: AppGraph) {
                             .weight(1f)
                             .clip(shape)
                             .background(p.glass)
-                            .border(1.dp, TileColors.pronunciation.first.copy(alpha = TILE_EDGE), shape)
+                            .border(1.dp, tileEdge(), shape)
                             .clickable(onClickLabel = "${l.letter}: ${l.word}, ${l.ukrainian}", role = Role.Button) { speaker.speak("${l.letter}. ${l.word}") }
                             .padding(vertical = 10.dp)
                             .testTag("letter:${l.letter}"),
