@@ -99,7 +99,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                 GoalRing(done, items.size, p.accent, p.ok, size = 72.dp)
                 Column(Modifier.padding(start = 16.dp).weight(1f)) {
                     Text(
-                        if (left.isEmpty()) "Денну мету виконано!" else "Мета дня: усі ${items.size} завдання",
+                        if (left.isEmpty()) "Мету дня виконано" else "Мета дня: усі ${items.size} завдання",
                         color = if (left.isEmpty()) p.ok else p.ink,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,

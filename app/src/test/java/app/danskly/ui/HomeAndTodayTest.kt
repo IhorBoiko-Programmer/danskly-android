@@ -250,7 +250,7 @@ class TodayScreenTest : UiTest() {
         g.repository.newWordsToday().forEach { g.repository.grade(it, true) }
         launch(Route.Today, g)
         // Practice alone is not the goal. Nothing to review counts as done; three tasks are still to go.
-        assertFalse(exists("Денну мету виконано!"))
+        assertFalse(exists("Мету дня виконано"))
         assertTrue(exists("1/4"))
         assertTrue(exists("Залишилось: 3 · тоді день піде в серію"))
         assertFalse(exists(" серія 1 дн."))
@@ -258,7 +258,7 @@ class TodayScreenTest : UiTest() {
         g.repository.markDone(app.danskly.core.model.DailyTask.EXERCISE)
         g.repository.markDone(app.danskly.core.model.DailyTask.READING)
         compose.waitForIdle()
-        assertTrue(exists("Денну мету виконано!"))
+        assertTrue(exists("Мету дня виконано"))
         assertTrue(exists("День зараховано в серію"))
         assertTrue(exists(" серія 1 дн."))
         assertTrue(exists("На сьогодні все повторено"))

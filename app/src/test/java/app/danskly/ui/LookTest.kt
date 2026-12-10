@@ -90,7 +90,7 @@ class LookTest : UiTest() {
         graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("✓"))
-        assertTrue(exists("Денну мету виконано!"))
+        assertTrue(exists("Мету дня виконано"))
     }
 
     @Test
