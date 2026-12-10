@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.QuizScreenTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:53:11.746Z" hostname="runnervm5g69j" time="1.284">
+  <properties/>
+  <testcase name="setupExplainsHowToPass" classname="app.danskly.ui.QuizScreenTest" time="0.044"/>
+  <testcase name="belowEightyPercentTheTopicStaysOpen" classname="app.danskly.ui.QuizScreenTest" time="0.221"/>
+  <testcase name="listeningHidesTheWordUntilAnswered" classname="app.danskly.ui.QuizScreenTest" time="0.071"/>
+  <testcase name="passingTheTestAloneLeavesWordsToLearn" classname="app.danskly.ui.QuizScreenTest" time="0.193"/>
+  <testcase name="everyWordOfTheTopicIsAsked" classname="app.danskly.ui.QuizScreenTest" time="0.062"/>
+  <testcase name="theRingShowsThePercent" classname="app.danskly.ui.QuizScreenTest" time="0.182"/>
+  <testcase name="articleModeAsksEnOrEt" classname="app.danskly.ui.QuizScreenTest" time="0.051"/>
+  <testcase name="zeroScore" classname="app.danskly.ui.QuizScreenTest" time="0.198"/>
+  <testcase name="tinyTopicExplainsWhyThereIsNoQuiz" classname="app.danskly.ui.QuizScreenTest" time="0.045"/>
+  <testcase name="passingWithAllWordsLearnedMarksTheTopicDone" classname="app.danskly.ui.QuizScreenTest" time="0.171"/>
+  <testcase name="articleModeHiddenForVerbTopics" classname="app.danskly.ui.QuizScreenTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

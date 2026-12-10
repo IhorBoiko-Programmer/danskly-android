@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.MainActivityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:51:39.527Z" hostname="runnervm5g69j" time="17.277">
+  <properties/>
+  <testcase name="launchesTheAppAndHandlesSystemBack" classname="app.danskly.MainActivityTest" time="9.936"/>
+  <testcase name="leavingTheAppInDecemberPutsTheHatOnTheIcon" classname="app.danskly.MainActivityTest" time="0.144"/>
+  <testcase name="applicationCreatesItsGraphOnFirstUse" classname="app.danskly.MainActivityTest" time="1.278"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.PhotoWordsTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:53:10.370Z" hostname="runnervm5g69j" time="1.18">
+  <properties/>
+  <testcase name="knownWordOpensItsPage" classname="app.danskly.ui.PhotoWordsTest" time="0.095"/>
+  <testcase name="withoutAiTheDictionaryStillFixesDanishLetters" classname="app.danskly.ui.PhotoWordsTest" time="0.058"/>
+  <testcase name="phoneWithoutACameraApp" classname="app.danskly.ui.PhotoWordsTest" time="0.052"/>
+  <testcase name="photoFromTheCameraBecomesWordsToPickTranslateAndAdd" classname="app.danskly.ui.PhotoWordsTest" time="0.117"/>
+  <testcase name="aPickedWordCanBeUnpicked" classname="app.danskly.ui.PhotoWordsTest" time="0.09"/>
+  <testcase name="anAiAnswerThatIsNoCorrectionIsIgnored" classname="app.danskly.ui.PhotoWordsTest" time="0.091"/>
+  <testcase name="withoutAServerTheRecognizedTextIsKept" classname="app.danskly.ui.PhotoWordsTest" time="0.06"/>
+  <testcase name="unreadableOrEmptyPhotos" classname="app.danskly.ui.PhotoWordsTest" time="0.058"/>
+  <testcase name="aiErrorsAndEmptyAnswersAreShown" classname="app.danskly.ui.PhotoWordsTest" time="0.154"/>
+  <testcase name="withoutAServerWordsCannotBeTranslated" classname="app.danskly.ui.PhotoWordsTest" time="0.083"/>
+  <testcase name="cancelledCameraOrGalleryChangesNothing" classname="app.danskly.ui.PhotoWordsTest" time="0.063"/>
+  <testcase name="aTextOfKnownWordsOnlyHasNothingToPick" classname="app.danskly.ui.PhotoWordsTest" time="0.061"/>
+  <testcase name="photoFromTheGallery" classname="app.danskly.ui.PhotoWordsTest" time="0.057"/>
+  <testcase name="aiFixesWhatTheRecognizerMisread" classname="app.danskly.ui.PhotoWordsTest" time="0.058"/>
+  <testcase name="wordsSectionOpensTheScreen" classname="app.danskly.ui.PhotoWordsTest" time="0.08"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.speech.VoiceSelectorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:52:02.619Z" hostname="runnervm5g69j" time="0.005">
+  <properties/>
+  <testcase name="keepsOnlyDanishVoicesBestFirst" classname="app.danskly.core.speech.VoiceSelectorTest" time="0.002"/>
+  <testcase name="detectsGender" classname="app.danskly.core.speech.VoiceSelectorTest" time="0.001"/>
+  <testcase name="slowRateHasAFloor" classname="app.danskly.core.speech.VoiceSelectorTest" time="0.001"/>
+  <testcase name="utterancesAreCleanSentences" classname="app.danskly.core.speech.VoiceSelectorTest" time="0.0"/>
+  <testcase name="choosesNamedThenBest" classname="app.danskly.core.speech.VoiceSelectorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

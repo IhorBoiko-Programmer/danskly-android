@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.HomeScreenTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:52:43.078Z" hostname="runnervm5g69j" time="1.054">
+  <properties/>
+  <testcase name="settingsGearOpensSettingsAndHidesThere" classname="app.danskly.ui.HomeScreenTest" time="0.078"/>
+  <testcase name="reachedGoalIsCelebrated" classname="app.danskly.ui.HomeScreenTest" time="0.066"/>
+  <testcase name="saysWhenTodaysRevisionIsDone" classname="app.danskly.ui.HomeScreenTest" time="0.054"/>
+  <testcase name="withAnimationsOffOnlyTheMessageShows" classname="app.danskly.ui.HomeScreenTest" time="0.111"/>
+  <testcase name="greetingDependsOnTimeOfDay" classname="app.danskly.ui.HomeScreenTest" time="0.028"/>
+  <testcase name="aPassedTopicGetsAQuietNoteThatGoesAwayByItself" classname="app.danskly.ui.HomeScreenTest" time="0.088"/>
+  <testcase name="theQuietNoteCanBeTappedAway" classname="app.danskly.ui.HomeScreenTest" time="0.072"/>
+  <testcase name="wordOfTheDayOpensItsEntry" classname="app.danskly.ui.HomeScreenTest" time="0.061"/>
+  <testcase name="everyTileOpensItsSection" classname="app.danskly.ui.HomeScreenTest" time="0.197"/>
+  <testcase name="gettingStartedCardCanBeClosed" classname="app.danskly.ui.HomeScreenTest" time="0.059"/>
+  <testcase name="aQuietNoteWhenTheDailyGoalIsReached" classname="app.danskly.ui.HomeScreenTest" time="0.072"/>
+  <testcase name="showsBrandGreetingAndDailyProgress" classname="app.danskly.ui.HomeScreenTest" time="0.063"/>
+  <testcase name="darkThemeAndSystemThemeBothRender" classname="app.danskly.ui.HomeScreenTest" time="0.048"/>
+  <testcase name="mistakesDueTodayAreAnExtraAfterTheFourTasks" classname="app.danskly.ui.HomeScreenTest" time="0.051"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

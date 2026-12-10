@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.LevelsScreensTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:52:56.643Z" hostname="runnervm5g69j" time="0.383">
+  <properties/>
+  <testcase name="wordsScreenRecommendsTopicsForTheGoal" classname="app.danskly.ui.LevelsScreensTest" time="0.102"/>
+  <testcase name="topicShowsOnlyTheLearnersLevel" classname="app.danskly.ui.LevelsScreensTest" time="0.083"/>
+  <testcase name="quizUsesTheLearnersLevel" classname="app.danskly.ui.LevelsScreensTest" time="0.065"/>
+  <testcase name="homeLineOpensSettingsWhereLevelAndGoalChange" classname="app.danskly.ui.LevelsScreensTest" time="0.129"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

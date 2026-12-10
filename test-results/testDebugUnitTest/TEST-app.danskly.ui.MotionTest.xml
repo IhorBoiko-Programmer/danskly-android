@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.MotionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:53:06.344Z" hostname="runnervm5g69j" time="1.232">
+  <properties/>
+  <testcase name="progressNumbersCountUpFromZero" classname="app.danskly.ui.MotionTest" time="0.16"/>
+  <testcase name="theMicSpreadsRingsWhileThePhoneListens" classname="app.danskly.ui.MotionTest" time="0.137"/>
+  <testcase name="theStreakFlameShowsOnHomeAndInProgress" classname="app.danskly.ui.MotionTest" time="0.101"/>
+  <testcase name="tutorTypesDotsUntilTheAnswerComes" classname="app.danskly.ui.MotionTest" time="0.106"/>
+  <testcase name="blitzShowsTheLostLifeAsABrokenHeartAndHurriesAtTheEnd" classname="app.danskly.ui.MotionTest" time="0.164"/>
+  <testcase name="photoWordsShowDotsWhileFixingAndTranslating" classname="app.danskly.ui.MotionTest" time="0.131"/>
+  <testcase name="aDotHopsOnceAtTheStartOfItsLoopThenRests" classname="app.danskly.ui.MotionTest" time="0.031"/>
+  <testcase name="theOldPageLeavesQuicklyAndTheNewOneSlidesIn" classname="app.danskly.ui.MotionTest" time="0.181"/>
+  <testcase name="newWordsAndExamplesShowDotsWhileTheAiThinks" classname="app.danskly.ui.MotionTest" time="0.107"/>
+  <testcase name="writingShowsDotsWhileTranslatingAndChecking" classname="app.danskly.ui.MotionTest" time="0.104"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

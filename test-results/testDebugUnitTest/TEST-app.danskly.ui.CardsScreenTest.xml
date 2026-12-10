@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.CardsScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-10T05:52:09.516Z" hostname="runnervm5g69j" time="0.664">
+  <properties/>
+  <testcase name="flipGradeSpeakAndExample" classname="app.danskly.ui.CardsScreenTest" time="0.199"/>
+  <testcase name="opensDetailsAndShowsExampleErrors" classname="app.danskly.ui.CardsScreenTest" time="0.147"/>
+  <testcase name="aCardWithItsOwnExampleOffersNoOther" classname="app.danskly.ui.CardsScreenTest" time="0.102"/>
+  <testcase name="noExampleButtonWithoutServer" classname="app.danskly.ui.CardsScreenTest" time="0.097"/>
+  <testcase name="autoSpeakToggle" classname="app.danskly.ui.CardsScreenTest" time="0.116"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
