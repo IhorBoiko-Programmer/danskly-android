@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -74,6 +73,7 @@ import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.PrimaryButton
+import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SettingsButton
@@ -279,15 +279,8 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
 @Composable
 private fun SessionStepRow(mark: String, step: app.danskly.core.learning.SessionStep, current: Boolean) {
     val p = LocalPalette.current
-    val edge = when {
-        step.done -> p.ok
-        current -> p.accent
-        else -> p.line
-    }
     Row(Modifier.fillMaxWidth().padding(vertical = 5.dp).testTag("step:${step.title}"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(28.dp).clip(CircleShape).border(1.5.dp, edge, CircleShape), contentAlignment = Alignment.Center) {
-            Text(if (step.done) "✓" else mark, color = if (step.done) p.ok else if (current) p.accent else p.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-        }
+        StepMark(mark, step.done, current)
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
             Text(step.title, color = p.ink, fontSize = 15.sp, fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal)
             Text(step.subtitle, color = p.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

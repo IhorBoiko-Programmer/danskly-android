@@ -228,7 +228,9 @@ class TodayScreenTest : UiTest() {
         assertEquals(Route.Rule(s, r), graph.navigator.current)
         assertTrue(DailyTask.RULE in graph.repository.todayLog().done)
         clickTag("back")
-        assertTrue(exists("✅"))
+        // A done task shows a tick instead of its number.
+        assertTrue(exists("✓"))
+        assertFalse(exists("2"))
         click("Повторити слова")
         assertEquals(Route.Review, graph.navigator.current)
     }

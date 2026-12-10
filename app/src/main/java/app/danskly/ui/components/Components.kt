@@ -234,7 +234,15 @@ fun Note(text: String, modifier: Modifier = Modifier) {
 
 /** A row in a grouped list: coloured icon, title, optional subtitle and a chevron. */
 @Composable
-fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color = Color(0xFF5E5CE6), trailing: String = "›", onClick: () -> Unit) {
+fun ListRow(
+    icon: String,
+    title: String,
+    subtitle: String? = null,
+    color: Color = Color(0xFF5E5CE6),
+    trailing: String = "›",
+    lead: (@Composable () -> Unit)? = null,
+    onClick: () -> Unit,
+) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -245,14 +253,35 @@ fun ListRow(icon: String, title: String, subtitle: String? = null, color: Color 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(iconBrush(color)), contentAlignment = Alignment.Center) {
-            Text(icon, fontSize = 22.sp)
+        if (lead != null) {
+            lead()
+        } else {
+            Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(iconBrush(color)), contentAlignment = Alignment.Center) {
+                Text(icon, fontSize = 22.sp)
+            }
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, color = p.ink)
             if (subtitle != null) Text(subtitle, color = p.muted, fontSize = 13.sp)
         }
         Text(trailing, color = p.muted, fontSize = 22.sp)
+    }
+}
+
+/**
+ * A step's mark in a plan of the day: its number in an outlined circle, a green tick once done, or + for an extra.
+ * The next step to do is drawn in the theme's colour. Home and «Сьогодні» use the same marks.
+ */
+@Composable
+fun StepMark(mark: String, done: Boolean, current: Boolean, size: Dp = 28.dp) {
+    val p = LocalPalette.current
+    val edge = when {
+        done -> p.ok
+        current -> p.accent
+        else -> p.line
+    }
+    Box(Modifier.size(size).clip(CircleShape).border(1.5.dp, edge, CircleShape), contentAlignment = Alignment.Center) {
+        Text(if (done) "✓" else mark, color = if (done) p.ok else if (current) p.accent else p.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
     }
 }
 

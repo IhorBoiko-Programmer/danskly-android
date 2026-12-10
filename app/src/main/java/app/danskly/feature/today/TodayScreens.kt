@@ -52,6 +52,7 @@ import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
+import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
@@ -95,7 +96,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         val done = items.size - left.size
         Glass(Modifier.padding(bottom = 12.dp).testTag("today-summary"), padding = 18.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                GoalRing(done, items.size, TileColors.today.first, p.ok, size = 72.dp)
+                GoalRing(done, items.size, p.accent, p.ok, size = 72.dp)
                 Column(Modifier.padding(start = 16.dp).weight(1f)) {
                     Text(
                         if (left.isEmpty()) "Денну мету виконано!" else "Мета дня: усі ${items.size} завдання",
@@ -120,16 +121,18 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
             }
         }
         FreezeNote(repo, progress)
-        GroupedList(items) { item ->
+        // Numbered like the session on the home screen: a tick once done, the next one in the theme's colour.
+        val next = items.firstOrNull { it.task in left }
+        GroupedList(items.withIndex().toList()) { (i, item) ->
             val done = item.task !in left
-            ListRow(if (done) "✅" else item.icon, item.title, item.subtitle, if (done) p.ok else TileColors.today.first) { graph.navigator.open(item.route) }
+            ListRow(item.icon, item.title, item.subtitle, lead = { StepMark("${i + 1}", done, current = item == next, size = 36.dp) }) { graph.navigator.open(item.route) }
         }
         // Yesterday's mistakes, when there are some to go over today.
         val mistakes = remember(progress) { repo.dueMistakes().size }
         if (mistakes > 0) {
             SectionTitle("Ще на сьогодні")
             GroupedList(listOf(mistakes)) { n ->
-                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", TileColors.today.first) { graph.navigator.open(Route.Mistakes) }
+                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", lead = { StepMark("+", done = false, current = false, size = 36.dp) }) { graph.navigator.open(Route.Mistakes) }
             }
         }
     }
