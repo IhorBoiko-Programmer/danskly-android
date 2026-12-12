@@ -7,6 +7,7 @@ import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import app.danskly.DansklyApplication
 import app.danskly.core.learning.finishDay
+import app.danskly.core.reminder.Reminders
 import app.danskly.support.testGraph
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -44,7 +45,7 @@ class ReminderReceiverTest {
         receive(AndroidReminderAlarm.ACTION)
         val shown = notifications.single()
         val g = (app as DansklyApplication).graph()
-        val message = app.danskly.core.reminder.Reminders.message(g.repository)!!
+        val message = Reminders.message(g.repository)!!
         assertEquals(message.title, shown.extras.getString("android.title"))
         assertEquals("10 нових слів · ще 4 з 4 завдань", shown.extras.getString("android.text"))
         // Pulled open it shows the word of the day; the button starts today's session.
