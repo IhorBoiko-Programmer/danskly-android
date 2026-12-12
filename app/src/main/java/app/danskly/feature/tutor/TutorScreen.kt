@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
@@ -105,7 +106,7 @@ fun TutorScreen(graph: AppGraph) {
                 // Earlier chats, the latest first: tap to go on where you stopped.
                 SectionTitle("Продовжити розмову")
                 GroupedList(if (allChats) chats else chats.take(SHOWN_CHATS)) { chat ->
-                    ListRow("💬", chat.title, plural(chat.messages.size, "повідомлення", "повідомлення", "повідомлень"), p.accent) {
+                    ListRow("💬", chat.title.replaceFirstChar { it.uppercase() }, plural(chat.messages.size, "повідомлення", "повідомлення", "повідомлень"), p.accent) {
                         messages.clear()
                         messages.addAll(chat.messages)
                         failed.clear()
@@ -249,13 +250,15 @@ private fun RowScope.StarterCard(emoji: String, title: String, note: String, col
             .background(p.glass)
             .border(1.dp, tileEdge(), shape)
             .clickable(onClickLabel = title, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .padding(14.dp),
+            .padding(horizontal = 12.dp, vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
-            Text(emoji, fontSize = 20.sp)
+        // Centred like every tile: a round icon, the name and what will happen.
+        Box(Modifier.size(52.dp).clip(CircleShape).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
+            Text(emoji, fontSize = 24.sp)
         }
-        Text(title, Modifier.padding(top = 10.dp), color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp)
-        Text(note, Modifier.padding(top = 2.dp), color = p.muted, fontSize = 12.sp, lineHeight = 16.sp)
+        Text(title, Modifier.padding(top = 12.dp), color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp, textAlign = TextAlign.Center)
+        Text(note, Modifier.padding(top = 4.dp), color = p.muted, fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center)
     }
 }
 

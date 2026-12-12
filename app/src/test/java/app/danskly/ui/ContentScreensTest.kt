@@ -222,7 +222,7 @@ class TutorScreenTest : UiTest() {
         assertTrue(exists("Продовжити розмову"))
         val chat = g.repository.progress.value.chats.single()
         assertTrue(exists("2 повідомлення"))
-        click(chat.title)
+        click(chat.title.replaceFirstChar { it.uppercase() })
         assertEquals(2, compose.onAllNodes(tagStartsWith("message:")).fetchSemanticsNodes().size)
         // Going on adds to the same chat instead of a new one.
         tag("chat-input").performTextInput("Godt, tak!")
