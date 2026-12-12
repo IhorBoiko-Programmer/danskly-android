@@ -60,6 +60,7 @@ import app.danskly.core.exercise.TilesQuestion
 import app.danskly.core.exercise.TypingQuestion
 import app.danskly.core.exercise.Verdict
 import app.danskly.core.learning.Skills
+import app.danskly.core.learning.WordsSkill
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
@@ -210,7 +211,7 @@ fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, 
         Subtitle("${state.index + 1} з ${state.length} · ${state.question.tag}", Modifier.padding(top = 6.dp), center = true)
         val record: (Verdict) -> Unit = { v ->
             val q = state.question
-            if (q is TypingQuestion && q.word != null) repo.grade(q.word, v.correct) else repo.recordAction()
+            if (q is TypingQuestion && q.word != null) repo.grade(q.word, v.correct, WordsSkill.NO) else repo.recordAction()
             repo.recordSkill(Skills.of(q), v.correct)
             if (review) repo.reviewMistake(q, v.correct) else if (!v.correct) repo.recordMistake(q)
             state = session.state()

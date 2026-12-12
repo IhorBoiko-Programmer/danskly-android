@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.core.learning.WordsSkill
 import app.danskly.core.exercise.BlitzState
 import app.danskly.core.exercise.QuizGenerator
 import app.danskly.feature.exercises.OptionButton
@@ -119,7 +120,7 @@ fun BlitzScreen(graph: AppGraph) {
                 }
                 OptionButton(option, state) {
                     val right = option == game.question.answer
-                    repo.grade(game.question.word, right)
+                    repo.grade(game.question.word, right, WordsSkill.ALWAYS)
                     repo.recordQuizAnswer(right)
                     game = game.answer(option)
                 }

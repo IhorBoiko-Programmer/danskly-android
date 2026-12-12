@@ -151,12 +151,17 @@ class LearningRepository(
     // ---------- learning actions ----------
 
     /** Records an answer about a word: moves it through the boxes and counts a daily action. */
-    fun grade(word: Word, correct: Boolean) {
+    /**
+     * One answer about a word: moves its card a level up or back to the start. For «Слова» in «Мої навички»
+     * see [WordsSkill]: by default only words seen before count, so meeting a new word is not a mistake.
+     */
+    fun grade(word: Word, correct: Boolean, skill: WordsSkill = WordsSkill.IF_SEEN) {
+        val seen = word.danish in progress.value.cards
         update { p ->
             val mistakes = if (correct) p.mistakes else p.mistakes + (word.danish to (p.mistakes[word.danish] ?: 0) + 1)
             p.copy(cards = p.cards + (word.danish to srs.grade(p.cards[word.danish], correct, clock.nowMillis())), mistakes = mistakes)
         }
-        recordSkill(Skill.WORDS, correct)
+        if (skill == WordsSkill.ALWAYS || (skill == WordsSkill.IF_SEEN && seen)) recordSkill(Skill.WORDS, correct)
         recordAction()
     }
 

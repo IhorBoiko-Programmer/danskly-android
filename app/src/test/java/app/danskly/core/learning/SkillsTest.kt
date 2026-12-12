@@ -30,10 +30,24 @@ class SkillsTest {
     }
 
     @Test
+    fun testsAlwaysCountAndOtherSkillsNever() {
+        val (a, b) = repo.content.words.take(2)
+        repo.grade(a, true, WordsSkill.ALWAYS)
+        assertEquals(1, score(Skill.WORDS).answers)
+        repo.grade(b, false, WordsSkill.NO)
+        repo.grade(b, false, WordsSkill.NO)
+        assertEquals(1, score(Skill.WORDS).answers)
+        assertEquals(100, score(Skill.WORDS).percent)
+    }
+
+    @Test
     fun scoresOverallAndWeakest() {
         assertNull(score(Skill.WORDS).percent)
         assertNull(Skills.overall(Skills.scores(repo.progress.value)))
         val w = repo.content.words.first()
+        // Meeting a new word does not count, even with «Не знаю»; after that every answer does.
+        repo.grade(w, false)
+        assertNull(score(Skill.WORDS).percent)
         repo.grade(w, true)
         repo.grade(w, false)
         assertEquals(50, score(Skill.WORDS).percent)

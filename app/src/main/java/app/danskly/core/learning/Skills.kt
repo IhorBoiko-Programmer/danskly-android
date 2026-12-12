@@ -46,3 +46,15 @@ object Skills {
 
     private const val PERCENT = 100
 }
+
+/** Whether an answer about a word counts for «Слова» in «Мої навички». */
+enum class WordsSkill {
+    /** Cards and review: only a word seen before; «Не знаю» on a brand-new word is not a mistake. */
+    IF_SEEN,
+
+    /** Topic tests and Blitz: every answer is a real check of the word. */
+    ALWAYS,
+
+    /** Counted for another skill instead (writing, or listening in a test «на слух»). */
+    NO,
+}
