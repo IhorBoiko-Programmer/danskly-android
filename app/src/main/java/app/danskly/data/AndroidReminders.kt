@@ -45,28 +45,35 @@ class ReminderReceiver : BroadcastReceiver() {
         val graph = (context.applicationContext as DansklyApplication).graph()
         val minutes = graph.repository.progress.value.settings.reminderMinutes
         if (intent.action == AndroidReminderAlarm.ACTION && minutes != null) {
-            Reminders.message(graph.repository)?.let { show(context, it) }
+            val accent = graph.repository.progress.value.settings.accent.light.toInt()
+            Reminders.message(graph.repository)?.let { show(context, it, accent) }
         }
         graph.reminders.schedule(minutes)
         // Once a day anyway: a good moment to show the new day on the widget.
         DansklyWidget.refresh(context)
     }
 
-    private fun show(context: Context, message: ReminderMessage) {
+    private fun show(context: Context, message: ReminderMessage, accent: Int) {
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, "Щоденне нагадування", NotificationManager.IMPORTANCE_DEFAULT))
-        val open = PendingIntent.getActivity(
+        val app = Intent(context, DansklyActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val open = PendingIntent.getActivity(context, 0, app, PendingIntent.FLAG_IMMUTABLE)
+        // «Почати сесію» opens the app straight in the first step of today's session.
+        val start = PendingIntent.getActivity(
             context,
-            0,
-            Intent(context, DansklyActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-            PendingIntent.FLAG_IMMUTABLE,
+            1,
+            Intent(app).putExtra(DansklyActivity.START_SESSION, true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val notification = Notification.Builder(context, CHANNEL)
+            // The «d.» of the app icon, tinted in the learner's theme colour.
             .setSmallIcon(R.drawable.ic_notification)
+            .setColor(accent)
             .setContentTitle(message.title)
             .setContentText(message.text)
-            .setStyle(Notification.BigTextStyle().bigText(message.text))
+            .setStyle(Notification.BigTextStyle().bigText(message.details))
             .setContentIntent(open)
+            .addAction(Notification.Action.Builder(null, "▶ Почати сесію", start).build())
             .setAutoCancel(true)
             .build()
         manager.notify(NOTIFICATION_ID, notification)

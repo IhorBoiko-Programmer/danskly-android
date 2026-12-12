@@ -15,8 +15,11 @@ fun interface ReminderAlarm {
     }
 }
 
-/** What the daily reminder says. */
-data class ReminderMessage(val title: String, val text: String)
+/**
+ * What the daily reminder says: a [title] that changes from day to day, a short [text] for the collapsed
+ * notification and a longer [details] with the word of the day when it is pulled open.
+ */
+data class ReminderMessage(val title: String, val text: String, val details: String = text)
 
 object Reminders {
     /** Times offered in Settings, in minutes after midnight. */
@@ -32,22 +35,37 @@ object Reminders {
         return (if (today.isAfter(now)) today else today.plusDays(1)).toInstant().toEpochMilli()
     }
 
-    /** Today's reminder, or null when today's goal is already reached (no need to nag). */
+    /**
+     * Today's reminder, or null when today's goal is already reached (no need to nag).
+     * A streak at risk comes first; otherwise the title takes turns day by day, so it never feels like the same alarm.
+     */
     fun message(repo: LearningRepository): ReminderMessage? {
         if (repo.dayComplete()) return null
         val due = repo.dueWords().size
         val fresh = repo.newWordsToday().count { it.danish !in repo.progress.value.cards }
         val streak = repo.currentStreak()
-        val parts = buildList {
-            when {
-                due > 0 -> add("$due ${words(due)} чекають на повторення")
-                fresh > 0 -> add("$fresh нових ${words(fresh)} на сьогодні")
-                else -> add("Кілька хвилин практики — і мета дня виконана")
+        val left = repo.tasksLeft().size
+        val word = repo.wordOfDay()
+        val title = if (streak > 1) {
+            "🔥 Серія $streak дн. — не дай їй згаснути"
+        } else {
+            when (Math.floorMod(repo.today().toEpochDay(), TITLES)) {
+                0L -> "Hej! 👋 Час для данської"
+                1L -> "☕ П'ять хвилин данської?"
+                2L -> "📖 Слово дня: ${word.display}"
+                else -> "🇩🇰 Klar? Твоя сесія чекає"
             }
-            if (streak > 1) add("зроби завдання дня, щоб не перервати серію: $streak дн. 🔥")
         }
-        return ReminderMessage("Час для данської 🇩🇰", parts.joinToString(" · "))
+        val what = when {
+            due > 0 -> "$due ${words(due)} на повторення"
+            fresh > 0 -> "$fresh нових ${words(fresh)}"
+            else -> "Кілька хвилин практики"
+        }
+        val text = "$what · ще $left з 4 завдань"
+        return ReminderMessage(title, text, "$text\n\n🇩🇰 ${word.display} — ${word.ukrainian}")
     }
+
+    private const val TITLES = 4L
 
     private fun words(n: Int): String = when {
         n % 10 == 1 && n % 100 != 11 -> "слово"

@@ -43,8 +43,14 @@ class ReminderReceiverTest {
         graph(20 * 60)
         receive(AndroidReminderAlarm.ACTION)
         val shown = notifications.single()
-        assertEquals("Час для данської 🇩🇰", shown.extras.getString("android.title"))
-        assertEquals("10 нових слів на сьогодні", shown.extras.getString("android.text"))
+        val g = (app as DansklyApplication).graph()
+        val message = app.danskly.core.reminder.Reminders.message(g.repository)!!
+        assertEquals(message.title, shown.extras.getString("android.title"))
+        assertEquals("10 нових слів · ще 4 з 4 завдань", shown.extras.getString("android.text"))
+        // Pulled open it shows the word of the day; the button starts today's session.
+        assertEquals(message.details, shown.extras.getCharSequence("android.bigText").toString())
+        assertEquals("▶ Почати сесію", shown.actions.single().title.toString())
+        assertEquals(g.repository.progress.value.settings.accent.light.toInt(), shown.color)
         assertNotNull(shown.contentIntent)
         assertNotNull(app.getSystemService(NotificationManager::class.java).getNotificationChannel(ReminderReceiver.CHANNEL))
         assertTrue(alarms.nextScheduledAlarm!!.triggerAtTime > now)

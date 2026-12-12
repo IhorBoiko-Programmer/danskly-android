@@ -58,6 +58,41 @@ class MainActivityTest {
     }
 
     @Test
+    fun theRemindersButtonOpensTodaysSession() {
+        val app = ApplicationProvider.getApplicationContext<DansklyApplication>()
+        val graph = testGraph()
+        app.graph = graph
+        val start = android.content.Intent(app, DansklyActivity::class.java).putExtra(DansklyActivity.START_SESSION, true)
+        ActivityScenario.launch<DansklyActivity>(start).use { scenario ->
+            compose.waitForIdle()
+            // Straight into the first step, without the welcome screen.
+            assertEquals(Route.Review, graph.navigator.current)
+            assertTrue(graph.session.active.value)
+            // Tapped again while the app is open: the session goes on from its next step.
+            graph.navigator.home()
+            scenario.onActivity { it.onNewIntent(start) }
+            assertEquals(Route.Review, graph.navigator.current)
+            // A plain open changes nothing.
+            graph.navigator.home()
+            scenario.onActivity { it.onNewIntent(android.content.Intent(app, DansklyActivity::class.java)) }
+            assertEquals(Route.Home, graph.navigator.current)
+        }
+    }
+
+    @Test
+    fun theButtonWaitsUntilTheAppIsSetUp() {
+        val app = ApplicationProvider.getApplicationContext<DansklyApplication>()
+        val graph = testGraph()
+        graph.repository.updateSettings { it.copy(onboarded = false) }
+        app.graph = graph
+        val start = android.content.Intent(app, DansklyActivity::class.java).putExtra(DansklyActivity.START_SESSION, true)
+        ActivityScenario.launch<DansklyActivity>(start).use {
+            compose.waitForIdle()
+            assertEquals(false, graph.session.active.value)
+        }
+    }
+
+    @Test
     fun leavingTheAppInDecemberPutsTheHatOnTheIcon() {
         val app = ApplicationProvider.getApplicationContext<DansklyApplication>()
         val december = FixedClock(LocalDate.of(2026, 12, 3).toEpochDay() * FixedClock.DAY_MILLIS)

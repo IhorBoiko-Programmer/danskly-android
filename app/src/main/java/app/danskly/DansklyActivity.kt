@@ -1,6 +1,7 @@
 package app.danskly
 
 import android.app.Application
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -31,7 +32,27 @@ class DansklyActivity : ComponentActivity() {
         val graph = (application as DansklyApplication).graph()
         // The welcome screen shows on a fresh start, not when the screen rotates.
         val fresh = savedInstanceState == null
-        setContent { DansklyApp(graph, showIntro = fresh) }
+        setContent { DansklyApp(graph, showIntro = fresh && !startsSession(intent)) }
+        if (fresh) openSession(intent)
+    }
+
+    /** The app is already open and the reminder's «Почати сесію» was tapped. */
+    public override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openSession(intent)
+    }
+
+    private fun startsSession(intent: Intent?) = intent?.getBooleanExtra(START_SESSION, false) == true
+
+    /** From the reminder: straight into the first step of today's session (once the learner has set up the app). */
+    private fun openSession(intent: Intent?) {
+        val graph = (application as DansklyApplication).graph()
+        if (startsSession(intent) && graph.repository.progress.value.settings.onboarded) graph.session.start()
+    }
+
+    companion object {
+        /** Extra of the reminder's «Почати сесію» button. */
+        const val START_SESSION = "app.danskly.START_SESSION"
     }
 
     /** Back in the app: the voice engine reconnects if it lost its voices, and new voices show up. */
