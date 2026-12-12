@@ -401,6 +401,14 @@ class WordDetailsScreenTest : UiTest() {
     }
 
     @Test
+    fun aPhraseHasNoGrammarExamplesForItsFirstWord() {
+        // «Jeg skal ikke forstyrre mere» used to get every grammar sentence with «jeg».
+        launch(Route.WordDetails("Jeg skal ikke forstyrre mere"))
+        assertTrue(exists("Jeg skal ikke forstyrre mere", substring = true))
+        assertFalse(exists("Приклади з граматики"))
+    }
+
+    @Test
     fun verbShowsAllTensesAiDetailsAndGrammarExamples() {
         launch(Route.WordDetails("at gå"), aiGraph())
         assertTrue(exists("Часи"))

@@ -100,7 +100,10 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
         if (graph.isAiConfigured && !loading) {
             SecondaryButton(if (details != null) "Інші приклади" else "Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 10.dp)) { load() }
         }
-        val local = graph.forms.examplesWith(forms?.spellings ?: listOf(word.verbBase.substringBefore(" ")))
+        // Grammar examples only for the word itself: a phrase without forms gets none, since its first word
+        // (often «jeg» or «det») would match sentences that have nothing to do with it.
+        val spellings = forms?.spellings ?: listOf(word.verbBase.trim()).filter { ' ' !in it }
+        val local = graph.forms.examplesWith(spellings)
         if (local.isNotEmpty()) {
             SectionTitle("Приклади з граматики")
             Glass(padding = 12.dp) { local.forEach { ExampleRow(it.example.danish, it.example.ukrainian, tag = it.section) } }
