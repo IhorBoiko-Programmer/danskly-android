@@ -521,7 +521,6 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val speaker = LocalSpeaker.current
     val scope = rememberCoroutineScope()
     val pool = remember { repo.wordsIn(topic) }
-    val color = remember { if (topic == LearningRepository.HARD_WORDS) TileColors.quiz.first else topicColor(repo, topic) }
     fun pick(previous: Word?): Word {
         val weighted = pool.filter { it != previous }.flatMap { w -> List(5 - progress.boxOf(w).coerceAtMost(4)) { w } }
         return (weighted.ifEmpty { pool }).random(graph.random)
@@ -538,7 +537,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
 
     ScreenColumn {
         val cardExample = repo.content.details[word.danish]?.examples?.firstOrNull()
-        FlipCard(word, flipped, color, cardExample) { flipped = !flipped }
+        FlipCard(word, flipped, cardExample) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             SpeakPair(word.display, big = true)
             Chip("Автоозвучення", selected = auto) {
@@ -591,7 +590,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         lastAnswer?.let { (text, correct) ->
             Text(text, Modifier.fillMaxWidth().padding(top = 12.dp).testTag("last-answer"), color = if (correct) p.ok else p.bad, fontSize = 13.sp, textAlign = TextAlign.Center)
         }
-        WordLevel(progress.boxOf(word), color)
+        // Dots in the theme's colour, like the card's outline.
+        WordLevel(progress.boxOf(word), p.accent)
         Subtitle("Вивчено ${pool.count { progress.isKnown(it) }} з ${pool.size}", Modifier.padding(top = 4.dp), center = true)
     }
 }

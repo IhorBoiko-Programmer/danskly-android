@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -42,7 +41,6 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
-import app.danskly.feature.words.topicColor
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Flame
@@ -172,7 +170,7 @@ fun ReviewScreen(graph: AppGraph) {
         if (autoSpeak && !flipped) LaunchedEffect(word, done) { speaker.speak(word.display) }
         ProgressLine(done / total.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
         Subtitle("$done з $total" + if (word.danish !in repo.progress.value.cards) " · нове слово" else "", Modifier.padding(top = 6.dp), center = true)
-        FlipCard(word, flipped, topicColor(repo, word.topic), repo.content.details[word.danish]?.examples?.firstOrNull()) { flipped = !flipped }
+        FlipCard(word, flipped, repo.content.details[word.danish]?.examples?.firstOrNull()) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
         if (flipped) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
@@ -202,13 +200,13 @@ fun ReviewScreen(graph: AppGraph) {
  * The card has the colour of the word's topic group: lighter on the front, deeper on the back.
  */
 @Composable
-fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample? = null, onFlip: () -> Unit) {
+fun FlipCard(word: Word, flipped: Boolean, example: LabeledExample? = null, onFlip: () -> Unit) {
     val turn = animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
     // Past the middle of the turn the back is showing. Read once per side, not on every frame of the turn.
     val backShowing by remember { derivedStateOf { turn.value > HALF_TURN / 2 } }
     val p = LocalPalette.current
     val shape = RoundedCornerShape(24.dp)
-    // Plain glass like the home tiles, with an outline in the topic's colour. Both sides are laid out at once,
+    // Plain glass like the home tiles, with an outline in the theme's colour (green theme, green card). Both sides are laid out at once,
     // so the card keeps one height through the turn and nothing below it jumps; the angle is only drawn.
     Box(
         Modifier
@@ -224,7 +222,7 @@ fun FlipCard(word: Word, flipped: Boolean, color: Color, example: LabeledExample
             }
             .clip(shape)
             .background(p.glass)
-            .border(1.5.dp, color.copy(alpha = EDGE), shape)
+            .border(1.5.dp, p.accent.copy(alpha = EDGE), shape)
             .clickable(onClickLabel = "Перевернути картку", onClick = onFlip)
             .padding(vertical = 48.dp, horizontal = 20.dp)
             .testTag("flip-card"),
