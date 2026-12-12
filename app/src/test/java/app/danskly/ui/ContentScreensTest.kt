@@ -51,8 +51,8 @@ class ReadingScreensTest : UiTest() {
         assertTrue(exists("Результат: 3 з 3"))
         assertTrue(exists("Усе правильно!"))
         assertEquals(3, graph.repository.progress.value.readingScores[1])
-        click("Ще раз")
-        text("Перевірити відповіді").assertIsNotEnabled()
+        click("На головну")
+        assertEquals(Route.Home, graph.navigator.current)
     }
 
     @Test

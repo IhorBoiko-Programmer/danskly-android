@@ -140,10 +140,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
                 Text(if (score == text.questions.size) "Усе правильно!" else "Перечитай або переслухай текст і подивись, де відповідь.", color = p.ink)
             }
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton("Ще раз", Modifier.weight(1f)) {
-                    answers.clear()
-                    checked = false
-                }
+                SecondaryButton("На головну", Modifier.weight(1f)) { graph.navigator.home() }
                 PrimaryButton("Наступний текст", Modifier.weight(1f)) { graph.navigator.replace(Route.Reading((index + 1) % repo.content.reading.size)) }
             }
         } else {
