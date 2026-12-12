@@ -240,6 +240,10 @@ class ScreenshotTest : UiTest() {
     @Test fun writingList() = shoot("20_writing_list", Route.WritingList)
     @Test fun writing() = shoot("21_writing", Route.Writing(3)) { click("Приклад відповіді") }
     @Test fun tutor() = shoot("22_tutor", Route.Tutor) { click("Розмова: подорожі") }
+    @Test fun tutorStart() = shoot("22c_tutor_start", Route.Tutor) {
+        click("Розмова: подорожі")
+        clickTag("new-chat")
+    }
     @Test fun speaking() = shoot("19d_speaking", Route.Speaking) {
         activityResults.answer = { input ->
             val said = (input as android.content.Intent).getStringExtra(android.speech.RecognizerIntent.EXTRA_PROMPT)!!
@@ -367,6 +371,10 @@ class ScreenshotTest : UiTest() {
     @Test fun writingListDark() = shoot("20_writing_list", Route.WritingList, dark = true)
     @Test fun writingDark() = shoot("21_writing", Route.Writing(3), dark = true) { click("Приклад відповіді") }
     @Test fun tutorDark() = shoot("22_tutor", Route.Tutor, dark = true) { click("Розмова: подорожі") }
+    @Test fun tutorStartDark() = shoot("22c_tutor_start", Route.Tutor, dark = true) {
+        click("Розмова: подорожі")
+        clickTag("new-chat")
+    }
     @Test fun searchDark() = shoot("25_search", Route.Search, dark = true) {
         compose.onNodeWithTag("search-field").performTextInput("rejse")
     }
