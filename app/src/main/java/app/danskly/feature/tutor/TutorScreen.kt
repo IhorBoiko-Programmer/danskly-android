@@ -21,6 +21,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,7 +42,10 @@ import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.GroupedList
+import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
@@ -49,6 +53,7 @@ import app.danskly.ui.components.ReportAi
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.TypingDots
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.flow.catch
@@ -63,6 +68,10 @@ fun TutorScreen(graph: AppGraph) {
     val failed = remember { mutableStateListOf<Int>() }
     var input by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
+    var allChats by remember { mutableStateOf(false) }
+    // The saved chat this one continues (null until the first answer of a new chat is saved).
+    var chatId by remember { mutableStateOf<Long?>(null) }
+    val chats = graph.repository.progress.collectAsState().value.chats
 
     fun send(text: String) {
         if (text.isBlank() || busy) return
@@ -78,6 +87,8 @@ fun TutorScreen(graph: AppGraph) {
                     messages[messages.lastIndex] = ChatMessage(Role.ASSISTANT, (e as? AiException)?.message ?: e.message.orEmpty())
                 }
                 .collect { messages[messages.lastIndex] = ChatMessage(Role.ASSISTANT, it) }
+            // Kept after every answer, so the learner can come back to it; failed answers are not kept.
+            chatId = graph.repository.saveChat(chatId, messages.filterIndexed { i, _ -> i !in failed })
             busy = false
         }
     }
@@ -90,6 +101,27 @@ fun TutorScreen(graph: AppGraph) {
         }
         if (messages.isEmpty()) {
             Subtitle("Пиши данською чи українською — тренер відповість, виправить і пояснить")
+            if (chats.isNotEmpty()) {
+                // Earlier chats, the latest first: tap to go on where you stopped.
+                SectionTitle("Продовжити розмову")
+                GroupedList(if (allChats) chats else chats.take(SHOWN_CHATS)) { chat ->
+                    ListRow("💬", chat.title, plural(chat.messages.size, "повідомлення", "повідомлення", "повідомлень"), p.accent) {
+                        messages.clear()
+                        messages.addAll(chat.messages)
+                        failed.clear()
+                        chatId = chat.id
+                    }
+                }
+                if (chats.size > SHOWN_CHATS && !allChats) {
+                    Text(
+                        "Усі розмови (${chats.size}) ›",
+                        Modifier.padding(top = 8.dp).clip(RoundedCornerShape(50)).clickable { allChats = true }.padding(horizontal = 6.dp, vertical = 4.dp).testTag("all-chats"),
+                        color = p.accent,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
             SectionTitle("З чого почати")
             // The ready-made starters as even cards, two by two, each saying what will happen.
             AiTasks.chatStarters.zip(STARTER_LOOKS).withIndex().chunked(2).forEach { row ->
@@ -102,6 +134,25 @@ fun TutorScreen(graph: AppGraph) {
             }
         } else {
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.End) {
+                // A saved chat can be deleted from the history.
+                chatId?.let { id ->
+                    Text(
+                        "Видалити",
+                        Modifier
+                            .clip(RoundedCornerShape(50))
+                            .clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button) {
+                                graph.repository.deleteChat(id)
+                                messages.clear()
+                                failed.clear()
+                                chatId = null
+                            }
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .testTag("delete-chat"),
+                        color = p.bad,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
                 Text(
                     "＋ Нова розмова",
                     Modifier
@@ -109,6 +160,7 @@ fun TutorScreen(graph: AppGraph) {
                         .clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button) {
                             messages.clear()
                             failed.clear()
+                            chatId = null
                         }
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("new-chat"),
@@ -195,7 +247,7 @@ private fun RowScope.StarterCard(emoji: String, title: String, note: String, col
             .fillMaxHeight()
             .clip(shape)
             .background(p.glass)
-            .border(1.dp, color.copy(alpha = STARTER_EDGE), shape)
+            .border(1.dp, tileEdge(), shape)
             .clickable(onClickLabel = title, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(14.dp),
     ) {
@@ -207,4 +259,5 @@ private fun RowScope.StarterCard(emoji: String, title: String, note: String, col
     }
 }
 
-private const val STARTER_EDGE = 0.45f
+/** How many earlier chats show before «Усі розмови». */
+private const val SHOWN_CHATS = 3

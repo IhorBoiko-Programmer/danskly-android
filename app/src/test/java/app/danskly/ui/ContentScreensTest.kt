@@ -211,6 +211,42 @@ class TutorScreenTest : UiTest() {
     }
 
     @Test
+    fun earlierChatsCanBeContinuedAndDeleted() {
+        val g = testGraph(ai = FakeAiClient.smart().apply { streamParts = listOf("Hej! ", "Hvordan ", "går det?") })
+        launch(Route.Tutor, g)
+        assertFalse(exists("Продовжити розмову"))
+        click("Розмова: подорожі")
+        assertTrue(exists("Hej! Hvordan går det?"))
+        clickTag("new-chat")
+        // The chat is kept: its first message names it, and it opens where it stopped.
+        assertTrue(exists("Продовжити розмову"))
+        val chat = g.repository.progress.value.chats.single()
+        assertTrue(exists("2 повідомлення"))
+        click(chat.title)
+        assertEquals(2, compose.onAllNodes(tagStartsWith("message:")).fetchSemanticsNodes().size)
+        // Going on adds to the same chat instead of a new one.
+        tag("chat-input").performTextInput("Godt, tak!")
+        clickTag("send")
+        assertEquals(1, g.repository.progress.value.chats.size)
+        assertEquals(4, g.repository.progress.value.chats.single().messages.size)
+        clickTag("delete-chat")
+        assertTrue(g.repository.progress.value.chats.isEmpty())
+        assertFalse(exists("Продовжити розмову"))
+    }
+
+    @Test
+    fun manyChatsShowTheLatestFirst() {
+        val g = testGraph()
+        repeat(5) { g.repository.saveChat(it + 1L, listOf(app.danskly.core.ai.ChatMessage(app.danskly.core.ai.Role.USER, "Chat $it"))) }
+        launch(Route.Tutor, g)
+        assertTrue(exists("Chat 4"))
+        assertFalse(exists("Chat 0"))
+        clickTag("all-chats")
+        assertTrue(exists("Chat 0"))
+        assertFalse(has("all-chats"))
+    }
+
+    @Test
     fun errorsAppearAsAMessage() {
         launch(Route.Tutor, testGraph(ai = FakeAiClient(error = AiErrorKind.UNAVAILABLE)))
         click("Вправа на переклад")

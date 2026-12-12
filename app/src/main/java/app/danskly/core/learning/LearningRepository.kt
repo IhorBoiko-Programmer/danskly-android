@@ -1,5 +1,8 @@
 package app.danskly.core.learning
 
+import app.danskly.core.ai.ChatMessage
+import app.danskly.core.ai.SavedChat
+import app.danskly.core.ai.TutorChats
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.Question
 import app.danskly.core.exercise.forReview
@@ -164,6 +167,15 @@ class LearningRepository(
         if (skill == WordsSkill.ALWAYS || (skill == WordsSkill.IF_SEEN && seen)) recordSkill(Skill.WORDS, correct)
         recordAction()
     }
+
+    /** Saves a tutor chat (a new one when [id] is null) and returns its id, to keep saving it as it goes on. */
+    fun saveChat(id: Long?, messages: List<ChatMessage>): Long {
+        val chat = SavedChat(id ?: clock.nowMillis(), messages)
+        update { it.copy(chats = TutorChats.save(it.chats, chat)) }
+        return chat.id
+    }
+
+    fun deleteChat(id: Long) = update { it.copy(chats = TutorChats.delete(it.chats, id)) }
 
     /** One answer towards «Мої навички». */
     fun recordSkill(skill: Skill, correct: Boolean) = update { p ->

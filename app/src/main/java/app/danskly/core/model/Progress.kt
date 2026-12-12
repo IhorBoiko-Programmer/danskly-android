@@ -93,6 +93,8 @@ data class Progress(
     val customWords: List<Word> = emptyList(),
     val wordDetails: Map<String, WordDetails> = emptyMap(),
     val exampleSentences: Map<String, Example> = emptyMap(),
+    /** Chats with the AI tutor, the newest first (see [app.danskly.core.ai.TutorChats]). */
+    val chats: List<app.danskly.core.ai.SavedChat> = emptyList(),
     val settings: Settings = Settings(),
     /** Learning actions per day ("2026-11-29" → 14), the last [HISTORY_DAYS] days. */
     val history: Map<String, Int> = emptyMap(),

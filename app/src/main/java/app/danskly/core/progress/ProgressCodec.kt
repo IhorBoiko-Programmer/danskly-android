@@ -1,5 +1,8 @@
 package app.danskly.core.progress
 
+import app.danskly.core.ai.ChatMessage
+import app.danskly.core.ai.Role
+import app.danskly.core.ai.SavedChat
 import app.danskly.core.exercise.ChoiceQuestion
 import app.danskly.core.exercise.Question
 import app.danskly.core.exercise.TilesQuestion
@@ -68,6 +71,7 @@ object ProgressCodec {
             "goalDays" to p.goalDays.sorted(),
             "removed" to p.removedWords.sorted(),
             "skills" to p.skillLog,
+            "chats" to p.chats.map { c -> json("id" to c.id, "m" to c.messages.map { m -> json("r" to m.role.wire, "t" to m.content) }) },
             "settings" to p.settings.let {
                 json(
                     "voice" to it.voiceName,
@@ -144,6 +148,16 @@ object ProgressCodec {
             goalDays = o.strings("goalDays").toSet(),
             removedWords = o.strings("removed").toSet(),
             skillLog = o.child("skills")?.fields.orEmpty().mapNotNull { (k, v) -> (v as? JsonValue.Str)?.let { k to it.value } }.toMap(),
+            chats = o.list("chats").mapNotNull { c ->
+                val x = c as? JsonValue.Obj ?: return@mapNotNull null
+                SavedChat(
+                    x.long("id"),
+                    x.list("m").mapNotNull { m ->
+                        val y = m as? JsonValue.Obj ?: return@mapNotNull null
+                        ChatMessage(if (y.str("r") == Role.USER.wire) Role.USER else Role.ASSISTANT, y.str("t"))
+                    },
+                )
+            },
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),
