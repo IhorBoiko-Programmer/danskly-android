@@ -170,7 +170,6 @@ private fun TopicCount(known: Int, words: List<Word>) {
         // Everything centred: the count, the bar and the levels under it.
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("$known з $total", color = p.ink, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-            Text("вивчено · усі слова теми", color = p.muted, fontSize = 14.sp)
             Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
                 if (total > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(known / total.toFloat()).clip(RoundedCornerShape(50)).background(p.accent))
             }

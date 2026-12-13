@@ -124,7 +124,7 @@ class LevelsScreensTest : UiTest() {
         assertEquals(words.sortedBy { it.level }, words)
         assertEquals(setOf(1, 2, 3), words.map { it.level }.toSet())
         assertTrue(exists("0 з ${words.size}"))
-        assertTrue(exists("вивчено · усі слова теми"))
+        assertFalse(exists("вивчено", substring = true))
         assertTrue(has("topic-levels"))
         assertTrue(exists("Легші слова — першими"))
         assertFalse(has("all-levels"))
