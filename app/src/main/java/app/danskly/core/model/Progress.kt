@@ -142,8 +142,11 @@ data class Progress(
     fun hasPassed(topic: String, words: List<Word>): Boolean {
         if (words.isEmpty()) return false
         val passed = passedWords[topic] ?: return passedTopics[topic] == words.size
-        // Any word the topic did not have at the test (added later, or from another level) opens it again.
-        return words.all { it.danish in passed }
+        // A word the topic did not have at the test opens it again (one the learner added, a new word of the same
+        // level). Words of a level the test did not cover do not: tests passed when topics showed one level only stay passed.
+        val tested = words.filter { it.danish in passed }.map { it.level }.toSet()
+        if (tested.isEmpty()) return false
+        return words.all { it.danish in passed || (!it.isCustom && it.level !in tested) }
     }
 
     fun boxOf(word: Word): Int = cards[word.danish]?.box ?: 0

@@ -336,6 +336,22 @@ class LearningRepositoryTest {
     }
 
     @Test
+    fun aTestPassedWhenTopicsShowedOneLevelStaysPassed() {
+        val a1 = Word("tog", "потяг", "T", Article.ET, level = 1)
+        val a2 = Word("rejse", "подорож", "T", Article.EN, level = 2)
+        val a2new = Word("rute", "маршрут", "T", Article.EN, level = 2)
+        val mine = Word("min", "моє", "T", isCustom = true, level = 2)
+        val p = app.danskly.core.model.Progress(passedWords = mapOf("T" to setOf("rejse")))
+        // Passed with the level-2 words: the level-1 words shown now do not take it away…
+        assertTrue(p.hasPassed("T", listOf(a1, a2)))
+        // …but a new word of the tested level, or one the learner added, opens it again.
+        assertFalse(p.hasPassed("T", listOf(a1, a2, a2new)))
+        assertFalse(p.hasPassed("T", listOf(a2, mine)))
+        // A test with none of the topic's words does not count.
+        assertFalse(p.hasPassed("T", listOf(a1)))
+    }
+
+    @Test
     fun topicsPassedBeforeWordListsWereKeptCountExactly() {
         val words = listOf(bog)
         assertTrue(app.danskly.core.model.Progress(passedTopics = mapOf("T" to 1)).hasPassed("T", words))
