@@ -11,6 +11,7 @@ import app.danskly.core.learning.learnTopic
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.feature.home.greetingFor
+import app.danskly.support.FakeAiClient
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
 import org.junit.Assert.assertEquals
@@ -343,11 +344,54 @@ class RuleScreenTest : UiTest() {
         val rule = graph.repository.content.grammar[2].rules[0]
         assertTrue(exists(rule.title))
         compose.onNodeWithTag("title").assertTextEquals("Правило")
-        click("Потренуватися: встав слово")
-        assertEquals(Route.Exercise(ExerciseType.GAP), graph.navigator.current)
+        click("Потренувати це правило")
+        assertEquals(Route.RulePractice(2, 0), graph.navigator.current)
         clickTag("back")
         click("Усі правила розділу", substring = true)
         assertEquals(Route.GrammarSection(2), graph.navigator.current)
+    }
+
+    @Test
+    fun practisesTheRuleWithItsOwnSentencesAndTheAis() {
+        launch(Route.RulePractice(0, 0))
+        val rule = graph.repository.content.grammar[0].rules[0]
+        val own = graph.exerciseGenerator().forRule(rule).size
+        // Its own tasks and the AI's two good ones (the one without a gap is dropped).
+        assertTrue(exists("1 з ${own + 2}", substring = true))
+        assertEquals("Тренування правила", titleOf(Route.RulePractice(0, 0), graph))
+    }
+
+    @Test
+    fun withoutTheAiOnlyTheRulesOwnSentences() {
+        val g = testGraph(serverUrl = "")
+        launch(Route.RulePractice(0, 0), g)
+        val own = g.exerciseGenerator().forRule(g.repository.content.grammar[0].rules[0]).size
+        assertTrue(exists("1 з $own", substring = true))
+    }
+
+    @Test
+    fun whileTheAiWorksAndWhenItFails() {
+        val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val ai = FakeAiClient.smart().apply { this.gate = gate }
+        val g = testGraph(ai = ai)
+        launch(Route.RulePractice(0, 0), g)
+        assertTrue(has("rule-loading"))
+        ai.error = app.danskly.core.ai.AiErrorKind.NETWORK
+        gate.complete(Unit)
+        compose.waitForIdle()
+        val own = g.exerciseGenerator().forRule(g.repository.content.grammar[0].rules[0]).size
+        assertTrue(exists("1 з $own", substring = true))
+    }
+
+    @Test
+    fun aRuleOfTablesWithoutTheAiFallsBackToGaps() {
+        val g = testGraph(serverUrl = "")
+        val (s, r) = g.repository.content.grammar.withIndex().flatMap { (si, sec) -> sec.rules.indices.map { si to it } }
+            .first { (si, ri) -> g.exerciseGenerator().forRule(g.repository.content.grammar[si].rules[ri]).isEmpty() }
+        launch(Route.RulePractice(s, r), g)
+        assertTrue(exists("Для цього правила поки немає окремих завдань."))
+        click("Потренуватися: встав слово")
+        assertEquals(Route.Exercise(ExerciseType.GAP), g.navigator.current)
     }
 }
 

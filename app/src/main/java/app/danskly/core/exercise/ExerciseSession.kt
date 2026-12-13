@@ -30,7 +30,7 @@ data class SessionState(
 
 /**
  * A run of [length] questions of one type. Keeps the score and the mistakes,
- * and never asks the same prompt twice in a row.
+ * and does not ask the same thing twice in one session (the same prompt, or the same word or sentence).
  */
 class ExerciseSession(
     val type: ExerciseType,
@@ -45,6 +45,7 @@ class ExerciseSession(
     var verdict: Verdict? = null
         private set
     private val mistakeList = mutableListOf<Mistake>()
+    private val asked = mutableSetOf<String>()
     val mistakes: List<Mistake> get() = mistakeList
 
     val isAnswered: Boolean get() = verdict != null
@@ -69,9 +70,10 @@ class ExerciseSession(
         }
         index++
         verdict = null
+        asked += keysOf(question)
         var candidate = generator.next(type)
         var tries = 0
-        while (promptOf(candidate) == promptOf(question) && tries++ < MAX_RETRIES) candidate = generator.next(type)
+        while (keysOf(candidate).any { it in asked } && tries++ < MAX_RETRIES) candidate = generator.next(type)
         question = candidate
     }
 
@@ -84,7 +86,10 @@ class ExerciseSession(
 
     companion object {
         const val DEFAULT_LENGTH = 10
-        private const val MAX_RETRIES = 6
+        private const val MAX_RETRIES = 30
+
+        /** What makes two questions the same: the prompt, or the word or sentence it is about. */
+        private fun keysOf(q: Question): List<String> = listOf("p:" + promptOf(q), "s:" + q.speak)
 
         /** How a question is listed: a dictation by its task, so the list does not give the sentence away. */
         fun titleOf(q: Question): String = if (q is TypingQuestion && q.audio != null) q.prompt else promptOf(q)

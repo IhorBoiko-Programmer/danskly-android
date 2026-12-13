@@ -88,6 +88,12 @@ class FakeAiClient(
     }
 
     companion object {
+        /** Gap tasks for a rule: two good ones and one without a gap, which the app must drop. */
+        const val RULE_TASKS_JSON =
+            """[{"gap":"Jeg har ___ hund.","answer":"en","wrong":["et","den","de"],"uk":"У мене є собака.","why":"hund — спільного роду."},""" +
+                """{"gap":"Vi bor i ___ hus.","answer":"et","wrong":["en","den"],"uk":"Ми живемо в будинку.","why":"hus — середнього роду."},""" +
+                """{"gap":"Uden hul.","answer":"x","wrong":["a","b","c"]}]"""
+
         const val DETAILS_JSON =
             """{"pos":"іменник","usage":"Вживається в подорожах.","forms":[["Однина","en kuffert"],["Множина","kufferter"]],""" +
                 """"examples":[{"label":"Аеропорт","da":"Min kuffert er tung.","uk":"Моя валіза важка."}],"phrases":[{"da":"pakke kufferten","uk":"пакувати валізу"}]}"""
@@ -99,6 +105,7 @@ class FakeAiClient(
                 prompt.contains("розпізнаний з фото") -> FakeTextReader.SAMPLE
                 prompt.contains("вибрав із данського тексту") -> """["en beboer|мешканець","en ulejlighed|незручність","at lukke|закривати"]"""
                 prompt.contains("8 нових данських слів і 4 корисні вирази") -> """["en billetautomat|квитковий автомат","Hvor ligger gaten?|Де вихід на посадку?"]"""
+                prompt.contains("ТІЛЬКИ на це правило") -> RULE_TASKS_JSON
                 prompt.contains("одне коротке речення") -> """{"da":"Jeg læser en bog.","uk":"Я читаю книгу."}"""
                 prompt.contains("Переклади українською") -> "Шановні слухачі курсів"
                 else -> "Hej! Jeg er din dansklærer."

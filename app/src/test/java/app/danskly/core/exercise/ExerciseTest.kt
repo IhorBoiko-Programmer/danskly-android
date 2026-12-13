@@ -261,4 +261,45 @@ class ExerciseSessionTest {
         assertEquals("hus", (s.question as ChoiceQuestion).prompt)
         assertEquals(ExerciseSession.DEFAULT_LENGTH, 10)
     }
+
+    @Test
+    fun neverAsksTheSameWordTwiceInOneSession() {
+        fun q(prompt: String, speak: String) = ChoiceQuestion("Множина", prompt, null, listOf("a", "b"), "a", speak)
+        // The 1st and the 3rd question of a session used to be the same; the same word with another prompt counts too.
+        val source = ListSource(listOf(q("et menneske → множина", "menneske"), q("et hus → множина", "hus"), q("et menneske → означена", "menneske"), q("en bog → множина", "bog")))
+        val s = ExerciseSession(ExerciseType.NOUN, source, 3)
+        val asked = (1..3).map {
+            val prompt = (s.question as ChoiceQuestion).prompt
+            s.answerChoice("a")
+            s.next()
+            prompt
+        }
+        assertEquals(listOf("et menneske → множина", "et hus → множина", "en bog → множина"), asked)
+        assertTrue(s.isFinished)
+    }
+
+    @Test
+    fun dictationAsksForRealWordsNotLittlePhrases() {
+        val words = listOf(Word("nej da", "та ні", "T"), Word("ja", "так", "T"), Word("bog", "книга", "T", Article.EN), Word("at arbejde", "працювати", "T"))
+        val g = ExerciseGenerator(content.copy(grammar = emptyList()), { words }, { false }, Random(3))
+        val asked = (1..30).map { (g.next(ExerciseType.DICTATION) as TypingQuestion).accepted.single() }.toSet()
+        assertEquals(setOf("en bog", "at arbejde"), asked)
+        // With no such word at all, any word is still better than no dictation.
+        val tiny = ExerciseGenerator(content.copy(grammar = emptyList()), { listOf(Word("ja", "так", "T")) }, { false }, Random(3))
+        assertEquals("ja", (tiny.next(ExerciseType.DICTATION) as TypingQuestion).accepted.single())
+    }
+
+    @Test
+    fun practiceOfOneRuleUsesOnlyItsOwnSentences() {
+        val g = ExerciseGenerator(content, { content.words }, { false }, Random(1))
+        val rule = content.grammar[0].rules[0]
+        val questions = g.forRule(rule)
+        assertTrue(questions.isNotEmpty())
+        val own = rule.examples.map { it.danish.replace("*", "").trim() }.toSet()
+        assertTrue(questions.all { it.speak in own })
+        assertEquals(questions.size, questions.map { it.speak }.toSet().size)
+        // A rule of tables only has nothing of its own.
+        assertTrue(content.grammar.flatMap { it.rules }.any { g.forRule(it).isEmpty() })
+        assertTrue(questions.any { it is ChoiceQuestion } || questions.any { it is TilesQuestion })
+    }
 }

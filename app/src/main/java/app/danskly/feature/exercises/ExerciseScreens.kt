@@ -51,9 +51,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.exam.ExamLevel
+import app.danskly.core.ai.AiException
+import app.danskly.core.ai.AiTasks
+import app.danskly.core.ai.ChatMessage
+import app.danskly.core.ai.Role as ChatRole
 import app.danskly.core.exercise.ChoiceQuestion
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.ExerciseType
+import app.danskly.core.exercise.ListSource
 import app.danskly.core.exercise.Question
 import app.danskly.core.exercise.SessionState
 import app.danskly.core.exercise.TilesQuestion
@@ -64,6 +69,7 @@ import app.danskly.core.learning.WordsSkill
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
+import app.danskly.ui.components.TypingDots
 import app.danskly.ui.components.DanishLetters
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -184,6 +190,55 @@ fun OptionButton(text: String, state: OptionState, tag: String = "option:$text",
 @Composable
 fun ExerciseScreen(graph: AppGraph, type: ExerciseType) {
     ExerciseRun(graph, start = { ExerciseSession(type, graph.exerciseGenerator()) }, review = false)
+}
+
+/**
+ * Practice of one grammar rule: its own sentences (gaps to fill, sentences to build) and, when the AI is
+ * set up, [AiTasks.RULE_TASKS] more gap tasks made for this rule, so there is more than two or three tasks.
+ */
+@Composable
+fun RulePracticeScreen(graph: AppGraph, section: Int, rule: Int) {
+    val r = graph.repository.content.grammar[section].rules[rule]
+    val own = remember(section, rule) { graph.exerciseGenerator().forRule(r) }
+    // null while the AI is still making tasks.
+    var extra by remember(section, rule) { mutableStateOf(if (graph.isAiConfigured) null else emptyList<Question>()) }
+    LaunchedEffect(section, rule) {
+        if (extra == null) {
+            extra = try {
+                val prompt = AiTasks.rulePracticePrompt(r, graph.repository.level.cefr)
+                AiTasks.parseRulePractice(graph.ai.complete(listOf(ChatMessage(ChatRole.USER, prompt)), json = true).text, r)
+            } catch (e: AiException) {
+                emptyList()
+            }
+        }
+    }
+    val more = extra
+    if (more == null) {
+        ScreenColumn {
+            LargeTitle(r.title)
+            Column(Modifier.fillMaxWidth().padding(top = 32.dp).testTag("rule-loading"), horizontalAlignment = Alignment.CenterHorizontally) {
+                TypingDots()
+                Subtitle("ШІ готує ще завдання саме на це правило…", Modifier.padding(top = 12.dp), center = true)
+            }
+        }
+        return
+    }
+    if (own.isEmpty() && more.isEmpty()) {
+        // A rule of tables only, and the AI could not help: the usual gap exercise instead.
+        ScreenColumn {
+            LargeTitle(r.title)
+            Subtitle("Для цього правила поки немає окремих завдань.", Modifier.padding(top = 8.dp))
+            PrimaryButton("Потренуватися: встав слово", Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                graph.navigator.replace(Route.Exercise(ExerciseType.GAP))
+            }
+        }
+        return
+    }
+    ExerciseRun(graph, start = {
+        // The rule's own sentences first, then the AI's.
+        val questions = own.shuffled(graph.random) + more
+        ExerciseSession(ExerciseType.GAP, ListSource(questions), questions.size)
+    }, review = false)
 }
 
 /**

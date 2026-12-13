@@ -66,6 +66,33 @@ class AiTextTest {
 
 class AiTasksTest {
 
+    @Test
+    fun ruleTasksKeepOnlyTasksThatCheckOut() {
+        val rule = app.danskly.core.model.GrammarRule("Рід: en чи et", "Іменник має рід en або et.", listOf(app.danskly.core.model.Example("*en* bog", "книга")))
+        val prompt = AiTasks.rulePracticePrompt(rule, "A2–B1")
+        assertTrue(prompt.contains("«Рід: en чи et»") && prompt.contains("en bog") && prompt.contains("A2–B1") && prompt.contains("${AiTasks.RULE_TASKS} різних"))
+        val reply = """[{"gap":"Jeg har ___ hund.","answer":"en","wrong":["et","EN","den"],"uk":"У мене є собака.","why":"hund — en."},""" +
+            """{"gap":"Ingen hul.","answer":"x","wrong":["a","b"]},{"gap":"To ___ huller ___.","answer":"x","wrong":["a","b"]},""" +
+            """{"gap":"Et ___ hus.","answer":"stort","wrong":["stor"]},"tekst",{"gap":"Vi har ___ bil.","answer":"en","wrong":["et","de"]}]"""
+        val tasks = AiTasks.parseRulePractice(reply, rule)
+        assertEquals(listOf("Jeg har ___ hund.", "Vi har ___ bil."), tasks.map { it.prompt })
+        val first = tasks.first()
+        // The answer never counts as a wrong option, even in capitals.
+        assertEquals(setOf("en", "et", "den"), first.options.toSet())
+        assertEquals("Jeg har en hund.", first.speak)
+        assertEquals("У мене є собака.\n\nhund — en.", first.explanation)
+        assertEquals("Рід: en чи et", first.tag)
+        // Without a translation or explanation there is nothing to show.
+        assertEquals(null, tasks[1].hint)
+        assertEquals(null, tasks[1].explanation)
+        try {
+            AiTasks.parseRulePractice("{}", rule)
+            org.junit.Assert.fail()
+        } catch (e: AiException) {
+            assertEquals(AiErrorKind.BAD_RESPONSE, e.kind)
+        }
+    }
+
     private val bog = Word("bog", "книга", "T", Article.EN)
     private val gaa = Word("at gå", "йти", "T")
 

@@ -1,9 +1,13 @@
 package app.danskly.core.ai
 
 import app.danskly.core.json.JsonValue
+import app.danskly.core.exercise.ChoiceQuestion
 import app.danskly.core.json.str
+import app.danskly.core.json.strOrNull
+import app.danskly.core.json.strings
 import app.danskly.core.model.Article
 import app.danskly.core.model.Example
+import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 import app.danskly.core.model.WritingTask
@@ -11,6 +15,9 @@ import app.danskly.core.progress.ProgressCodec
 
 /** The prompts the app sends to the AI, and the parsing of the structured answers. */
 object AiTasks {
+    /** How many tasks the AI adds when practising one rule. */
+    const val RULE_TASKS = 5
+
 
     const val TEACHER =
         "Ти — доброзичливий викладач данської для україномовного студента рівня A2–B1, який готується до модульного тесту " +
@@ -133,6 +140,37 @@ object AiTasks {
             "Для кожного слова дай словникову форму (іменник в однині з en або et, дієслово в інфінітиві з at, прикметник у базовій формі) " +
             "і переклад українською в тому значенні, в якому слово вжито в тексті. " +
             "Поверни ЛИШЕ JSON-масив рядків у форматі $format\n\nТекст:\n${text.take(MAX_PHOTO_TEXT)}$JSON_ONLY"
+    }
+
+    /** Gap tasks for one grammar rule, so practising a rule has more than its few example sentences. */
+    fun rulePracticePrompt(rule: GrammarRule, level: String, count: Int = RULE_TASKS): String =
+        "Склади $count різних завдань «встав слово» данською (рівень $level) ТІЛЬКИ на це правило:\n" +
+            "«${rule.title}»: ${rule.body}\n" +
+            "Приклади: ${rule.examples.joinToString("; ") { it.danish.replace("*", "") }}\n" +
+            "Кожне завдання — природне речення з одним пропуском ___ на місці слова, яке перевіряє саме це правило; " +
+            "три неправильні варіанти, які в це речення точно НЕ підходять; переклад речення українською; коротке пояснення українською. " +
+            "Поверни ЛИШЕ JSON-масив [{\"gap\":\"Речення з ___.\",\"answer\":\"слово\",\"wrong\":[\"...\",\"...\",\"...\"],\"uk\":\"...\",\"why\":\"...\"}]$JSON_ONLY"
+
+    /** The AI's gap tasks as questions; any task that does not check out (no gap, the answer among the wrong ones…) is dropped. */
+    fun parseRulePractice(reply: String, rule: GrammarRule): List<ChoiceQuestion> {
+        val list = AiText.parseJsonLoose(reply) as? JsonValue.Arr ?: throw AiException(AiErrorKind.BAD_RESPONSE)
+        return list.items.mapNotNull { item ->
+            val o = item as? JsonValue.Obj ?: return@mapNotNull null
+            val gap = o.strOrNull("gap")?.trim().orEmpty()
+            val answer = o.strOrNull("answer")?.trim().orEmpty()
+            val wrong = o.strings("wrong").map { it.trim() }.filter { it.isNotEmpty() && !it.equals(answer, ignoreCase = true) }.distinct().take(3)
+            if (gap.split("___").size != 2 || answer.isEmpty() || wrong.size < 2) return@mapNotNull null
+            val uk = o.strOrNull("uk")?.trim().orEmpty()
+            ChoiceQuestion(
+                tag = rule.title,
+                prompt = gap,
+                hint = uk.ifEmpty { null },
+                options = (wrong + answer).shuffled(),
+                answer = answer,
+                speak = gap.replace("___", answer),
+                explanation = listOf(uk, o.strOrNull("why")?.trim().orEmpty()).filter { it.isNotEmpty() }.joinToString("\n\n").ifEmpty { null },
+            )
+        }
     }
 
     fun examplePrompt(word: Word): String =

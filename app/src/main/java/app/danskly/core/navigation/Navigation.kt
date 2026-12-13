@@ -39,6 +39,8 @@ sealed interface Route {
     data class Quiz(val topic: String?) : Route
     data object Exercises : Route
     data class Exercise(val type: ExerciseType) : Route
+    /** Practice of one grammar rule with its own sentences. */
+    data class RulePractice(val section: Int, val rule: Int) : Route
     data object ReadingList : Route
     data class Reading(val index: Int) : Route
     data object Grammar : Route

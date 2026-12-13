@@ -66,6 +66,7 @@ import app.danskly.feature.exam.ExamScreen
 import app.danskly.feature.exam.MockExamScreen
 import app.danskly.feature.exam.OralExamScreen
 import app.danskly.feature.exercises.ExerciseScreen
+import app.danskly.feature.exercises.RulePracticeScreen
 import app.danskly.feature.exercises.ExercisesScreen
 import app.danskly.feature.grammar.GrammarScreen
 import app.danskly.feature.grammar.GrammarSectionScreen
@@ -325,6 +326,7 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     is Route.Quiz -> if (route.topic == null) BlitzScreen(graph) else QuizScreen(graph, route.topic)
     Route.Exercises -> ExercisesScreen(graph)
     is Route.Exercise -> ExerciseScreen(graph, route.type)
+    is Route.RulePractice -> RulePracticeScreen(graph, route.section, route.rule)
     Route.ReadingList -> ReadingListScreen(graph)
     is Route.Reading -> ReadingScreen(graph, route.index)
     Route.Grammar -> GrammarScreen(graph)
@@ -367,6 +369,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
         is Route.Quiz -> if (route.topic == null) "Бліц" else "Тест"
         Route.Exercises -> "Завдання"
         is Route.Exercise -> route.type.title
+        is Route.RulePractice -> "Тренування правила"
         Route.ReadingList -> "Читання"
         is Route.Reading -> content.reading[route.index].kind
         Route.Grammar -> "Граматика"

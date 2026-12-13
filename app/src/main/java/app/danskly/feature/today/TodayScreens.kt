@@ -281,7 +281,8 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
             r.examples.forEach { ExampleRow(it.danish, it.ukrainian) }
         }
         SecondaryButton("Усі правила розділу «${s.title}»", Modifier.fillMaxWidth().padding(top = 12.dp)) { graph.navigator.open(Route.GrammarSection(section)) }
-        PrimaryButton("Потренуватися: встав слово", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.Exercise(ExerciseType.GAP)) }
+        // Practice of this very rule: its own sentences, plus tasks the AI makes for it.
+        PrimaryButton("Потренувати це правило", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.RulePractice(section, rule)) }
     }
 }
 

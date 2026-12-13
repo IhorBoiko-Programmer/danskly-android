@@ -19,7 +19,7 @@ class ExerciseGenerator(
     private val speechAvailable: Boolean = true,
 ) : QuestionSource {
     private data class GapItem(val sentence: String, val answer: String, val translation: String, val wrong: List<String>, val rule: GrammarRule, val full: String)
-    private data class Sentence(val danish: String, val ukrainian: String)
+    private data class Sentence(val danish: String, val ukrainian: String, val rule: GrammarRule)
 
     private val forms = WordFormsBuilder(content)
     private val structural = Regex("[→–=/()…]")
@@ -36,7 +36,7 @@ class ExerciseGenerator(
             if (structural.containsMatchIn(ex.danish)) continue
             val plain = ex.danish.replace("*", "").trim()
             val wordCount = plain.split(Regex("\\s+")).size
-            if (wordCount in 3..10 && sentenceEnd.containsMatchIn(plain)) s += Sentence(plain, ex.ukrainian)
+            if (wordCount in 3..10 && sentenceEnd.containsMatchIn(plain)) s += Sentence(plain, ex.ukrainian, rule)
             val m = marked.find(ex.danish) ?: continue
             val answer = m.groupValues[2]
             // Only sentences with hand-picked wrong words: words that would also fit must never be offered.
@@ -64,8 +64,20 @@ class ExerciseGenerator(
         ExerciseType.DICTATION -> dictation()
     }
 
-    private fun gap(): ChoiceQuestion {
-        val item = gaps.random(random)
+    /**
+     * Practice of one rule with its own sentences, in a random order: a gap to fill when the sentence has
+     * hand-picked wrong words, otherwise the sentence to build from tiles. Empty for a rule of tables or single words.
+     */
+    fun forRule(rule: GrammarRule): List<Question> {
+        val own = gaps.filter { it.rule == rule }
+        // One task per sentence: a gap when it has one, otherwise building it from tiles.
+        val built = sentences.filter { it.rule == rule && own.none { g -> g.full == it.danish } }
+        return (own.map { gapOf(it) } + built.map { buildOf(it) }).shuffled(random)
+    }
+
+    private fun gap(): ChoiceQuestion = gapOf(gaps.random(random))
+
+    private fun gapOf(item: GapItem): ChoiceQuestion {
         return ChoiceQuestion(
             tag = ExerciseType.GAP.title,
             prompt = item.sentence,
@@ -78,8 +90,9 @@ class ExerciseGenerator(
         )
     }
 
-    private fun build(): TilesQuestion {
-        val item = sentences.random(random)
+    private fun build(): TilesQuestion = buildOf(sentences.random(random))
+
+    private fun buildOf(item: Sentence): TilesQuestion {
         val ending = item.danish.last().toString()
         val tokens = item.danish.dropLast(1).split(Regex("\\s+"))
         val used = tokens.map(TextTools::normalize).toSet()
@@ -177,6 +190,11 @@ class ExerciseGenerator(
         )
     }
 
+    private fun dictable(w: Word): Boolean {
+        val base = w.verbBase.trim()
+        return ' ' !in base && base.length >= MIN_DICTATION_LETTERS && base.all { it.isLetter() || it == '-' }
+    }
+
     private fun dictation(): TypingQuestion {
         val short = sentences.filter { it.danish.split(" ").size <= 6 }
         if (short.isNotEmpty() && random.nextInt(10) < 4) {
@@ -191,7 +209,9 @@ class ExerciseGenerator(
                 explanation = s.ukrainian,
             )
         }
-        val w = words().filter { it.danish.split(" ").size <= 2 && !it.danish.contains('?') && !it.danish.contains('!') }.random(random)
+        // A real word to write: one word of at least three letters (with its article, or «at» for a verb),
+        // never a little phrase like «nej da» that means nothing heard on its own.
+        val w = words().filter { dictable(it) }.ifEmpty { words() }.random(random)
         return TypingQuestion(
             tag = ExerciseType.DICTATION.title,
             prompt = "Послухай і запиши слово",
@@ -208,6 +228,7 @@ class ExerciseGenerator(
     companion object {
         const val GAP = "_____"
         private const val WRONG_OPTIONS = 3
+        private const val MIN_DICTATION_LETTERS = 3
         private const val MIN_STUDIED = 8
     }
 }

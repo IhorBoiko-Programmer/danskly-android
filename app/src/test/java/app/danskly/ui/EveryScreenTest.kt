@@ -21,7 +21,7 @@ class EveryScreenTest : UiTest() {
         val content = repo.content
         return listOf(
             Route.Home, Route.Today, Route.Review, Route.Topics, Route.Topic(null), Route.Cards(null), Route.AddWord(null),
-            Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Hear, Route.Shadow, Route.Dialogues, Route.Citizen, Route.CitizenTest(null), Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(null),
+            Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Hear, Route.Shadow, Route.Dialogues, Route.Citizen, Route.CitizenTest(null), Route.RulePractice(0, 0), Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(null),
             Route.Exercises, Route.ReadingList, Route.Grammar, Route.Pronunciation, Route.WritingList, Route.Tutor, Route.Settings,
         ) +
             repo.topics.flatMap { listOf(Route.Topic(it.name), Route.Cards(it.name), Route.Quiz(it.name)) } +
