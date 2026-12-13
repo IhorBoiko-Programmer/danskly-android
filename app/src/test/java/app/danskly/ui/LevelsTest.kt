@@ -136,6 +136,7 @@ class LevelsScreensTest : UiTest() {
         launch(Route.Quiz("Подорожі"), testGraph(level = Level.ADVANCED))
         val words = graph.repository.wordsIn("Подорожі")
         assertEquals(setOf(1, 2, 3), words.map { it.level }.toSet())
-        assertTrue(exists("Подорожі · ${words.size} питань, по одному на кожне слово"))
+        // A big topic: 20 random words, not all 49.
+        assertTrue(exists("Подорожі · 20 випадкових слів теми"))
     }
 }

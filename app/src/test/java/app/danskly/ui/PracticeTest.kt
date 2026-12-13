@@ -54,8 +54,8 @@ class QuizScreenTest : UiTest() {
     fun setupExplainsHowToPass() {
         launch(Route.Quiz("Тіло"))
         val n = graph.repository.wordsIn("Тіло").size
-        assertTrue(exists("Тіло · $n питань, по одному на кожне слово"))
-        assertTrue(exists("Склади тест на 80% — і тему буде пройдено ✓"))
+        assertTrue(exists(if (n >= 20) "Тіло · 20 випадкових слів теми" else "Тіло · $n питань, по одному на кожне слово"))
+        assertTrue(exists("Склади тест на 80% і вивчи всі слова в картках — і тему буде пройдено ✓"))
         QuizMode.entries.forEach { assertTrue(it.label, exists(it.label)) }
     }
 
@@ -70,7 +70,11 @@ class QuizScreenTest : UiTest() {
         click("Далі")
         tag("quiz-counter").assertTextEquals("Питання 2 з ${round.size}")
         assertEquals(1, graph.repository.progress.value.quizTotal)
-        assertEquals(graph.repository.wordsIn("Тіло").toSet(), round.questions.map { it.word }.toSet())
+        // Up to 20 different words of the topic.
+        val words = graph.repository.wordsIn("Тіло")
+        assertEquals(minOf(20, words.size), round.size)
+        assertEquals(round.size, round.questions.map { it.word }.toSet().size)
+        assertTrue(words.containsAll(round.questions.map { it.word }))
     }
 
     @Test

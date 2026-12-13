@@ -67,8 +67,11 @@ import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 
+/** How many words a topic test asks at most: a big topic gets 20 random ones, not all 80. */
+const val QUIZ_LENGTH = 20
+
 /**
- * The test of a topic: one question per word, in the mode the learner picks. With [PASS_PERCENT] or more
+ * The test of a topic: up to [QUIZ_LENGTH] random words, each once, in the mode the learner picks. With [PASS_PERCENT] or more
  * right the topic is done (its tile turns green) until a new word is added to it.
  */
 @Composable
@@ -82,11 +85,13 @@ fun QuizScreen(graph: AppGraph, topic: String) {
     val generator = remember { QuizGenerator(words, graph.random) }
     var mode by remember { mutableStateOf(QuizMode.TRANSLATE) }
     var round by remember { mutableStateOf<QuizRound?>(null) }
-    val start = { round = generator.round(mode, words.size) }
+    // At most [QUIZ_LENGTH] random words of the topic, each once.
+    val count = minOf(QUIZ_LENGTH, words.size)
+    val start = { round = generator.round(mode, count) }
 
     val current = round
     when {
-        current == null -> QuizSetup(topic, words.size, generator.modes(), mode, onMode = { mode = it }, onStart = start)
+        current == null -> QuizSetup(topic, count, generator.modes(), mode, onMode = { mode = it }, onStart = start)
         current.isFinished -> {
             LaunchedEffect(current) { if (current.passed) repo.passTopic(topic) }
             val progress by repo.progress.collectAsState()
@@ -120,8 +125,13 @@ private fun QuizSetup(
     val p = LocalPalette.current
     ScreenColumn {
         LargeTitle("Тест теми", danish = "Emnetest")
-        Subtitle("$topic · $questions питань, по одному на кожне слово")
-        Text("Склади тест на $PASS_PERCENT% — і тему буде пройдено ✓", color = p.ok, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+        Subtitle("$topic · $questions ${if (questions == QUIZ_LENGTH) "випадкових слів теми" else "питань, по одному на кожне слово"}")
+        Text(
+            "Склади тест на $PASS_PERCENT% і вивчи всі слова в картках — і тему буде пройдено ✓",
+            color = p.ok,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(top = 4.dp),
+        )
         SectionTitle("Формат тесту")
         // Even cards, two by two, each saying what the learner will do, instead of a wrapping row of chips.
         modes.chunked(2).forEach { row ->
