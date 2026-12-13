@@ -95,9 +95,11 @@ class LevelsScreensTest : UiTest() {
         launch()
         clickTag("my-level")
         assertEquals(Route.Settings, graph.navigator.current)
-        click("3 · B2+")
+        clickTag("level:3")
         assertEquals(Level.ADVANCED, settings.level)
         assertTrue(exists(Level.ADVANCED.description))
+        assertTrue(exists("✓"))
+        assertTrue(has("level-note"))
         clickTag("picker:goal")
         clickTag("option:goal:Подорожі й відпочинок")
         assertEquals(LearningGoal.TRAVEL, settings.goal)
@@ -114,19 +116,19 @@ class LevelsScreensTest : UiTest() {
     }
 
     @Test
-    fun topicShowsOnlyTheLearnersLevel() {
+    fun aTopicShowsAllItsWordsWithTheirLevelsEasiestFirst() {
         launch(Route.Topic("Подорожі"))
         val words = graph.repository.wordsIn("Подорожі")
-        assertTrue(words.all { it.level == Level.INTERMEDIATE.number })
+        // Every level together, easier ones first, and the count is of all of them.
+        assertEquals(graph.repository.activeWords.count { it.topic == "Подорожі" }, words.size)
+        assertEquals(words.sortedBy { it.level }, words)
+        assertEquals(setOf(1, 2, 3), words.map { it.level }.toSet())
         assertTrue(exists("0 з ${words.size}"))
-        assertTrue(exists(" вивчено · ${Level.INTERMEDIATE.label}"))
-        val easy = graph.repository.allWords.first { it.topic == "Подорожі" && it.level == 1 }
-        assertFalse(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
-        // «Усі рівні» shows the words of the other levels too.
-        assertTrue(exists("Показати слова всіх рівнів"))
-        clickTag("all-levels")
-        compose.onNodeWithTag("word-list").performScrollToNode(androidx.compose.ui.test.hasTestTag("word:${easy.danish}"))
-        assertTrue(compose.onAllNodesWithTag("word:${easy.danish}").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(exists("вивчено · усі слова теми"))
+        assertTrue(has("topic-levels"))
+        assertTrue(exists("Легші слова — першими"))
+        assertFalse(has("all-levels"))
+        assertTrue(compose.onAllNodesWithTag("level:1").fetchSemanticsNodes().size >= 2)
     }
 
     @Test

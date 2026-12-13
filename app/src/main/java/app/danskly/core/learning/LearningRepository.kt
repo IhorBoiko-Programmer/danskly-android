@@ -58,10 +58,13 @@ class LearningRepository(
     /** Every word the learner has not deleted. */
     val activeWords: List<Word> get() = allWords.filter { it.danish !in current.removedWords }
 
-    /** The words the learner sees: their level only, plus their own words. */
-    val words: List<Word> get() = activeWords.filter { it.isCustom || it.level == level.number }
+    /**
+     * The words the learner sees: all of them, every level together, easier ones first. The level only decides
+     * which new words come first each day (see [byLevel]) and how hard texts, letters, the exam and the AI are.
+     */
+    val words: List<Word> get() = activeWords.sortedBy { it.level }
 
-    /** Content topics that have words at the learner's level, with "My words" first if the learner added any. */
+    /** Content topics that have words, with "My words" first if the learner added any. */
     val topics: List<Topic>
         get() {
             val extra = current.customWords.map { it.topic }.distinct()
@@ -305,13 +308,26 @@ class LearningRepository(
         val today = clock.today().toString()
         current.plan?.takeIf { it.date == today }?.let { return it }
         val order = (recommendedTopics + topics).map { it.name }.distinct()
-        val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }
+        val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }.sortedBy { byLevel(it) }
         // Due now or later today (a word answered yesterday evening is due this evening), the longest waiting first.
         val soon = clock.nowMillis() + FixedClock.DAY_MILLIS / 2
         val due = activeWords.mapNotNull { w -> current.cards[w.danish]?.takeIf { it.dueAt <= soon }?.let { w to it.dueAt } }
             .sortedBy { it.second }.take(MAX_REVIEW).map { it.first }
         return DailyPlan(today, unseen.take(NEW_WORDS_PER_DAY).map { it.danish }, due.map { it.danish })
             .also { p -> update { it.copy(plan = p) } }
+    }
+
+    /**
+     * The order new words come in: the learner's own words and their level first, then easier levels (closest first),
+     * then harder ones. The sort is stable, so the topic order stays within each step.
+     */
+    private fun byLevel(w: Word): Int {
+        val diff = w.level - level.number
+        return when {
+            w.isCustom || diff == 0 -> 0
+            diff < 0 -> -diff
+            else -> HARDER + diff
+        }
     }
 
     /** Today's new words not seen yet, fixed for the whole day. */
@@ -435,6 +451,7 @@ class LearningRepository(
         const val NEW_WORDS_PER_DAY = 10
         /** At most this many due words in one day's review; the rest wait for the next days. */
         const val MAX_REVIEW = 30
+        private const val HARDER = 10
         /** A virtual topic: the learner's hard words (see [hardWords]). */
         const val HARD_WORDS = "Важкі слова"
         const val WEEK = 7

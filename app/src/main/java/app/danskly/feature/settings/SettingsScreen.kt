@@ -8,9 +8,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -128,8 +131,14 @@ fun SettingsScreen(graph: AppGraph) {
         LargeTitle("Налаштування", danish = "Indstillinger")
 
         SectionTitle("Мій рівень")
-        Segmented(Level.entries.map { it to "${it.number} · ${it.cefr}" }, s.level) { repo.setLevel(it) }
-        Text(s.level.description, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+        Text(
+            "Слова в темах — усі одразу. Рівень визначає, які нові слова дня приходять першими, і складність текстів, листів, іспиту та ШІ.",
+            color = p.muted,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+            modifier = Modifier.padding(bottom = 10.dp).testTag("level-note"),
+        )
+        Level.entries.forEach { level -> LevelCard(level, level == s.level) { repo.setLevel(level) } }
 
         SectionTitle("Для чого вчу данську")
         Picker("goal", LearningGoal.entries.map { Option(it, it.emoji, it.title) }, s.goal, "Слова й теми підбираються під мету") { repo.setGoal(it) }
@@ -364,3 +373,29 @@ private fun AccentPicker(chosen: AccentColor, onPick: (AccentColor) -> Unit) {
 }
 
 private const val HALF = 0.5f
+
+/** One level to pick: its name and what it is for; the chosen one has an accent outline and a tick at the end. */
+@Composable
+private fun LevelCard(level: Level, selected: Boolean, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp)
+            .clip(shape)
+            .background(p.glass)
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) p.accent else p.line, shape)
+            .selectable(selected = selected, role = SemanticsRole.RadioButton, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .testTag("level:${level.number}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("${level.label} · ${level.title}", color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(level.description, color = p.muted, fontSize = 13.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 2.dp))
+        }
+        // The tick sits at the end of the row, in the middle of its height.
+        if (selected) Text("✓", Modifier.padding(start = 12.dp), color = p.accent, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    }
+}

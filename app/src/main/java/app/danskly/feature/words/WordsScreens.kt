@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -34,8 +35,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -82,6 +81,7 @@ import app.danskly.core.learning.WordLevels
 import app.danskly.core.learning.WordSearch
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
+import app.danskly.core.model.Level
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.feature.today.FlipCard
@@ -159,33 +159,61 @@ fun plural(n: Int, one: String, few: String, many: String): String = "$n " + whe
 }
 
 /**
- * How far the learner is in a topic on their level («12 з 19»), as a number and a bar; when the topic has words on
- * other levels too, a switch shows them all in the list.
+ * How far the learner is in a topic («12 з 49», all levels together), as a number and a bar, and how many of
+ * its words are of each level, easier ones first in the list below.
  */
 @Composable
-private fun TopicCount(known: Int, total: Int, others: Int, level: String, allLevels: Boolean, onAllLevels: (Boolean) -> Unit) {
+private fun TopicCount(known: Int, words: List<Word>) {
     val p = LocalPalette.current
+    val total = words.size
     Glass(Modifier.padding(top = 4.dp, bottom = 12.dp).testTag("topic-count"), padding = 16.dp) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text("$known з $total", color = p.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-            Text(" вивчено · $level", Modifier.padding(bottom = 4.dp), color = p.muted, fontSize = 14.sp)
-        }
-        Box(Modifier.padding(top = 10.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
-            if (total > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(known / total.toFloat()).clip(RoundedCornerShape(50)).background(p.accent))
-        }
-        if (others > 0) {
-            Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Показати слова всіх рівнів", Modifier.weight(1f).padding(end = 8.dp), color = p.ink, fontSize = 14.sp)
-                Switch(
-                    checked = allLevels,
-                    onCheckedChange = onAllLevels,
-                    modifier = Modifier.testTag("all-levels"),
-                    colors = SwitchDefaults.colors(checkedTrackColor = p.accent, checkedThumbColor = Color.White),
-                )
+        // Everything centred: the count, the bar and the levels under it.
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("$known з $total", color = p.ink, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            Text("вивчено · усі слова теми", color = p.muted, fontSize = 14.sp)
+            Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
+                if (total > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(known / total.toFloat()).clip(RoundedCornerShape(50)).background(p.accent))
+            }
+            val levels = words.filterNot { it.isCustom }.groupingBy { it.level }.eachCount().toSortedMap()
+            if (levels.size > 1) {
+                Row(Modifier.padding(top = 14.dp).testTag("topic-levels"), verticalAlignment = Alignment.CenterVertically) {
+                    levels.entries.forEachIndexed { i, (level, count) ->
+                        if (i > 0) Spacer(Modifier.width(14.dp))
+                        LevelPill(level)
+                        Text("$count", Modifier.padding(start = 6.dp), color = p.muted, fontSize = 13.sp)
+                    }
+                }
+                Text("Легші слова — першими", Modifier.padding(top = 8.dp), color = p.muted, fontSize = 12.sp)
             }
         }
     }
 }
+
+/** A word's level as a small outlined pill: green for the easiest, amber, orange for the hardest. */
+@Composable
+private fun LevelPill(level: Int) {
+    val color = levelColor(level)
+    Text(
+        Level.of(level).cefr,
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .border(1.dp, color.copy(alpha = PILL_EDGE), RoundedCornerShape(50))
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .testTag("level:$level"),
+        color = color,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+    )
+}
+
+@Composable
+private fun levelColor(level: Int): Color = when (level) {
+    1 -> LocalPalette.current.ok
+    2 -> Color(0xFFD99A00)
+    else -> Color(0xFFEF6C3A)
+}
+
+private const val PILL_EDGE = 0.6f
 
 /** A glass pill that opens the search, like the search field of a store app. */
 @Composable
@@ -346,16 +374,6 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     var loading by remember { mutableStateOf(false) }
     // Read here, not only inside the list, so words added or deleted show up at once.
     val words = remember(progress) { repo.wordsIn(topic) }
-    // The same topic on every level, for the «Усі рівні» switch; status and tests stay with the learner's level.
-    val everyLevel = remember(progress) {
-        when (topic) {
-            null -> repo.activeWords
-            LearningRepository.HARD_WORDS -> words
-            else -> repo.activeWords.filter { it.topic == topic }
-        }
-    }
-    var allLevels by remember { mutableStateOf(false) }
-    val shown = if (allLevels) everyLevel else words
     var toDelete by remember { mutableStateOf<Word?>(null) }
 
     val list = rememberKeptList()
@@ -372,7 +390,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 },
                 fontSize = 16.sp,
             )
-            TopicCount(words.count { progress.isKnown(it) }, words.size, everyLevel.size - words.size, repo.level.label, allLevels) { allLevels = it }
+            TopicCount(words.count { progress.isKnown(it) }, words)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
                 PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
                 SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
@@ -387,8 +405,9 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                         left == 0 -> "Усі слова вивчено ✓ Склади тест на $PASS_PERCENT% — і тему пройдено"
                         else -> "Вивчи всі слова в картках і склади тест на $PASS_PERCENT% — і тему буде пройдено ✓"
                     },
-                    Modifier.padding(bottom = 10.dp).testTag("topic-test-status"),
+                    Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("topic-test-status"),
                     color = if (done) p.ok else p.muted,
+                    textAlign = TextAlign.Center,
                     fontSize = 13.sp,
                     fontWeight = if (done) FontWeight.SemiBold else FontWeight.Normal,
                 )
@@ -429,8 +448,8 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             if (loading) Thinking("Підбираю слова й вирази", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
         }
-        if (shown.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
-        items(shown, key = { it.danish }) { word ->
+        if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
+        items(words, key = { it.danish }) { word ->
             WordRow(word, progress, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
         }
@@ -489,6 +508,9 @@ private fun WordRow(word: Word, progress: Progress, onDelete: (() -> Unit)? = nu
                 Text(word.ukrainian, color = p.muted, fontSize = 14.sp, lineHeight = 18.sp)
             }
         }
+        // The level of a built-in word; the learner's own words have none.
+        if (!word.isCustom) LevelPill(word.level)
+        Spacer(Modifier.width(6.dp))
         SpeakButton(word.display)
         onDelete?.let { DeleteButton(word, it) }
     }

@@ -145,21 +145,33 @@ class LearningRepositoryTest {
     }
 
     @Test
-    fun learnerSeesOnlyTheirLevel() {
+    fun everyLevelIsSeenTogetherEasierFirst() {
         assertEquals(Level.INTERMEDIATE, repo.level)
         repo.addCustomWord(Word("x-ord", "x", "Тема з одним словом", level = 3))
         for (level in Level.entries) {
             repo.setLevel(level)
-            // Every word of the level, plus the learner's own words; nothing else.
-            assertEquals(repo.allWords.filter { it.level == level.number || it.isCustom }, repo.words)
+            // All the words, of every level, whatever the learner's level; easier ones first.
+            assertEquals(repo.activeWords.sortedBy { it.level }, repo.words)
             assertEquals(repo.words, repo.wordsIn(null))
-            assertTrue(repo.wordsIn("Подорожі").all { it.level == level.number })
+            assertEquals(setOf(1, 2, 3), repo.wordsIn("Подорожі").map { it.level }.toSet())
             assertTrue(repo.words.any { it.danish == "x-ord" })
-            // Topics without words at this level are hidden; every shown topic has words.
             assertTrue(repo.topics.all { t -> repo.wordsIn(t.name).isNotEmpty() })
         }
         assertEquals(TestContent.content.words.size + 1, repo.allWords.size)
         assertNotNull(repo.findWord("tog"))
+    }
+
+    @Test
+    fun newWordsOfTheLearnersLevelComeFirstThenEasierThenHarder() {
+        repo.setLevel(Level.INTERMEDIATE)
+        assertTrue(repo.newWordsToday().all { it.level == 2 })
+        clock.advanceDays(1)
+        repo.setLevel(Level.ADVANCED)
+        assertTrue(repo.newWordsToday().all { it.level == 3 })
+        // When a level runs out, the nearest easier one follows, before anything harder.
+        val g = LearningRepository(TestContent.content.copy(words = TestContent.content.words.filter { it.level != 2 }), app.danskly.core.progress.InMemoryProgressStore(), clock)
+        g.setLevel(Level.INTERMEDIATE)
+        assertEquals(1, g.newWordsToday().first().level)
     }
 
     @Test
@@ -313,13 +325,14 @@ class LearningRepositoryTest {
     }
 
     @Test
-    fun aTopicPassedAtAnotherLevelIsOpenAgain() {
+    fun aPassedTopicStaysPassedWhenTheLevelChanges() {
         val topic = repo.topics.first { it.group.isNotEmpty() }.name
         repo.setLevel(Level.ADVANCED)
         repo.learnTopic(topic)
         assertTrue(repo.isTopicDone(topic))
+        // The topic has the same words on every level now.
         repo.setLevel(Level.BEGINNER)
-        assertFalse(repo.isTopicDone(topic))
+        assertTrue(repo.isTopicDone(topic))
     }
 
     @Test
