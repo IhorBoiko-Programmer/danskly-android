@@ -217,7 +217,7 @@ fun RulePracticeScreen(graph: AppGraph, section: Int, rule: Int) {
         ScreenColumn {
             LargeTitle(r.title)
             Column(Modifier.fillMaxWidth().padding(top = 32.dp).testTag("rule-loading"), horizontalAlignment = Alignment.CenterHorizontally) {
-                TypingDots()
+                TypingDots("ШІ готує завдання")
                 Subtitle("ШІ готує ще завдання саме на це правило…", Modifier.padding(top = 12.dp), center = true)
             }
         }
