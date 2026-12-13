@@ -85,7 +85,7 @@ class ScreenshotTest : UiTest() {
     @Test fun topicsVerbs() = shoot("04b_topics_verbs", Route.Topics) { scrollTo("Прикметники") }
     @Test fun quizResult() = shoot("09c_quiz_result", Route.Quiz("Тіло")) {
         clickTag("start-test")
-        val n = graph.repository.wordsIn("Тіло").size
+        val n = minOf(app.danskly.feature.quiz.QUIZ_LENGTH, graph.repository.wordsIn("Тіло").size)
         repeat(n) { i ->
             compose.onAllNodes(tagStartsWith("option:"))[0].performClick()
             click(if (i == n - 1) "Результат" else "Далі")

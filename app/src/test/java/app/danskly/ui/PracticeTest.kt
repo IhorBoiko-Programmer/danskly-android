@@ -31,7 +31,7 @@ class QuizScreenTest : UiTest() {
 
     /** The same questions the screen will ask: same words, same seed as [testGraph]'s random. */
     private fun mirror(topic: String, mode: QuizMode) =
-        QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, graph.repository.wordsIn(topic).size)
+        QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, minOf(app.danskly.feature.quiz.QUIZ_LENGTH, graph.repository.wordsIn(topic).size))
 
     private fun start(topic: String, mode: QuizMode = QuizMode.TRANSLATE, g: AppGraph = testGraph()): QuizRound {
         launch(Route.Quiz(topic), g)
