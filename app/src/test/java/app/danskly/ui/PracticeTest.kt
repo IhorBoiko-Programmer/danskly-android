@@ -30,15 +30,24 @@ import org.junit.Test
 class QuizScreenTest : UiTest() {
 
     /** The same questions the screen will ask: same words, same seed as [testGraph]'s random. */
-    private fun mirror(topic: String, mode: QuizMode) =
-        QuizGenerator(graph.repository.wordsIn(topic), Random(7)).round(mode, minOf(app.danskly.feature.quiz.QUIZ_LENGTH, graph.repository.wordsIn(topic).size))
+    private fun mirror(topic: String) = QuizGenerator(graph.repository.wordsIn(topic), Random(7))
+        .mixed(minOf(app.danskly.feature.quiz.QUIZ_LENGTH, graph.repository.wordsIn(topic).size), graph.speaker.isAvailable.value)
 
-    private fun start(topic: String, mode: QuizMode = QuizMode.TRANSLATE, g: AppGraph = testGraph()): QuizRound {
+    private fun start(topic: String, g: AppGraph = testGraph()): QuizRound {
         launch(Route.Quiz(topic), g)
-        val round = mirror(topic, mode)
-        if (mode != QuizMode.TRANSLATE) click(mode.label)
+        val round = mirror(topic)
         clickTag("start-test")
         return round
+    }
+
+    /** Answers right until the first question asked in [mode], and returns its index. */
+    private fun goTo(round: QuizRound, mode: QuizMode): Int {
+        val at = round.questions.indexOfFirst { it.mode == mode }
+        repeat(at) { i ->
+            clickTag("option:${round.questions[i].answer}")
+            click("Далі")
+        }
+        return at
     }
 
     /** Answers the first [right] questions correctly and the rest wrongly, then opens the result. */
@@ -56,7 +65,9 @@ class QuizScreenTest : UiTest() {
         val n = graph.repository.wordsIn("Тіло").size
         assertTrue(exists(if (n >= 20) "Тіло · 20 випадкових слів теми" else "Тіло · $n питань, по одному на кожне слово"))
         assertTrue(exists("Склади тест на 80% і вивчи всі слова в картках — і тему буде пройдено ✓"))
-        QuizMode.entries.forEach { assertTrue(it.label, exists(it.label)) }
+        assertTrue(exists("Питання бувають різні"))
+        assertFalse(exists("Формат тесту"))
+        assertTrue(exists("Чуєш слово — обираєш переклад"))
     }
 
     @Test
@@ -79,7 +90,10 @@ class QuizScreenTest : UiTest() {
 
     @Test
     fun passingTheTestAloneLeavesWordsToLearn() {
-        val round = start("Тіло")
+        launch(Route.Topic("Тіло"))
+        graph.navigator.open(Route.Quiz("Тіло"))
+        val round = mirror("Тіло")
+        clickTag("start-test")
         play(round, right = round.size)
         assertTrue(exists("100%"))
         assertTrue(exists("✓ Тест складено!"))
@@ -87,8 +101,8 @@ class QuizScreenTest : UiTest() {
         assertFalse(exists("Повтори ці слова"))
         assertTrue(graph.repository.isTopicPassed("Тіло"))
         assertFalse(graph.repository.isTopicDone("Тіло"))
-        click("Змінити режим")
-        assertTrue(exists("Почати тест"))
+        click("До теми")
+        assertEquals(Route.Topic("Тіло"), graph.navigator.current)
     }
 
     @Test
@@ -132,26 +146,44 @@ class QuizScreenTest : UiTest() {
     }
 
     @Test
-    fun listeningHidesTheWordUntilAnswered() {
-        val round = start("Подорожі", QuizMode.LISTEN)
-        assertTrue(exists("Послухай і обери переклад"))
-        assertEquals(round.current.word.display, speaker.last)
-        clickTag("option:${round.current.answer}")
-        assertTrue(exists(round.current.word.display))
+    fun oneTestAsksEveryWay() {
+        val round = start("Подорожі")
+        assertEquals(QuizMode.entries.toSet(), round.questions.map { it.mode }.toSet())
+        val ask = mapOf(QuizMode.TRANSLATE to "Що це означає?", QuizMode.REVERSE to "Як це данською?", QuizMode.ARTICLE to "en чи et?")
+        tag("quiz-ask").assertTextEquals(ask.getValue(round.current.mode))
     }
 
     @Test
-    fun articleModeAsksEnOrEt() {
-        val round = start("Подорожі", QuizMode.ARTICLE)
-        assertTrue(exists(round.current.prompt))
+    fun listeningHidesTheWordUntilAnswered() {
+        val round = start("Подорожі")
+        val q = round.questions[goTo(round, QuizMode.LISTEN)]
+        assertTrue(exists("Послухай і обери переклад"))
+        assertEquals(q.word.display, speaker.last)
+        clickTag("option:${q.answer}")
+        assertTrue(exists(q.word.display))
+    }
+
+    @Test
+    fun articleQuestionsAskEnOrEt() {
+        val round = start("Подорожі")
+        val q = round.questions[goTo(round, QuizMode.ARTICLE)]
+        tag("quiz-ask").assertTextEquals("en чи et?")
+        assertTrue(exists(q.prompt))
         assertTrue(exists("en"))
         assertTrue(exists("et"))
     }
 
     @Test
-    fun articleModeHiddenForVerbTopics() {
-        launch(Route.Quiz("Щоденні дії"))
-        assertFalse(exists(QuizMode.ARTICLE.label))
+    fun withoutSpeechNothingIsAskedByEar() {
+        val g = testGraph(speaker = FakeSpeaker(available = false))
+        launch(Route.Quiz("Подорожі"), g)
+        clickTag("start-test")
+        val n = minOf(app.danskly.feature.quiz.QUIZ_LENGTH, g.repository.wordsIn("Подорожі").size)
+        repeat(n) { i ->
+            assertFalse(exists("Послухай і обери переклад"))
+            compose.onAllNodes(tagStartsWith("option:"))[0].performClick()
+            click(if (i == n - 1) "Результат" else "Далі")
+        }
     }
 
     @Test

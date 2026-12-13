@@ -32,9 +32,6 @@ class QuizGenerator(private val words: List<Word>, private val random: Random = 
         require(words.size >= 2) { "A quiz needs at least two words" }
     }
 
-    /** "en or et" is offered only when the set has enough nouns. */
-    fun modes(): List<QuizMode> = QuizMode.entries.filter { it != QuizMode.ARTICLE || nouns.size >= 2 }
-
     /**
      * [count] questions in [mode]. Words do not repeat until every word of the set has been asked,
      * so a 50-question test on a small topic goes through the topic several times.
@@ -57,6 +54,26 @@ class QuizGenerator(private val words: List<Word>, private val random: Random = 
         } else {
             QuizQuestion(w, if (mode == QuizMode.ARTICLE) QuizMode.TRANSLATE else mode, w.display, choices.map { it.ukrainian }, w.ukrainian)
         }
+    }
+
+    /**
+     * The topic test: [count] different words, each asked in a way picked at random — translated either way,
+     * heard (when [listen], i.e. the phone can speak) or, for a noun, en or et — so one test checks the word every way.
+     */
+    fun mixed(count: Int, listen: Boolean): QuizRound {
+        require(count > 0) { "A round needs at least one question" }
+        val picked = generateSequence { words.shuffled(random) }.flatten().take(count).toList()
+        return QuizRound(
+            picked.map { w ->
+                val ways = listOfNotNull(
+                    QuizMode.TRANSLATE,
+                    QuizMode.REVERSE,
+                    QuizMode.LISTEN.takeIf { listen },
+                    QuizMode.ARTICLE.takeIf { w.article != null && nouns.size >= 2 },
+                )
+                question(ways.random(random), w)
+            },
+        )
     }
 
     /** One question for Бліц: a random word, translated one way or the other. */

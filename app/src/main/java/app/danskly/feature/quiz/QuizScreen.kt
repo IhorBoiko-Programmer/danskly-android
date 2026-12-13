@@ -71,7 +71,7 @@ import app.danskly.ui.theme.TileColors
 const val QUIZ_LENGTH = 20
 
 /**
- * The test of a topic: up to [QUIZ_LENGTH] random words, each once, in the mode the learner picks. With [PASS_PERCENT] or more
+ * The test of a topic: up to [QUIZ_LENGTH] random words, each once, each asked in its own way (see [QuizGenerator.mixed]). With [PASS_PERCENT] or more
  * right the topic is done (its tile turns green) until a new word is added to it.
  */
 @Composable
@@ -83,19 +83,19 @@ fun QuizScreen(graph: AppGraph, topic: String) {
     }
     val words = remember { repo.wordsIn(topic) }
     val generator = remember { QuizGenerator(words, graph.random) }
-    var mode by remember { mutableStateOf(QuizMode.TRANSLATE) }
     var round by remember { mutableStateOf<QuizRound?>(null) }
     // At most [QUIZ_LENGTH] random words of the topic, each once.
     val count = minOf(QUIZ_LENGTH, words.size)
-    val start = { round = generator.round(mode, count) }
+    // Every question asks its word in its own way: one test, no format to choose.
+    val start = { round = generator.mixed(count, listen = graph.speaker.isAvailable.value) }
 
     val current = round
     when {
-        current == null -> QuizSetup(topic, count, generator.modes(), mode, onMode = { mode = it }, onStart = start)
+        current == null -> QuizSetup(topic, count, onStart = start)
         current.isFinished -> {
             LaunchedEffect(current) { if (current.passed) repo.passTopic(topic) }
             val progress by repo.progress.collectAsState()
-            QuizResult(current, toLearn = words.count { !progress.isKnown(it) }, onAgain = start, onNew = { round = null })
+            QuizResult(current, toLearn = words.count { !progress.isKnown(it) }, onAgain = start, onTopic = { graph.navigator.back() })
         }
         else -> QuizQuestionView(
             current,
@@ -114,14 +114,7 @@ fun QuizScreen(graph: AppGraph, topic: String) {
 }
 
 @Composable
-private fun QuizSetup(
-    topic: String,
-    questions: Int,
-    modes: List<QuizMode>,
-    mode: QuizMode,
-    onMode: (QuizMode) -> Unit,
-    onStart: () -> Unit,
-) {
+private fun QuizSetup(topic: String, questions: Int, onStart: () -> Unit) {
     val p = LocalPalette.current
     ScreenColumn {
         LargeTitle("Тест теми", danish = "Emnetest")
@@ -132,21 +125,18 @@ private fun QuizSetup(
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(top = 4.dp),
         )
-        SectionTitle("Формат тесту")
-        // Even cards, two by two, each saying what the learner will do, instead of a wrapping row of chips.
-        modes.chunked(2).forEach { row ->
-            Row(Modifier.padding(bottom = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { m -> ModeCard(m, m == mode) { onMode(m) } }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+        Glass(Modifier.fillMaxWidth().padding(top = 16.dp), padding = 16.dp) {
+            Text("Питання бувають різні", color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            listOf(QuizMode.TRANSLATE, QuizMode.REVERSE, QuizMode.LISTEN, QuizMode.ARTICLE).forEach { m ->
+                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(m.icon, fontSize = 18.sp, modifier = Modifier.padding(end = 10.dp))
+                    Text(m.hint, color = p.muted, fontSize = 14.sp)
+                }
             }
         }
         PrimaryButton("Почати тест", Modifier.fillMaxWidth().padding(top = 20.dp).testTag("start-test"), onClick = onStart)
     }
 }
-
-private const val FULL_TURN = 360f
-private const val START_ANGLE = -90f
-private const val PERCENT = 100f
 
 private val QuizMode.icon get() = when (this) {
     QuizMode.TRANSLATE -> "📖"
@@ -159,28 +149,15 @@ private val QuizMode.hint get() = when (this) {
     QuizMode.TRANSLATE -> "Бачиш данське слово — обираєш переклад"
     QuizMode.REVERSE -> "Бачиш українське — згадуєш данське"
     QuizMode.LISTEN -> "Чуєш слово — обираєш переклад"
-    QuizMode.ARTICLE -> "Вгадуєш рід іменника"
+    QuizMode.ARTICLE -> "Вгадуєш рід іменника: en чи et"
 }
 
-/** One way to be asked: an icon, the name and what you will do; the chosen one gets an accent outline and tint. */
-@Composable
-private fun RowScope.ModeCard(mode: QuizMode, selected: Boolean, onClick: () -> Unit) {
-    val p = LocalPalette.current
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .clip(shape)
-            .background(if (selected) p.accent.copy(alpha = ICON_TINT) else p.glass)
-            .border(if (selected) 2.dp else 1.dp, if (selected) p.accent else p.line, shape)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(14.dp),
-    ) {
-        Text(mode.icon, fontSize = 22.sp)
-        Text(mode.label, Modifier.padding(top = 6.dp), color = if (selected) p.accent else p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Text(mode.hint, color = p.muted, fontSize = 12.sp, lineHeight = 16.sp)
-    }
+/** What a question asks, above its prompt, since every question can ask in another way. */
+private val QuizMode.ask get() = when (this) {
+    QuizMode.TRANSLATE -> "Що це означає?"
+    QuizMode.REVERSE -> "Як це данською?"
+    QuizMode.LISTEN -> "Послухай і обери переклад"
+    QuizMode.ARTICLE -> "en чи et?"
 }
 
 @Composable
@@ -202,7 +179,7 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 14.dp)) {
                 SpeakPair(question.word.display, big = true)
                 Text(
-                    if (chosen == null) "Послухай і обери переклад" else question.word.display,
+                    if (chosen == null) question.mode.ask else question.word.display,
                     Modifier.padding(start = 14.dp),
                     fontSize = if (chosen == null) 16.sp else 22.sp,
                     fontWeight = if (chosen == null) FontWeight.Normal else FontWeight.Bold,
@@ -210,6 +187,7 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
                 )
             }
         } else {
+            Text(question.mode.ask, color = p.muted, fontSize = 14.sp, modifier = Modifier.testTag("quiz-ask"))
             Text(question.prompt, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(bottom = 14.dp))
         }
         question.options.forEach { option ->
@@ -229,7 +207,7 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
 }
 
 @Composable
-private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onNew: () -> Unit) {
+private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onTopic: () -> Unit) {
     val p = LocalPalette.current
     val good = if (round.passed) p.ok else p.accent
     ScreenColumn {
@@ -295,7 +273,7 @@ private fun QuizResult(round: QuizRound, toLearn: Int, onAgain: () -> Unit, onNe
             }
         }
         Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("Змінити режим", Modifier.weight(1f), onClick = onNew)
+            SecondaryButton("До теми", Modifier.weight(1f), onClick = onTopic)
             PrimaryButton("Ще раз", Modifier.weight(1f), onClick = onAgain)
         }
     }

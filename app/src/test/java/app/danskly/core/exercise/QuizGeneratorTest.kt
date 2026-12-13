@@ -54,13 +54,39 @@ class QuizGeneratorTest {
     }
 
     @Test
+    fun theTopicTestMixesEveryWayOfAsking() {
+        val round = QuizGenerator(words, Random(8)).mixed(40, listen = true)
+        assertEquals(40, round.size)
+        assertEquals(40, round.questions.map { it.word }.toSet().size)
+        assertEquals(QuizMode.entries.toSet(), round.questions.map { it.mode }.toSet())
+        round.questions.forEach { q ->
+            assertTrue(q.answer in q.options)
+            if (q.mode == QuizMode.ARTICLE) assertEquals(q.word.article!!.text, q.answer)
+        }
+    }
+
+    @Test
+    fun theTopicTestDoesNotAskByEarWithoutSpeechOrEnEtWithoutNouns() {
+        val silent = QuizGenerator(words, Random(8)).mixed(40, listen = false)
+        assertFalse(silent.questions.any { it.mode == QuizMode.LISTEN })
+        val verbs = words.filter { it.isVerb }.take(6)
+        val round = QuizGenerator(verbs, Random(2)).mixed(12, listen = true)
+        assertEquals(12, round.size)
+        assertFalse(round.questions.any { it.mode == QuizMode.ARTICLE })
+        assertEquals(verbs.toSet(), round.questions.take(6).map { it.word }.toSet())
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun anEmptyTopicTestIsRejected() {
+        QuizGenerator(words).mixed(0, listen = true)
+    }
+
+    @Test
     fun articleModeNeedsNouns() {
         val verbs = words.filter { it.isVerb }.take(5)
         val g = QuizGenerator(verbs, Random(1))
-        assertFalse(QuizMode.ARTICLE in g.modes())
         assertEquals(QuizMode.TRANSLATE, g.round(QuizMode.ARTICLE, 1).current.mode)
         val n = QuizGenerator(nouns, Random(1))
-        assertTrue(QuizMode.ARTICLE in n.modes())
         val q = n.round(QuizMode.ARTICLE, 1).current
         assertEquals(listOf("en", "et"), q.options)
         assertEquals(q.word.article!!.text, q.answer)
