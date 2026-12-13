@@ -117,7 +117,7 @@ fun TopicsScreen(graph: AppGraph) {
     val progress by repo.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Слова", danish = "Ord")
-        Subtitle("${plural(repo.words.size, "слово", "слова", "слів")} · ${plural(repo.topics.size, "тема", "теми", "тем")} · ${repo.level.label}")
+        Subtitle("${plural(repo.words.size, "слово", "слова", "слів")} · ${plural(repo.topics.size, "тема", "теми", "тем")}")
         // A search bar on top, then the four ways in as one even row of tiles, instead of a long list.
         SearchBar { graph.navigator.open(Route.Search) }
         // «Мої слова» is always the fourth tile, even before the first word of one's own.
