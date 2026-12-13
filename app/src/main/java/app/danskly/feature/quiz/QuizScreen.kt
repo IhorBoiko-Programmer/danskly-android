@@ -152,6 +152,10 @@ private val QuizMode.hint get() = when (this) {
     QuizMode.ARTICLE -> "Вгадуєш рід іменника: en чи et"
 }
 
+private const val FULL_TURN = 360f
+private const val START_ANGLE = -90f
+private const val PERCENT = 100f
+
 /** What a question asks, above its prompt, since every question can ask in another way. */
 private val QuizMode.ask get() = when (this) {
     QuizMode.TRANSLATE -> "Що це означає?"
