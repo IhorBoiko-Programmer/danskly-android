@@ -543,6 +543,11 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val speaker = LocalSpeaker.current
     val scope = rememberCoroutineScope()
     val pool = remember { repo.wordsIn(topic) }
+    // No words to show (every hard word learned meanwhile, or all of a topic's words deleted): say so instead of crashing.
+    if (pool.isEmpty()) {
+        ScreenColumn { EmptyState("🌱", "Тут поки немає слів", "Усі слова звідси вже вивчено або видалено.") }
+        return
+    }
     fun pick(previous: Word?): Word {
         val weighted = pool.filter { it != previous }.flatMap { w -> List(5 - progress.boxOf(w).coerceAtMost(4)) { w } }
         return (weighted.ifEmpty { pool }).random(graph.random)

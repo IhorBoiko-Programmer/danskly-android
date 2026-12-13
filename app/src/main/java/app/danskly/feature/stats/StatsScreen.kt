@@ -110,7 +110,7 @@ fun StatsScreen(graph: AppGraph) {
         SectionTitle("Нагороди · ${badges.count { it.earned }} з ${badges.size}")
         BadgeGrid(badges)
 
-        SectionTitle("Слова твого рівня")
+        SectionTitle("Слова")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
             ProgressLine(if (words.isEmpty()) 0f else known / words.size.toFloat(), TileColors.words.first, TileColors.words.second)
             Text("Вивчено $known з ${words.size} · почато $started", Modifier.padding(top = 8.dp), color = p.ink)

@@ -116,6 +116,13 @@ class TopicsScreenTest : UiTest() {
 class TopicScreenTest : UiTest() {
 
     @Test
+    fun cardsWithNoWordsLeftSaySoInsteadOfCrashing() {
+        // The robot found it: «Повторити важкі слова» after the last hard word was learned.
+        launch(Route.Cards(app.danskly.core.learning.LearningRepository.HARD_WORDS))
+        assertTrue(exists("Тут поки немає слів"))
+    }
+
+    @Test
     fun showsWordsAndActions() {
         launch(Route.Topic("Подорожі"), testGraph(level = Level.BEGINNER))
         assertTrue(has("topic-count"))
