@@ -3,6 +3,7 @@ package app.danskly.ui
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -124,6 +125,8 @@ class TopicScreenTest : UiTest() {
         click("en kuffert")
         assertEquals(Route.WordDetails("kuffert"), graph.navigator.current)
         clickTag("back")
+        // The list keeps its place; the buttons are at the top.
+        compose.onNodeWithTag("word-list").performScrollToIndex(0)
         click("Картки")
         assertEquals(Route.Cards("Подорожі"), graph.navigator.current)
         clickTag("back")

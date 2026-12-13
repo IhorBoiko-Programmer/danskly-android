@@ -132,10 +132,10 @@ class LevelsScreensTest : UiTest() {
     }
 
     @Test
-    fun quizUsesTheLearnersLevel() {
+    fun quizUsesEveryWordOfTheTopic() {
         launch(Route.Quiz("Подорожі"), testGraph(level = Level.ADVANCED))
         val words = graph.repository.wordsIn("Подорожі")
-        assertTrue(words.all { it.level == Level.ADVANCED.number })
+        assertEquals(setOf(1, 2, 3), words.map { it.level }.toSet())
         assertTrue(exists("Подорожі · ${words.size} питань, по одному на кожне слово"))
     }
 }
