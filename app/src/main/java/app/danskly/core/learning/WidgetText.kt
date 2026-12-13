@@ -10,7 +10,7 @@ data class WidgetText(val streak: String, val goal: String, val next: String) {
             val freezes = repo.progress.value.freezes
             val tasks = DailyTask.entries.size
             val done = tasks - repo.tasksLeft().size
-            val due = repo.dueWords().size
+            val due = repo.reviewCounts().first
             return WidgetText(
                 streak = (if (streak > 0) "🔥 $streak дн." else "🔥 Почни серію") + if (freezes > 0) "  🧊 $freezes" else "",
                 goal = if (done == tasks) "Мету дня виконано ✓" else "Завдання дня: $done з $tasks",

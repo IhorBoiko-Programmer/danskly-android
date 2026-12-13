@@ -289,6 +289,24 @@ class ReviewScreenTest : UiTest() {
     }
 
     @Test
+    fun comingBackGoesOnWithTheSameList() {
+        launch(Route.Review)
+        val first = graph.repository.todaysReview()
+        repeat(3) {
+            clickTag("flip-card")
+            click("✓ Знаю")
+        }
+        graph.navigator.back()
+        compose.waitForIdle()
+        graph.navigator.open(Route.Review)
+        compose.waitForIdle()
+        // Not «0 з …» with other words: the 4th word of the same list is next.
+        assertTrue(exists("3 з 10", substring = true))
+        assertEquals(first, graph.repository.todaysReview())
+        assertTrue(exists(first[3].display))
+    }
+
+    @Test
     fun opensWordDetailsFromTheBackOfTheCard() {
         launch(Route.Review)
         clickTag("flip-card")

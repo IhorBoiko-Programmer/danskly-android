@@ -12,7 +12,14 @@ enum class DailyTask { REVIEW, RULE, EXERCISE, READING }
 data class DayLog(val date: String, val actions: Int = 0, val done: Set<DailyTask> = emptySet())
 
 /** The new words chosen for a given day, so the plan stays the same all day. */
-data class DailyPlan(val date: String, val newWords: List<String>)
+data class DailyPlan(
+    val date: String,
+    val newWords: List<String>,
+    /** Words due this morning, chosen once for the day so the review stays the same list when the learner comes back. */
+    val review: List<String> = emptyList(),
+    /** Words of today's review already answered: coming back goes on from the next one. */
+    val reviewed: List<String> = emptyList(),
+)
 
 /** Whether a voice sounds female or male, as far as its name or features tell. Shown next to the voice name. */
 enum class VoiceGender { FEMALE, MALE }

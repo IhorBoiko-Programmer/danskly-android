@@ -368,4 +368,31 @@ class LearningRepositoryTest {
         beginner.updateSettings { it.copy(level = app.danskly.core.model.Level.BEGINNER) }
         assertTrue(beginner.textOfDay() in onlyLevelTwo.reading.indices)
     }
+
+    @Test
+    fun todaysReviewIsOneListForTheWholeDay() {
+        // 40 words learned yesterday: today 30 of them are due, the longest waiting first, plus 10 new words.
+        repo.words.take(40).forEach { repo.grade(it, false) }
+        clock.advanceDays(1)
+        val list = repo.todaysReview()
+        assertEquals(LearningRepository.MAX_REVIEW + LearningRepository.NEW_WORDS_PER_DAY, list.size)
+        assertEquals(LearningRepository.MAX_REVIEW to LearningRepository.NEW_WORDS_PER_DAY, repo.reviewCounts())
+        // Half-way through, leaving and coming back goes on with the same words, from the next one.
+        list.take(12).forEachIndexed { i, w -> repo.grade(w, i % 2 == 0) }
+        assertEquals(list, repo.todaysReview())
+        assertEquals(list.drop(12), repo.reviewLeft())
+        // A word answered «Не знаю» is due again at once, but it does not come back into today's list.
+        assertTrue(list[1] in repo.dueWords())
+        assertFalse(list[1] in repo.reviewLeft())
+        // Practising a word elsewhere today counts too.
+        repo.grade(list[20], true)
+        assertFalse(list[20] in repo.reviewLeft())
+        assertTrue(DailyTask.REVIEW in repo.tasksLeft())
+        repo.reviewLeft().forEach { repo.grade(it, true) }
+        assertTrue(repo.reviewLeft().isEmpty())
+        assertFalse(DailyTask.REVIEW in repo.tasksLeft())
+        // The next day brings a new list.
+        clock.advanceDays(1)
+        assertNotEquals(list, repo.todaysReview())
+    }
 }

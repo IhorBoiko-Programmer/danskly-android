@@ -23,6 +23,7 @@ import app.danskly.core.model.WordDetails
 import app.danskly.core.progress.ProgressCodec
 import app.danskly.core.progress.ProgressStore
 import app.danskly.core.time.Clock
+import app.danskly.core.time.FixedClock
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -165,6 +166,7 @@ class LearningRepository(
             p.copy(cards = p.cards + (word.danish to srs.grade(p.cards[word.danish], correct, clock.nowMillis())), mistakes = mistakes)
         }
         if (skill == WordsSkill.ALWAYS || (skill == WordsSkill.IF_SEEN && seen)) recordSkill(Skill.WORDS, correct)
+        markReviewed(word)
         recordAction()
     }
 
@@ -216,7 +218,7 @@ class LearningRepository(
     /** True once every task of "Сьогодні" is done today: the daily goal, and the day counts for the streak. */
     fun dayComplete(): Boolean = tasksLeft().isEmpty()
 
-    private fun nothingToReview(): Boolean = dueWords().isEmpty() && newWordsToday().isEmpty()
+    private fun nothingToReview(): Boolean = reviewLeft().isEmpty()
 
     /** All of today's tasks done: the daily goal is reached and the day joins the streak. */
     private fun Progress.counted(today: String, nothingToReview: Boolean): Progress {
@@ -296,17 +298,49 @@ class LearningRepository(
     fun setGoal(goal: LearningGoal) = update { it.copy(settings = it.settings.copy(goal = goal), plan = null) }
 
     /**
-     * Up to [limit] unseen words of the learner's level for today, fixed for the whole day:
-     * topics of their goal first, then the usual topic order.
+     * Today's plan, made once a day: up to [NEW_WORDS_PER_DAY] unseen words (topics of the learner's goal first,
+     * then the usual topic order) and the words due today, the longest waiting first, at most [MAX_REVIEW].
      */
-    fun newWordsToday(limit: Int = NEW_WORDS_PER_DAY): List<Word> {
+    private fun todaysPlan(): DailyPlan {
         val today = clock.today().toString()
-        val plan = current.plan?.takeIf { it.date == today } ?: run {
-            val order = (recommendedTopics + topics).map { it.name }.distinct()
-            val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }
-            DailyPlan(today, unseen.take(limit).map { it.danish }).also { p -> update { it.copy(plan = p) } }
-        }
-        return plan.newWords.mapNotNull { findWord(it) }.filter { it.danish !in current.cards && it.danish !in current.removedWords }
+        current.plan?.takeIf { it.date == today }?.let { return it }
+        val order = (recommendedTopics + topics).map { it.name }.distinct()
+        val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }
+        // Due now or later today (a word answered yesterday evening is due this evening), the longest waiting first.
+        val soon = clock.nowMillis() + FixedClock.DAY_MILLIS / 2
+        val due = activeWords.mapNotNull { w -> current.cards[w.danish]?.takeIf { it.dueAt <= soon }?.let { w to it.dueAt } }
+            .sortedBy { it.second }.take(MAX_REVIEW).map { it.first }
+        return DailyPlan(today, unseen.take(NEW_WORDS_PER_DAY).map { it.danish }, due.map { it.danish })
+            .also { p -> update { it.copy(plan = p) } }
+    }
+
+    /** Today's new words not seen yet, fixed for the whole day. */
+    fun newWordsToday(): List<Word> =
+        todaysPlan().newWords.mapNotNull { findWord(it) }.filter { it.danish !in current.cards && it.danish !in current.removedWords }
+
+    /**
+     * Today's review: the same list all day, due words first, then the new ones. Leaving half-way and
+     * coming back goes on where the learner stopped instead of starting again with other words.
+     */
+    fun todaysReview(): List<Word> {
+        val plan = todaysPlan()
+        return (plan.review + plan.newWords).distinct().mapNotNull { findWord(it) }.filter { it.danish !in current.removedWords }
+    }
+
+    /** Words of today's review not answered yet, in order. */
+    fun reviewLeft(): List<Word> {
+        val answered = todaysPlan().reviewed.toSet()
+        return todaysReview().filter { it.danish !in answered }
+    }
+
+    /** What is left of today's review: words to repeat and new words. */
+    fun reviewCounts(): Pair<Int, Int> = reviewLeft().partition { it.danish in current.cards }.let { (due, fresh) -> due.size to fresh.size }
+
+    /** A word of today's review was answered, in the review or anywhere else today: it is not asked again today. */
+    private fun markReviewed(word: Word) {
+        val plan = todaysPlan()
+        val planned = word.danish in plan.review || word.danish in plan.newWords
+        if (planned && word.danish !in plan.reviewed) update { it.copy(plan = plan.copy(reviewed = plan.reviewed + word.danish)) }
     }
 
     /** Index (section, rule) of today's grammar rule; changes every day. */
@@ -399,6 +433,8 @@ class LearningRepository(
         const val MY_WORDS = "Мої слова"
         const val MY_WORDS_ICON = "⭐"
         const val NEW_WORDS_PER_DAY = 10
+        /** At most this many due words in one day's review; the rest wait for the next days. */
+        const val MAX_REVIEW = 30
         /** A virtual topic: the learner's hard words (see [hardWords]). */
         const val HARD_WORDS = "Важкі слова"
         const val WEEK = 7

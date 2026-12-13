@@ -50,7 +50,7 @@ object ProgressCodec {
             "streak" to p.streak,
             "lastActive" to p.lastActiveDate,
             "day" to p.day?.let { json("date" to it.date, "actions" to it.actions, "done" to it.done.map { t -> t.name }) },
-            "plan" to p.plan?.let { json("date" to it.date, "words" to it.newWords) },
+            "plan" to p.plan?.let { json("date" to it.date, "words" to it.newWords, "review" to it.review, "reviewed" to it.reviewed) },
             "quizCorrect" to p.quizCorrect,
             "quizTotal" to p.quizTotal,
             "reading" to p.readingScores.mapKeys { it.key.toString() },
@@ -120,7 +120,7 @@ object ProgressCodec {
             day = o.child("day")?.let { d ->
                 DayLog(d.str("date"), d.int("actions"), d.strings("done").mapNotNull { name -> DailyTask.entries.firstOrNull { it.name == name } }.toSet())
             },
-            plan = o.child("plan")?.let { DailyPlan(it.str("date"), it.strings("words")) },
+            plan = o.child("plan")?.let { DailyPlan(it.str("date"), it.strings("words"), it.strings("review"), it.strings("reviewed")) },
             quizCorrect = o.int("quizCorrect"),
             quizTotal = o.int("quizTotal"),
             readingScores = scores(o.child("reading")),

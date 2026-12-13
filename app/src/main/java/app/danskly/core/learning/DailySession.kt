@@ -23,8 +23,7 @@ class DailySession(private val repo: LearningRepository, private val navigator: 
 
     fun steps(): List<SessionStep> {
         val left = repo.tasksLeft()
-        val due = repo.dueWords().size
-        val fresh = repo.newWordsToday().size
+        val (due, fresh) = repo.reviewCounts()
         val (section, rule) = repo.ruleOfDay()
         val text = repo.textOfDay()
         val mistakes = repo.dueMistakes().size

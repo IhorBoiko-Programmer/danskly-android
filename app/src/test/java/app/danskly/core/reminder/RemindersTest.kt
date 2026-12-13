@@ -39,9 +39,9 @@ class RemindersTest {
     @Test
     fun aFreshLearnerIsToldAboutNewWordsAndTheWordOfTheDay() {
         val message = Reminders.message(repo)!!
-        assertEquals("10 нових слів · ще 4 з 4 завдань", message.text)
+        assertEquals("10 нових слів · 4 завдання на сьогодні", message.text)
         val word = repo.wordOfDay()
-        assertEquals("10 нових слів · ще 4 з 4 завдань\n\n🇩🇰 ${word.display} — ${word.ukrainian}", message.details)
+        assertEquals("10 нових слів · 4 завдання на сьогодні\n\n🇩🇰 ${word.display} — ${word.ukrainian}", message.details)
     }
 
     @Test
@@ -68,7 +68,7 @@ class RemindersTest {
         clock.advanceDays(1)
         // A two-day streak that today has not continued yet.
         val m = Reminders.message(repo)!!
-        assertEquals("3 слова на повторення · ще 4 з 4 завдань", m.text)
+        assertEquals("3 слова на повторення · 4 завдання на сьогодні", m.text)
         assertEquals("🔥 Серія 2 дн. — не дай їй згаснути", m.title)
         // With the day's tasks done there is no reminder at all.
         repo.finishDay()
@@ -91,7 +91,7 @@ class RemindersTest {
     fun withNothingDueOrNewItStillEncourages() {
         repo.newWordsToday().forEach { repo.grade(it, true) }
         val m = Reminders.message(repo)!!
-        assertEquals("Кілька хвилин практики · ще 3 з 4 завдань", m.text)
+        assertEquals("Кілька хвилин практики · до мети дня: ще 3 завдання", m.text)
     }
 
     @Test

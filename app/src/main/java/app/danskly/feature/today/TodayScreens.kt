@@ -76,8 +76,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
     val streak = remember(progress) { repo.currentStreak() }
     val p = LocalPalette.current
     val log = repo.todayLog()
-    val due = repo.dueWords().size
-    val fresh = repo.newWordsToday().size
+    val (due, fresh) = repo.reviewCounts()
     val (section, rule) = repo.ruleOfDay()
     val text = repo.textOfDay()
     val items = listOf(
@@ -143,19 +142,22 @@ fun ReviewScreen(graph: AppGraph) {
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
     val autoSpeak = repo.progress.collectAsState().value.settings.autoSpeak
-    val queue = remember { (repo.dueWords().shuffled(graph.random).take(MAX_DUE) + repo.newWordsToday()).toMutableList() }
-    val total = remember { queue.size }
-    var done by remember { mutableStateOf(0) }
+    // Today's list stays the same all day: coming back goes on from the next word, not from a new list.
+    val queue = remember { repo.reviewLeft().toMutableList() }
+    val total = remember { repo.todaysReview().size }
+    // Words still to answer when the screen opened: none means today's list was already done.
+    val toGo = remember { queue.size }
+    var done by remember { mutableStateOf(total - queue.size) }
     var flipped by remember { mutableStateOf(false) }
     var current by remember { mutableStateOf(queue.firstOrNull()) }
 
     ScreenColumn {
         val word = current
         if (word == null) {
-            if (total > 0) LaunchedEffect(Unit) { repo.markDone(DailyTask.REVIEW) }
+            if (toGo > 0) LaunchedEffect(Unit) { repo.markDone(DailyTask.REVIEW) }
             Text("🎉", Modifier.fillMaxWidth().padding(top = 24.dp), fontSize = 64.sp, textAlign = TextAlign.Center)
             Text(
-                if (total > 0) "Готово!" else "Усе повторено",
+                if (toGo > 0) "Готово!" else "Усе повторено",
                 Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
                 fontSize = 32.sp,
                 lineHeight = 38.sp,
@@ -163,7 +165,7 @@ fun ReviewScreen(graph: AppGraph) {
                 color = LocalPalette.current.ink,
                 textAlign = TextAlign.Center,
             )
-            Subtitle(if (total > 0) "Ти пройшов $total слів. Наступні повторення з’являться завтра." else "Слів на повторення немає. Можеш узяти нову тему в розділі «Слова».", center = true)
+            Subtitle(if (toGo > 0) "Ти пройшов $total слів. Наступні повторення з’являться завтра." else "На сьогодні все повторено. Можеш узяти нову тему в розділі «Слова».", center = true)
             PrimaryButton("Зробити вправу дня", Modifier.fillMaxWidth()) { graph.navigator.open(Route.Exercise(ExerciseType.MIX)) }
             return@ScreenColumn
         }
@@ -283,7 +285,6 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
     }
 }
 
-private const val MAX_DUE = 30
 
 private const val HALF_TURN = 180f
 private const val LIFT = 0.06f

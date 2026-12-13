@@ -28,7 +28,7 @@ class ProgressCodecTest {
         streak = 4,
         lastActiveDate = "2026-11-22",
         day = DayLog("2026-11-22", 7, setOf(DailyTask.REVIEW, DailyTask.READING)),
-        plan = DailyPlan("2026-11-22", listOf("bog", "hus")),
+        plan = DailyPlan("2026-11-22", listOf("bog", "hus"), review = listOf("kat"), reviewed = listOf("kat")),
         quizCorrect = 3,
         quizTotal = 5,
         readingScores = mapOf(1 to 3, 4 to 0),

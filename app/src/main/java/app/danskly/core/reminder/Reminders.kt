@@ -1,5 +1,6 @@
 package app.danskly.core.reminder
 
+import app.danskly.core.model.DailyTask
 import app.danskly.core.learning.LearningRepository
 import java.time.Instant
 import java.time.LocalTime
@@ -41,8 +42,7 @@ object Reminders {
      */
     fun message(repo: LearningRepository): ReminderMessage? {
         if (repo.dayComplete()) return null
-        val due = repo.dueWords().size
-        val fresh = repo.newWordsToday().count { it.danish !in repo.progress.value.cards }
+        val (due, fresh) = repo.reviewCounts()
         val streak = repo.currentStreak()
         val left = repo.tasksLeft().size
         val word = repo.wordOfDay()
@@ -61,7 +61,9 @@ object Reminders {
             fresh > 0 -> "$fresh нових ${words(fresh)}"
             else -> "Кілька хвилин практики"
         }
-        val text = "$what · ще $left з 4 завдань"
+        // «4 завдання на сьогодні» before starting, then how far it is to the day's goal.
+        val tasks = if (left == DailyTask.entries.size) "$left завдання на сьогодні" else "до мети дня: ще $left завдання"
+        val text = "$what · $tasks"
         return ReminderMessage(title, text, "$text\n\n🇩🇰 ${word.display} — ${word.ukrainian}")
     }
 
