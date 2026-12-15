@@ -56,6 +56,9 @@ data class WritingTask(
     val titleDanish: String = "",
 )
 
+/** A question to talk about, with a sample answer (Danish and its translation) to learn from. */
+data class TalkQuestion(val danish: String, val ukrainian: String, val answer: Example)
+
 /** A comprehension question; the first option is always the correct one. */
 data class ReadingQuestion(val question: String, val hint: String, val options: List<String>)
 
@@ -73,7 +76,9 @@ data class ReadingText(
     /** Key words of a conversation topic, Danish with Ukrainian. */
     val words: List<Example> = emptyList(),
     /** Questions to talk about, as at the oral Prøve i Dansk 3; empty for ordinary texts. */
-    val talk: List<Example> = emptyList(),
+    val talk: List<TalkQuestion> = emptyList(),
+    /** Two pictures to describe, the way the oral exam's conversation starts. */
+    val pictures: List<Picture> = emptyList(),
 ) {
     /** A conversation topic for the oral exam, not just a text to read. */
     val isTopic: Boolean get() = talk.isNotEmpty()

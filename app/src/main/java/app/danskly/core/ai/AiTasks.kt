@@ -36,6 +36,22 @@ object AiTasks {
         "Усний іспит" to "Проведи зі мною коротке інтерв’ю данською, як на усній частині тесту, і дай відгук.",
     )
 
+    /**
+     * Checks one spoken answer to a conversation question: a better version, the mistakes and a phrase to learn.
+     * The answer comes from speech recognition, so punctuation and obvious mishearings are not counted.
+     */
+    fun answerCheck(question: String, answer: String): List<ChatMessage> = listOf(
+        ChatMessage(
+            Role.USER,
+            "$TEACHER\nСтудент усно відповів на питання з розмовної теми. Перевір відповідь. Пиши простим текстом із трьома пунктами:\n" +
+                "1) Краще так: уся відповідь правильною природною данською, близько до слів студента, рівень B1.\n" +
+                "2) Помилки: до 4 у форматі «фрагмент → виправлення — коротке пояснення українською». Якщо помилок немає, так і напиши.\n" +
+                "3) Додай у відповідь: 1–2 вирази данською з перекладом, щоб відповідь була багатшою (аргумент, приклад, інша думка).\n" +
+                "Текст розпізнано з мовлення телефоном: не зважай на пунктуацію й очевидні помилки розпізнавання.\n\n" +
+                "Питання: $question\nВідповідь студента: ${answer.trim()}",
+        ),
+    )
+
     /** Prefixes the teacher instructions to the first user message of a chat. */
     fun chat(history: List<ChatMessage>): List<ChatMessage> = history.mapIndexed { i, m ->
         if (i == 0 && m.role == Role.USER) m.copy(content = "$TEACHER\n\n${m.content}") else m

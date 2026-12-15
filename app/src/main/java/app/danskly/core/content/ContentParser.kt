@@ -44,6 +44,7 @@ import app.danskly.core.model.ReadingTask
 import app.danskly.core.model.ReadingText
 import app.danskly.core.model.ShadowSentence
 import app.danskly.core.model.SoundTopic
+import app.danskly.core.model.TalkQuestion
 import app.danskly.core.model.Topic
 import app.danskly.core.model.VerbEntry
 import app.danskly.core.model.Word
@@ -215,7 +216,8 @@ object ContentParser {
             it.obj().let { q -> ReadingQuestion(q.str("question"), q.str("hint"), q.strings("options")) }
         },
         words = pairs("words"),
-        talk = pairs("talk"),
+        talk = list("talk").map { it.obj().let { o -> TalkQuestion(o.str("da"), o.str("uk"), Example(o.str("answer"), o.str("answerUk"))) } },
+        pictures = list("pictures").map { it.obj().let { o -> Picture(o.str("emoji"), o.str("da"), o.str("uk")) } },
     )
 
     private fun JsonValue.Obj.toVerb() =

@@ -110,6 +110,24 @@ class OralExamTest {
     }
 
     @Test
+    fun aReadingTopicStartsWithItsPicturesAndAsksItsQuestions() {
+        val text = content.reading.first { it.isTopic }
+        var exam = OralExam.topic(text)
+        assertEquals(OralPart.TOPIC, exam.part)
+        assertEquals(ExamLevel.PD3, exam.level)
+        assertEquals(text.title, exam.title)
+        assertEquals("Nu skal vi tale om emnet ${text.titleDanish.lowercase()}. Se på billederne, og fortæl, hvad du ser.", exam.turns.single().text)
+        exam = exam.answer("Jeg ser en familie.")
+        val prompt = exam.examinerMessages().first().content
+        text.pictures.forEach { assertTrue(prompt.contains(it.danish)) }
+        text.talk.forEach { assertTrue(prompt.contains(it.danish)) }
+        repeat(5) { exam = exam.examinerSays("Spørgsmål?").answer("Svar.") }
+        assertTrue(exam.isOver)
+        assertEquals("Розмова на тему", OralPart.TOPIC.title(ExamLevel.PD3))
+        assertTrue(exam.feedbackMessages().single().content.contains("Розмова на тему"))
+    }
+
+    @Test
     fun partTitlesDependOnTheExam() {
         assertEquals("Частина 2 · Розмова за картинкою", OralPart.PICTURES.title(ExamLevel.PD2))
         assertEquals("Частина 2 · Розмова за картинками", OralPart.PICTURES.title(ExamLevel.PD3))

@@ -113,8 +113,16 @@ private fun PartTitle(part: OralPart, level: ExamLevel) {
     Text(part.subtitle(level), color = LocalPalette.current.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp))
 }
 
+/** The talk with the AI examiner; [otherLabel] names the way out once it is over. Also used by reading's conversation topics. */
 @Composable
-private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?, onChange: (OralExam) -> Unit, onOther: () -> Unit) {
+internal fun OralConversation(
+    graph: AppGraph,
+    exam: OralExam,
+    talk: PictureTalk?,
+    onChange: (OralExam) -> Unit,
+    onOther: () -> Unit,
+    otherLabel: String = "Інша тема",
+) {
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
     val scope = rememberCoroutineScope()
@@ -200,7 +208,7 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
         }
         if (exam.isOver && feedbackDone) {
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton("Інша тема", Modifier.weight(1f), onClick = onOther)
+                SecondaryButton(otherLabel, Modifier.weight(1f), onClick = onOther)
                 PrimaryButton("Ще раз", Modifier.weight(1f)) {
                     feedback = null
                     feedbackDone = false
@@ -212,7 +220,7 @@ private fun OralConversation(graph: AppGraph, exam: OralExam, talk: PictureTalk?
 }
 
 @Composable
-private fun Pictures(talk: PictureTalk, translated: Boolean) {
+internal fun Pictures(talk: PictureTalk, translated: Boolean) {
     val p = LocalPalette.current
     // Both pictures are the same height, and, as on the real exam, in Danish only until the talk is over.
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

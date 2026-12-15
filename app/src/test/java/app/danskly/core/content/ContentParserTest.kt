@@ -28,8 +28,10 @@ class ContentParserTest {
             assertEquals(t.title, 6, t.words.size)
             assertEquals(t.title, 5, t.talk.size)
             assertTrue(t.title, t.talk.all { "?" in it.danish && it.ukrainian.isNotBlank() })
+            assertTrue(t.title, t.talk.all { it.answer.danish.split(" ").size >= 25 && it.answer.ukrainian.isNotBlank() })
+            assertEquals(t.title, 2, t.pictures.size)
         }
-        assertTrue(content.reading.filterNot { it.isTopic }.all { it.words.isEmpty() })
+        assertTrue(content.reading.filterNot { it.isTopic }.all { it.words.isEmpty() && it.pictures.isEmpty() })
         assertEquals(setOf(1, 2, 3), content.reading.map { it.level }.toSet())
         content.reading.forEach { t -> assertTrue(t.title, t.questions.size == 3 && t.questions.all { it.options.size == 3 }) }
         assertTrue(content.verbs.size >= 130)

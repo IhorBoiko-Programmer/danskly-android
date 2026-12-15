@@ -147,6 +147,22 @@ class LearningRepository(
     fun wordTopics(): List<String> = content.topics.map { it.name }
 
     /** The topic a new word most likely belongs to, or «Мої слова» when none fits clearly. */
+    /**
+     * Puts a reading topic's key words into "Мої слова" to learn with cards and review, nouns with their article
+     * and verbs with "at". Words already in the dictionary are skipped. Returns how many were added.
+     */
+    fun addTopicWords(words: List<Example>): Int = words.count { w ->
+        val kind = CustomWordFactory.detectKind(w.danish) ?: WordKind.OTHER
+        val made = CustomWordFactory.create(w.danish, w.ukrainian, kind, MY_WORDS) as NewWordResult.Ok
+        addCustomWord(made.word) is AddWordResult.Added
+    }
+
+    /** True when every key word of a reading topic is already in the dictionary. */
+    fun hasWords(words: List<Example>): Boolean = words.all { w ->
+        val bare = w.danish.trim().replace(Regex("^(en|et) ", RegexOption.IGNORE_CASE), "")
+        allWords.any { it.danish.equals(bare, ignoreCase = true) }
+    }
+
     fun suggestTopic(danish: String, ukrainian: String): String = topicGuess.guess(danish, ukrainian) ?: MY_WORDS
 
     /** Deletes a word from the learner's lists: their own word for good, a built-in one until restored. */

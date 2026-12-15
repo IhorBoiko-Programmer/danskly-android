@@ -105,6 +105,10 @@ class AiTasksTest {
         assertTrue(AiTasks.examplePrompt(bog).contains("en bog"))
         assertTrue(AiTasks.checkWritingPrompt(WritingTask("t", "Skriv", "s", "tips"), "Min tekst").contains("Min tekst"))
         assertTrue(AiTasks.translatePrompt("Hej").endsWith("Hej"))
+        val check = AiTasks.answerCheck("Hvad synes du?", "  Jeg synes godt om det.  ").single()
+        assertEquals(Role.USER, check.role)
+        assertTrue(check.content.startsWith(AiTasks.TEACHER))
+        assertTrue(check.content.endsWith("Питання: Hvad synes du?\nВідповідь студента: Jeg synes godt om det."))
         assertEquals(4, AiTasks.chatStarters.size)
     }
 

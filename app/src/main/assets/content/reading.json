@@ -1585,23 +1585,45 @@
   "talk": [
    {
     "da": "Hvor gamle synes du, børn skal være, før de får en mobiltelefon?",
-    "uk": "У скільки років, на твою думку, дітям можна мати мобільний?"
+    "uk": "У скільки років, на твою думку, дітям можна мати мобільний?",
+    "answer": "Jeg synes, at børn skal være omkring 11 eller 12 år, før de får en smartphone. Før den alder kan de få en almindelig telefon, så de kan ringe hjem. Min søn fik sin første mobil, da han var ti, og det var lidt for tidligt. Men jeg forstår godt forældre, der giver den tidligere, fordi alle vennerne har en.",
+    "answerUk": "Я вважаю, що дітям має бути приблизно 11 чи 12 років, перш ніж вони отримають смартфон. До цього віку можна дати звичайний телефон, щоб дзвонити додому. Мій син отримав перший мобільний у десять, і це було трохи зарано. Але я розумію батьків, які дають його раніше, бо в усіх друзів він є."
    },
    {
     "da": "Hvilke fordele og ulemper ser du ved skærme i børns hverdag?",
-    "uk": "Які плюси й мінуси екранів у житті дітей ти бачиш?"
+    "uk": "Які плюси й мінуси екранів у житті дітей ти бачиш?",
+    "answer": "En fordel er, at børn kan lære meget og holde kontakt med familien. Min datter taler for eksempel med sin bedstemor i Ukraine på video hver uge. En ulempe er, at de bevæger sig for lidt og sover dårligt. Derfor tror jeg, at det vigtigste er at have en god balance.",
+    "answerUk": "Перевага в тому, що діти можуть багато навчитися й підтримувати зв’язок із родиною. Моя донька, наприклад, щотижня говорить по відео з бабусею в Україні. Недолік у тому, що вони замало рухаються й погано сплять. Тому я думаю, що найважливіше — мати добрий баланс."
    },
    {
     "da": "Hvordan er det med skærme i dit hjemland?",
-    "uk": "Як із цим у твоїй країні?"
+    "uk": "Як із цим у твоїй країні?",
+    "answer": "I mit hjemland har mange børn også en telefon, men der er færre regler i skolen. Mange forældre arbejder meget, og så bliver telefonen en slags babysitter. Til gengæld leger børn i Ukraine ofte udenfor i gården sammen med naboerne. Så det er både ens og forskelligt.",
+    "answerUk": "У моїй країні багато дітей теж мають телефон, але правил у школі менше. Багато батьків багато працюють, і тоді телефон стає своєрідною нянею. Натомість діти в Україні часто граються надворі разом із сусідами. Тож це й схоже, і відмінне."
    },
    {
     "da": "Skal skolen eller forældrene bestemme over børns skærmtid? Hvorfor?",
-    "uk": "Хто має вирішувати щодо часу дітей перед екраном — школа чи батьки? Чому?"
+    "uk": "Хто має вирішувати щодо часу дітей перед екраном — школа чи батьки? Чому?",
+    "answer": "Efter min mening har forældrene det største ansvar, fordi børnene bruger mest tid på skærmen derhjemme. Men skolen skal også hjælpe, for eksempel med mobilfri skoletid. Hvis skolen og forældrene har de samme regler, er det lettere for børnene. Staten kan give gode råd, men den skal ikke bestemme i familierne.",
+    "answerUk": "На мою думку, найбільша відповідальність на батьках, бо найбільше часу перед екраном діти проводять удома. Але школа теж має допомагати, наприклад часом без мобільних. Якщо в школи й батьків однакові правила, дітям легше. Держава може давати поради, але не має вирішувати за сім’ї."
    },
    {
     "da": "Hvilke regler har du – eller ville du have – derhjemme?",
-    "uk": "Які правила маєш або запровадив би вдома?"
+    "uk": "Які правила маєш або запровадив би вдома?",
+    "answer": "Hos os må der ikke være telefoner ved spisebordet, og om aftenen ligger telefonen i køkkenet. Det var svært i begyndelsen, men nu taler vi mere sammen. Jeg prøver også selv at være et godt eksempel. Det er jo svært at sige nej til børnene, hvis man selv sidder med telefonen hele tiden.",
+    "answerUk": "У нас за обіднім столом телефонів не можна, а ввечері телефон лежить на кухні. Спочатку було важко, але тепер ми більше розмовляємо. Я й сам намагаюся бути добрим прикладом. Адже важко казати дітям «ні», якщо сам увесь час сидиш у телефоні."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "👨‍👩‍👧",
+    "da": "En familie sidder ved middagsbordet. Alle kigger på deres mobiltelefoner, og ingen taler sammen.",
+    "uk": "Родина сидить за обіднім столом. Усі дивляться в телефони, ніхто не розмовляє."
+   },
+   {
+    "emoji": "⚽",
+    "da": "Nogle børn spiller fodbold i en park. Det er solskin, og de griner.",
+    "uk": "Кілька дітей грають у футбол у парку. Сонячно, вони сміються."
    }
   ]
  },
@@ -1671,23 +1693,45 @@
   "talk": [
    {
     "da": "Hvorfor tror du, at danske unge drikker så meget?",
-    "uk": "Як гадаєш, чому данська молодь так багато п’є?"
+    "uk": "Як гадаєш, чому данська молодь так багато п’є?",
+    "answer": "Jeg tror, at alkohol er en stor del af den danske kultur. Man drikker til fester, til fødselsdage og efter eksamen. Mange unge føler også, at de skal drikke for at passe ind i gruppen. Og alkohol er ret let at købe i Danmark.",
+    "answerUk": "Я думаю, що алкоголь — велика частина данської культури. П’ють на вечірках, на днях народження й після іспитів. Багато молоді також відчуває, що треба пити, щоб вписатися в компанію. А купити алкоголь у Данії досить легко."
    },
    {
     "da": "Hvordan er kulturen omkring alkohol i dit hjemland?",
-    "uk": "Яка культура вживання алкоголю у твоїй країні?"
+    "uk": "Яка культура вживання алкоголю у твоїй країні?",
+    "answer": "I Ukraine drikker man også til fester, men mange forældre er mere strenge over for unge. Det er ikke så normalt, at 15-årige drikker sammen med deres venner. Til gengæld drikker nogle voksne meget. Så jeg vil sige, at kulturen er anderledes, men problemet findes begge steder.",
+    "answerUk": "В Україні теж п’ють на святах, але багато батьків суворіші до молоді. Не так нормально, щоб 15-річні пили з друзями. Натомість деякі дорослі п’ють багато. Тож я сказав би, що культура інша, але проблема є в обох місцях."
    },
    {
     "da": "Skal aldersgrænsen for at købe alkohol være 18 år? Hvorfor eller hvorfor ikke?",
-    "uk": "Чи має вікова межа для купівлі алкоголю бути 18 років? Чому так чи ні?"
+    "uk": "Чи має вікова межа для купівлі алкоголю бути 18 років? Чому так чи ні?",
+    "answer": "Ja, jeg synes, at aldersgrænsen skal være 18 år for al alkohol. Hjernen udvikler sig stadig, og 16-årige er stadig børn. På den anden side kan et forbud gøre alkohol mere spændende for de unge. Men jeg tror alligevel, at en klar regel hjælper forældrene.",
+    "answerUk": "Так, я вважаю, що вікова межа має бути 18 років для всього алкоголю. Мозок ще розвивається, а 16-річні — ще діти. З іншого боку, заборона може зробити алкоголь цікавішим для молоді. Але я все одно думаю, що чітке правило допомагає батькам."
    },
    {
     "da": "Hvad kan forældre gøre for at hjælpe deres børn?",
-    "uk": "Що можуть зробити батьки, щоб допомогти дітям?"
+    "uk": "Що можуть зробити батьки, щоб допомогти дітям?",
+    "answer": "Forældrene kan tale åbent med deres børn om alkohol og ikke kun sige nej. De kan også lave aftaler, for eksempel om hvornår barnet skal være hjemme. Det er vigtigt, at barnet altid kan ringe, hvis der sker noget. Og så skal forældrene selv være et godt eksempel.",
+    "answerUk": "Батьки можуть відверто говорити з дітьми про алкоголь, а не лише казати «ні». Вони також можуть домовлятися, наприклад, коли дитина має бути вдома. Важливо, щоб дитина завжди могла подзвонити, якщо щось станеться. І батьки самі мають бути добрим прикладом."
    },
    {
     "da": "Hvad virker bedst: forbud, høje priser eller oplysning?",
-    "uk": "Що діє найкраще: заборони, високі ціни чи інформування?"
+    "uk": "Що діє найкраще: заборони, високі ціни чи інформування?",
+    "answer": "Jeg tror, at en kombination virker bedst. Høje priser gør, at unge køber mindre, men oplysning er også vigtig, så de forstår risikoen. Forbud alene virker ikke, fordi unge altid kan finde en vej. Det vigtigste er måske, at det bliver normalt at sige nej tak.",
+    "answerUk": "Я думаю, що найкраще діє поєднання. Високі ціни роблять так, що молодь купує менше, але й інформування важливе, щоб вона розуміла ризик. Сама лише заборона не діє, бо молодь завжди знайде спосіб. Найважливіше, мабуть, щоб відмовитися стало нормальним."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🎉",
+    "da": "Nogle unge er til fest. De har øl og drinks i hænderne, og musikken er høj.",
+    "uk": "Кілька молодих людей на вечірці. В руках пиво й напої, музика гучна."
+   },
+   {
+    "emoji": "🎓",
+    "da": "Nye studenter med huer kører rundt i en lastbil og fejrer, at de er færdige med gymnasiet.",
+    "uk": "Випускники в кашкетах катаються у вантажівці й святкують закінчення гімназії."
    }
   ]
  },
@@ -1757,23 +1801,45 @@
   "talk": [
    {
     "da": "Hvorfor tror du, at unge begynder at bruge nikotin?",
-    "uk": "Як гадаєш, чому молодь починає вживати нікотин?"
+    "uk": "Як гадаєш, чому молодь починає вживати нікотин?",
+    "answer": "Jeg tror, at mange unge begynder, fordi deres venner gør det. De vil gerne være en del af gruppen. Produkterne ser også harmløse ud, fordi de har farver og smag af frugt. Og nogle unge tror, at det hjælper mod stress, men det er ikke rigtigt.",
+    "answerUk": "Я думаю, що багато молодих людей починають, бо так роблять їхні друзі. Вони хочуть бути частиною компанії. До того ж продукти виглядають нешкідливими, бо мають кольори й смак фруктів. А дехто думає, що це допомагає від стресу, але це неправда."
    },
    {
     "da": "Bør staten forbyde nikotinprodukter helt? Hvorfor eller hvorfor ikke?",
-    "uk": "Чи має держава повністю заборонити нікотинові продукти? Чому так чи ні?"
+    "uk": "Чи має держава повністю заборонити нікотинові продукти? Чому так чи ні?",
+    "answer": "Nej, jeg synes ikke, at et totalt forbud er den bedste løsning. Voksne skal selv kunne bestemme. Men jeg synes, at reglerne for unge skal være strengere, og at butikkerne skal kontrolleres mere. Ellers bliver der bare et sort marked.",
+    "answerUk": "Ні, я не вважаю, що повна заборона — найкраще рішення. Дорослі мають вирішувати самі. Але я вважаю, що правила для молоді мають бути суворішими, а магазини треба більше перевіряти. Інакше з’явиться просто чорний ринок."
    },
    {
     "da": "Hvem har ansvaret: den unge selv, forældrene eller samfundet?",
-    "uk": "Хто відповідає: сама молода людина, батьки чи суспільство?"
+    "uk": "Хто відповідає: сама молода людина, батьки чи суспільство?",
+    "answer": "Jeg mener, at ansvaret er delt. Den unge skal selv tage ansvar, men en 15-årig forstår ikke altid, hvor farligt det er. Derfor skal forældrene og skolen tale om det. Og samfundet skal sørge for, at det er svært at købe produkterne.",
+    "answerUk": "Я вважаю, що відповідальність спільна. Молода людина має сама відповідати, але 15-річний не завжди розуміє, наскільки це небезпечно. Тому батьки й школа мають про це говорити. А суспільство має подбати, щоб ці продукти було важко купити."
    },
    {
     "da": "Hvordan er reglerne for rygning i dit hjemland?",
-    "uk": "Які правила щодо куріння у твоїй країні?"
+    "uk": "Які правила щодо куріння у твоїй країні?",
+    "answer": "I Ukraine ryger flere mennesker end i Danmark, især mænd. Det er forbudt at ryge mange steder indendørs, men reglerne bliver ikke altid fulgt. Cigaretter er også meget billigere end her. Jeg synes, at Danmark er bedre til at beskytte de unge.",
+    "answerUk": "В Україні курить більше людей, ніж у Данії, особливо чоловіків. Курити в приміщеннях у багатьох місцях заборонено, але правил не завжди дотримуються. Цигарки також набагато дешевші, ніж тут. Я вважаю, що Данія краще захищає молодь."
    },
    {
     "da": "Hvad ville du sige til en ven, der vil stoppe?",
-    "uk": "Що б ти сказав другові, який хоче кинути?"
+    "uk": "Що б ти сказав другові, який хоче кинути?",
+    "answer": "Jeg ville sige, at jeg er stolt af ham, og at jeg gerne vil hjælpe. Han kan for eksempel undgå de situationer, hvor han plejer at bruge nikotin. Han kan også tale med sin læge eller ringe til Stoplinien. Det vigtigste er ikke at give op, hvis det ikke lykkes første gang.",
+    "answerUk": "Я сказав би, що пишаюся ним і хочу допомогти. Він може, наприклад, уникати ситуацій, у яких зазвичай вживає нікотин. Ще він може поговорити з лікарем або подзвонити на лінію допомоги для тих, хто кидає. Найважливіше — не здаватися, якщо не вийде з першого разу."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🏫",
+    "da": "To teenagere står ved skolen. Den ene putter en lille nikotinpose under læben.",
+    "uk": "Двоє підлітків стоять біля школи. Один кладе маленький нікотиновий пакетик під губу."
+   },
+   {
+    "emoji": "🏪",
+    "da": "En kiosk med mange farverige e-cigaretter og dåser med snus i vinduet.",
+    "uk": "Кіоск, у вітрині якого багато яскравих електронних цигарок і баночок зі снюсом."
    }
   ]
  },
@@ -1843,23 +1909,45 @@
   "talk": [
    {
     "da": "Hvor får du dine nyheder fra?",
-    "uk": "Звідки ти дізнаєшся новини?"
+    "uk": "Звідки ти дізнаєшся новини?",
+    "answer": "Jeg får de fleste af mine nyheder fra nettet, især fra DR's app og fra Facebook. Om morgenen hører jeg også radio i bilen. Ukrainske nyheder læser jeg på Telegram. Men jeg prøver at tjekke vigtige nyheder på en rigtig nyhedsside.",
+    "answerUk": "Більшість новин я отримую з інтернету, особливо із застосунку DR і з Facebook. Вранці ще слухаю радіо в машині. Українські новини читаю в Telegram. Але важливі новини намагаюся перевіряти на справжньому новинному сайті."
    },
    {
     "da": "Styrker eller svækker sociale medier demokratiet, synes du?",
-    "uk": "Соцмережі зміцнюють чи послаблюють демократію, на твою думку?"
+    "uk": "Соцмережі зміцнюють чи послаблюють демократію, на твою думку?",
+    "answer": "Jeg tror, at de både styrker og svækker demokratiet. Det er godt, at alle kan sige deres mening og kontakte politikerne. Men falske nyheder og had er et stort problem. Så det afhænger af, hvordan vi bruger dem.",
+    "answerUk": "Я думаю, що вони і зміцнюють, і послаблюють демократію. Добре, що кожен може висловити свою думку й зв’язатися з політиками. Але фейки й ненависть — велика проблема. Тож усе залежить від того, як ми ними користуємося."
    },
    {
     "da": "Hvordan kan man se, om en nyhed er falsk?",
-    "uk": "Як можна зрозуміти, що новина фейкова?"
+    "uk": "Як можна зрозуміти, що новина фейкова?",
+    "answer": "Man kan se, hvem der har skrevet nyheden, og om det er en kendt avis. Man kan også søge efter nyheden andre steder. Hvis kun én side skriver om noget meget dramatisk, skal man være forsigtig. Og man skal ikke dele noget, før man har tjekket det.",
+    "answerUk": "Можна подивитися, хто написав новину і чи це відома газета. Можна також пошукати цю новину в інших місцях. Якщо лише один сайт пише про щось дуже драматичне, треба бути обережним. І не варто ділитися чимось, поки не перевірив."
    },
    {
     "da": "Skal der være en aldersgrænse for sociale medier?",
-    "uk": "Чи має бути вікова межа для соцмереж?"
+    "uk": "Чи має бути вікова межа для соцмереж?",
+    "answer": "Ja, jeg synes, at der skal være en aldersgrænse på omkring 15 år. Børn er ikke klar til presset og alt det indhold, de ser. Men det er svært at kontrollere, fordi børn kan lyve om deres alder. Derfor skal forældrene også være med.",
+    "answerUk": "Так, я вважаю, що має бути вікова межа приблизно 15 років. Діти не готові до тиску й усього контенту, який вони бачать. Але це важко контролювати, бо діти можуть збрехати про свій вік. Тому батьки теж мають долучатися."
    },
    {
     "da": "Hvem skal fjerne had på nettet: staten, virksomhederne eller brugerne selv?",
-    "uk": "Хто має прибирати ненависть в інтернеті: держава, компанії чи самі користувачі?"
+    "uk": "Хто має прибирати ненависть в інтернеті: держава, компанії чи самі користувачі?",
+    "answer": "Jeg mener, at virksomhederne har det største ansvar, fordi de tjener penge på platformene. De skal fjerne had og trusler hurtigt. Staten skal lave klare regler, men ikke bestemme, hvad folk må mene. Og vi brugere skal selv opføre os ordentligt.",
+    "answerUk": "Я вважаю, що найбільша відповідальність на компаніях, бо вони заробляють на платформах. Вони мають швидко прибирати ненависть і погрози. Держава має встановити чіткі правила, але не вирішувати, що людям думати. А ми, користувачі, самі маємо поводитися пристойно."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "📱",
+    "da": "En ung mand læser nyheder på TikTok i bussen.",
+    "uk": "Молодий чоловік читає новини в TikTok в автобусі."
+   },
+   {
+    "emoji": "🗳️",
+    "da": "Mennesker står i kø foran et valgsted for at stemme.",
+    "uk": "Люди стоять у черзі перед виборчою дільницею, щоб проголосувати."
    }
   ]
  },
@@ -1929,23 +2017,45 @@
   "talk": [
    {
     "da": "Hvad gør du selv for klimaet i din hverdag?",
-    "uk": "Що ти сам робиш для клімату в повсякденні?"
+    "uk": "Що ти сам робиш для клімату в повсякденні?",
+    "answer": "Jeg sorterer affald, og jeg cykler til sprogskolen, når vejret er godt. Vi spiser også mindre kød end før, måske to dage om ugen uden kød. Og jeg køber meget brugt tøj. Det er små ting, men det sparer også penge.",
+    "answerUk": "Я сортую сміття, а коли гарна погода, їжджу до мовної школи на велосипеді. Ми також їмо менше м’яса, ніж раніше, — може, два дні на тиждень без м’яса. А ще я купую багато вживаного одягу. Це дрібниці, але так ще й заощаджуєш гроші."
    },
    {
     "da": "Hvem har det største ansvar: den enkelte, virksomhederne eller staten?",
-    "uk": "Хто має найбільшу відповідальність: людина, компанії чи держава?"
+    "uk": "Хто має найбільшу відповідальність: людина, компанії чи держава?",
+    "answer": "Jeg synes, at virksomhederne og staten har det største ansvar, fordi de står for de største udledninger. Men den enkelte kan også gøre noget, og vi kan vælge, hvad vi køber. Hvis mange mennesker ændrer vaner, påvirker det også firmaerne. Så vi skal gøre det sammen.",
+    "answerUk": "Я вважаю, що найбільша відповідальність на компаніях і державі, бо від них найбільше викидів. Але й окрема людина може щось зробити, і ми можемо обирати, що купувати. Якщо багато людей змінюють звички, це впливає й на компанії. Тож треба робити це разом."
    },
    {
     "da": "Er det for dyrt at leve klimavenligt? Giv et eksempel.",
-    "uk": "Чи надто дорого жити екологічно? Наведи приклад."
+    "uk": "Чи надто дорого жити екологічно? Наведи приклад.",
+    "answer": "Ja, nogle gange. Økologisk mad er for eksempel meget dyrere, og en elbil er for dyr for min familie. Men andre ting er billigere, for eksempel at cykle eller at købe brugt. Så det afhænger af, hvad man vælger.",
+    "answerUk": "Так, іноді. Органічна їжа, наприклад, значно дорожча, а електромобіль для моєї сім’ї задорогий. Але інші речі дешевші, наприклад їздити на велосипеді чи купувати вживане. Тож усе залежить від того, що обираєш."
    },
    {
     "da": "Kan et lille land som Danmark gøre en forskel?",
-    "uk": "Чи може маленька країна, як Данія, щось змінити?"
+    "uk": "Чи може маленька країна, як Данія, щось змінити?",
+    "answer": "Ja, det tror jeg. Danmark kan ikke løse problemet alene, men landet kan vise, at det er muligt. Danske firmaer sælger for eksempel vindmøller til hele verden. Hvis små lande viser vejen, kan store lande lære af dem.",
+    "answerUk": "Так, я думаю, що може. Данія не може розв’язати проблему сама, але може показати, що це можливо. Данські компанії, наприклад, продають вітряки по всьому світу. Якщо маленькі країни покажуть шлях, великі можуть у них навчитися."
    },
    {
     "da": "Hvordan taler man om klimaet i dit hjemland?",
-    "uk": "Як говорять про клімат у твоїй країні?"
+    "uk": "Як говорять про клімат у твоїй країні?",
+    "answer": "I Ukraine taler man mindre om klimaet, især nu under krigen. Folk tænker mere på sikkerhed og økonomi. Men mange unge interesserer sig for miljøet. Og efter krigen kan man måske genopbygge landet med mere grøn energi.",
+    "answerUk": "В Україні про клімат говорять менше, особливо зараз, під час війни. Люди більше думають про безпеку й економіку. Але багато молоді цікавиться довкіллям. А після війни, можливо, країну відбудують з більшою кількістю зеленої енергії."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🚲",
+    "da": "En mor cykler til arbejde med sit barn i en ladcykel. Hun kører forbi en lang kø af biler.",
+    "uk": "Мама їде на роботу на вантажному велосипеді з дитиною. Вона проїжджає повз довгу чергу машин."
+   },
+   {
+    "emoji": "🏭",
+    "da": "En stor fabrik med høje skorstene, der sender røg op i luften.",
+    "uk": "Великий завод із високими трубами, з яких іде дим у повітря."
    }
   ]
  },
@@ -2015,23 +2125,45 @@
   "talk": [
    {
     "da": "Køber du brugt tøj? Hvorfor eller hvorfor ikke?",
-    "uk": "Ти купуєш вживаний одяг? Чому так чи ні?"
+    "uk": "Ти купуєш вживаний одяг? Чому так чи ні?",
+    "answer": "Ja, jeg køber ofte brugt tøj, især til mine børn. De vokser så hurtigt, at det ikke giver mening at købe nyt hele tiden. I genbrugsbutikkerne kan man finde god kvalitet for få penge. Men sko og undertøj køber jeg altid nyt.",
+    "answerUk": "Так, я часто купую вживаний одяг, особливо дітям. Вони так швидко ростуть, що немає сенсу весь час купувати нове. У секонд-хендах можна знайти добру якість за невеликі гроші. Але взуття й білизну я завжди купую нові."
    },
    {
     "da": "Hvor ofte tror du, at man har brug for nyt tøj?",
-    "uk": "Як часто, на твою думку, людині потрібен новий одяг?"
+    "uk": "Як часто, на твою думку, людині потрібен новий одяг?",
+    "answer": "Jeg tror, at de fleste har brug for nyt tøj nogle gange om året, for eksempel når årstiden skifter. Man behøver ikke købe noget hver måned. Hvis man køber tøj af god kvalitet, holder det længere. Så er det også bedre for miljøet.",
+    "answerUk": "Я думаю, що більшості людей потрібен новий одяг кілька разів на рік, наприклад коли змінюється пора року. Не обов’язково купувати щось щомісяця. Якщо купувати одяг доброї якості, він довше служить. Тоді це ще й краще для довкілля."
    },
    {
     "da": "Hvem har ansvaret for de dårlige arbejdsforhold: forbrugerne eller firmaerne?",
-    "uk": "Хто відповідає за погані умови праці: покупці чи компанії?"
+    "uk": "Хто відповідає за погані умови праці: покупці чи компанії?",
+    "answer": "Efter min mening har firmaerne det største ansvar, fordi de bestemmer lønnen og forholdene. Men forbrugerne har også magt. Hvis vi ikke køber det billigste tøj, må firmaerne ændre sig. Problemet er, at det er svært at vide, hvor tøjet kommer fra.",
+    "answerUk": "На мою думку, найбільша відповідальність на компаніях, бо вони визначають зарплату й умови. Але й у покупців є сила. Якщо ми не купуватимемо найдешевший одяг, компаніям доведеться змінитися. Проблема в тому, що важко знати, звідки цей одяг."
    },
    {
     "da": "Bør staten gøre fast fashion dyrere?",
-    "uk": "Чи має держава зробити швидку моду дорожчою?"
+    "uk": "Чи має держава зробити швидку моду дорожчою?",
+    "answer": "Måske en lille afgift, men ikke for meget. Familier med lav indkomst har brug for billigt tøj. I stedet kunne staten gøre det billigere at reparere tøj. Det ville være godt for både miljøet og økonomien.",
+    "answerUk": "Можливо, невеликий податок, але не надто великий. Сім’ям із низьким доходом потрібен дешевий одяг. Натомість держава могла б зробити ремонт одягу дешевшим. Це було б добре і для довкілля, і для економіки."
    },
    {
     "da": "Er genbrug populært i dit hjemland?",
-    "uk": "Чи популярний секонд-хенд у твоїй країні?"
+    "uk": "Чи популярний секонд-хенд у твоїй країні?",
+    "answer": "Ja, i Ukraine er der mange butikker med brugt tøj, især fra Europa. Det har været populært i mange år, fordi folk ikke har mange penge. Men nogle synes, at det er lidt pinligt at købe brugt. I Danmark er det mere moderne.",
+    "answerUk": "Так, в Україні багато крамниць із вживаним одягом, особливо з Європи. Це популярно вже багато років, бо в людей небагато грошей. Але дехто вважає, що купувати вживане трохи соромно. У Данії це модніше."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🛍️",
+    "da": "En ung kvinde kommer hjem med mange poser fra et stort tøjfirma.",
+    "uk": "Молода жінка повертається додому з купою пакетів великого магазину одягу."
+   },
+   {
+    "emoji": "🧥",
+    "da": "Mennesker kigger på brugt tøj på et loppemarked en lørdag formiddag.",
+    "uk": "Люди роздивляються вживаний одяг на блошиному ринку в суботу вранці."
    }
   ]
  },
@@ -2101,23 +2233,45 @@
   "talk": [
    {
     "da": "Kunne du tænke dig at arbejde hjemme? Hvorfor?",
-    "uk": "Чи хотів би ти працювати вдома? Чому?"
+    "uk": "Чи хотів би ти працювати вдома? Чому?",
+    "answer": "Ja, en eller to dage om ugen ville være godt. Jeg ville spare tid på transport og kunne hente mine børn tidligere. Men jeg vil ikke arbejde hjemme hele tiden. Jeg har brug for mine kolleger, og jeg lærer mere dansk på arbejdspladsen.",
+    "answerUk": "Так, один-два дні на тиждень було б добре. Я заощаджував би час на дорогу й міг би раніше забирати дітей. Але я не хотів би працювати вдома весь час. Мені потрібні колеги, і на роботі я більше вчу данську."
    },
    {
     "da": "Hvilke fordele og ulemper er der for virksomheden?",
-    "uk": "Які переваги й недоліки для компанії?"
+    "uk": "Які переваги й недоліки для компанії?",
+    "answer": "En fordel for virksomheden er, at medarbejderne ofte er gladere og mindre syge. Virksomheden kan også spare penge på kontorer. En ulempe er, at det er sværere at samarbejde og lære nye kolleger op. Og nogle chefer er bange for, at folk arbejder mindre.",
+    "answerUk": "Перевага для компанії в тому, що працівники часто задоволеніші й менше хворіють. Компанія також може заощадити на офісах. Недолік у тому, що важче співпрацювати й навчати нових колег. А деякі керівники бояться, що люди працюватимуть менше."
    },
    {
     "da": "Hvordan holder man en god grænse mellem arbejde og fritid?",
-    "uk": "Як тримати добру межу між роботою й вільним часом?"
+    "uk": "Як тримати добру межу між роботою й вільним часом?",
+    "answer": "Man kan have faste tider og slukke computeren, når arbejdsdagen er slut. Det hjælper også at have et særligt sted til arbejdet, ikke i sengen. Man skal heller ikke læse arbejdsmails om aftenen. Det er svært, men det er vigtigt for familien.",
+    "answerUk": "Можна мати сталий графік і вимикати комп’ютер, коли робочий день закінчився. Також допомагає окреме місце для роботи, а не ліжко. Не варто й читати робочу пошту ввечері. Це важко, але важливо для родини."
    },
    {
     "da": "Er det uretfærdigt, at nogle kan arbejde hjemme og andre ikke?",
-    "uk": "Чи несправедливо, що одні можуть працювати вдома, а інші ні?"
+    "uk": "Чи несправедливо, що одні можуть працювати вдома, а інші ні?",
+    "answer": "Ja, lidt uretfærdigt er det. En sygeplejerske har ikke den samme frihed som en kontoransat. Men arbejdet er forskelligt, og det kan man ikke ændre. Måske kan arbejdsgiverne give andre fordele, for eksempel mere fleksible vagter.",
+    "answerUk": "Так, це трохи несправедливо. Медсестра не має такої свободи, як офісний працівник. Але робота різна, і цього не зміниш. Можливо, роботодавці можуть давати інші переваги, наприклад гнучкіший графік змін."
    },
    {
     "da": "Hvordan er arbejdskulturen i dit hjemland sammenlignet med Danmark?",
-    "uk": "Як робоча культура у твоїй країні відрізняється від данської?"
+    "uk": "Як робоча культура у твоїй країні відрізняється від данської?",
+    "answer": "I Ukraine arbejder mange længere og har mindre fritid. Chefen bestemmer mere, og man taler ikke så meget med chefen om sine idéer. I Danmark er hierarkiet fladt, og man har mere tillid til medarbejderne. Det kunne jeg godt lide fra begyndelsen.",
+    "answerUk": "В Україні багато хто працює довше й має менше вільного часу. Керівник вирішує більше, і з ним не так багато обговорюють свої ідеї. У Данії ієрархія пласка, і до працівників більше довіри. Мені це сподобалося з самого початку."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "💻",
+    "da": "En mand arbejder ved køkkenbordet med en computer, mens et lille barn leger ved siden af ham.",
+    "uk": "Чоловік працює з комп’ютером за кухонним столом, а поруч грається маленька дитина."
+   },
+   {
+    "emoji": "☕",
+    "da": "Kolleger drikker kaffe og griner sammen i et frokostrum på en arbejdsplads.",
+    "uk": "Колеги п’ють каву й сміються разом в обідній кімнаті на роботі."
    }
   ]
  },
@@ -2164,8 +2318,8 @@
     "uk": "рівність (статей)"
    },
    {
-    "da": "barsel / orlov",
-    "uk": "декретна відпустка / відпустка"
+    "da": "barsel",
+    "uk": "декретна відпустка"
    },
    {
     "da": "øremærket",
@@ -2187,23 +2341,45 @@
   "talk": [
    {
     "da": "Hvem synes du skal tage barsel – moren, faren eller begge?",
-    "uk": "Хто, на твою думку, має брати декретну відпустку — мати, батько чи обоє?"
+    "uk": "Хто, на твою думку, має брати декретну відпустку — мати, батько чи обоє?",
+    "answer": "Jeg synes, at begge forældre skal tage barsel. Det er godt for barnet at have tæt kontakt til både mor og far. Men familien skal selv kunne bestemme en del af det. For eksempel kan moren have brug for mere tid, hvis hun ammer.",
+    "answerUk": "Я вважаю, що відпустку мають брати обоє батьків. Дитині добре мати тісний зв’язок і з мамою, і з татом. Але частину сім’я має вирішувати сама. Наприклад, мамі може знадобитися більше часу, якщо вона годує грудьми."
    },
    {
     "da": "Er der ligestilling i Danmark? Giv eksempler.",
-    "uk": "Чи є в Данії рівність? Наведи приклади."
+    "uk": "Чи є в Данії рівність? Наведи приклади.",
+    "answer": "På mange måder er der ligestilling i Danmark. Kvinder og mænd har de samme rettigheder, og mange fædre henter børn i børnehaven. Men kvinder tjener stadig mindre, og der er få kvinder i ledelsen. Så der er stadig noget at arbejde med.",
+    "answerUk": "Багато в чому в Данії є рівність. Жінки й чоловіки мають однакові права, і багато батьків забирають дітей із садочка. Але жінки досі заробляють менше, а в керівництві мало жінок. Тож ще є над чим працювати."
    },
    {
     "da": "Hvordan fordeler man arbejdet derhjemme i dit hjemland?",
-    "uk": "Як розподіляють домашні справи у твоїй країні?"
+    "uk": "Як розподіляють домашні справи у твоїй країні?",
+    "answer": "I Ukraine laver kvinderne ofte det meste af arbejdet derhjemme, også selvom de arbejder fuld tid. Det er ved at ændre sig hos de unge. Her i Danmark deler vi arbejdet mere, min mand laver mad og vasker tøj. Det har jeg lært meget af.",
+    "answerUk": "В Україні жінки часто виконують більшість домашньої роботи, навіть якщо працюють повний день. Серед молоді це змінюється. Тут, у Данії, ми більше ділимо обов’язки: мій чоловік готує й пере. Я багато чого в цьому навчилася."
    },
    {
     "da": "Skal staten bestemme, hvordan familier fordeler barslen?",
-    "uk": "Чи має держава вирішувати, як сім’ї розподіляють відпустку?"
+    "uk": "Чи має держава вирішувати, як сім’ї розподіляють відпустку?",
+    "answer": "Det er svært. Jeg forstår godt, at staten vil have flere fædre til at tage barsel, og det virker. Men nogle familier har en god grund til at fordele den anderledes. Jeg synes, at øremærket barsel er en god idé, så længe det ikke er hele barslen.",
+    "answerUk": "Це складно. Я розумію, що держава хоче, щоб більше батьків брали відпустку, і це працює. Але деякі сім’ї мають вагому причину розподілити її інакше. Я вважаю закріплену відпустку доброю ідеєю, поки це не вся відпустка."
    },
    {
     "da": "Hvad kan man gøre for at få flere kvinder i ledelsen?",
-    "uk": "Що можна зробити, щоб жінок у керівництві стало більше?"
+    "uk": "Що можна зробити, щоб жінок у керівництві стало більше?",
+    "answer": "Virksomhederne kan gøre det lettere at kombinere arbejde og familie, for eksempel med fleksible tider. Man kan også lave mentorordninger for kvinder. Og mænd skal tage mere barsel, så det ikke kun er kvinder, der er væk fra arbejdet. Kvoter er jeg mere i tvivl om.",
+    "answerUk": "Компанії можуть полегшити поєднання роботи й сім’ї, наприклад гнучким графіком. Можна також запровадити наставництво для жінок. А чоловіки мають брати більше відпустки, щоб з роботи не випадали тільки жінки. Щодо квот я більше сумніваюся."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "👨‍🍼",
+    "da": "En far går tur med barnevogn i parken en tirsdag formiddag.",
+    "uk": "Тато гуляє з дитячим візком у парку у вівторок вранці."
+   },
+   {
+    "emoji": "👩‍💼",
+    "da": "En kvinde holder et oplæg for sine kolleger i et mødelokale.",
+    "uk": "Жінка виступає з презентацією перед колегами в переговорній."
    }
   ]
  },
@@ -2273,23 +2449,45 @@
   "talk": [
    {
     "da": "Hvad er de vigtigste årsager til overvægt hos børn?",
-    "uk": "Які головні причини зайвої ваги в дітей?"
+    "uk": "Які головні причини зайвої ваги в дітей?",
+    "answer": "Jeg tror, at de vigtigste årsager er for lidt bevægelse og for meget sukker. Børn sidder meget foran skærme og går mindre udenfor. Mange familier har også travlt og køber færdigmad. Og slik er billigt og overalt i supermarkedet.",
+    "answerUk": "Я думаю, що головні причини — замало руху й забагато цукру. Діти багато сидять перед екранами й менше виходять надвір. Багато сімей також дуже зайняті й купують готову їжу. А солодощі дешеві й продаються в супермаркеті на кожному кроці."
    },
    {
     "da": "Er det forældrenes eller samfundets ansvar?",
-    "uk": "Це відповідальність батьків чи суспільства?"
+    "uk": "Це відповідальність батьків чи суспільства?",
+    "answer": "Først og fremmest er det forældrenes ansvar, fordi de køber og laver maden. Men ikke alle forældre har tid eller penge nok. Derfor skal samfundet også hjælpe, for eksempel i skolen. Så det er et fælles ansvar.",
+    "answerUk": "Насамперед це відповідальність батьків, бо вони купують і готують їжу. Але не всі батьки мають досить часу чи грошей. Тому суспільство теж має допомагати, наприклад у школі. Тож це спільна відповідальність."
    },
    {
     "da": "Bør der være en afgift på sukker og sodavand?",
-    "uk": "Чи має бути податок на цукор і газовані напої?"
+    "uk": "Чи має бути податок на цукор і газовані напої?",
+    "answer": "Ja, jeg synes, at en afgift på sodavand er en god idé. Når sodavand bliver dyrere, køber folk mindre. Pengene kan bruges til sund skolemad. Men det skal ikke gå ud over familier med lav indkomst, så sund mad skal samtidig være billigere.",
+    "answerUk": "Так, я вважаю, що податок на газовані напої — добра ідея. Коли газовка дорожчає, люди купують менше. Гроші можна витратити на здорове шкільне харчування. Але це не має вдарити по сім’ях із низьким доходом, тож здорова їжа водночас має стати дешевшою."
    },
    {
     "da": "Skal skolen give gratis sund mad til alle børn?",
-    "uk": "Чи має школа давати безкоштовну здорову їжу всім дітям?"
+    "uk": "Чи має школа давати безкоштовну здорову їжу всім дітям?",
+    "answer": "Ja, det synes jeg. I Ukraine får børnene varm mad i skolen, og det fungerer godt. Alle børn spiser det samme, og ingen bliver sultne. Det koster penge, men det er en god investering i børnenes sundhed.",
+    "answerUk": "Так, я так вважаю. В Україні діти отримують гарячу їжу в школі, і це добре працює. Усі діти їдять те саме, і ніхто не лишається голодним. Це коштує грошей, але це добра інвестиція в здоров’я дітей."
    },
    {
     "da": "Hvordan spiste du som barn, og hvordan spiser børn i dit hjemland i dag?",
-    "uk": "Як ти харчувався в дитинстві й як харчуються діти у твоїй країні сьогодні?"
+    "uk": "Як ти харчувався в дитинстві й як харчуються діти у твоїй країні сьогодні?",
+    "answer": "Da jeg var barn, spiste vi mest hjemmelavet mad, og vi legede udenfor hele dagen. Slik fik vi kun i weekenden. I dag spiser mange børn i Ukraine mere fastfood, især i de store byer. Så problemet vokser også der.",
+    "answerUk": "Коли я був дитиною, ми їли переважно домашню їжу й цілий день гралися надворі. Солодощі ми отримували лише на вихідних. Сьогодні багато дітей в Україні їдять більше фастфуду, особливо у великих містах. Тож проблема зростає й там."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🍟",
+    "da": "Et barn sidder foran fjernsynet med chips og sodavand.",
+    "uk": "Дитина сидить перед телевізором із чипсами й газованим напоєм."
+   },
+   {
+    "emoji": "🥗",
+    "da": "Skolebørn spiser frugt og grøntsager sammen i en skolekantine.",
+    "uk": "Школярі разом їдять фрукти й овочі в шкільній їдальні."
    }
   ]
  },
@@ -2359,23 +2557,45 @@
   "talk": [
    {
     "da": "Skal mobiltelefoner være forbudt i skolen? Hvorfor?",
-    "uk": "Чи мають мобільні бути заборонені в школі? Чому?"
+    "uk": "Чи мають мобільні бути заборонені в школі? Чому?",
+    "answer": "Ja, jeg synes, at telefoner skal være væk i skoletiden. Eleverne kan koncentrere sig bedre og lege mere sammen i frikvartererne. Hvis der sker noget vigtigt, kan forældrene ringe til skolen. Men eleverne skal måske have telefonen med til og fra skole.",
+    "answerUk": "Так, я вважаю, що в шкільний час телефони мають бути прибрані. Учні краще зосереджуються й більше граються разом на перервах. Якщо станеться щось важливе, батьки можуть подзвонити до школи. Але, можливо, дорогою до школи й назад телефон в учнів має бути."
    },
    {
     "da": "Lærer børn bedst med bøger eller med computere?",
-    "uk": "Діти краще вчаться за книжками чи за комп’ютерами?"
+    "uk": "Діти краще вчаться за книжками чи за комп’ютерами?",
+    "answer": "Jeg tror, at børn lærer bedst med en blanding. Bøger er gode til at læse længe og koncentrere sig. Computere er gode til at søge information og lave projekter. Men de mindste børn skal lære at skrive i hånden først.",
+    "answerUk": "Я думаю, що діти найкраще вчаться, коли все поєднується. Книжки добрі для довгого читання й зосередження. Комп’ютери добрі для пошуку інформації й проєктів. Але наймолодші мають спочатку навчитися писати від руки."
    },
    {
     "da": "Hvad er vigtigst i skolen: faglighed, trivsel eller digitale kompetencer?",
-    "uk": "Що найважливіше в школі: знання, самопочуття чи цифрові навички?"
+    "uk": "Що найважливіше в школі: знання, самопочуття чи цифрові навички?",
+    "answer": "For mig er trivsel det vigtigste, fordi et barn, der har det dårligt, ikke kan lære noget. Men fagligheden er også meget vigtig, især dansk og matematik. Digitale kompetencer lærer børnene ofte selv. Så trivsel først og derefter faglighed.",
+    "answerUk": "Для мене найважливіше — самопочуття, бо дитина, якій погано, не може нічого вивчити. Але й знання дуже важливі, особливо данська й математика. Цифрових навичок діти часто вчаться самі. Тож спершу самопочуття, а потім знання."
    },
    {
     "da": "Hvordan var din skole, da du var barn?",
-    "uk": "Якою була твоя школа, коли ти був дитиною?"
+    "uk": "Якою була твоя школа, коли ти був дитиною?",
+    "answer": "Min skole var meget streng. Vi sad stille, og læreren talte det meste af tiden. Vi havde mange lektier og mange prøver. Det var godt for fagligheden, men vi lærte ikke at arbejde i grupper eller sige vores mening.",
+    "answerUk": "Моя школа була дуже суворою. Ми сиділи тихо, а вчитель говорив більшу частину часу. У нас було багато домашніх завдань і багато контрольних. Це було добре для знань, але ми не вчилися працювати в групах чи висловлювати свою думку."
    },
    {
     "da": "Hvad er forskellen på skolen i Danmark og i dit hjemland?",
-    "uk": "Чим відрізняється школа в Данії від школи у твоїй країні?"
+    "uk": "Чим відрізняється школа в Данії від школи у твоїй країні?",
+    "answer": "I Danmark er der mindre fokus på karakterer i de små klasser, og der er mere gruppearbejde. Relationen mellem lærer og elev er også mere afslappet, man siger du til læreren. I Ukraine er der mere disciplin og flere prøver. Begge systemer har fordele.",
+    "answerUk": "У Данії в молодших класах менше уваги до оцінок і більше групової роботи. Стосунки між учителем і учнем теж невимушеніші: до вчителя звертаються на «ти». В Україні більше дисципліни й більше контрольних. Обидві системи мають переваги."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "📵",
+    "da": "Elever lægger deres mobiltelefoner i et skab, inden timen begynder.",
+    "uk": "Учні кладуть мобільні телефони в шафку перед початком уроку."
+   },
+   {
+    "emoji": "📚",
+    "da": "En klasse sidder og arbejder med iPads, mens læreren går rundt og hjælper.",
+    "uk": "Клас сидить і працює з iPad, а вчитель ходить і допомагає."
    }
   ]
  },
@@ -2445,23 +2665,45 @@
   "talk": [
    {
     "da": "Har du prøvet at lave frivilligt arbejde? Fortæl om det.",
-    "uk": "Ти пробував займатися волонтерством? Розкажи."
+    "uk": "Ти пробував займатися волонтерством? Розкажи.",
+    "answer": "Ja, jeg har hjulpet i en genbrugsbutik en gang om ugen i et halvt år. Jeg sorterede tøj og hjalp kunderne. Det var en rigtig god måde at øve dansk på, fordi mine kolleger var ældre danske damer, der talte meget. Jeg fik også nye venner.",
+    "answerUk": "Так, я пів року раз на тиждень допомагав у секонд-хенд-крамниці. Я сортував одяг і допомагав покупцям. Це був дуже добрий спосіб практикувати данську, бо моїми колегами були літні данки, які багато говорили. А ще я знайшов нових друзів."
    },
    {
     "da": "Hvorfor er frivilligt arbejde vigtigt for det danske samfund?",
-    "uk": "Чому волонтерство важливе для данського суспільства?"
+    "uk": "Чому волонтерство важливе для данського суспільства?",
+    "answer": "Frivilligt arbejde er vigtigt, fordi mange foreninger og klubber ikke kunne eksistere uden. Det skaber fællesskab mellem mennesker, som ellers ikke ville mødes. Og frivillige hjælper ensomme og svage mennesker. Det gør samfundet stærkere.",
+    "answerUk": "Волонтерство важливе, бо багато об’єднань і клубів без нього не могли б існувати. Воно створює спільноту між людьми, які інакше не зустрілися б. І волонтери допомагають самотнім і вразливим людям. Це робить суспільство сильнішим."
    },
    {
     "da": "Hvad får man selv ud af at være frivillig?",
-    "uk": "Що людина сама отримує від волонтерства?"
+    "uk": "Що людина сама отримує від волонтерства?",
+    "answer": "Man får en god følelse, fordi man hjælper andre. Man møder nye mennesker og lærer nye ting. For mig var det også vigtigt, at jeg kunne skrive det på mit CV. Det hjalp mig med at få mit første job i Danmark.",
+    "answerUk": "Відчуваєш радість, бо допомагаєш іншим. Знайомишся з новими людьми й вчишся нового. Для мене також було важливо, що це можна вписати в резюме. Це допомогло мені знайти першу роботу в Данії."
    },
    {
     "da": "Er det i orden, at frivillige overtager opgaver fra ansatte?",
-    "uk": "Чи нормально, що волонтери беруть на себе завдання працівників?"
+    "uk": "Чи нормально, що волонтери беруть на себе завдання працівників?",
+    "answer": "Nej, det synes jeg ikke. Frivillige kan give ekstra tid og hygge, for eksempel gå en tur med de ældre. Men pleje og medicin skal være uddannet personales arbejde. Ellers bliver kvaliteten dårligere, og det er uretfærdigt over for de ansatte.",
+    "answerUk": "Ні, я так не вважаю. Волонтери можуть дати додатковий час і затишок, наприклад погуляти з літніми людьми. Але догляд і ліки — це робота кваліфікованого персоналу. Інакше якість погіршиться, і це несправедливо щодо працівників."
    },
    {
     "da": "Er frivilligt arbejde almindeligt i dit hjemland?",
-    "uk": "Чи поширене волонтерство у твоїй країні?"
+    "uk": "Чи поширене волонтерство у твоїй країні?",
+    "answer": "I Ukraine er frivilligt arbejde blevet meget almindeligt under krigen. Mange hjælper soldater, flygtninge og ældre. Før krigen var det mindre organiseret end i Danmark. Men folk hjælper altid hinanden i familien og blandt naboer.",
+    "answerUk": "В Україні волонтерство стало дуже поширеним під час війни. Багато хто допомагає військовим, біженцям і літнім людям. До війни воно було менш організованим, ніж у Данії. Але люди завжди допомагають одне одному в родині й серед сусідів."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🧑‍🏫",
+    "da": "En ældre dame hjælper en dreng med lektier på et bibliotek.",
+    "uk": "Літня жінка допомагає хлопчикові з домашнім завданням у бібліотеці."
+   },
+   {
+    "emoji": "🎪",
+    "da": "Frivillige i gule veste hjælper gæster på en stor musikfestival.",
+    "uk": "Волонтери в жовтих жилетах допомагають гостям на великому музичному фестивалі."
    }
   ]
  },
@@ -2531,23 +2773,45 @@
   "talk": [
    {
     "da": "Hvad synes du om, at skatten er så høj i Danmark?",
-    "uk": "Що ти думаєш про такі високі податки в Данії?"
+    "uk": "Що ти думаєш про такі високі податки в Данії?",
+    "answer": "Det var et chok i begyndelsen, da jeg så min første lønseddel. Men nu synes jeg, at det er fair. Vi får gratis lægehjælp, gratis skole og hjælp, hvis vi bliver syge. Jeg betaler gerne, når jeg ser, hvad jeg får for pengene.",
+    "answerUk": "Спочатку був шок, коли я побачив свій перший розрахунковий листок. Але тепер я вважаю, що це справедливо. Ми маємо безкоштовну медицину, безкоштовну школу й допомогу, якщо захворіємо. Я охоче плачу, коли бачу, що отримую за ці гроші."
    },
    {
     "da": "Hvad er det bedste ved den danske velfærdsstat?",
-    "uk": "Що найкраще в данській державі добробуту?"
+    "uk": "Що найкраще в данській державі добробуту?",
+    "answer": "Det bedste er, at alle har de samme muligheder. Det er ligegyldigt, om dine forældre er rige eller fattige, du kan stadig få en uddannelse. Og man bliver ikke ladt alene, hvis man bliver syg. Det giver tryghed.",
+    "answerUk": "Найкраще — що в усіх однакові можливості. Байдуже, багаті твої батьки чи бідні, ти однаково можеш здобути освіту. І тебе не залишать самого, якщо захворієш. Це дає відчуття безпеки."
    },
    {
     "da": "Bør man betale for at gå til lægen? Hvorfor eller hvorfor ikke?",
-    "uk": "Чи треба платити за візит до лікаря? Чому так чи ні?"
+    "uk": "Чи треба платити за візит до лікаря? Чому так чи ні?",
+    "answer": "Nej, jeg synes ikke, at man skal betale for at gå til lægen. Så går fattige mennesker måske ikke til lægen, før det er for sent. Det bliver dyrere for samfundet bagefter. Men måske kan man betale lidt, hvis man ikke kommer til en aftale.",
+    "answerUk": "Ні, я не вважаю, що за візит до лікаря треба платити. Тоді бідні люди, можливо, не підуть до лікаря, поки не стане запізно. Згодом це обійдеться суспільству дорожче. Але, можливо, можна трохи платити, якщо не прийшов на призначений візит."
    },
    {
     "da": "Hvordan fungerer skat og velfærd i dit hjemland?",
-    "uk": "Як працюють податки й соціальна допомога у твоїй країні?"
+    "uk": "Як працюють податки й соціальна допомога у твоїй країні?",
+    "answer": "I Ukraine er skatten lavere, men man får også mindre fra staten. Man betaler ofte selv for medicin og nogle gange for lægen, selvom det skulle være gratis. Mange arbejder uden kontrakt og betaler ikke skat. Derfor har staten færre penge til velfærd.",
+    "answerUk": "В Україні податки нижчі, але й від держави отримуєш менше. За ліки часто платиш сам, а іноді й за лікаря, хоча це мало б бути безкоштовно. Багато хто працює без договору й не платить податків. Тому в держави менше грошей на соціальні потреби."
    },
    {
     "da": "Hvordan skal vi betale for velfærden i fremtiden?",
-    "uk": "Як нам платити за добробут у майбутньому?"
+    "uk": "Як нам платити за добробут у майбутньому?",
+    "answer": "Jeg tror, at flere skal arbejde, også mange af os, der er kommet til Danmark. Det er også rimeligt, at vi arbejder lidt længere, fordi vi lever længere. Jeg er imod mere brugerbetaling, fordi det rammer de fattigste. Og man kan bruge teknologi til at gøre den offentlige sektor mere effektiv.",
+    "answerUk": "Я думаю, що працювати має більше людей, зокрема багато з нас, хто приїхав до Данії. Також справедливо, що ми працюємо трохи довше, бо живемо довше. Я проти більших доплат, бо це б’є по найбідніших. А ще можна використовувати технології, щоб державний сектор працював ефективніше."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🏥",
+    "da": "En læge undersøger et barn. Forældrene skal ikke betale noget.",
+    "uk": "Лікар оглядає дитину. Батькам нічого не треба платити."
+   },
+   {
+    "emoji": "🧾",
+    "da": "En mand ser på sin lønseddel og ser, hvor meget han betaler i skat.",
+    "uk": "Чоловік дивиться на розрахунковий листок і бачить, скільки платить податків."
    }
   ]
  },
@@ -2617,23 +2881,45 @@
   "talk": [
    {
     "da": "Hvad har hjulpet dig mest, siden du kom til Danmark?",
-    "uk": "Що допомогло тобі найбільше відтоді, як ти приїхав до Данії?"
+    "uk": "Що допомогло тобі найбільше відтоді, як ти приїхав до Данії?",
+    "answer": "Det, der har hjulpet mig mest, er mit arbejde. Der taler jeg dansk hver dag, og jeg har fået danske kolleger, som hjælper mig. Sprogskolen var også vigtig i begyndelsen. Og mine børn har lært mig meget om den danske kultur.",
+    "answerUk": "Найбільше мені допомогла робота. Там я щодня говорю данською, і в мене з’явилися колеги-данці, які мені допомагають. Мовна школа теж була важлива на початку. А мої діти багато навчили мене про данську культуру."
    },
    {
     "da": "Hvad er vigtigst for integration: sprog, arbejde eller fællesskab?",
-    "uk": "Що найважливіше для інтеграції: мова, робота чи спільнота?"
+    "uk": "Що найважливіше для інтеграції: мова, робота чи спільнота?",
+    "answer": "Jeg synes, at sproget er nøglen, fordi man ikke kan forstå samfundet uden sproget. Men arbejde er næsten lige så vigtigt, fordi det giver selvtillid og et netværk. Fællesskab kommer ofte af sig selv, når man har sprog og arbejde. Så alle tre hænger sammen.",
+    "answerUk": "Я вважаю, що мова — ключ, бо без мови не зрозумієш суспільства. Але робота майже так само важлива, бо дає впевненість і знайомства. Спільнота часто з’являється сама, коли є мова й робота. Тож усі три речі пов’язані."
    },
    {
     "da": "Hvad kan danskerne gøre for at hjælpe nye borgere?",
-    "uk": "Що можуть зробити данці, щоб допомогти новим мешканцям?"
+    "uk": "Що можуть зробити данці, щоб допомогти новим мешканцям?",
+    "answer": "Danskerne kan være mere åbne og invitere os med, for eksempel til en kop kaffe. De kan også tale langsomt og ikke skifte til engelsk med det samme. Arbejdsgivere kan give os en chance, selvom vores dansk ikke er perfekt. Små ting betyder meget.",
+    "answerUk": "Данці можуть бути відкритішими й запрошувати нас, наприклад на каву. Вони також можуть говорити повільно й не переходити одразу на англійську. Роботодавці можуть дати нам шанс, навіть якщо наша данська не ідеальна. Дрібниці багато важать."
    },
    {
     "da": "Hvad var svært for dig i begyndelsen?",
-    "uk": "Що було для тебе складним спочатку?"
+    "uk": "Що було для тебе складним спочатку?",
+    "answer": "Det sværeste var sproget, især at forstå danskerne, når de taler hurtigt. Det var også svært at finde en bolig og forstå alle reglerne, for eksempel e-Boks og MitID. Og jeg savnede min familie meget. Men det er blevet bedre med tiden.",
+    "answerUk": "Найскладнішою була мова, особливо розуміти данців, коли вони говорять швидко. Також було важко знайти житло й розібратися в усіх правилах, наприклад e-Boks і MitID. І я дуже сумував за родиною. Але з часом стало краще."
    },
    {
     "da": "Skal man kunne tale dansk for at få permanent ophold? Hvorfor?",
-    "uk": "Чи має людина знати данську, щоб отримати постійне проживання? Чому?"
+    "uk": "Чи має людина знати данську, щоб отримати постійне проживання? Чому?",
+    "answer": "Ja, jeg synes, at det er rimeligt, at man skal kunne tale noget dansk. Hvis man skal bo i landet resten af livet, skal man kunne klare sig selv. Men kravene må ikke være for høje, fordi det er svært for ældre mennesker. Der skal være plads til forskelle.",
+    "answerUk": "Так, я вважаю, що справедливо вимагати певного знання данської. Якщо збираєшся жити в країні все життя, маєш давати собі раду сам. Але вимоги не мають бути зависокими, бо літнім людям це важко. Має бути місце для відмінностей."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🏫",
+    "da": "Voksne fra mange lande sidder i et klasselokale på en sprogskole og taler dansk.",
+    "uk": "Дорослі з багатьох країн сидять у класі мовної школи й розмовляють данською."
+   },
+   {
+    "emoji": "🎂",
+    "da": "En ukrainsk familie er inviteret til fødselsdag hos deres danske naboer.",
+    "uk": "Українську родину запросили на день народження до сусідів-данців."
    }
   ]
  },
@@ -2703,23 +2989,45 @@
   "talk": [
    {
     "da": "Hvornår synes du, man skal kunne gå på pension?",
-    "uk": "Коли, на твою думку, людина має могти вийти на пенсію?"
+    "uk": "Коли, на твою думку, людина має могти вийти на пенсію?",
+    "answer": "Jeg synes, at det afhænger af ens arbejde. En person på kontor kan godt arbejde til han er 68 eller 70. Men en, der har løftet tunge ting hele livet, skal kunne stoppe tidligere. Derfor er én pensionsalder for alle ikke helt fair.",
+    "answerUk": "Я вважаю, що це залежить від роботи. Людина в офісі цілком може працювати до 68 чи 70 років. Але той, хто все життя піднімав важке, має мати змогу припинити раніше. Тому один пенсійний вік для всіх не зовсім справедливий."
    },
    {
     "da": "Er det rimeligt, at alle skal arbejde til de er 70?",
-    "uk": "Чи справедливо, що всі мають працювати до 70 років?"
+    "uk": "Чи справедливо, що всі мають працювати до 70 років?",
+    "answer": "Nej, ikke for alle. Mange er sunde og glade for deres arbejde, og de kan godt fortsætte. Men andre er slidte allerede i 60'erne. Derfor er det vigtigt, at der er en ordning for dem, der ikke kan mere.",
+    "answerUk": "Ні, не для всіх. Багато людей здорові й люблять свою роботу, вони цілком можуть працювати далі. Але інші вже в 60 зношені. Тому важливо, щоб була програма для тих, хто більше не може."
    },
    {
     "da": "Hvem skal tage sig af de ældre: familien eller samfundet?",
-    "uk": "Хто має піклуватися про літніх людей: сім’я чи суспільство?"
+    "uk": "Хто має піклуватися про літніх людей: сім’я чи суспільство?",
+    "answer": "Jeg synes, at det er både familiens og samfundets ansvar. Familien skal besøge og hjælpe, men den kan ikke give professionel pleje. Samfundet skal sørge for gode plejehjem og hjemmehjælp. I Danmark kan børn arbejde og samtidig vide, at deres forældre bliver passet.",
+    "answerUk": "Я вважаю, що це відповідальність і сім’ї, і суспільства. Сім’я має відвідувати й допомагати, але не може забезпечити професійний догляд. Суспільство має подбати про добрі будинки для літніх людей і допомогу вдома. У Данії діти можуть працювати й водночас знати, що про їхніх батьків подбають."
    },
    {
     "da": "Hvordan lever ældre mennesker i dit hjemland?",
-    "uk": "Як живуть літні люди у твоїй країні?"
+    "uk": "Як живуть літні люди у твоїй країні?",
+    "answer": "I Ukraine bor de ældre ofte sammen med deres børn eller tæt på dem. Bedsteforældrene hjælper med børnebørnene, og børnene hjælper dem, når de bliver gamle. Pensionen er meget lav, så mange ældre arbejder stadig. Plejehjem er ikke så almindelige som i Danmark.",
+    "answerUk": "В Україні літні люди часто живуть разом із дітьми або поруч із ними. Бабусі й дідусі допомагають з онуками, а діти допомагають їм, коли ті старіють. Пенсія дуже низька, тож багато літніх людей досі працюють. Будинки для літніх людей не такі поширені, як у Данії."
    },
    {
     "da": "Hvad kan man gøre mod ensomhed blandt ældre?",
-    "uk": "Що можна зробити проти самотності літніх людей?"
+    "uk": "Що можна зробити проти самотності літніх людей?",
+    "answer": "Man kan besøge sine ældre naboer eller familie oftere. Der findes også foreninger, hvor frivillige går tur eller drikker kaffe med ældre. Kommunen kan lave aktiviteter, for eksempel gymnastik eller fællesspisning. Og man kan lære de ældre at bruge videoopkald.",
+    "answerUk": "Можна частіше відвідувати літніх сусідів чи родичів. Також є об’єднання, де волонтери гуляють або п’ють каву з літніми людьми. Муніципалітет може організовувати заходи, наприклад гімнастику чи спільні обіди. А ще можна навчити літніх людей користуватися відеодзвінками."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🧓",
+    "da": "En ældre mand sidder alene ved et vindue og kigger ud.",
+    "uk": "Літній чоловік сидить сам біля вікна й дивиться надвір."
+   },
+   {
+    "emoji": "👵",
+    "da": "Tre generationer spiser middag sammen: bedsteforældre, forældre og børn.",
+    "uk": "Три покоління обідають разом: бабуся з дідусем, батьки й діти."
    }
   ]
  },
@@ -2789,23 +3097,45 @@
   "talk": [
    {
     "da": "Hvorfor tror du, at mange unge føler sig pressede i dag?",
-    "uk": "Як гадаєш, чому багато молоді сьогодні відчуває тиск?"
+    "uk": "Як гадаєш, чому багато молоді сьогодні відчуває тиск?",
+    "answer": "Jeg tror, at de sociale medier er en stor årsag. Unge sammenligner sig hele tiden med andre, som ser perfekte ud. Der er også et stort pres for at få høje karakterer. Og mange unge har ikke nok tid til bare at slappe af.",
+    "answerUk": "Я думаю, що соцмережі — велика причина. Молодь постійно порівнює себе з іншими, які виглядають ідеально. Є й великий тиск отримувати високі оцінки. А в багатьох молодих людей немає досить часу, щоб просто відпочити."
    },
    {
     "da": "Var der det samme pres, da du var ung?",
-    "uk": "Чи був такий самий тиск, коли ти був молодим?"
+    "uk": "Чи був такий самий тиск, коли ти був молодим?",
+    "answer": "Der var også pres, men på en anden måde. Vi skulle klare os godt i skolen, og forældrene var strenge. Men vi havde ikke sociale medier, så vi så ikke hele tiden, hvad andre lavede. Når man kom hjem, var man fri.",
+    "answerUk": "Тиск теж був, але інакший. Ми мали добре вчитися, а батьки були суворі. Але в нас не було соцмереж, тож ми не бачили весь час, що роблять інші. Коли приходив додому, був вільний."
    },
    {
     "da": "Hvem har ansvaret for at hjælpe: familien, skolen eller samfundet?",
-    "uk": "Хто відповідає за допомогу: сім’я, школа чи суспільство?"
+    "uk": "Хто відповідає за допомогу: сім’я, школа чи суспільство?",
+    "answer": "Jeg synes, at familien er den vigtigste, fordi de kender barnet bedst. Men skolen ser barnet hver dag og kan opdage problemer tidligt. Samfundet skal sørge for, at der er hjælp, for eksempel psykologer, uden lang ventetid. Alle tre skal arbejde sammen.",
+    "answerUk": "Я вважаю, що найважливіша — сім’я, бо вона найкраще знає дитину. Але школа бачить дитину щодня й може рано помітити проблеми. Суспільство має подбати, щоб була допомога, наприклад психологи, без довгого очікування. Усі троє мають працювати разом."
    },
    {
     "da": "Hvordan kan forældre hjælpe deres børn?",
-    "uk": "Як батьки можуть допомогти своїм дітям?"
+    "uk": "Як батьки можуть допомогти своїм дітям?",
+    "answer": "Forældrene kan lytte og vise, at de elsker barnet, også når det laver fejl. De kan sige, at karakterer ikke er det vigtigste. De kan også begrænse skærmtiden og lave ting sammen med barnet. Og de skal ikke selv lægge for meget pres.",
+    "answerUk": "Батьки можуть вислуховувати й показувати, що люблять дитину, навіть коли вона помиляється. Вони можуть казати, що оцінки — не найголовніше. Вони також можуть обмежувати час перед екраном і щось робити разом із дитиною. І самі не мають тиснути надто сильно."
    },
    {
     "da": "Skal skolen give færre karakterer?",
-    "uk": "Чи має школа ставити менше оцінок?"
+    "uk": "Чи має школа ставити менше оцінок?",
+    "answer": "Måske i de små klasser, men ikke helt. Karakterer viser eleverne, hvor de er, og hvad de skal arbejde med. Men lærerne kunne give flere kommentarer i stedet for kun et tal. Det ville give mindre stress og mere læring.",
+    "answerUk": "Можливо, у молодших класах, але не зовсім. Оцінки показують учням, де вони є і над чим треба працювати. Але вчителі могли б давати більше коментарів замість лише цифри. Це давало б менше стресу й більше навчання."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🤳",
+    "da": "En pige tager mange billeder af sig selv og redigerer dem på telefonen.",
+    "uk": "Дівчина робить багато селфі й редагує їх у телефоні."
+   },
+   {
+    "emoji": "🗣️",
+    "da": "En lærer og en elev sidder og taler roligt sammen i et klasselokale.",
+    "uk": "Учитель і учень сидять і спокійно розмовляють у класі."
    }
   ]
  },
@@ -2875,23 +3205,45 @@
   "talk": [
    {
     "da": "Ville du købe en elbil? Hvorfor eller hvorfor ikke?",
-    "uk": "Ти купив би електромобіль? Чому так чи ні?"
+    "uk": "Ти купив би електромобіль? Чому так чи ні?",
+    "answer": "Ja, måske, hvis prisen bliver lavere. Det er billigt at køre i en elbil, og den er bedre for klimaet. Men lige nu har vi ikke råd til en ny bil. Og vi bor i en lejlighed uden ladestander.",
+    "answerUk": "Так, можливо, якщо ціна знизиться. На електромобілі їздити дешево, і він кращий для клімату. Але зараз ми не можемо собі дозволити нову машину. А ще ми живемо в квартирі без зарядної станції."
    },
    {
     "da": "Hvordan kommer du selv rundt i hverdagen?",
-    "uk": "Як ти сам пересуваєшся в повсякденні?"
+    "uk": "Як ти сам пересуваєшся в повсякденні?",
+    "answer": "Jeg cykler det meste af tiden, også om vinteren. Hvis det regner meget, tager jeg bussen. Vi har en gammel bil, som vi bruger i weekenden, når vi skal handle stort ind eller besøge venner. Cyklen er både billig og god motion.",
+    "answerUk": "Більшість часу я їжджу на велосипеді, навіть узимку. Якщо дуже дощить, їду автобусом. У нас є стара машина, якою ми користуємося на вихідних, коли треба зробити великі закупи чи поїхати до друзів. Велосипед і дешевий, і добрий для здоров’я."
    },
    {
     "da": "Skal staten gøre offentlig transport billigere eller gratis?",
-    "uk": "Чи має держава зробити громадський транспорт дешевшим чи безкоштовним?"
+    "uk": "Чи має держава зробити громадський транспорт дешевшим чи безкоштовним?",
+    "answer": "Jeg synes, at den skal være billigere, men ikke gratis. Hvis den er billig og kører ofte, tager flere bussen og toget i stedet for bilen. Det er godt for klimaet og for trafikken. Men det koster penge, så det skal betales af skatten.",
+    "answerUk": "Я вважаю, що він має бути дешевшим, але не безкоштовним. Якщо він дешевий і ходить часто, більше людей їздять автобусом і потягом замість машини. Це добре для клімату й для руху на дорогах. Але це коштує грошей, тож за це треба платити з податків."
    },
    {
     "da": "Hvad er forskellen på at bo i byen og på landet uden bil?",
-    "uk": "Чим відрізняється життя без машини в місті й у селі?"
+    "uk": "Чим відрізняється життя без машини в місті й у селі?",
+    "answer": "I byen kan man let klare sig uden bil, fordi der er busser, tog og cykelstier. På landet er det meget sværere. Bussen kører sjældent, og der er langt til supermarkedet og skolen. Derfor har næsten alle familier på landet en bil.",
+    "answerUk": "У місті легко обійтися без машини, бо є автобуси, потяги й велодоріжки. У селі це набагато важче. Автобус ходить рідко, а до супермаркету й школи далеко. Тому майже кожна сім’я в селі має машину."
    },
    {
     "da": "Hvordan er transporten i dit hjemland sammenlignet med Danmark?",
-    "uk": "Як транспорт у твоїй країні відрізняється від данського?"
+    "uk": "Як транспорт у твоїй країні відрізняється від данського?",
+    "answer": "I Ukraine kører man mere bil og mindre på cykel. Der er færre cykelstier, og trafikken kan være farlig. Til gengæld er offentlig transport meget billig, og der er mange minibusser. I Danmark er transporten dyrere, men mere præcis.",
+    "answerUk": "В Україні більше їздять машиною й менше велосипедом. Велодоріжок менше, а рух на дорогах буває небезпечним. Натомість громадський транспорт дуже дешевий, і є багато маршруток. У Данії транспорт дорожчий, але пунктуальніший."
+   }
+  ],
+  "pictures": [
+   {
+    "emoji": "🔌",
+    "da": "En elbil står og lader ved en ladestander foran et supermarked.",
+    "uk": "Електромобіль заряджається на зарядній станції перед супермаркетом."
+   },
+   {
+    "emoji": "🚌",
+    "da": "Mennesker venter på en bus ved et stoppested på landet. Bussen kører kun hver anden time.",
+    "uk": "Люди чекають на автобус на зупинці в селі. Автобус ходить лише раз на дві години."
    }
   ]
  }

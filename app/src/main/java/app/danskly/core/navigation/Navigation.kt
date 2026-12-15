@@ -43,6 +43,9 @@ sealed interface Route {
     data class RulePractice(val section: Int, val rule: Int) : Route
     data object ReadingList : Route
     data class Reading(val index: Int) : Route
+
+    /** A talk with the AI examiner about the conversation topic at [index] in reading. */
+    data class TopicTalk(val index: Int) : Route
     data object Grammar : Route
     data class GrammarSection(val index: Int) : Route
     data class Rule(val section: Int, val rule: Int) : Route

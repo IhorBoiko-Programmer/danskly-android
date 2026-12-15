@@ -224,6 +224,21 @@ class ScreenshotTest : UiTest() {
         click("Перевірити відповіді")
         compose.onNodeWithTag("talk:4").performScrollTo()
     }
+    @Test fun readingPictures() = shoot("16f_reading_pictures", Route.Reading(topicIndex())) {
+        graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
+        click("Перевірити відповіді")
+        compose.onNodeWithTag("talk:0").performScrollTo()
+    }
+    @Test fun readingSample() = shoot("16g_reading_sample", Route.Reading(topicIndex())) {
+        graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
+        click("Перевірити відповіді")
+        clickTag("sample:0")
+        clickTag("mine:0")
+        tag("my-answer:0").performTextInput("Jeg synes, at børn skal være 12 år.")
+        clickTag("check-answer:0")
+        compose.onNodeWithTag("answer-feedback:0").performScrollTo()
+    }
+    @Test fun topicTalk() = shoot("16h_topic_talk", Route.TopicTalk(topicIndex()))
     @Test fun reading() = shoot("16_reading", Route.Reading(3))
     @Test fun readingWord() = shoot("16b_reading_word", Route.Reading(3)) {
         // The first word of the text that is a form of a dictionary word, so the card shows "form → word".

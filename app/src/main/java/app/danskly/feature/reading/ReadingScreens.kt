@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
-import app.danskly.core.model.Example
 import app.danskly.core.model.Level
 import app.danskly.core.model.Settings
 import app.danskly.core.navigation.Route
@@ -132,7 +131,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
                 )
             }
         }
-        if (text.words.isNotEmpty()) TopicWords(text.words)
+        if (text.words.isNotEmpty()) TopicWords(graph, text.words)
         SectionTitle(if (text.isTopic) "Питання до тексту" else "Питання")
         text.questions.forEachIndexed { qi, q ->
             Column(Modifier.padding(bottom = 14.dp)) {
@@ -150,7 +149,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
             }
         }
         if (checked) {
-            if (text.isTopic) TalkAbout(text.talk)
+            if (text.isTopic) TalkAbout(graph, index, text)
             Glass(Modifier.padding(top = if (text.isTopic) 12.dp else 0.dp), padding = 16.dp) {
                 Text("Результат: $score з ${text.questions.size}", fontWeight = FontWeight.Bold, color = if (score == text.questions.size) p.ok else p.bad)
                 Text(if (score == text.questions.size) "Усе правильно!" else "Перечитай або переслухай текст і подивись, де відповідь.", color = p.ink)
@@ -167,69 +166,6 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
         }
     }
 }
-
-/** The key words of a topic: Danish, tap 🔊 to hear, Ukrainian under it. */
-@Composable
-private fun TopicWords(words: List<Example>) {
-    val p = LocalPalette.current
-    SectionTitle("Слова до теми")
-    Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp), padding = 14.dp) {
-        words.forEachIndexed { i, w ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).testTag("topic-word:$i"), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(w.danish, color = p.ink, fontWeight = FontWeight.SemiBold)
-                    Text(w.ukrainian, color = p.muted, fontSize = 13.sp)
-                }
-                SpeakPair(w.danish)
-            }
-        }
-    }
-}
-
-/**
- * After the questions on the text: what an examiner could ask next. The learner answers aloud,
- * with an opinion, a reason, an example and the other side.
- */
-@Composable
-private fun TalkAbout(talk: List<Example>) {
-    val p = LocalPalette.current
-    SectionTitle("Поговоримо")
-    Text(
-        "Відповідай уголос, 3–4 речення: твоя думка → чому → приклад → а що скажуть інші",
-        color = p.muted,
-        fontSize = 13.sp,
-        modifier = Modifier.padding(bottom = 8.dp),
-    )
-    talk.forEachIndexed { i, q ->
-        Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("talk:$i"), padding = 14.dp) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(q.danish, color = p.ink, fontWeight = FontWeight.SemiBold)
-                    Text(q.ukrainian, color = p.muted, fontSize = 13.sp)
-                }
-                SpeakPair(q.danish)
-            }
-        }
-    }
-    Glass(Modifier.fillMaxWidth(), padding = 14.dp) {
-        Text("Корисні вирази", color = p.ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
-        OPINION_PHRASES.forEach { (da, uk) ->
-            Text(buildString { append(da); append(" — "); append(uk) }, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(vertical = 2.dp))
-        }
-    }
-}
-
-/** Ways to give an opinion and weigh both sides, the core of the PD3 conversation. */
-private val OPINION_PHRASES = listOf(
-    "Jeg synes, at …" to "Я вважаю, що …",
-    "Efter min mening …" to "На мою думку …",
-    "På den ene side … på den anden side …" to "З одного боку … з іншого боку …",
-    "Det er en fordel, at …" to "Перевага в тому, що …",
-    "Det er en ulempe, at …" to "Недолік у тому, що …",
-    "For eksempel …" to "Наприклад …",
-    "Jeg er enig / uenig, fordi …" to "Я згоден / не згоден, бо …",
-    "I mit hjemland …" to "У моїй країні …",
-)
 
 /**
  * One frosted bar above the text: the hint to tap a word on the left, and the text size on the right —

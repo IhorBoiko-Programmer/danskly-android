@@ -5,12 +5,15 @@ import app.danskly.core.ai.Role
 import app.danskly.core.model.OralTopic
 import app.danskly.core.model.PairTask
 import app.danskly.core.model.PictureTalk
+import app.danskly.core.model.ReadingText
 
 /** The parts of the oral exam. [answers] is how many times the learner speaks. */
 enum class OralPart(val answers: Int) {
     PRESENTATION(4),
     PICTURES(5),
     PAIR(5),
+    /** A conversation topic from reading: describe its pictures, then answer its questions. */
+    TOPIC(6),
     ;
 
     /** The heading for this part in [level]'s exam. */
@@ -18,6 +21,7 @@ enum class OralPart(val answers: Int) {
         PRESENTATION -> "Частина 1 · Презентація"
         PICTURES -> if (level == ExamLevel.PD2) "Частина 2 · Розмова за картинкою" else "Частина 2 · Розмова за картинками"
         PAIR -> "Частина 3 · Розмова в парі"
+        TOPIC -> "Розмова на тему"
     }
 
     /** What happens in this part of [level]'s exam and how long it takes. */
@@ -33,6 +37,7 @@ enum class OralPart(val answers: Int) {
             "Опиши дві картинки, відповідай на питання й аргументуй свою думку ≈5 хв"
         }
         PAIR -> "Ви з іншим кандидатом разом обговорюєте ситуацію ≈4 хв. Другого кандидата грає ШІ"
+        TOPIC -> "Опиши картинки, потім відповідай на питання екзаменатора й аргументуй свою думку"
     }
 }
 
@@ -142,6 +147,21 @@ data class OralExam(
                 listOf(OralTurn(true, "Nu skal vi tale om emnet ${talk.title}. $opening")),
             )
         }
+
+        /**
+         * A conversation topic from reading, as in part 2 of the PD3 oral exam: the learner describes the topic's
+         * pictures, then the examiner goes through its questions, asking why and for examples.
+         */
+        fun topic(text: ReadingText): OralExam = OralExam(
+            ExamLevel.PD3,
+            OralPart.TOPIC,
+            text.title,
+            "Розмова на тему «${text.titleDanish}». " +
+                text.pictures.mapIndexed { i, p -> "Картинка ${i + 1}: ${p.danish}" }.joinToString(" ") +
+                " Спершу кандидат описує картинки. Далі став по одному ці питання, своїми словами й у цьому порядку, " +
+                "а якщо відповідь коротка — запитай чому або попроси приклад: ${text.talk.joinToString(" ") { it.danish }}",
+            listOf(OralTurn(true, "Nu skal vi tale om emnet ${text.titleDanish.lowercase()}. Se på billederne, og fortæl, hvad du ser.")),
+        )
 
         /** PD2 part 3: the AI is the other candidate; the learner starts. */
         fun pair(task: PairTask): OralExam = OralExam(

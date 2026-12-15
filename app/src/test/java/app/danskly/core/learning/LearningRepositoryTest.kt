@@ -424,4 +424,18 @@ class LearningRepositoryTest {
         clock.advanceDays(1)
         assertNotEquals(list, repo.todaysReview())
     }
+
+    @Test
+    fun aTopicsWordsGoToMyWordsWithTheirArticles() {
+        val words = listOf(Example("et pres", "тиск"), Example("en ladestander", "зарядна станція"), Example("at lade op", "заряджати"), Example("en bog", "книга"))
+        assertFalse(repo.hasWords(words))
+        assertEquals(3, repo.addTopicWords(words))
+        val mine = repo.progress.value.customWords.associateBy { it.danish }
+        assertEquals(Article.ET, mine.getValue("pres").article)
+        assertEquals(Article.EN, mine.getValue("ladestander").article)
+        assertEquals(null, mine.getValue("at lade op").article)
+        assertTrue(mine.values.all { it.topic == LearningRepository.MY_WORDS })
+        assertTrue(repo.hasWords(words))
+        assertEquals(0, repo.addTopicWords(words))
+    }
 }

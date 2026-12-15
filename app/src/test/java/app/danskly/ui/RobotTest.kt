@@ -42,7 +42,7 @@ class RobotTest(private val name: String, private val route: Route) : UiTest() {
                 Route.Cards(topic), Route.WordDetails(c.words.first { it.danish.startsWith("at ") }.danish),
                 Route.WordDetails(c.words.first { it.danish.startsWith("en ") }.danish), Route.AddWord(null), Route.AddWord(topic),
                 Route.PhotoWords, Route.Speaking, Route.Numbers, Route.Hear, Route.Shadow, Route.Dialogues, Route.Dialogue(0), Route.Citizen, Route.CitizenTest(null), Route.CitizenTest("history"), Route.Mistakes, Route.Search, Route.Stats, Route.Quiz(topic),
-                Route.Exercises, Route.ReadingList, Route.Reading(0), Route.Reading(c.reading.lastIndex), Route.Grammar,
+                Route.Exercises, Route.ReadingList, Route.Reading(0), Route.Reading(c.reading.lastIndex), Route.TopicTalk(c.reading.lastIndex), Route.Grammar,
                 Route.GrammarSection(0), Route.Rule(0, 0), Route.RulePractice(0, 0), Route.Cards(app.danskly.core.learning.LearningRepository.HARD_WORDS), Route.Pronunciation, Route.WritingList, Route.Writing(0), Route.Tutor, Route.Settings,
             ) + ExerciseType.entries.map { Route.Exercise(it) } +
                 ExamLevel.entries.flatMap { l -> listOf(Route.Exam(l), Route.Oral(l)) + (0..2).map { Route.MockExam(l, it) } }
