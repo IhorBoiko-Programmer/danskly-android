@@ -124,6 +124,12 @@ internal fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
     )
     SubTitle("1. Опиши картинки")
     Pictures(text.pictureTalk(), translated = true)
+    // The learner's own description, said or typed, checked by the AI like any answer.
+    Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("describe"), padding = 14.dp) {
+        Text("Твій опис", color = p.ink, fontWeight = FontWeight.Bold)
+        Text("Розкажи, що на обох картинках, чим вони схожі й чим різні", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+        AnswerCheck(graph, "pictures", "${PICTURES_TASK} " + text.pictures.mapIndexed { n, pic -> "Billede ${n + 1}: ${pic.danish}" }.joinToString(" "))
+    }
     Phrases("Як описати картинку", PICTURE_PHRASES)
     SubTitle("2. Питання екзаменатора")
     text.talk.forEachIndexed { i, q -> TalkCard(graph, i, q) }
@@ -175,7 +181,7 @@ private fun TalkCard(graph: AppGraph, i: Int, q: TalkQuestion) {
                 Row(Modifier.padding(top = 8.dp)) { SpeakPair(q.answer.danish) }
             }
         }
-        if (mine) AnswerCheck(graph, i, q)
+        if (mine) AnswerCheck(graph, "$i", q.danish)
     }
 }
 
@@ -190,9 +196,9 @@ private fun LinkText(text: String, tag: String, onClick: () -> Unit) {
     )
 }
 
-/** The learner says (or types) an answer; the AI gives a better version, the mistakes and a phrase to add. */
+/** The learner says (or types) an answer to [question]; the AI gives a better version, the mistakes and a phrase to add. [i] keys its test tags. */
 @Composable
-private fun AnswerCheck(graph: AppGraph, i: Int, q: TalkQuestion) {
+private fun AnswerCheck(graph: AppGraph, i: String, question: String) {
     val p = LocalPalette.current
     val scope = rememberCoroutineScope()
     var draft by remember { mutableStateOf("") }
@@ -212,7 +218,7 @@ private fun AnswerCheck(graph: AppGraph, i: Int, q: TalkQuestion) {
         feedback = null
         checking = true
         scope.launch {
-            graph.ai.stream(AiTasks.answerCheck(q.danish, draft))
+            graph.ai.stream(AiTasks.answerCheck(question, draft))
                 .catch { e -> error = (e as? AiException)?.message ?: e.message.orEmpty() }
                 .collect { feedback = it }
             checking = false
@@ -279,6 +285,9 @@ private fun Phrases(title: String, phrases: List<Pair<String, String>>) {
 }
 
 private const val TINT = 0.07f
+
+/** What the examiner says at the start of the conversation; the AI also gets what the pictures show. */
+private const val PICTURES_TASK = "Se på billederne, og fortæl, hvad du ser."
 
 private const val NO_AI = "Щоб говорити з ШІ й перевіряти відповіді, вкажи сервер ШІ в Налаштуваннях."
 

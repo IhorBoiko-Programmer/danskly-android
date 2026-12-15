@@ -154,4 +154,16 @@ class TopicTalkTest : UiTest() {
         click("До теми")
         assertEquals(Route.Reading(index), graph.navigator.current)
     }
+
+    @Test
+    fun thePicturesAreDescribedAndCheckedByTheAi() {
+        launch(Route.Reading(index))
+        tag("describe").assertExists()
+        tag("my-answer:pictures").performTextInput("Jeg kan se en fest og en lastbil.")
+        clickTag("check-answer:pictures")
+        val prompt = ai.requests.last().single().content
+        assertTrue(prompt.contains("Питання: Se på billederne, og fortæl, hvad du ser. Billede 1: ${topic.pictures[0].danish} Billede 2: ${topic.pictures[1].danish}"))
+        assertTrue(prompt.endsWith("Відповідь студента: Jeg kan se en fest og en lastbil."))
+        tag("answer-feedback:pictures").assertExists()
+    }
 }
