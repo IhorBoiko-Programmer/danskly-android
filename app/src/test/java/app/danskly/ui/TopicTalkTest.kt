@@ -80,12 +80,13 @@ class TopicTalkTest : UiTest() {
         activityResults.answer = { ActivityResult(Activity.RESULT_OK, Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf("det er godt"))) }
         clickTag("speak-answer:1")
         tag("my-answer:1").assertTextContains("Jeg synes det er godt", substring = true)
+        val before = graph.repository.progress.value.history.values.sum()
         clickTag("check-answer:1")
         val prompt = ai.requests.last().single().content
         assertTrue(prompt.contains("Питання: ${topic.talk[1].danish}"))
         assertTrue(prompt.endsWith("Відповідь студента: Jeg synes det er godt"))
         tag("answer-feedback:1").assertExists()
-        assertEquals(1, graph.repository.progress.value.history.values.sum())
+        assertEquals(before + 1, graph.repository.progress.value.history.values.sum())
         clickTag("mine:1")
         assertFalse(has("my-answer:1"))
     }
@@ -96,6 +97,7 @@ class TopicTalkTest : UiTest() {
         openTalk(testGraph(ai = fake))
         clickTag("mine:0")
         tag("my-answer:0").performTextInput("Jeg er enig")
+        val before = graph.repository.progress.value.history.values.sum()
         clickTag("check-answer:0")
         assertTrue(exists("Перевіряю відповідь"))
         fake.gate!!.complete(Unit)
@@ -105,7 +107,7 @@ class TopicTalkTest : UiTest() {
         fake.error = AiErrorKind.UNAVAILABLE
         clickTag("check-answer:0")
         tag("answer-error:0").assertExists()
-        assertEquals(1, graph.repository.progress.value.history.values.sum())
+        assertEquals(before + 1, graph.repository.progress.value.history.values.sum())
     }
 
     @Test
