@@ -72,11 +72,53 @@ class ReadingScreensTest : UiTest() {
 
     @Test
     fun lastTextWrapsToTheFirst() {
-        launch(Route.Reading(39))
+        val last = graph.repository.content.reading.lastIndex
+        launch(Route.Reading(last))
         answerAll(correct = true)
         click("Перевірити відповіді")
-        click("Наступний текст")
+        click("Наступна тема")
         assertEquals(Route.Reading(0), graph.navigator.current)
+    }
+
+    @Test
+    fun conversationTopicsComeFirstInTheList() {
+        launch(Route.ReadingList)
+        assertTrue(exists("Теми для розмови · ПД3"))
+        tag("topics-note").assertExists()
+        click("Діти й екрани")
+        val i = graph.repository.content.reading.indexOfFirst { it.title == "Діти й екрани" }
+        assertEquals(Route.Reading(i), graph.navigator.current)
+    }
+
+    @Test
+    fun aTopicHasWordsQuestionsAndThingsToTalkAbout() {
+        val texts = graph.repository.content.reading
+        val i = texts.indexOfFirst { it.title == "Молодь і алкоголь" }
+        launch(Route.Reading(i))
+        assertTrue(exists("Слова до теми"))
+        assertTrue(exists("aldersgrænsen"))
+        assertTrue(exists("Питання до тексту"))
+        assertFalse(exists("Поговоримо"))
+        answerAll(correct = true)
+        click("Перевірити відповіді")
+        assertTrue(exists("Поговоримо"))
+        tag("talk:0").assertExists()
+        assertTrue(exists(texts[i].talk[0].ukrainian))
+        assertTrue(exists("Efter min mening … — На мою думку …"))
+        assertTrue(exists("Результат: 3 з 3"))
+        click("Наступна тема")
+        assertEquals(Route.Reading(i + 1), graph.navigator.current)
+    }
+
+    @Test
+    fun ordinaryTextsHaveNoTopicParts() {
+        launch(Route.Reading(39))
+        assertFalse(exists("Слова до теми"))
+        answerAll(correct = true)
+        click("Перевірити відповіді")
+        assertFalse(exists("Поговоримо"))
+        click("Наступний текст")
+        assertEquals(Route.Reading(40), graph.navigator.current)
     }
 
     @Test

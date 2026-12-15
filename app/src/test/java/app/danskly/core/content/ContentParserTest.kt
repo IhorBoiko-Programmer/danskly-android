@@ -21,7 +21,15 @@ class ContentParserTest {
         assertEquals(setOf(1, 2, 3), content.writingTasks.map { it.level }.toSet())
         assertTrue(content.writingTasks.all { it.icon != "📝" && it.sample.length > 100 })
         assertEquals(12, content.writingPhrases.size)
-        assertEquals(40, content.reading.size)
+        assertEquals(56, content.reading.size)
+        val topics = content.reading.filter { it.isTopic }
+        assertEquals(16, topics.size)
+        topics.forEach { t ->
+            assertEquals(t.title, 6, t.words.size)
+            assertEquals(t.title, 5, t.talk.size)
+            assertTrue(t.title, t.talk.all { "?" in it.danish && it.ukrainian.isNotBlank() })
+        }
+        assertTrue(content.reading.filterNot { it.isTopic }.all { it.words.isEmpty() })
         assertEquals(setOf(1, 2, 3), content.reading.map { it.level }.toSet())
         content.reading.forEach { t -> assertTrue(t.title, t.questions.size == 3 && t.questions.all { it.options.size == 3 }) }
         assertTrue(content.verbs.size >= 130)

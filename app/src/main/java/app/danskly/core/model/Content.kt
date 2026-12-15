@@ -54,7 +54,14 @@ data class WritingTask(
     val level: Int = Level.DEFAULT.number,
     /** The title in Danish, shown under the Ukrainian one. */
     val titleDanish: String = "",
-)
+    /** Key words of a conversation topic, Danish with Ukrainian. */
+    val words: List<Example> = emptyList(),
+    /** Questions to talk about, as at the oral Prøve i Dansk 3; empty for ordinary texts. */
+    val talk: List<Example> = emptyList(),
+) {
+    /** A conversation topic for the oral exam, not just a text to read. */
+    val isTopic: Boolean get() = talk.isNotEmpty()
+}
 
 /** A comprehension question; the first option is always the correct one. */
 data class ReadingQuestion(val question: String, val hint: String, val options: List<String>)
@@ -70,7 +77,14 @@ data class ReadingText(
     val level: Int = Level.DEFAULT.number,
     /** The title in Danish, shown under the Ukrainian one. */
     val titleDanish: String = "",
-)
+    /** Key words of a conversation topic, Danish with Ukrainian. */
+    val words: List<Example> = emptyList(),
+    /** Questions to talk about, as at the oral Prøve i Dansk 3; empty for ordinary texts. */
+    val talk: List<Example> = emptyList(),
+) {
+    /** A conversation topic for the oral exam, not just a text to read. */
+    val isTopic: Boolean get() = talk.isNotEmpty()
+}
 
 /** Verified forms of a verb. `auxiliary` is "har", "er" or "har/er". */
 data class VerbEntry(

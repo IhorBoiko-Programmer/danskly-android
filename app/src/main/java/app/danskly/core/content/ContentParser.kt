@@ -214,6 +214,8 @@ object ContentParser {
         questions = list("questions").map {
             it.obj().let { q -> ReadingQuestion(q.str("question"), q.str("hint"), q.strings("options")) }
         },
+        words = pairs("words"),
+        talk = pairs("talk"),
     )
 
     private fun JsonValue.Obj.toVerb() =

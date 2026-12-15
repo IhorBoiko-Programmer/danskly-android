@@ -1518,5 +1518,1381 @@
    }
   ],
   "titleDa": "Klage til en webshop"
+ },
+ {
+  "title": "Діти й екрани",
+  "kind": "Тема для розмови",
+  "icon": "📱",
+  "level": 2,
+  "titleDa": "Børn og skærme",
+  "da": "Mange børn i Danmark får deres første mobiltelefon, når de er omkring ni eller ti år gamle. Tabletten kommer ofte endnu tidligere. Skærmene er blevet en helt normal del af hverdagen – både derhjemme og i skolen.\n\nDer er gode sider ved teknologien. Børn kan lære meget af apps og videoer, de kan holde kontakt med familie og venner, og de bliver gode til at bruge digitale værktøjer, som de får brug for senere i livet.\n\nMen mange forældre og eksperter er bekymrede. Når børn sidder foran en skærm i mange timer, bevæger de sig mindre, og de sover dårligere, hvis de bruger telefonen om aftenen. Nogle undersøgelser viser også, at for meget tid på sociale medier kan give dårlig trivsel og problemer med koncentrationen. Sundhedsstyrelsen anbefaler, at små børn bruger så lidt tid foran skærmen som muligt.\n\nDerfor har mange familier lavet regler, for eksempel ingen telefoner ved spisebordet eller i soveværelset. Flere skoler har også indført mobilfri skoletid. Spørgsmålet er, hvem der har ansvaret: forældrene, skolen eller staten?",
+  "uk": "Багато дітей у Данії отримують свій перший мобільний телефон приблизно у дев’ять чи десять років. Планшет часто з’являється ще раніше. Екрани стали цілком звичайною частиною повсякдення — і вдома, і в школі.\n\nТехнології мають і добрі сторони. Діти можуть багато чого навчитися із застосунків і відео, підтримувати зв’язок із родиною та друзями, а ще вони добре опановують цифрові інструменти, які знадобляться їм у подальшому житті.\n\nАле багато батьків і експертів стурбовані. Коли діти багато годин сидять перед екраном, вони менше рухаються, а якщо користуються телефоном увечері, то гірше сплять. Деякі дослідження також показують, що забагато часу в соцмережах може погіршити самопочуття й концентрацію. Данське управління охорони здоров’я радить, щоб маленькі діти проводили перед екраном якомога менше часу.\n\nТому багато сімей запровадили правила, наприклад жодних телефонів за обіднім столом чи в спальні. Дедалі більше шкіл також запровадили шкільний час без мобільних. Питання в тому, хто за це відповідає: батьки, школа чи держава?",
+  "questions": [
+   {
+    "question": "Hvornår får mange danske børn deres første mobil?",
+    "hint": "Коли багато данських дітей отримують перший мобільний?",
+    "options": [
+     "Når de er omkring ni eller ti år.",
+     "Når de begynder i børnehave.",
+     "Når de fylder 15 år."
+    ]
+   },
+   {
+    "question": "Hvad er en af de gode sider ved skærme ifølge teksten?",
+    "hint": "Яка з добрих сторін екранів, за текстом?",
+    "options": [
+     "Børn kan holde kontakt med familie og venner.",
+     "Børn sover bedre om aftenen.",
+     "Børn bevæger sig mere."
+    ]
+   },
+   {
+    "question": "Hvad anbefaler Sundhedsstyrelsen?",
+    "hint": "Що радить управління охорони здоров’я?",
+    "options": [
+     "At små børn bruger så lidt skærmtid som muligt.",
+     "At alle børn har en tablet i skolen.",
+     "At børn bruger telefonen før de sover."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "skærmtid",
+    "uk": "час перед екраном"
+   },
+   {
+    "da": "at bevæge sig",
+    "uk": "рухатися"
+   },
+   {
+    "da": "trivsel",
+    "uk": "самопочуття, благополуччя"
+   },
+   {
+    "da": "at være bekymret",
+    "uk": "бути стурбованим"
+   },
+   {
+    "da": "mobilfri",
+    "uk": "без мобільних"
+   },
+   {
+    "da": "ansvaret",
+    "uk": "відповідальність"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvor gamle synes du, børn skal være, før de får en mobiltelefon?",
+    "uk": "У скільки років, на твою думку, дітям можна мати мобільний?"
+   },
+   {
+    "da": "Hvilke fordele og ulemper ser du ved skærme i børns hverdag?",
+    "uk": "Які плюси й мінуси екранів у житті дітей ти бачиш?"
+   },
+   {
+    "da": "Hvordan er det med skærme i dit hjemland?",
+    "uk": "Як із цим у твоїй країні?"
+   },
+   {
+    "da": "Skal skolen eller forældrene bestemme over børns skærmtid? Hvorfor?",
+    "uk": "Хто має вирішувати щодо часу дітей перед екраном — школа чи батьки? Чому?"
+   },
+   {
+    "da": "Hvilke regler har du – eller ville du have – derhjemme?",
+    "uk": "Які правила маєш або запровадив би вдома?"
+   }
+  ]
+ },
+ {
+  "title": "Молодь і алкоголь",
+  "kind": "Тема для розмови",
+  "icon": "🍺",
+  "level": 2,
+  "titleDa": "Unge og alkohol",
+  "da": "Danske unge drikker mere alkohol end unge i mange andre europæiske lande. Fester med meget alkohol er for mange en del af ungdomslivet, for eksempel efter gymnasiet, hvor studenterne kører rundt i lastbiler og fejrer eksamen.\n\nMange unge siger, at alkohol gør det lettere at være social og møde nye mennesker. Nogle føler et pres: hvis man ikke drikker, kan man føle sig udenfor. Forældre har også forskellige holdninger. Nogle mener, at det er bedre, at de unge lærer at drikke hjemme under kontrol, mens andre slet ikke vil købe alkohol til deres børn.\n\nAlkohol kan dog være farligt for unge. Hjernen udvikler sig, indtil man er omkring 25 år, og alkohol kan skade den. Unge, der drikker meget, kommer også oftere ud for ulykker, slagsmål og situationer, de fortryder. Sundhedsstyrelsen anbefaler derfor, at unge under 18 år slet ikke drikker alkohol.\n\nPolitikerne diskuterer, om aldersgrænsen for at købe alkohol skal hæves, og om alkohol skal være dyrere. Andre mener, at oplysning og gode forbilleder hjælper mere end forbud.",
+  "uk": "Данська молодь п’є більше алкоголю, ніж молодь у багатьох інших європейських країнах. Вечірки з великою кількістю алкоголю для багатьох — частина юності, наприклад після гімназії, коли випускники катаються містом у вантажівках і святкують закінчення.\n\nБагато молодих людей кажуть, що з алкоголем легше спілкуватися й знайомитися. Дехто відчуває тиск: якщо не п’єш, можеш почуватися чужим. Батьки теж мають різні погляди. Одні вважають, що краще, коли молодь вчиться пити вдома під контролем, а інші взагалі не хочуть купувати алкоголь своїм дітям.\n\nПроте алкоголь може бути небезпечним для молоді. Мозок розвивається приблизно до 25 років, і алкоголь може йому зашкодити. Молоді люди, які багато п’ють, також частіше потрапляють в аварії, бійки й ситуації, про які шкодують. Тому данське управління охорони здоров’я радить, щоб молодь до 18 років узагалі не пила алкоголю.\n\nПолітики обговорюють, чи варто підвищити вік, з якого можна купувати алкоголь, і чи варто зробити його дорожчим. Інші вважають, що інформування й добрі приклади допомагають більше, ніж заборони.",
+  "questions": [
+   {
+    "question": "Hvad siger teksten om danske unge og alkohol?",
+    "hint": "Що каже текст про данську молодь і алкоголь?",
+    "options": [
+     "De drikker mere end unge i mange andre europæiske lande.",
+     "De drikker mindre end unge i resten af Europa.",
+     "De må ikke drikke alkohol til fester."
+    ]
+   },
+   {
+    "question": "Hvorfor kan alkohol være farligt for unge?",
+    "hint": "Чому алкоголь може бути небезпечним для молоді?",
+    "options": [
+     "Hjernen udvikler sig stadig.",
+     "Alkohol er for dyrt i Danmark.",
+     "Unge må ikke gå til fester."
+    ]
+   },
+   {
+    "question": "Hvad mener nogle i stedet for forbud?",
+    "hint": "Що, на думку деяких, краще за заборони?",
+    "options": [
+     "Oplysning og gode forbilleder.",
+     "Højere skat på mad.",
+     "Flere fester for unge."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "at fejre",
+    "uk": "святкувати"
+   },
+   {
+    "da": "et pres",
+    "uk": "тиск"
+   },
+   {
+    "da": "at føle sig udenfor",
+    "uk": "почуватися чужим"
+   },
+   {
+    "da": "aldersgrænsen",
+    "uk": "вікова межа"
+   },
+   {
+    "da": "et forbillede",
+    "uk": "приклад для наслідування"
+   },
+   {
+    "da": "et forbud",
+    "uk": "заборона"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvorfor tror du, at danske unge drikker så meget?",
+    "uk": "Як гадаєш, чому данська молодь так багато п’є?"
+   },
+   {
+    "da": "Hvordan er kulturen omkring alkohol i dit hjemland?",
+    "uk": "Яка культура вживання алкоголю у твоїй країні?"
+   },
+   {
+    "da": "Skal aldersgrænsen for at købe alkohol være 18 år? Hvorfor eller hvorfor ikke?",
+    "uk": "Чи має вікова межа для купівлі алкоголю бути 18 років? Чому так чи ні?"
+   },
+   {
+    "da": "Hvad kan forældre gøre for at hjælpe deres børn?",
+    "uk": "Що можуть зробити батьки, щоб допомогти дітям?"
+   },
+   {
+    "da": "Hvad virker bedst: forbud, høje priser eller oplysning?",
+    "uk": "Що діє найкраще: заборони, високі ціни чи інформування?"
+   }
+  ]
+ },
+ {
+  "title": "Молодь і нікотин",
+  "kind": "Тема для розмови",
+  "icon": "🚭",
+  "level": 2,
+  "titleDa": "Unge og nikotin",
+  "da": "Færre unge ryger cigaretter i dag end for 20 år siden. Til gengæld er mange begyndt at bruge andre nikotinprodukter, for eksempel nikotinposer, snus og e-cigaretter. Produkterne findes i mange farver og smage, og de kan være lette at skjule for forældre og lærere.\n\nNikotin er meget afhængighedsskabende. Mange unge, der starter for sjov eller fordi vennerne gør det, oplever hurtigt, at det er svært at stoppe. Nikotin kan også give uro, dårlig søvn og problemer med koncentrationen.\n\nI Danmark er det forbudt at sælge tobak og nikotinprodukter til unge under 18 år, og der er forbud mod de fleste smagsstoffer i e-cigaretter. Alligevel kan mange unge let få fat i produkterne, for eksempel via ældre venner eller på nettet.\n\nNogle mener, at staten skal gå længere: højere afgifter, neutrale pakker eller et totalt forbud mod salg til en hel generation. Andre siger, at voksne selv må bestemme, og at forbud bare skaber et sort marked. Det er altså et spørgsmål om frihed og ansvar.",
+  "uk": "Сьогодні менше молодих людей курить цигарки, ніж 20 років тому. Натомість багато хто почав користуватися іншими нікотиновими продуктами, наприклад нікотиновими пакетиками, снюсом та електронними цигарками. Ці продукти бувають різних кольорів і смаків, і їх легко сховати від батьків і вчителів.\n\nНікотин дуже швидко викликає залежність. Багато молодих людей, які починають заради розваги або тому, що так роблять друзі, швидко помічають, що кинути важко. Нікотин також може спричиняти неспокій, поганий сон і проблеми з концентрацією.\n\nУ Данії заборонено продавати тютюн і нікотинові продукти молоді до 18 років, а також заборонено більшість ароматизаторів в електронних цигарках. Попри це, багато молодих людей легко дістають ці продукти, наприклад через старших друзів або в інтернеті.\n\nДехто вважає, що держава має йти далі: вищі акцизи, нейтральні пачки або повна заборона продажу цілому поколінню. Інші кажуть, що дорослі мають вирішувати самі, а заборони лише створюють чорний ринок. Отже, це питання свободи й відповідальності.",
+  "questions": [
+   {
+    "question": "Hvad bruger mange unge i dag i stedet for cigaretter?",
+    "hint": "Чим багато молодих людей користуються сьогодні замість цигарок?",
+    "options": [
+     "Nikotinposer, snus og e-cigaretter.",
+     "Piber og cigarer.",
+     "Ingen nikotinprodukter."
+    ]
+   },
+   {
+    "question": "Hvorfor er det svært at stoppe?",
+    "hint": "Чому важко кинути?",
+    "options": [
+     "Nikotin er meget afhængighedsskabende.",
+     "Produkterne er gratis.",
+     "Det er forbudt at stoppe."
+    ]
+   },
+   {
+    "question": "Hvad er argumentet mod forbud ifølge teksten?",
+    "hint": "Який аргумент проти заборон, за текстом?",
+    "options": [
+     "Forbud kan skabe et sort marked.",
+     "Forbud gør produkterne billigere.",
+     "Forbud giver flere smagsstoffer."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "afhængighedsskabende",
+    "uk": "що викликає залежність"
+   },
+   {
+    "da": "nikotinposer",
+    "uk": "нікотинові пакетики"
+   },
+   {
+    "da": "at skjule",
+    "uk": "ховати"
+   },
+   {
+    "da": "en afgift",
+    "uk": "акциз, податок"
+   },
+   {
+    "da": "at få fat i",
+    "uk": "дістати, роздобути"
+   },
+   {
+    "da": "et sort marked",
+    "uk": "чорний ринок"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvorfor tror du, at unge begynder at bruge nikotin?",
+    "uk": "Як гадаєш, чому молодь починає вживати нікотин?"
+   },
+   {
+    "da": "Bør staten forbyde nikotinprodukter helt? Hvorfor eller hvorfor ikke?",
+    "uk": "Чи має держава повністю заборонити нікотинові продукти? Чому так чи ні?"
+   },
+   {
+    "da": "Hvem har ansvaret: den unge selv, forældrene eller samfundet?",
+    "uk": "Хто відповідає: сама молода людина, батьки чи суспільство?"
+   },
+   {
+    "da": "Hvordan er reglerne for rygning i dit hjemland?",
+    "uk": "Які правила щодо куріння у твоїй країні?"
+   },
+   {
+    "da": "Hvad ville du sige til en ven, der vil stoppe?",
+    "uk": "Що б ти сказав другові, який хоче кинути?"
+   }
+  ]
+ },
+ {
+  "title": "Соцмережі й демократія",
+  "kind": "Тема для розмови",
+  "icon": "💬",
+  "level": 2,
+  "titleDa": "Sociale medier og demokrati",
+  "da": "Sociale medier som Facebook, Instagram og TikTok har ændret måden, vi får nyheder og diskuterer politik på. I dag kan alle skrive deres mening og nå tusindvis af mennesker på få minutter.\n\nDet kan styrke demokratiet. Borgere kan let kontakte politikere, organisere sig og skrive om problemer, som de traditionelle medier ikke dækker. Unge, der ikke læser avis, kan alligevel følge med i samfundet.\n\nMen der er også problemer. Falske nyheder spreder sig hurtigt, og det kan være svært at vide, hvad der er sandt. Algoritmerne viser os mest det, vi i forvejen er enige i, så vi kan ende i en boble. Debatten bliver ofte hård, og mange holder op med at skrive deres mening, fordi de bliver mødt med had. Politikere og journalister fortæller også om trusler på nettet.\n\nMange mener derfor, at techvirksomhederne skal tage mere ansvar og fjerne falske nyheder og hadefulde kommentarer. Andre er bange for, at det går ud over ytringsfriheden. Hvordan finder vi den rigtige balance?",
+  "uk": "Соціальні мережі, як-от Facebook, Instagram і TikTok, змінили те, як ми отримуємо новини й обговорюємо політику. Сьогодні кожен може написати свою думку й за кілька хвилин донести її до тисяч людей.\n\nЦе може зміцнювати демократію. Громадяни можуть легко зв’язатися з політиками, об’єднатися й писати про проблеми, про які не пишуть традиційні медіа. Молодь, яка не читає газет, все одно може стежити за подіями в суспільстві.\n\nАле є й проблеми. Фейкові новини швидко поширюються, і буває важко зрозуміти, що правда. Алгоритми показують нам переважно те, з чим ми й так згодні, тож ми можемо опинитися в бульбашці. Дискусії часто бувають жорсткими, і багато хто перестає висловлювати свою думку, бо стикається з ненавистю. Політики й журналісти також розповідають про погрози в інтернеті.\n\nТому багато хто вважає, що технологічні компанії мають брати на себе більше відповідальності й видаляти фейки та коментарі з ненавистю. Інші бояться, що це зашкодить свободі слова. Як знайти правильний баланс?",
+  "questions": [
+   {
+    "question": "Hvordan kan sociale medier styrke demokratiet?",
+    "hint": "Як соцмережі можуть зміцнювати демократію?",
+    "options": [
+     "Borgere kan let kontakte politikere og organisere sig.",
+     "Alle får de samme nyheder.",
+     "Der er ingen falske nyheder."
+    ]
+   },
+   {
+    "question": "Hvad gør algoritmerne ifølge teksten?",
+    "hint": "Що роблять алгоритми, за текстом?",
+    "options": [
+     "De viser mest det, vi i forvejen er enige i.",
+     "De fjerner alle falske nyheder.",
+     "De viser kun avisartikler."
+    ]
+   },
+   {
+    "question": "Hvad er nogle bange for, hvis techvirksomhederne fjerner indhold?",
+    "hint": "Чого бояться деякі, якщо компанії видалятимуть контент?",
+    "options": [
+     "At det går ud over ytringsfriheden.",
+     "At der kommer flere annoncer.",
+     "At nettet bliver langsommere."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "ytringsfrihed",
+    "uk": "свобода слова"
+   },
+   {
+    "da": "falske nyheder",
+    "uk": "фейкові новини"
+   },
+   {
+    "da": "at sprede sig",
+    "uk": "поширюватися"
+   },
+   {
+    "da": "at være enig i",
+    "uk": "бути згодним із"
+   },
+   {
+    "da": "had",
+    "uk": "ненависть"
+   },
+   {
+    "da": "en trussel",
+    "uk": "погроза, загроза"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvor får du dine nyheder fra?",
+    "uk": "Звідки ти дізнаєшся новини?"
+   },
+   {
+    "da": "Styrker eller svækker sociale medier demokratiet, synes du?",
+    "uk": "Соцмережі зміцнюють чи послаблюють демократію, на твою думку?"
+   },
+   {
+    "da": "Hvordan kan man se, om en nyhed er falsk?",
+    "uk": "Як можна зрозуміти, що новина фейкова?"
+   },
+   {
+    "da": "Skal der være en aldersgrænse for sociale medier?",
+    "uk": "Чи має бути вікова межа для соцмереж?"
+   },
+   {
+    "da": "Hvem skal fjerne had på nettet: staten, virksomhederne eller brugerne selv?",
+    "uk": "Хто має прибирати ненависть в інтернеті: держава, компанії чи самі користувачі?"
+   }
+  ]
+ },
+ {
+  "title": "Клімат: людина чи система",
+  "kind": "Тема для розмови",
+  "icon": "🌍",
+  "level": 2,
+  "titleDa": "Klimaet – den enkelte eller systemet?",
+  "da": "Klimaforandringerne er en af vores tids største udfordringer. Men hvem skal gøre noget: den enkelte borger eller politikerne og virksomhederne?\n\nMange danskere prøver at leve mere klimavenligt. De sorterer affald, spiser mindre kød, cykler i stedet for at køre bil eller køber brugt tøj. De mener, at små ændringer betyder noget, når mange mennesker gør det samme, og at man skal være et godt eksempel for sine børn.\n\nAndre siger, at den enkeltes indsats ikke er nok. De store udledninger kommer fra industri, transport og energiproduktion, og derfor skal politikerne lave love, for eksempel afgifter på CO2, mere vindenergi og billigere offentlig transport. Desuden er det dyrt at leve grønt: økologisk mad og elbiler koster mere, og ikke alle har råd.\n\nDanmark har et mål om at blive klimaneutralt, og landet er kendt for sine mange vindmøller. Men klimaet er et globalt problem, og nogle spørger, om et lille land som Danmark overhovedet kan gøre en forskel. Andre svarer, at netop små lande kan vise vejen.",
+  "uk": "Зміна клімату — один із найбільших викликів нашого часу. Але хто має діяти: окремий громадянин чи політики й компанії?\n\nБагато данців намагаються жити екологічніше. Вони сортують сміття, їдять менше м’яса, їздять на велосипеді замість машини або купують вживаний одяг. Вони вважають, що невеликі зміни мають значення, коли багато людей роблять те саме, і що треба бути добрим прикладом для своїх дітей.\n\nІнші кажуть, що зусиль окремої людини недостатньо. Основні викиди йдуть від промисловості, транспорту й виробництва енергії, тому політики мають ухвалювати закони, наприклад податки на CO2, більше вітрової енергії та дешевший громадський транспорт. До того ж жити «зелено» дорого: органічна їжа й електромобілі коштують більше, і не всі можуть собі це дозволити.\n\nДанія має мету стати кліматично нейтральною, і країна відома своїми численними вітряками. Але клімат — глобальна проблема, і дехто питає, чи може така маленька країна, як Данія, взагалі щось змінити. Інші відповідають, що саме маленькі країни можуть показати шлях.",
+  "questions": [
+   {
+    "question": "Hvad gør mange danskere for at leve klimavenligt?",
+    "hint": "Що роблять багато данців, щоб жити екологічніше?",
+    "options": [
+     "De sorterer affald og spiser mindre kød.",
+     "De kører mere bil.",
+     "De køber mere nyt tøj."
+    ]
+   },
+   {
+    "question": "Hvorfor er den enkeltes indsats ikke nok ifølge nogle?",
+    "hint": "Чому, на думку деяких, зусиль окремої людини недостатньо?",
+    "options": [
+     "De store udledninger kommer fra industri, transport og energi.",
+     "Danskerne sorterer ikke affald.",
+     "Vindmøller forurener for meget."
+    ]
+   },
+   {
+    "question": "Hvad er Danmark kendt for?",
+    "hint": "Чим відома Данія?",
+    "options": [
+     "Sine mange vindmøller.",
+     "Sine mange kulkraftværker.",
+     "Sine billige elbiler."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "klimavenlig",
+    "uk": "дружній до клімату"
+   },
+   {
+    "da": "at sortere affald",
+    "uk": "сортувати сміття"
+   },
+   {
+    "da": "udledninger",
+    "uk": "викиди"
+   },
+   {
+    "da": "at have råd til",
+    "uk": "могти собі дозволити"
+   },
+   {
+    "da": "en indsats",
+    "uk": "зусилля, внесок"
+   },
+   {
+    "da": "at gøre en forskel",
+    "uk": "щось змінити, мати значення"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvad gør du selv for klimaet i din hverdag?",
+    "uk": "Що ти сам робиш для клімату в повсякденні?"
+   },
+   {
+    "da": "Hvem har det største ansvar: den enkelte, virksomhederne eller staten?",
+    "uk": "Хто має найбільшу відповідальність: людина, компанії чи держава?"
+   },
+   {
+    "da": "Er det for dyrt at leve klimavenligt? Giv et eksempel.",
+    "uk": "Чи надто дорого жити екологічно? Наведи приклад."
+   },
+   {
+    "da": "Kan et lille land som Danmark gøre en forskel?",
+    "uk": "Чи може маленька країна, як Данія, щось змінити?"
+   },
+   {
+    "da": "Hvordan taler man om klimaet i dit hjemland?",
+    "uk": "Як говорять про клімат у твоїй країні?"
+   }
+  ]
+ },
+ {
+  "title": "Секонд-хенд і швидка мода",
+  "kind": "Тема для розмови",
+  "icon": "👕",
+  "level": 2,
+  "titleDa": "Genbrug og fast fashion",
+  "da": "Tøj er blevet billigt. På nettet kan man købe en T-shirt for under 50 kroner, og mange køber nyt tøj hver måned. Det kaldes fast fashion: tøj, der bliver produceret hurtigt og billigt, og som vi ofte kun bruger få gange.\n\nProduktionen af tøj bruger meget vand, energi og kemikalier, og meget af tøjet bliver smidt ud efter kort tid. Samtidig arbejder mange af de mennesker, der syr tøjet, under dårlige forhold for en meget lav løn.\n\nDerfor er genbrug blevet populært i Danmark. Mange køber brugt tøj i genbrugsbutikker, på loppemarkeder eller via apps, hvor man kan sælge sit gamle tøj. Det er billigt, godt for miljøet, og man kan finde unikke ting. Nogle bytter også tøj med venner eller lejer tøj til fester.\n\nMen ikke alle er begejstrede. Nogle synes, at brugt tøj er beskidt eller gammeldags, og det tager tid at finde noget, der passer. Og for familier med lav indkomst kan billigt nyt tøj være nødvendigt. Skal staten gøre fast fashion dyrere, eller er det den enkeltes eget valg?",
+  "uk": "Одяг став дешевим. В інтернеті можна купити футболку дешевше ніж за 50 крон, і багато хто купує новий одяг щомісяця. Це називається швидкою модою: одяг, який виробляють швидко й дешево і який ми часто носимо лише кілька разів.\n\nВиробництво одягу потребує багато води, енергії та хімікатів, а значну частину одягу викидають уже незабаром. Водночас багато людей, які шиють цей одяг, працюють у поганих умовах за дуже низьку зарплату.\n\nТому в Данії популярним став секонд-хенд. Багато хто купує вживаний одяг у секонд-хенд-крамницях, на блошиних ринках або через застосунки, де можна продати свій старий одяг. Це дешево, добре для довкілля, і можна знайти унікальні речі. Дехто також обмінюється одягом із друзями або бере одяг напрокат на свята.\n\nАле не всі в захваті. Дехто вважає вживаний одяг брудним чи старомодним, а ще потрібен час, щоб знайти щось за розміром. А для сімей із низьким доходом дешевий новий одяг може бути необхідністю. Чи має держава зробити швидку моду дорожчою, чи це особистий вибір кожного?",
+  "questions": [
+   {
+    "question": "Hvad er fast fashion?",
+    "hint": "Що таке швидка мода?",
+    "options": [
+     "Tøj, der produceres hurtigt og billigt og kun bruges få gange.",
+     "Dyrt tøj af høj kvalitet.",
+     "Tøj, man lejer til fester."
+    ]
+   },
+   {
+    "question": "Hvorfor er genbrug populært?",
+    "hint": "Чому популярний секонд-хенд?",
+    "options": [
+     "Det er billigt og godt for miljøet.",
+     "Det er altid nyt tøj.",
+     "Det er dyrere end nyt tøj."
+    ]
+   },
+   {
+    "question": "Hvorfor kan billigt nyt tøj være nødvendigt for nogle?",
+    "hint": "Чому для деяких дешевий новий одяг може бути необхідним?",
+    "options": [
+     "Fordi de har en lav indkomst.",
+     "Fordi brugt tøj er forbudt.",
+     "Fordi de ikke kan lide farver."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "genbrug",
+    "uk": "повторне використання, секонд-хенд"
+   },
+   {
+    "da": "en genbrugsbutik",
+    "uk": "секонд-хенд-крамниця"
+   },
+   {
+    "da": "et loppemarked",
+    "uk": "блошиний ринок"
+   },
+   {
+    "da": "at smide ud",
+    "uk": "викидати"
+   },
+   {
+    "da": "arbejdsforhold",
+    "uk": "умови праці"
+   },
+   {
+    "da": "at bytte",
+    "uk": "обмінюватися"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Køber du brugt tøj? Hvorfor eller hvorfor ikke?",
+    "uk": "Ти купуєш вживаний одяг? Чому так чи ні?"
+   },
+   {
+    "da": "Hvor ofte tror du, at man har brug for nyt tøj?",
+    "uk": "Як часто, на твою думку, людині потрібен новий одяг?"
+   },
+   {
+    "da": "Hvem har ansvaret for de dårlige arbejdsforhold: forbrugerne eller firmaerne?",
+    "uk": "Хто відповідає за погані умови праці: покупці чи компанії?"
+   },
+   {
+    "da": "Bør staten gøre fast fashion dyrere?",
+    "uk": "Чи має держава зробити швидку моду дорожчою?"
+   },
+   {
+    "da": "Er genbrug populært i dit hjemland?",
+    "uk": "Чи популярний секонд-хенд у твоїй країні?"
+   }
+  ]
+ },
+ {
+  "title": "Робота з дому",
+  "kind": "Тема для розмови",
+  "icon": "🏠",
+  "level": 2,
+  "titleDa": "Hjemmearbejde",
+  "da": "Under coronapandemien arbejdede mange danskere hjemmefra for første gang. I dag arbejder mange stadig hjemme en eller to dage om ugen, og mange virksomheder tilbyder det som en fast mulighed.\n\nDer er mange fordele. Man sparer tid og penge på transport, man kan bedre koncentrere sig uden støj fra kollegerne, og det er lettere at få hverdagen til at hænge sammen, for eksempel at hente børn tidligt. Mange føler, at de har mere frihed og bedre balance mellem arbejde og fritid.\n\nMen hjemmearbejde har også ulemper. Nogle føler sig ensomme og savner det sociale fællesskab på arbejdspladsen. Det kan være svært at stoppe med at arbejde, når computeren står i stuen, og grænsen mellem arbejde og privatliv bliver utydelig. Nye medarbejdere lærer også mindre, når de ikke ser deres kolleger.\n\nDesuden kan ikke alle arbejde hjemme. En sygeplejerske, en buschauffør eller en butiksansat skal møde op hver dag. Er det retfærdigt? Og hvad betyder det for fællesskabet, hvis halvdelen af kollegerne aldrig er på kontoret?",
+  "uk": "Під час пандемії коронавірусу багато данців уперше працювали з дому. Сьогодні багато хто й далі працює вдома один-два дні на тиждень, і багато компаній пропонують це як постійну можливість.\n\nПереваг багато. Можна заощадити час і гроші на дорозі, краще зосередитися без шуму колег, і легше поєднати робочі справи з повсякденням, наприклад рано забрати дітей. Багато хто відчуває, що має більше свободи й кращий баланс між роботою та вільним часом.\n\nАле робота з дому має й недоліки. Дехто почувається самотнім і сумує за спілкуванням у колективі. Буває важко припинити працювати, коли комп’ютер стоїть у вітальні, і межа між роботою та особистим життям розмивається. Нові працівники також навчаються менше, коли не бачать своїх колег.\n\nДо того ж не всі можуть працювати вдома. Медсестра, водій автобуса чи продавець у крамниці мають приходити на роботу щодня. Чи це справедливо? І що це означає для колективу, якщо половина колег ніколи не буває в офісі?",
+  "questions": [
+   {
+    "question": "Hvornår begyndte mange at arbejde hjemmefra?",
+    "hint": "Коли багато хто почав працювати з дому?",
+    "options": [
+     "Under coronapandemien.",
+     "Efter folkeskolereformen.",
+     "Da de gik på pension."
+    ]
+   },
+   {
+    "question": "Hvad er en ulempe ved hjemmearbejde?",
+    "hint": "Який недолік роботи з дому?",
+    "options": [
+     "Man kan føle sig ensom.",
+     "Man bruger mere tid på transport.",
+     "Man har mere støj fra kollegerne."
+    ]
+   },
+   {
+    "question": "Hvem kan ikke arbejde hjemme ifølge teksten?",
+    "hint": "Хто не може працювати вдома, за текстом?",
+    "options": [
+     "En sygeplejerske og en buschauffør.",
+     "En programmør og en journalist.",
+     "En lærer om sommeren."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "at arbejde hjemmefra",
+    "uk": "працювати з дому"
+   },
+   {
+    "da": "en arbejdsplads",
+    "uk": "робоче місце"
+   },
+   {
+    "da": "fællesskabet",
+    "uk": "спільнота, колектив"
+   },
+   {
+    "da": "at savne",
+    "uk": "сумувати за"
+   },
+   {
+    "da": "balance mellem arbejde og fritid",
+    "uk": "баланс між роботою й відпочинком"
+   },
+   {
+    "da": "retfærdig",
+    "uk": "справедливий"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Kunne du tænke dig at arbejde hjemme? Hvorfor?",
+    "uk": "Чи хотів би ти працювати вдома? Чому?"
+   },
+   {
+    "da": "Hvilke fordele og ulemper er der for virksomheden?",
+    "uk": "Які переваги й недоліки для компанії?"
+   },
+   {
+    "da": "Hvordan holder man en god grænse mellem arbejde og fritid?",
+    "uk": "Як тримати добру межу між роботою й вільним часом?"
+   },
+   {
+    "da": "Er det uretfærdigt, at nogle kan arbejde hjemme og andre ikke?",
+    "uk": "Чи несправедливо, що одні можуть працювати вдома, а інші ні?"
+   },
+   {
+    "da": "Hvordan er arbejdskulturen i dit hjemland sammenlignet med Danmark?",
+    "uk": "Як робоча культура у твоїй країні відрізняється від данської?"
+   }
+  ]
+ },
+ {
+  "title": "Декрет і рівність",
+  "kind": "Тема для розмови",
+  "icon": "⚖️",
+  "level": 2,
+  "titleDa": "Barsel og ligestilling",
+  "da": "I Danmark arbejder de fleste kvinder og mænd uden for hjemmet, og mange tror, at ligestillingen er nået. Men der er stadig forskelle. Kvinder tjener i gennemsnit mindre end mænd, og der er færre kvinder i ledelsen af store virksomheder.\n\nEn af årsagerne er barslen. Før tog mødrene langt den største del af orloven, når de fik børn. Det betyder mindre løn, mindre pension og færre muligheder for at gøre karriere. Derfor har Danmark siden 2022 øremærket 11 ugers barsel til hver forælder. Hvis faren ikke tager sine uger, kan de ikke overføres til moren.\n\nTilhængerne siger, at det giver fædrene en tættere kontakt til deres børn og gør det mere normalt, at mænd også passer hjem og børn. Det kan også gøre det lettere for kvinder at komme tilbage på arbejdsmarkedet.\n\nModstanderne mener, at staten ikke skal blande sig i, hvordan familier fordeler barslen. Nogle familier har økonomiske grunde til, at moren tager den største del, og nogle mødre ammer længe. Er øremærket barsel vejen til ligestilling, eller skal familierne selv bestemme?",
+  "uk": "У Данії більшість жінок і чоловіків працюють поза домом, і багато хто думає, що рівності вже досягнуто. Але відмінності досі є. Жінки в середньому заробляють менше за чоловіків, а в керівництві великих компаній жінок менше.\n\nОдна з причин — декретна відпустка. Раніше матері брали значно більшу частину відпустки, коли народжувалися діти. Це означає меншу зарплату, меншу пенсію й менше можливостей для кар’єри. Тому з 2022 року в Данії за кожним із батьків закріплено 11 тижнів декретної відпустки. Якщо батько не бере свої тижні, їх не можна передати матері.\n\nПрихильники кажуть, що це зближує батьків із дітьми й робить нормальним те, що чоловіки теж доглядають дім і дітей. Це також може полегшити жінкам повернення на ринок праці.\n\nПротивники вважають, що держава не має втручатися в те, як сім’ї розподіляють відпустку. Деякі сім’ї мають фінансові причини, щоб мати брала більшу частину, а деякі матері довго годують грудьми. Чи закріплена відпустка — шлях до рівності, чи сім’ї мають вирішувати самі?",
+  "questions": [
+   {
+    "question": "Hvilken forskel er der stadig mellem kvinder og mænd?",
+    "hint": "Яка відмінність між жінками й чоловіками досі є?",
+    "options": [
+     "Kvinder tjener i gennemsnit mindre.",
+     "Mænd arbejder ikke uden for hjemmet.",
+     "Kvinder får mere i pension."
+    ]
+   },
+   {
+    "question": "Hvad skete der i 2022?",
+    "hint": "Що сталося у 2022 році?",
+    "options": [
+     "11 ugers barsel blev øremærket til hver forælder.",
+     "Barslen blev afskaffet.",
+     "Kun mødre fik barsel."
+    ]
+   },
+   {
+    "question": "Hvad mener modstanderne?",
+    "hint": "Що вважають противники?",
+    "options": [
+     "At staten ikke skal blande sig i familiernes valg.",
+     "At fædre skal have hele barslen.",
+     "At kvinder skal tjene mere end mænd."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "ligestilling",
+    "uk": "рівність (статей)"
+   },
+   {
+    "da": "barsel / orlov",
+    "uk": "декретна відпустка / відпустка"
+   },
+   {
+    "da": "øremærket",
+    "uk": "закріплений, цільовий"
+   },
+   {
+    "da": "at gøre karriere",
+    "uk": "робити кар’єру"
+   },
+   {
+    "da": "at blande sig i",
+    "uk": "втручатися в"
+   },
+   {
+    "da": "i gennemsnit",
+    "uk": "у середньому"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvem synes du skal tage barsel – moren, faren eller begge?",
+    "uk": "Хто, на твою думку, має брати декретну відпустку — мати, батько чи обоє?"
+   },
+   {
+    "da": "Er der ligestilling i Danmark? Giv eksempler.",
+    "uk": "Чи є в Данії рівність? Наведи приклади."
+   },
+   {
+    "da": "Hvordan fordeler man arbejdet derhjemme i dit hjemland?",
+    "uk": "Як розподіляють домашні справи у твоїй країні?"
+   },
+   {
+    "da": "Skal staten bestemme, hvordan familier fordeler barslen?",
+    "uk": "Чи має держава вирішувати, як сім’ї розподіляють відпустку?"
+   },
+   {
+    "da": "Hvad kan man gøre for at få flere kvinder i ledelsen?",
+    "uk": "Що можна зробити, щоб жінок у керівництві стало більше?"
+   }
+  ]
+ },
+ {
+  "title": "Зайва вага в дітей",
+  "kind": "Тема для розмови",
+  "icon": "🍔",
+  "level": 2,
+  "titleDa": "Overvægt hos børn",
+  "da": "Flere børn i Danmark er overvægtige end for nogle årtier siden. Overvægt i barndommen kan føre til sygdomme senere i livet, for eksempel sukkersyge og hjerteproblemer, og mange overvægtige børn bliver også drillet og får lavt selvværd.\n\nDer er mange årsager. Børn bevæger sig mindre, fordi de bruger meget tid foran skærme, og mange familier spiser færdigretter, slik og sodavand, fordi hverdagen er travl. Usund mad er ofte billigere og lettere at få fat i end sund mad. Undersøgelser viser også, at overvægt er mere almindelig i familier med lav indkomst og kort uddannelse.\n\nHvem skal løse problemet? Nogle mener, at det er forældrenes ansvar at lave sund mad og sørge for, at børnene bevæger sig. Andre mener, at samfundet skal hjælpe, for eksempel med gratis sund skolemad, mere idræt i skolen og afgifter på sukker. Danmark prøvede en fedtafgift i 2011, men den blev afskaffet igen efter godt et år, blandt andet fordi folk købte billig mad i Tyskland.\n\nDet er en svær balance: Man vil gerne hjælpe børnene, men uden at gøre dem kede af det eller skamme sig over deres krop.",
+  "uk": "Зараз у Данії більше дітей із зайвою вагою, ніж кілька десятиліть тому. Зайва вага в дитинстві може пізніше призвести до хвороб, наприклад діабету й проблем із серцем, а багатьох дітей із зайвою вагою ще й дражнять, і в них низька самооцінка.\n\nПричин багато. Діти менше рухаються, бо проводять багато часу перед екранами, а багато сімей їдять готові страви, солодощі й газовані напої, бо повсякдення напружене. Нездорова їжа часто дешевша й доступніша за здорову. Дослідження також показують, що зайва вага частіше трапляється в сім’ях із низьким доходом і невисокою освітою.\n\nХто має розв’язати цю проблему? Дехто вважає, що це відповідальність батьків — готувати здорову їжу й стежити, щоб діти рухалися. Інші вважають, що має допомогти суспільство, наприклад безкоштовним здоровим шкільним харчуванням, більшою кількістю фізкультури в школі й податками на цукор. Данія у 2011 році запровадила податок на жири, але приблизно за рік його скасували, зокрема тому, що люди купували дешеву їжу в Німеччині.\n\nТут важко знайти баланс: хочеться допомогти дітям, але так, щоб вони не засмучувалися й не соромилися свого тіла.",
+  "questions": [
+   {
+    "question": "Hvilke sygdomme kan overvægt føre til?",
+    "hint": "До яких хвороб може призвести зайва вага?",
+    "options": [
+     "Sukkersyge og hjerteproblemer.",
+     "Forkølelse og influenza.",
+     "Allergi og astma."
+    ]
+   },
+   {
+    "question": "Hvorfor spiser mange familier usundt?",
+    "hint": "Чому багато сімей харчуються нездорово?",
+    "options": [
+     "Hverdagen er travl, og usund mad er billig.",
+     "Sund mad er forbudt.",
+     "Børn må ikke spise grøntsager."
+    ]
+   },
+   {
+    "question": "Hvad skete der med fedtafgiften?",
+    "hint": "Що сталося з податком на жири?",
+    "options": [
+     "Den blev afskaffet igen efter godt et år.",
+     "Den blev gjort dobbelt så høj.",
+     "Den gælder stadig i dag."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "overvægtig",
+    "uk": "з надмірною вагою"
+   },
+   {
+    "da": "sukkersyge",
+    "uk": "діабет"
+   },
+   {
+    "da": "at drille",
+    "uk": "дражнити"
+   },
+   {
+    "da": "selvværd",
+    "uk": "самооцінка"
+   },
+   {
+    "da": "færdigretter",
+    "uk": "готові страви"
+   },
+   {
+    "da": "at skamme sig",
+    "uk": "соромитися"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvad er de vigtigste årsager til overvægt hos børn?",
+    "uk": "Які головні причини зайвої ваги в дітей?"
+   },
+   {
+    "da": "Er det forældrenes eller samfundets ansvar?",
+    "uk": "Це відповідальність батьків чи суспільства?"
+   },
+   {
+    "da": "Bør der være en afgift på sukker og sodavand?",
+    "uk": "Чи має бути податок на цукор і газовані напої?"
+   },
+   {
+    "da": "Skal skolen give gratis sund mad til alle børn?",
+    "uk": "Чи має школа давати безкоштовну здорову їжу всім дітям?"
+   },
+   {
+    "da": "Hvordan spiste du som barn, og hvordan spiser børn i dit hjemland i dag?",
+    "uk": "Як ти харчувався в дитинстві й як харчуються діти у твоїй країні сьогодні?"
+   }
+  ]
+ },
+ {
+  "title": "Телефони й планшети в школі",
+  "kind": "Тема для розмови",
+  "icon": "🏫",
+  "level": 2,
+  "titleDa": "Mobiler og iPads i skolen",
+  "da": "For nogle år siden var der stor begejstring for teknologi i den danske folkeskole. Mange elever fik en iPad eller computer, og bøgerne blev skiftet ud med digitale materialer. Men nu er der kommet mere kritik.\n\nMange lærere fortæller, at mobiltelefoner forstyrrer undervisningen. Eleverne tjekker beskeder og sociale medier i timerne, og i frikvartererne sidder de med telefonen i stedet for at lege eller tale sammen. Derfor har mange skoler indført mobilfri skoletid, hvor telefonerne skal ligge i et skab eller i tasken hele dagen.\n\nTilhængerne siger, at eleverne bliver bedre til at koncentrere sig, og at trivslen og det sociale liv bliver bedre. Nogle eksperter mener også, at børn lærer mere, når de læser i en papirbog og skriver i hånden.\n\nModstanderne siger, at eleverne skal lære at bruge teknologi fornuftigt, fordi de skal bruge den resten af livet. Nogle forældre vil også gerne kunne kontakte deres børn i løbet af dagen. Hvad skal en god skole prioritere: faglighed, trivsel eller digitale kompetencer?",
+  "uk": "Кілька років тому в данській загальноосвітній школі було велике захоплення технологіями. Багато учнів отримали iPad чи комп’ютер, а книжки замінили цифровими матеріалами. Але тепер критики побільшало.\n\nБагато вчителів розповідають, що мобільні телефони заважають навчанню. Учні перевіряють повідомлення й соцмережі на уроках, а на перервах сидять у телефоні замість того, щоб гратися чи розмовляти. Тому багато шкіл запровадили шкільний час без мобільних, коли телефони цілий день мають лежати в шафці чи в портфелі.\n\nПрихильники кажуть, що учні краще зосереджуються, а самопочуття й соціальне життя покращуються. Деякі експерти також вважають, що діти вчаться більше, коли читають паперову книжку й пишуть від руки.\n\nПротивники кажуть, що учні мають навчитися розумно користуватися технологіями, бо вони знадобляться їм усе життя. Деякі батьки також хочуть мати змогу зв’язатися з дітьми протягом дня. Що має бути пріоритетом доброї школи: знання з предметів, самопочуття чи цифрові навички?",
+  "questions": [
+   {
+    "question": "Hvad fortæller mange lærere om mobiltelefoner?",
+    "hint": "Що розповідають багато вчителів про мобільні телефони?",
+    "options": [
+     "De forstyrrer undervisningen.",
+     "De gør eleverne bedre til matematik.",
+     "De er forbudt i hele Danmark."
+    ]
+   },
+   {
+    "question": "Hvad betyder mobilfri skoletid?",
+    "hint": "Що означає шкільний час без мобільних?",
+    "options": [
+     "Telefonerne skal ligge i et skab eller i tasken hele dagen.",
+     "Eleverne må kun bruge telefonen i timerne.",
+     "Skolen giver eleverne en ny telefon."
+    ]
+   },
+   {
+    "question": "Hvad er modstandernes argument?",
+    "hint": "Який аргумент противників?",
+    "options": [
+     "Eleverne skal lære at bruge teknologi fornuftigt.",
+     "Papirbøger er for dyre.",
+     "Lærerne kan ikke lide iPads."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "folkeskolen",
+    "uk": "загальноосвітня школа"
+   },
+   {
+    "da": "at forstyrre",
+    "uk": "заважати"
+   },
+   {
+    "da": "undervisningen",
+    "uk": "навчання, заняття"
+   },
+   {
+    "da": "et frikvarter",
+    "uk": "перерва"
+   },
+   {
+    "da": "at prioritere",
+    "uk": "надавати пріоритет"
+   },
+   {
+    "da": "faglighed",
+    "uk": "предметні знання, фаховість"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Skal mobiltelefoner være forbudt i skolen? Hvorfor?",
+    "uk": "Чи мають мобільні бути заборонені в школі? Чому?"
+   },
+   {
+    "da": "Lærer børn bedst med bøger eller med computere?",
+    "uk": "Діти краще вчаться за книжками чи за комп’ютерами?"
+   },
+   {
+    "da": "Hvad er vigtigst i skolen: faglighed, trivsel eller digitale kompetencer?",
+    "uk": "Що найважливіше в школі: знання, самопочуття чи цифрові навички?"
+   },
+   {
+    "da": "Hvordan var din skole, da du var barn?",
+    "uk": "Якою була твоя школа, коли ти був дитиною?"
+   },
+   {
+    "da": "Hvad er forskellen på skolen i Danmark og i dit hjemland?",
+    "uk": "Чим відрізняється школа в Данії від школи у твоїй країні?"
+   }
+  ]
+ },
+ {
+  "title": "Волонтерство",
+  "kind": "Тема для розмови",
+  "icon": "🤝",
+  "level": 2,
+  "titleDa": "Frivilligt arbejde",
+  "da": "Mange danskere laver frivilligt arbejde i deres fritid. De træner børnefodbold, hjælper ældre med at handle, arbejder i en genbrugsbutik, giver lektiehjælp eller hjælper nye borgere med at lære dansk. De får ingen løn, men gør det, fordi de gerne vil hjælpe og være en del af et fællesskab.\n\nForeningslivet er en vigtig del af den danske kultur. Uden frivillige ville mange sportsklubber, festivaler og sociale tilbud ikke kunne eksistere. Frivillige gør også en stor forskel for mennesker, der er ensomme eller har brug for hjælp.\n\nDe frivillige får også selv noget ud af det. De møder nye mennesker, lærer nye ting og føler, at de gør noget meningsfuldt. For nye borgere i Danmark kan frivilligt arbejde være en god måde at øve dansk på, få et netværk og lære samfundet at kende – og det ser godt ud på et CV.\n\nMen nogle er bekymrede for, at kommunerne bruger frivillige i stedet for uddannet personale, for eksempel på plejehjem. Skal frivillige kun være et ekstra tilbud, eller kan de overtage nogle af opgaverne?",
+  "uk": "Багато данців займаються волонтерством у вільний час. Вони тренують дитячі футбольні команди, допомагають літнім людям із покупками, працюють у секонд-хенд-крамниці, допомагають із домашніми завданнями або допомагають новим мешканцям вивчати данську. Вони не отримують зарплати, але роблять це, бо хочуть допомагати й бути частиною спільноти.\n\nЖиття громадських об’єднань — важлива частина данської культури. Без волонтерів багато спортивних клубів, фестивалів і соціальних послуг не могли б існувати. Волонтери також дуже допомагають людям, які самотні або потребують допомоги.\n\nСамі волонтери теж дещо від цього отримують. Вони знайомляться з новими людьми, вчаться нового й відчувають, що роблять щось важливе. Для нових мешканців Данії волонтерство може бути добрим способом практикувати данську, завести знайомства й пізнати суспільство — і це добре виглядає в резюме.\n\nАле дехто стурбований тим, що муніципалітети використовують волонтерів замість кваліфікованого персоналу, наприклад у будинках для літніх людей. Чи мають волонтери бути лише додатковою допомогою, чи можуть брати на себе частину завдань?",
+  "questions": [
+   {
+    "question": "Hvorfor laver mange danskere frivilligt arbejde?",
+    "hint": "Чому багато данців займаються волонтерством?",
+    "options": [
+     "De vil gerne hjælpe og være en del af et fællesskab.",
+     "De får en høj løn.",
+     "Det er et krav fra kommunen."
+    ]
+   },
+   {
+    "question": "Hvad kan frivilligt arbejde give nye borgere?",
+    "hint": "Що волонтерство може дати новим мешканцям?",
+    "options": [
+     "Dansktræning, netværk og kendskab til samfundet.",
+     "Gratis bolig.",
+     "Dansk statsborgerskab med det samme."
+    ]
+   },
+   {
+    "question": "Hvad er nogle bekymrede for?",
+    "hint": "Чим дехто стурбований?",
+    "options": [
+     "At kommunerne bruger frivillige i stedet for uddannet personale.",
+     "At der er for mange sportsklubber.",
+     "At frivillige får for meget i løn."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "frivilligt arbejde",
+    "uk": "волонтерство"
+   },
+   {
+    "da": "en forening",
+    "uk": "громадське об’єднання, клуб"
+   },
+   {
+    "da": "lektiehjælp",
+    "uk": "допомога з домашніми завданнями"
+   },
+   {
+    "da": "meningsfuld",
+    "uk": "змістовний, важливий"
+   },
+   {
+    "da": "et netværk",
+    "uk": "коло знайомств"
+   },
+   {
+    "da": "uddannet personale",
+    "uk": "кваліфікований персонал"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Har du prøvet at lave frivilligt arbejde? Fortæl om det.",
+    "uk": "Ти пробував займатися волонтерством? Розкажи."
+   },
+   {
+    "da": "Hvorfor er frivilligt arbejde vigtigt for det danske samfund?",
+    "uk": "Чому волонтерство важливе для данського суспільства?"
+   },
+   {
+    "da": "Hvad får man selv ud af at være frivillig?",
+    "uk": "Що людина сама отримує від волонтерства?"
+   },
+   {
+    "da": "Er det i orden, at frivillige overtager opgaver fra ansatte?",
+    "uk": "Чи нормально, що волонтери беруть на себе завдання працівників?"
+   },
+   {
+    "da": "Er frivilligt arbejde almindeligt i dit hjemland?",
+    "uk": "Чи поширене волонтерство у твоїй країні?"
+   }
+  ]
+ },
+ {
+  "title": "Податки й держава добробуту",
+  "kind": "Тема для розмови",
+  "icon": "💰",
+  "level": 2,
+  "titleDa": "Velfærd og skat",
+  "da": "Danmark har et af de højeste skattetryk i verden. Mange danskere betaler omkring en tredjedel eller mere af deres løn i skat, og der er 25 procent moms på næsten alle varer.\n\nTil gengæld får borgerne meget for pengene. Det er gratis at gå til lægen og at blive behandlet på hospitalet. Uddannelse er gratis, og studerende kan få SU. Der er hjælp, hvis man bliver syg eller arbejdsløs, og ældre får folkepension. Det kaldes velfærdsstaten, og den bygger på tanken om, at de stærke skal hjælpe de svage, og at alle skal have lige muligheder.\n\nDe fleste danskere støtter velfærdsstaten, og mange siger, at de gerne betaler skat. Men der er også kritik. Nogle mener, at skatten er så høj, at det ikke kan betale sig at arbejde mere. Andre peger på lange ventelister i sundhedsvæsenet og mangel på personale i ældreplejen.\n\nFremtiden giver også udfordringer: Der bliver flere ældre og færre i den arbejdsdygtige alder. Hvordan skal vi betale for velfærden? Skal vi arbejde længere, betale mere i skat, eller skal borgerne selv betale for flere ting, for eksempel med brugerbetaling?",
+  "uk": "Данія має одне з найвищих податкових навантажень у світі. Багато данців віддають у вигляді податків приблизно третину своєї зарплати або більше, а на майже всі товари діє ПДВ 25 відсотків.\n\nНатомість громадяни отримують багато за свої гроші. Безкоштовно можна піти до лікаря й лікуватися в лікарні. Освіта безкоштовна, а студенти можуть отримувати стипендію SU. Є допомога, якщо захворієш або втратиш роботу, а літні люди отримують державну пенсію. Це називають державою добробуту, і вона ґрунтується на ідеї, що сильні мають допомагати слабким і що всі мають мати рівні можливості.\n\nБільшість данців підтримує державу добробуту, і багато хто каже, що охоче платить податки. Але є й критика. Дехто вважає, що податки такі високі, що працювати більше не вигідно. Інші вказують на довгі черги в системі охорони здоров’я та нестачу персоналу в догляді за літніми людьми.\n\nМайбутнє теж ставить виклики: літніх людей стає більше, а людей працездатного віку — менше. Як платити за добробут? Нам доведеться довше працювати, більше платити податків чи громадяни мають самі платити за більше речей, наприклад через доплати?",
+  "questions": [
+   {
+    "question": "Hvor meget moms er der i Danmark?",
+    "hint": "Який ПДВ у Данії?",
+    "options": [
+     "25 procent.",
+     "10 procent.",
+     "Der er ingen moms."
+    ]
+   },
+   {
+    "question": "Hvilken tanke bygger velfærdsstaten på?",
+    "hint": "На якій ідеї ґрунтується держава добробуту?",
+    "options": [
+     "At de stærke skal hjælpe de svage.",
+     "At alle skal betale for lægen selv.",
+     "At kun de rige skal have uddannelse."
+    ]
+   },
+   {
+    "question": "Hvilken udfordring er der i fremtiden?",
+    "hint": "Який виклик чекає в майбутньому?",
+    "options": [
+     "Flere ældre og færre i den arbejdsdygtige alder.",
+     "For mange unge på arbejdsmarkedet.",
+     "For lav moms."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "skattetryk",
+    "uk": "податкове навантаження"
+   },
+   {
+    "da": "moms",
+    "uk": "ПДВ"
+   },
+   {
+    "da": "velfærdsstaten",
+    "uk": "держава добробуту"
+   },
+   {
+    "da": "at kunne betale sig",
+    "uk": "бути вигідним"
+   },
+   {
+    "da": "en venteliste",
+    "uk": "черга, список очікування"
+   },
+   {
+    "da": "brugerbetaling",
+    "uk": "доплата користувача (за послугу)"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvad synes du om, at skatten er så høj i Danmark?",
+    "uk": "Що ти думаєш про такі високі податки в Данії?"
+   },
+   {
+    "da": "Hvad er det bedste ved den danske velfærdsstat?",
+    "uk": "Що найкраще в данській державі добробуту?"
+   },
+   {
+    "da": "Bør man betale for at gå til lægen? Hvorfor eller hvorfor ikke?",
+    "uk": "Чи треба платити за візит до лікаря? Чому так чи ні?"
+   },
+   {
+    "da": "Hvordan fungerer skat og velfærd i dit hjemland?",
+    "uk": "Як працюють податки й соціальна допомога у твоїй країні?"
+   },
+   {
+    "da": "Hvordan skal vi betale for velfærden i fremtiden?",
+    "uk": "Як нам платити за добробут у майбутньому?"
+   }
+  ]
+ },
+ {
+  "title": "Інтеграція",
+  "kind": "Тема для розмови",
+  "icon": "🗣️",
+  "level": 2,
+  "titleDa": "Integration – sprog, arbejde eller fællesskab?",
+  "da": "Hvert år flytter mange mennesker til Danmark fra andre lande. Nogle kommer for at arbejde eller studere, andre er flygtet fra krig. Men hvad er det vigtigste for at komme godt i gang i et nyt land?\n\nMange siger, at sproget er nøglen. Når man taler dansk, kan man forstå samfundet, tale med naboerne, hjælpe sine børn med lektierne og få bedre job. Derfor tilbyder kommunerne gratis danskundervisning på sprogskolerne.\n\nAndre mener, at arbejde er det vigtigste. På en arbejdsplads lærer man sproget i praksis, får kolleger og bliver en del af fællesskabet. Man tjener sine egne penge og føler, at man bidrager. Problemet er, at det kan være svært at få job uden gode danskkundskaber, og at mange ikke får brugt deres uddannelse fra hjemlandet.\n\nEn tredje gruppe peger på fællesskabet: at være med i en forening, have danske venner og deltage i skolens arrangementer. Integration går begge veje – de nye borgere skal gøre en indsats, men danskerne skal også være åbne og invitere dem ind.\n\nHvad er din erfaring? Hvad har hjulpet dig mest?",
+  "uk": "Щороку багато людей переїжджає до Данії з інших країн. Хтось приїжджає працювати чи навчатися, інші втекли від війни. Але що найважливіше, щоб добре почати життя в новій країні?\n\nБагато хто каже, що мова — ключ. Коли говориш данською, можеш розуміти суспільство, спілкуватися із сусідами, допомагати дітям із домашніми завданнями й отримати кращу роботу. Тому муніципалітети пропонують безкоштовні курси данської в мовних школах.\n\nІнші вважають, що найважливіше — робота. На роботі мову вчиш на практиці, з’являються колеги, і ти стаєш частиною колективу. Ти заробляєш власні гроші й відчуваєш, що робиш внесок. Проблема в тому, що без доброго знання данської буває важко знайти роботу, і багато хто так і не може скористатися освітою, здобутою на батьківщині.\n\nТретя група наголошує на спільноті: бути членом клубу, мати друзів-данців і брати участь у шкільних заходах. Інтеграція — процес двосторонній: нові мешканці мають докладати зусиль, але й данці мають бути відкритими й запрошувати їх.\n\nА який твій досвід? Що допомогло тобі найбільше?",
+  "questions": [
+   {
+    "question": "Hvorfor er sproget vigtigt ifølge teksten?",
+    "hint": "Чому мова важлива, за текстом?",
+    "options": [
+     "Man kan forstå samfundet og få bedre job.",
+     "Man skal tale dansk for at købe mad.",
+     "Kun danskere må arbejde."
+    ]
+   },
+   {
+    "question": "Hvad er problemet med arbejde som vej til integration?",
+    "hint": "Яка проблема з роботою як шляхом до інтеграції?",
+    "options": [
+     "Det kan være svært at få job uden gode danskkundskaber.",
+     "Der er ingen arbejdspladser i Danmark.",
+     "Man må ikke tale dansk på arbejdet."
+    ]
+   },
+   {
+    "question": "Hvad betyder det, at integration går begge veje?",
+    "hint": "Що означає, що інтеграція — двосторонній процес?",
+    "options": [
+     "Både de nye borgere og danskerne skal gøre noget.",
+     "Man skal flytte frem og tilbage mellem landene.",
+     "Kun kommunen har ansvaret."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "at flygte",
+    "uk": "втікати"
+   },
+   {
+    "da": "nøglen",
+    "uk": "ключ"
+   },
+   {
+    "da": "danskkundskaber",
+    "uk": "знання данської"
+   },
+   {
+    "da": "at bidrage",
+    "uk": "робити внесок"
+   },
+   {
+    "da": "at gøre en indsats",
+    "uk": "докладати зусиль"
+   },
+   {
+    "da": "at gå begge veje",
+    "uk": "бути взаємним, двостороннім"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvad har hjulpet dig mest, siden du kom til Danmark?",
+    "uk": "Що допомогло тобі найбільше відтоді, як ти приїхав до Данії?"
+   },
+   {
+    "da": "Hvad er vigtigst for integration: sprog, arbejde eller fællesskab?",
+    "uk": "Що найважливіше для інтеграції: мова, робота чи спільнота?"
+   },
+   {
+    "da": "Hvad kan danskerne gøre for at hjælpe nye borgere?",
+    "uk": "Що можуть зробити данці, щоб допомогти новим мешканцям?"
+   },
+   {
+    "da": "Hvad var svært for dig i begyndelsen?",
+    "uk": "Що було для тебе складним спочатку?"
+   },
+   {
+    "da": "Skal man kunne tale dansk for at få permanent ophold? Hvorfor?",
+    "uk": "Чи має людина знати данську, щоб отримати постійне проживання? Чому?"
+   }
+  ]
+ },
+ {
+  "title": "Пенсійний вік і літні люди",
+  "kind": "Тема для розмови",
+  "icon": "👴",
+  "level": 2,
+  "titleDa": "Pensionsalder og ældre",
+  "da": "Danskerne lever længere end tidligere, og det er godt. Men det betyder også, at der bliver flere ældre, som skal have pension og pleje, og relativt færre, der arbejder og betaler skat.\n\nDerfor stiger pensionsalderen i Danmark gradvist, og Folketinget har besluttet, at den skal være 70 år i 2040. Danmark får dermed en af de højeste pensionsaldre i verden.\n\nTilhængerne siger, at det er nødvendigt for at kunne betale for velfærden. Mange er sunde og raske længe og har lyst til at arbejde, og arbejdet giver både penge og et socialt fællesskab.\n\nModstanderne siger, at det er uretfærdigt for dem, der har et hårdt fysisk arbejde. En murer eller en social- og sundhedsassistent kan måske ikke klare sit job, til han eller hun er 70. Derfor findes der en mulighed for tidlig pension for nedslidte.\n\nSamtidig diskuteres ældreplejen. Mange ældre bor alene og føler sig ensomme, og der mangler personale på plejehjemmene. Hvem skal tage sig af de ældre: familien eller samfundet? I mange andre lande bor bedsteforældrene sammen med deres børn og børnebørn.",
+  "uk": "Данці живуть довше, ніж раніше, і це добре. Але це також означає, що літніх людей, яким потрібні пенсія й догляд, стає більше, а тих, хто працює й платить податки, — відносно менше.\n\nТому пенсійний вік у Данії поступово зростає, і парламент вирішив, що у 2040 році він становитиме 70 років. Таким чином у Данії буде один із найвищих пенсійних віків у світі.\n\nПрихильники кажуть, що це необхідно, щоб мати змогу платити за соціальні послуги. Багато людей довго залишаються здоровими й хочуть працювати, а робота дає і гроші, і спілкування.\n\nПротивники кажуть, що це несправедливо щодо тих, хто виконує важку фізичну роботу. Муляр чи соціальний працівник із догляду, можливо, не зможе виконувати свою роботу до 70 років. Тому для зношених роботою людей є можливість раннього виходу на пенсію.\n\nВодночас обговорюють догляд за літніми людьми. Багато літніх людей живуть самі й почуваються самотніми, а в будинках для літніх людей бракує персоналу. Хто має піклуватися про літніх людей: сім’я чи суспільство? У багатьох інших країнах бабусі й дідусі живуть разом зі своїми дітьми та онуками.",
+  "questions": [
+   {
+    "question": "Hvad har Folketinget besluttet om pensionsalderen?",
+    "hint": "Що вирішив парламент щодо пенсійного віку?",
+    "options": [
+     "At den skal være 70 år i 2040.",
+     "At den skal sænkes til 60 år.",
+     "At pensionen skal afskaffes."
+    ]
+   },
+   {
+    "question": "Hvorfor er det uretfærdigt for nogle ifølge modstanderne?",
+    "hint": "Чому, на думку противників, це несправедливо для деяких?",
+    "options": [
+     "De har et hårdt fysisk arbejde.",
+     "De tjener for meget.",
+     "De bor i udlandet."
+    ]
+   },
+   {
+    "question": "Hvilket problem er der i ældreplejen?",
+    "hint": "Яка проблема в догляді за літніми людьми?",
+    "options": [
+     "Der mangler personale.",
+     "Der er for mange ansatte.",
+     "De ældre vil ikke have besøg."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "pensionsalderen",
+    "uk": "пенсійний вік"
+   },
+   {
+    "da": "gradvist",
+    "uk": "поступово"
+   },
+   {
+    "da": "nedslidt",
+    "uk": "зношений (роботою)"
+   },
+   {
+    "da": "ældreplejen",
+    "uk": "догляд за літніми людьми"
+   },
+   {
+    "da": "et plejehjem",
+    "uk": "будинок для літніх людей"
+   },
+   {
+    "da": "at tage sig af",
+    "uk": "піклуватися про"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvornår synes du, man skal kunne gå på pension?",
+    "uk": "Коли, на твою думку, людина має могти вийти на пенсію?"
+   },
+   {
+    "da": "Er det rimeligt, at alle skal arbejde til de er 70?",
+    "uk": "Чи справедливо, що всі мають працювати до 70 років?"
+   },
+   {
+    "da": "Hvem skal tage sig af de ældre: familien eller samfundet?",
+    "uk": "Хто має піклуватися про літніх людей: сім’я чи суспільство?"
+   },
+   {
+    "da": "Hvordan lever ældre mennesker i dit hjemland?",
+    "uk": "Як живуть літні люди у твоїй країні?"
+   },
+   {
+    "da": "Hvad kan man gøre mod ensomhed blandt ældre?",
+    "uk": "Що можна зробити проти самотності літніх людей?"
+   }
+  ]
+ },
+ {
+  "title": "Тиск на молодь",
+  "kind": "Тема для розмови",
+  "icon": "🪞",
+  "level": 2,
+  "titleDa": "Pres på børn og unge",
+  "da": "Mange unge i Danmark har det godt, men flere og flere fortæller, at de føler sig pressede. De skal have gode karakterer, se godt ud, have mange venner og et spændende liv – og det hele bliver vist på sociale medier.\n\nPå Instagram og TikTok ser unge hver dag billeder af perfekte kroppe og perfekte liv. Mange billeder er redigerede, men det kan være svært at huske. Nogle unge bliver utilfredse med deres eget udseende, og nogle udvikler spiseforstyrrelser eller angst. Samtidig er der pres i skolen: gode karakterer er vigtige for at komme ind på den uddannelse, man drømmer om.\n\nHvad er årsagen? Nogle peger på de sociale medier, andre på et samfund, hvor præstationer betyder meget. Nogle mener også, at forældre beskytter deres børn for meget, så de ikke lærer at klare modgang.\n\nHvem skal hjælpe? Forældrene kan tale med deres børn og vise, at fejl er i orden. Skolen kan arbejde med trivsel og give mindre fokus på karakterer. Og samfundet kan stille krav til de sociale medier. Mange unge siger selv, at det vigtigste er at have nogen at tale med.",
+  "uk": "Багато молодих людей у Данії почуваються добре, але дедалі більше розповідають, що відчувають тиск. Вони мають отримувати добрі оцінки, добре виглядати, мати багато друзів і цікаве життя — і все це показують у соцмережах.\n\nВ Instagram і TikTok молодь щодня бачить фото ідеальних тіл та ідеального життя. Багато фото відредаговані, але про це важко пам’ятати. Дехто з молоді стає незадоволеним своєю зовнішністю, а в деяких розвиваються розлади харчової поведінки чи тривожність. Водночас є тиск у школі: добрі оцінки важливі, щоб вступити на навчання, про яке мрієш.\n\nЯка причина? Одні вказують на соцмережі, інші — на суспільство, де досягнення дуже багато значать. Дехто також вважає, що батьки надто оберігають дітей, і ті не вчаться долати труднощі.\n\nХто має допомогти? Батьки можуть говорити з дітьми й показувати, що помилятися — нормально. Школа може працювати над самопочуттям учнів і менше зосереджуватися на оцінках. А суспільство може висувати вимоги до соцмереж. Багато молодих людей самі кажуть, що найважливіше — мати з ким поговорити.",
+  "questions": [
+   {
+    "question": "Hvorfor føler mange unge sig pressede?",
+    "hint": "Чому багато молодих людей відчувають тиск?",
+    "options": [
+     "De skal have gode karakterer, se godt ud og have et spændende liv.",
+     "De har for meget fritid.",
+     "De må ikke bruge sociale medier."
+    ]
+   },
+   {
+    "question": "Hvad er problemet med billederne på sociale medier?",
+    "hint": "У чому проблема з фото в соцмережах?",
+    "options": [
+     "Mange er redigerede og viser perfekte kroppe.",
+     "De er for kedelige.",
+     "De er altid i sort-hvid."
+    ]
+   },
+   {
+    "question": "Hvad siger mange unge selv er det vigtigste?",
+    "hint": "Що, за словами самої молоді, найважливіше?",
+    "options": [
+     "At have nogen at tale med.",
+     "At få de højeste karakterer.",
+     "At have flest følgere."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "at føle sig presset",
+    "uk": "відчувати тиск"
+   },
+   {
+    "da": "karakterer",
+    "uk": "оцінки"
+   },
+   {
+    "da": "udseende",
+    "uk": "зовнішність"
+   },
+   {
+    "da": "en spiseforstyrrelse",
+    "uk": "розлад харчової поведінки"
+   },
+   {
+    "da": "angst",
+    "uk": "тривожність"
+   },
+   {
+    "da": "modgang",
+    "uk": "труднощі, негаразди"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Hvorfor tror du, at mange unge føler sig pressede i dag?",
+    "uk": "Як гадаєш, чому багато молоді сьогодні відчуває тиск?"
+   },
+   {
+    "da": "Var der det samme pres, da du var ung?",
+    "uk": "Чи був такий самий тиск, коли ти був молодим?"
+   },
+   {
+    "da": "Hvem har ansvaret for at hjælpe: familien, skolen eller samfundet?",
+    "uk": "Хто відповідає за допомогу: сім’я, школа чи суспільство?"
+   },
+   {
+    "da": "Hvordan kan forældre hjælpe deres børn?",
+    "uk": "Як батьки можуть допомогти своїм дітям?"
+   },
+   {
+    "da": "Skal skolen give færre karakterer?",
+    "uk": "Чи має школа ставити менше оцінок?"
+   }
+  ]
+ },
+ {
+  "title": "Електромобілі й транспорт",
+  "kind": "Тема для розмови",
+  "icon": "🚗",
+  "level": 2,
+  "titleDa": "Elbiler og fremtidens transport",
+  "da": "Flere og flere danskere køber elbil. For få år siden var elbiler sjældne, men i dag er de fleste nye biler, der bliver solgt i Danmark, elbiler. Der bliver også bygget flere ladestandere over hele landet.\n\nFordelene er tydelige. En elbil udleder ikke CO2 fra udstødningen, den larmer mindre, og den er billig at køre i, især hvis man kan lade den op derhjemme. Når strømmen kommer fra vindmøller og solceller, er det godt for klimaet.\n\nMen der er også kritik. Batterierne kræver metaller, som ofte bliver udvundet under dårlige forhold, og produktionen af en elbil bruger meget energi. Mange elbiler er stadig dyre at købe, og det kan være svært at finde en ledig ladestander, hvis man bor i en lejlighed.\n\nNogle mener desuden, at løsningen ikke er flere biler, men færre. De vil hellere have bedre og billigere offentlig transport og flere cykelstier – især i byerne, hvor der er kø og mangel på parkeringspladser. På landet er bilen dog ofte nødvendig, fordi bussen kun kører få gange om dagen.",
+  "uk": "Дедалі більше данців купують електромобілі. Ще кілька років тому електромобілі були рідкістю, а сьогодні більшість нових автомобілів, що продаються в Данії, — електричні. По всій країні також будують більше зарядних станцій.\n\nПереваги очевидні. Електромобіль не викидає CO2 з вихлопної труби, він тихіший, і їздити на ньому дешево, особливо якщо можна заряджати його вдома. Коли електроенергія йде від вітряків і сонячних панелей, це добре для клімату.\n\nАле є й критика. Для батарей потрібні метали, які часто видобувають у поганих умовах, а виробництво електромобіля потребує багато енергії. Багато електромобілів досі дорогі, і буває важко знайти вільну зарядну станцію, якщо живеш у квартирі.\n\nДехто, крім того, вважає, що рішення — не більше машин, а менше. Вони хочуть кращого й дешевшого громадського транспорту та більше велодоріжок — особливо в містах, де затори й бракує місць для паркування. Проте в сільській місцевості машина часто необхідна, бо автобус ходить лише кілька разів на день.",
+  "questions": [
+   {
+    "question": "Hvad siger teksten om salget af nye biler i Danmark?",
+    "hint": "Що каже текст про продаж нових автомобілів у Данії?",
+    "options": [
+     "De fleste nye biler er elbiler.",
+     "Ingen køber elbiler.",
+     "Det er forbudt at sælge benzinbiler."
+    ]
+   },
+   {
+    "question": "Hvad er en ulempe ved elbiler?",
+    "hint": "Який недолік електромобілів?",
+    "options": [
+     "Batterierne kræver metaller, der udvindes under dårlige forhold.",
+     "De larmer meget.",
+     "De udleder meget CO2 fra udstødningen."
+    ]
+   },
+   {
+    "question": "Hvorfor er bilen ofte nødvendig på landet?",
+    "hint": "Чому в сільській місцевості машина часто необхідна?",
+    "options": [
+     "Bussen kører kun få gange om dagen.",
+     "Der er ingen veje.",
+     "Cykler er forbudt."
+    ]
+   }
+  ],
+  "words": [
+   {
+    "da": "en ladestander",
+    "uk": "зарядна станція"
+   },
+   {
+    "da": "at lade op",
+    "uk": "заряджати"
+   },
+   {
+    "da": "at udlede",
+    "uk": "викидати (гази)"
+   },
+   {
+    "da": "offentlig transport",
+    "uk": "громадський транспорт"
+   },
+   {
+    "da": "en cykelsti",
+    "uk": "велодоріжка"
+   },
+   {
+    "da": "kø",
+    "uk": "затор, черга"
+   }
+  ],
+  "talk": [
+   {
+    "da": "Ville du købe en elbil? Hvorfor eller hvorfor ikke?",
+    "uk": "Ти купив би електромобіль? Чому так чи ні?"
+   },
+   {
+    "da": "Hvordan kommer du selv rundt i hverdagen?",
+    "uk": "Як ти сам пересуваєшся в повсякденні?"
+   },
+   {
+    "da": "Skal staten gøre offentlig transport billigere eller gratis?",
+    "uk": "Чи має держава зробити громадський транспорт дешевшим чи безкоштовним?"
+   },
+   {
+    "da": "Hvad er forskellen på at bo i byen og på landet uden bil?",
+    "uk": "Чим відрізняється життя без машини в місті й у селі?"
+   },
+   {
+    "da": "Hvordan er transporten i dit hjemland sammenlignet med Danmark?",
+    "uk": "Як транспорт у твоїй країні відрізняється від данського?"
+   }
+  ]
  }
 ]
