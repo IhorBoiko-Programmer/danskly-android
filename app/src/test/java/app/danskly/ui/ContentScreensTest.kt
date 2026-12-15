@@ -72,7 +72,7 @@ class ReadingScreensTest : UiTest() {
 
     @Test
     fun lastTextWrapsToTheFirst() {
-        val last = graph.repository.content.reading.lastIndex
+        val last = testGraph().repository.content.reading.lastIndex
         launch(Route.Reading(last))
         answerAll(correct = true)
         click("Перевірити відповіді")
@@ -92,7 +92,7 @@ class ReadingScreensTest : UiTest() {
 
     @Test
     fun aTopicHasWordsQuestionsAndThingsToTalkAbout() {
-        val texts = graph.repository.content.reading
+        val texts = testGraph().repository.content.reading
         val i = texts.indexOfFirst { it.title == "Молодь і алкоголь" }
         launch(Route.Reading(i))
         assertTrue(exists("Слова до теми"))
