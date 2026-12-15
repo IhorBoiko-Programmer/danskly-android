@@ -149,19 +149,22 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
             }
         }
         if (checked) {
-            if (text.isTopic) TalkAbout(graph, index, text)
-            Glass(Modifier.padding(top = if (text.isTopic) 12.dp else 0.dp), padding = 16.dp) {
+            Glass(padding = 16.dp) {
                 Text("Результат: $score з ${text.questions.size}", fontWeight = FontWeight.Bold, color = if (score == text.questions.size) p.ok else p.bad)
                 Text(if (score == text.questions.size) "Усе правильно!" else "Перечитай або переслухай текст і подивись, де відповідь.", color = p.ink)
-            }
-            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton("На головну", Modifier.weight(1f)) { graph.navigator.home() }
-                PrimaryButton(if (text.isTopic) "Наступна тема" else "Наступний текст", Modifier.weight(1f)) { graph.navigator.replace(Route.Reading((index + 1) % repo.content.reading.size)) }
             }
         } else {
             PrimaryButton("Перевірити відповіді", Modifier.fillMaxWidth(), enabled = answers.size == text.questions.size) {
                 checked = true
                 repo.saveReadingScore(index, text.questions.indices.count { answers[it] == 0 })
+            }
+        }
+        // A conversation topic goes on to the talk at once: pictures, the examiner's questions and the AI.
+        if (text.isTopic) TalkAbout(graph, index, text)
+        if (checked) {
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SecondaryButton("На головну", Modifier.weight(1f)) { graph.navigator.home() }
+                PrimaryButton(if (text.isTopic) "Наступна тема" else "Наступний текст", Modifier.weight(1f)) { graph.navigator.replace(Route.Reading((index + 1) % repo.content.reading.size)) }
             }
         }
     }

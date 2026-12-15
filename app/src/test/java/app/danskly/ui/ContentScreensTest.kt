@@ -98,10 +98,11 @@ class ReadingScreensTest : UiTest() {
         assertTrue(exists("Слова до теми"))
         assertTrue(exists("aldersgrænsen"))
         assertTrue(exists("Питання до тексту"))
-        assertFalse(exists("Поговоримо"))
+        // The talk is there before the questions on the text are answered.
+        assertTrue(exists("Поговоримо"))
+        assertTrue(exists("1. Опиши картинки"))
         answerAll(correct = true)
         click("Перевірити відповіді")
-        assertTrue(exists("Поговоримо"))
         tag("talk:0").assertExists()
         assertTrue(exists(texts[i].talk[0].ukrainian))
         assertTrue(exists("Efter min mening …"))
