@@ -64,7 +64,7 @@ fun ReadingListScreen(graph: AppGraph) {
         Subtitle("Короткі тексти з життя в Данії: читай, слухай за бажанням і відповідай на питання")
         // Conversation topics for the oral exam come first: a text, its words and questions to talk about.
         val (topics, others) = texts.withIndex().partition { it.value.isTopic }
-        SectionTitle("Теми для розмови · ПД3")
+        SectionTitle("Теми для розмови")
         Text(
             "Як на усному іспиті: прочитай текст, вивчи слова й відповідай уголос на питання — з аргументами за і проти",
             color = LocalPalette.current.muted,

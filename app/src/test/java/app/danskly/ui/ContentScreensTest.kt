@@ -83,7 +83,7 @@ class ReadingScreensTest : UiTest() {
     @Test
     fun conversationTopicsComeFirstInTheList() {
         launch(Route.ReadingList)
-        assertTrue(exists("Теми для розмови · ПД3"))
+        assertTrue(exists("Теми для розмови"))
         tag("topics-note").assertExists()
         click("Діти й екрани")
         val i = graph.repository.content.reading.indexOfFirst { it.title == "Діти й екрани" }
