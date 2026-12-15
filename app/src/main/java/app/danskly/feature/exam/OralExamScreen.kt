@@ -226,7 +226,8 @@ internal fun Pictures(talk: PictureTalk, translated: Boolean) {
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         talk.pictures.forEachIndexed { i, pic ->
             Glass(Modifier.weight(1f).fillMaxHeight().testTag("picture:$i"), padding = 12.dp) {
-                Text(pic.emoji, fontSize = 40.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                // A fixed box for the emoji, so the texts of both pictures start at the same height.
+                Box(Modifier.fillMaxWidth().height(52.dp), contentAlignment = Alignment.Center) { Text(pic.emoji, fontSize = 40.sp, textAlign = TextAlign.Center) }
                 Text(pic.danish, color = p.ink, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
                 if (translated) Text(pic.ukrainian, color = p.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
             }

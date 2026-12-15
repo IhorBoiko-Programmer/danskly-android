@@ -58,15 +58,16 @@ class TopicTalkTest : UiTest() {
     @Test
     fun theTalkStartsWithPicturesAndEveryQuestionHasASampleAnswer() {
         openTalk()
-        assertTrue(exists("Спершу опиши картинки"))
+        assertTrue(exists("1. Опиши картинки"))
         topic.pictures.forEach { assertTrue(exists(it.danish)) }
-        assertTrue(exists("På billedet kan jeg se … — На картинці я бачу …"))
+        assertTrue(exists("På billedet kan jeg se …"))
+        assertTrue(exists("На картинці я бачу …"))
         assertFalse(has("sample-answer:0"))
         clickTag("sample:0")
         tag("sample-answer:0").assertExists()
         assertTrue(exists(topic.talk[0].answer.danish))
         assertTrue(exists(topic.talk[0].answer.ukrainian))
-        assertTrue(exists("Сховати приклад"))
+        assertTrue(exists("💡 Приклад відповіді ▴"))
         clickTag("sample:0")
         assertFalse(has("sample-answer:0"))
     }
@@ -76,7 +77,13 @@ class TopicTalkTest : UiTest() {
         openTalk()
         clickTag("mine:1")
         activityResults.answer = { ActivityResult(Activity.RESULT_OK, Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf("Jeg synes"))) }
+        activityResults.hold = true
         clickTag("speak-answer:1")
+        assertTrue(exists("Слухаю… говори данською"))
+        activityResults.hold = false
+        activityResults.finish()
+        compose.waitForIdle()
+        assertFalse(exists("Слухаю… говори данською"))
         activityResults.answer = { ActivityResult(Activity.RESULT_OK, Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf("det er godt"))) }
         clickTag("speak-answer:1")
         tag("my-answer:1").assertTextContains("Jeg synes det er godt", substring = true)

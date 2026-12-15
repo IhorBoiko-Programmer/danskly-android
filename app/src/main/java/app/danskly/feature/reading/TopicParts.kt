@@ -5,12 +5,14 @@ import android.content.ActivityNotFoundException
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +23,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -119,15 +122,33 @@ internal fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
         fontSize = 13.sp,
         modifier = Modifier.padding(bottom = 8.dp),
     )
-    Text("Спершу опиши картинки", color = p.ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+    SubTitle("1. Опиши картинки")
     Pictures(text.pictureTalk(), translated = true)
-    Phrases("Як описати картинку", PICTURE_PHRASES, Modifier.padding(bottom = 12.dp))
-    Text("Питання екзаменатора", color = p.ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 8.dp))
+    Phrases("Як описати картинку", PICTURE_PHRASES)
+    SubTitle("2. Питання екзаменатора")
     text.talk.forEachIndexed { i, q -> TalkCard(graph, i, q) }
-    Phrases("Корисні вирази", OPINION_PHRASES)
+    Phrases("Як висловити думку", OPINION_PHRASES)
     PrimaryButton("🎙 Поговорити з ШІ-екзаменатором", Modifier.fillMaxWidth().padding(top = 12.dp).testTag("talk-with-ai")) {
         graph.navigator.open(Route.TopicTalk(index))
     }
+}
+
+@Composable
+private fun SubTitle(text: String) {
+    Text(text, color = LocalPalette.current.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+}
+
+/** A tinted block inside a card: a sample answer or the AI's check, set apart from the question. */
+@Composable
+private fun Tinted(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(LocalPalette.current.accent.copy(alpha = TINT))
+            .padding(12.dp),
+    ) { content() }
 }
 
 @Composable
@@ -143,15 +164,15 @@ private fun TalkCard(graph: AppGraph, i: Int, q: TalkQuestion) {
             }
             SpeakPair(q.danish)
         }
-        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            LinkText(if (sample) "Сховати приклад" else "Приклад відповіді", "sample:$i") { sample = !sample }
-            LinkText(if (mine) "Сховати" else "🎤 Моя відповідь", "mine:$i") { mine = !mine }
+        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            LinkText("💡 Приклад відповіді ${if (sample) "▴" else "▾"}", "sample:$i") { sample = !sample }
+            LinkText("🎤 Моя відповідь ${if (mine) "▴" else "▾"}", "mine:$i") { mine = !mine }
         }
         if (sample) {
-            Column(Modifier.padding(top = 8.dp).testTag("sample-answer:$i")) {
-                Text(q.answer.danish, color = p.ink, lineHeight = 22.sp)
-                Text(q.answer.ukrainian, color = p.muted, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp))
-                Row(Modifier.padding(top = 6.dp)) { SpeakPair(q.answer.danish) }
+            Tinted(Modifier.testTag("sample-answer:$i")) {
+                Text(q.answer.danish, color = p.ink, fontSize = 15.sp, lineHeight = 22.sp)
+                Text(q.answer.ukrainian, color = p.muted, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
+                Row(Modifier.padding(top = 8.dp)) { SpeakPair(q.answer.danish) }
             }
         }
         if (mine) AnswerCheck(graph, i, q)
@@ -233,7 +254,10 @@ private fun AnswerCheck(graph: AppGraph, i: Int, q: TalkQuestion) {
             val shown = feedback
             when {
                 error != null -> Note(error.orEmpty(), Modifier.padding(top = 8.dp).testTag("answer-error:$i"))
-                !shown.isNullOrEmpty() -> Text(shown, color = p.ink, lineHeight = 22.sp, modifier = Modifier.padding(top = 10.dp).testTag("answer-feedback:$i"))
+                !shown.isNullOrEmpty() -> Tinted(Modifier.testTag("answer-feedback:$i")) {
+                    Text("Відгук ШІ", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
+                    Text(shown, color = p.ink, fontSize = 15.sp, lineHeight = 22.sp)
+                }
                 checking -> Thinking("Перевіряю відповідь", Modifier.padding(top = 8.dp), lines = 3)
             }
         }
@@ -241,13 +265,20 @@ private fun AnswerCheck(graph: AppGraph, i: Int, q: TalkQuestion) {
 }
 
 @Composable
-private fun Phrases(title: String, phrases: List<Pair<String, String>>, modifier: Modifier = Modifier) {
+private fun Phrases(title: String, phrases: List<Pair<String, String>>) {
     val p = LocalPalette.current
-    Glass(modifier.fillMaxWidth(), padding = 14.dp) {
-        Text(title, color = p.ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
-        phrases.forEach { (da, uk) -> Text("$da — $uk", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(vertical = 2.dp)) }
+    Glass(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp), padding = 14.dp) {
+        Text(title, color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 4.dp))
+        phrases.forEach { (da, uk) ->
+            Column(Modifier.padding(vertical = 5.dp)) {
+                Text(da, color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(uk, color = p.muted, fontSize = 13.sp)
+            }
+        }
     }
 }
+
+private const val TINT = 0.07f
 
 private const val NO_AI = "Щоб говорити з ШІ й перевіряти відповіді, вкажи сервер ШІ в Налаштуваннях."
 
