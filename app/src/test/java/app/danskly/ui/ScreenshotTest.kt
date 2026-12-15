@@ -218,11 +218,11 @@ class ScreenshotTest : UiTest() {
     @Test fun readingList() = shoot("15_reading_list", Route.ReadingList)
     private fun topicIndex() = testGraph().repository.content.reading.indexOfFirst { it.title == "Діти й екрани" }
     @Test fun readingTopic() = shoot("16c_reading_topic", Route.Reading(topicIndex()))
-    @Test fun readingTopicWords() = shoot("16d_reading_topic_words", Route.Reading(topicIndex())) { scrollTo("Слова до теми") }
+    @Test fun readingTopicWords() = shoot("16d_reading_topic_words", Route.Reading(topicIndex())) { compose.onNodeWithTag("topic-word:5").performScrollTo() }
     @Test fun readingTalk() = shoot("16e_reading_talk", Route.Reading(topicIndex())) {
         graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
         click("Перевірити відповіді")
-        scrollTo("Поговоримо")
+        compose.onNodeWithTag("talk:4").performScrollTo()
     }
     @Test fun reading() = shoot("16_reading", Route.Reading(3))
     @Test fun readingWord() = shoot("16b_reading_word", Route.Reading(3)) {
