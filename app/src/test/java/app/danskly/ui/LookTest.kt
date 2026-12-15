@@ -175,6 +175,9 @@ class LookTest : UiTest() {
         assertTrue(has("empty-state"))
         assertTrue(exists("Тут поки порожньо"))
         assertTrue(has("da:Mine ord"))
+        // Nothing to learn or test yet, so no cards, test or "all words learned".
+        assertFalse(exists("Картки"))
+        assertFalse(has("topic-test-status"))
     }
 
     @Test

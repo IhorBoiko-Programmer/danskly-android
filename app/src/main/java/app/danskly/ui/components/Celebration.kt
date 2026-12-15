@@ -14,13 +14,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -78,14 +77,16 @@ fun QuietToast(message: String, emoji: String? = null, onDone: () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top))
-            .padding(top = 60.dp, start = 24.dp, end = 24.dp),
-        contentAlignment = Alignment.TopCenter,
+            .fillMaxHeight()
+            // Above the bottom bar, like a snackbar, so it never covers a page's title.
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+            .padding(bottom = TOAST_BOTTOM.dp, start = 24.dp, end = 24.dp),
+        contentAlignment = Alignment.BottomCenter,
     ) {
         Row(
             Modifier
                 .graphicsLayer {
-                    translationY = (shown.value - 1f) * drop
+                    translationY = (1f - shown.value) * drop
                     alpha = shown.value
                 }
                 .clip(RoundedCornerShape(50))
@@ -120,5 +121,7 @@ private const val TICK_MS = 350
 private const val TOAST_HOLD_MS = 1800L
 private const val TOAST_OUT_MS = 250
 private const val TOAST_DROP = 72
+/** How far above the bottom of the screen the note sits: clear of the bottom bar. */
+private const val TOAST_BOTTOM = 96
 private const val TOAST_EDGE = 0.5f
 

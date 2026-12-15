@@ -390,11 +390,14 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 fontSize = 16.sp,
             )
             TopicCount(words.count { progress.isKnown(it) }, words)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
-                PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
-                SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
+            // An empty topic has nothing to learn or test yet: the note below says how to fill it.
+            if (words.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
+                    PrimaryButton("Картки", Modifier.weight(1f)) { graph.navigator.open(Route.Cards(topic)) }
+                    SecondaryButton("Тест", Modifier.weight(1f)) { graph.navigator.open(Route.Quiz(topic)) }
+                }
             }
-            if (topic != null) {
+            if (topic != null && words.isNotEmpty()) {
                 val done = progress.isTopicDone(topic, words)
                 val left = words.count { !progress.isKnown(it) }
                 Text(
