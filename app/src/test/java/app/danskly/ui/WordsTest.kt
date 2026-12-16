@@ -1,5 +1,6 @@
 package app.danskly.ui
 
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -272,6 +273,35 @@ class CardsScreenTest : UiTest() {
         clickTag("flip-card")
         click("✗ Не знаю")
         assertEquals(2, graph.repository.todayLog().actions)
+    }
+
+    @Test
+    fun theSameCardIsBackAfterItsDetailsUntilItIsAnswered() {
+        launch(Route.Cards("Подорожі"))
+        clickTag("flip-card")
+        val (danish, flipped) = graph.openCards.getValue("Подорожі")
+        assertTrue(flipped)
+        click("Усі форми й приклади ›")
+        assertEquals(Route.WordDetails(danish), graph.navigator.current)
+        graph.navigator.back()
+        compose.waitForIdle()
+        // The same word, still turned over, so «Знаю» and «Не знаю» are ready.
+        assertEquals(danish to true, graph.openCards.getValue("Подорожі"))
+        text("✓ Знаю").assertIsEnabled()
+        click("✓ Знаю")
+        val (next, turned) = graph.openCards.getValue("Подорожі")
+        assertTrue(next != danish)
+        assertFalse(turned)
+    }
+
+    @Test
+    fun aCardThatIsGoneIsReplaced() {
+        val g = testGraph()
+        g.openCards["Подорожі"] = "not a word" to true
+        launch(Route.Cards("Подорожі"), g)
+        val (danish, flipped) = graph.openCards.getValue("Подорожі")
+        assertTrue(g.repository.wordsIn("Подорожі").any { it.danish == danish })
+        assertFalse(flipped)
     }
 
     @Test

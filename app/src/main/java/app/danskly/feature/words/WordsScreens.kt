@@ -40,6 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -554,9 +555,12 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         val weighted = pool.filter { it != previous }.flatMap { w -> List(5 - progress.boxOf(w).coerceAtMost(4)) { w } }
         return (weighted.ifEmpty { pool }).random(graph.random)
     }
-    var word by remember { mutableStateOf(pick(null)) }
-    var flipped by remember { mutableStateOf(false) }
-    // What happened to the word answered last (its new level), shown under the buttons.
+    // Back from a word's details, the same card is shown, as it was, until it is answered.
+    val key = topic.orEmpty()
+    val open = graph.openCards[key]
+    var word by remember { mutableStateOf(open?.let { (danish, _) -> pool.firstOrNull { it.danish == danish } } ?: pick(null)) }
+    var flipped by remember { mutableStateOf(open != null && open.second && open.first == word.danish) }
+    SideEffect { graph.openCards[key] = word.danish to flipped }
     var exampleError by remember { mutableStateOf<String?>(null) }
     var loadingExample by remember { mutableStateOf(false) }
     val auto = progress.settings.autoSpeak

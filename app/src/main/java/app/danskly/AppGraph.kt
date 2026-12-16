@@ -59,6 +59,12 @@ class AppGraph(
 
     val isAiConfigured: Boolean get() = serverUrl.isNotBlank()
 
+    /**
+     * The card on screen in each set of cards (by topic, "" for all words) and whether it is turned over, so
+     * coming back from "Усі форми й приклади" shows the same card until it is answered.
+     */
+    val openCards: MutableMap<String, Pair<String, Boolean>> = mutableMapOf()
+
     fun exerciseGenerator() = ExerciseGenerator(
         content = repository.content,
         // Exercises use words up to the learner's level.
