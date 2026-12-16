@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.TopicTalkTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:36:44.356Z" hostname="ip-10-0-131-150" time="1.351">
+  <properties/>
+  <testcase name="theTalkStartsWithPicturesAndEveryQuestionHasASampleAnswer" classname="app.danskly.ui.TopicTalkTest" time="0.151"/>
+  <testcase name="aSpokenAnswerIsCheckedByTheAi" classname="app.danskly.ui.TopicTalkTest" time="0.179"/>
+  <testcase name="thePicturesAreDescribedAndCheckedByTheAi" classname="app.danskly.ui.TopicTalkTest" time="0.132"/>
+  <testcase name="checkingShowsThatTheAiIsThinkingAndItsErrors" classname="app.danskly.ui.TopicTalkTest" time="0.182"/>
+  <testcase name="theAiExaminerTalksAboutThePicturesThenTheQuestions" classname="app.danskly.ui.TopicTalkTest" time="0.259"/>
+  <testcase name="keyWordsGoToMyWords" classname="app.danskly.ui.TopicTalkTest" time="0.1"/>
+  <testcase name="withoutSpeechRecognitionTheLearnerTypes" classname="app.danskly.ui.TopicTalkTest" time="0.147"/>
+  <testcase name="wordsAlreadyLearnedNeedNoButton" classname="app.danskly.ui.TopicTalkTest" time="0.065"/>
+  <testcase name="withoutAnAiServerTheTalkExplainsWhatToSetUp" classname="app.danskly.ui.TopicTalkTest" time="0.132"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.IntroTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:35:38.418Z" hostname="ip-10-0-131-150" time="0.159">
+  <properties/>
+  <testcase name="notShownWhenNotAsked" classname="app.danskly.ui.IntroTest" time="0.045"/>
+  <testcase name="greetsAndThenOpensHome" classname="app.danskly.ui.IntroTest" time="0.054"/>
+  <testcase name="tapSkipsIt" classname="app.danskly.ui.IntroTest" time="0.058"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

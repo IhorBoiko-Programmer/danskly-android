@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.BlitzScreenTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:35:08.532Z" hostname="ip-10-0-131-150" time="1.214">
+  <properties/>
+  <testcase name="theClockEndsTheGame" classname="app.danskly.ui.BlitzScreenTest" time="0.837"/>
+  <testcase name="threeMistakesEndTheGameAndSetARecord" classname="app.danskly.ui.BlitzScreenTest" time="0.237"/>
+  <testcase name="homeTileOpensBlitz" classname="app.danskly.ui.BlitzScreenTest" time="0.137"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

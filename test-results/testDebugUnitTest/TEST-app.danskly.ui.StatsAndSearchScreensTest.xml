@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.StatsAndSearchScreensTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:36:40.411Z" hostname="ip-10-0-131-150" time="0.955">
+  <properties/>
+  <testcase name="weekHardWordsAndQuizResults" classname="app.danskly.ui.StatsAndSearchScreensTest" time="0.259"/>
+  <testcase name="freshLearner" classname="app.danskly.ui.StatsAndSearchScreensTest" time="0.146"/>
+  <testcase name="searchFindsUkrainianToo" classname="app.danskly.ui.StatsAndSearchScreensTest" time="0.169"/>
+  <testcase name="searchFindsFormsAndOpensTheWord" classname="app.danskly.ui.StatsAndSearchScreensTest" time="0.237"/>
+  <testcase name="nothingFoundOffersToAddTheWord" classname="app.danskly.ui.StatsAndSearchScreensTest" time="0.141"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

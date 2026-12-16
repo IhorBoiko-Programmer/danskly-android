@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.photo.PhotoTextTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:35:03.988Z" hostname="ip-10-0-131-150" time="0.022">
+  <properties/>
+  <testcase name="splitStopsAtALimit" classname="app.danskly.core.photo.PhotoTextTest" time="0.005"/>
+  <testcase name="promptListsThePickedWordsAndTheText" classname="app.danskly.core.photo.PhotoTextTest" time="0.001"/>
+  <testcase name="theDefaultReaderReadsNothing" classname="app.danskly.core.photo.PhotoTextTest" time="0.005"/>
+  <testcase name="findsVerbsByTheirForms" classname="app.danskly.core.photo.PhotoTextTest" time="0.003"/>
+  <testcase name="splitKeepsReadingOrderAndDropsNumbersAndRepeats" classname="app.danskly.core.photo.PhotoTextTest" time="0.0"/>
+  <testcase name="variantsTryFewestChangesFirst" classname="app.danskly.core.photo.PhotoTextTest" time="0.001"/>
+  <testcase name="findsDictionaryWordsAlsoInOtherForms" classname="app.danskly.core.photo.PhotoTextTest" time="0.003"/>
+  <testcase name="theAiCanPutEachWordInATopic" classname="app.danskly.core.photo.PhotoTextTest" time="0.0"/>
+  <testcase name="recognizerLettersBecomeDanishOnes" classname="app.danskly.core.photo.PhotoTextTest" time="0.0"/>
+  <testcase name="aiFixIsUsedOnlyWhenItLooksLikeACorrection" classname="app.danskly.core.photo.PhotoTextTest" time="0.001"/>
+  <testcase name="splitJoinsWordsBrokenAtTheEndOfALine" classname="app.danskly.core.photo.PhotoTextTest" time="0.0"/>
+  <testcase name="wordsMisreadWithoutDanishLettersAreCorrectedFromTheDictionary" classname="app.danskly.core.photo.PhotoTextTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

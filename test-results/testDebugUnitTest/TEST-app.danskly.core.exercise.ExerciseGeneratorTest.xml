@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.exercise.ExerciseGeneratorTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:34:59.999Z" hostname="ip-10-0-131-150" time="2.094">
+  <properties/>
+  <testcase name="dictationProducesWordsAndSentencesAndIsHiddenWithoutSpeech" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.409"/>
+  <testcase name="nounQuestionsCoverGenderAndPlural" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.016"/>
+  <testcase name="nounFallsBackToGenderWhenNoPluralTablesMatch" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.002"/>
+  <testcase name="everyGeneratedQuestionIsSolvable" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.868"/>
+  <testcase name="writePrefersStudiedWordsAndGivesHints" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.014"/>
+  <testcase name="poolsAreBigEnough" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.001"/>
+  <testcase name="everyGapSentenceHasThreeWrongWordsThatDifferFromTheAnswer" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.0"/>
+  <testcase name="levelThreeVerbsComeFromTheFormsTable" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.014"/>
+  <testcase name="gapQuestionsHaveABlankAndTranslation" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.001"/>
+  <testcase name="everyExerciseWorksAtEveryLevel" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.656"/>
+  <testcase name="gapOptionsAreTheAnswerAndItsHandPickedWrongWords" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.034"/>
+  <testcase name="verbQuestionsAskAllThreeForms" classname="app.danskly.core.exercise.ExerciseGeneratorTest" time="0.078"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

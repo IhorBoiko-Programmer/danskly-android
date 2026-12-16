@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.DanishTitlesScreenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:35:13.144Z" hostname="ip-10-0-131-150" time="1.025">
+  <properties/>
+  <testcase name="exercisesAndExam" classname="app.danskly.ui.DanishTitlesScreenTest" time="0.267"/>
+  <testcase name="homeHasNoDanishLines" classname="app.danskly.ui.DanishTitlesScreenTest" time="0.259"/>
+  <testcase name="wordsKeepTopicNamesButNotGroups" classname="app.danskly.ui.DanishTitlesScreenTest" time="0.288"/>
+  <testcase name="readingAndWritingTitlesOnly" classname="app.danskly.ui.DanishTitlesScreenTest" time="0.209"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

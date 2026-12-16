@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.data.AndroidSpeakerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:35:04.158Z" hostname="ip-10-0-131-150" time="0.142">
+  <properties/>
+  <testcase name="aFailedEngineStartsAgainWhenAskedToSpeak" classname="app.danskly.data.AndroidSpeakerTest" time="0.026"/>
+  <testcase name="defaultFactoryCreatesARealEngine" classname="app.danskly.data.AndroidSpeakerTest" time="0.013"/>
+  <testcase name="wakingUpRestartsAnEngineWithoutVoicesAndIgnoresTheOldOne" classname="app.danskly.data.AndroidSpeakerTest" time="0.012"/>
+  <testcase name="handlesReadinessReportedDuringConstruction" classname="app.danskly.data.AndroidSpeakerTest" time="0.011"/>
+  <testcase name="failedEngineIsUnavailableAndSilent" classname="app.danskly.data.AndroidSpeakerTest" time="0.011"/>
+  <testcase name="listsDanishVoicesBestFirstAfterInit" classname="app.danskly.data.AndroidSpeakerTest" time="0.01"/>
+  <testcase name="stopsAndShutsDown" classname="app.danskly.data.AndroidSpeakerTest" time="0.009"/>
+  <testcase name="readyWithoutDanishVoicesTriesAgainOnWakingUp" classname="app.danskly.data.AndroidSpeakerTest" time="0.009"/>
+  <testcase name="fallsBackToDanishLanguageWithoutVoices" classname="app.danskly.data.AndroidSpeakerTest" time="0.01"/>
+  <testcase name="speechAskedForBeforeTheEngineIsReadyIsSaidOnceItIs" classname="app.danskly.data.AndroidSpeakerTest" time="0.011"/>
+  <testcase name="speaksSentencesWithChosenVoiceRateAndVolume" classname="app.danskly.data.AndroidSpeakerTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.SettingsScreenTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:36:35.809Z" hostname="ip-10-0-131-150" time="3.064">
+  <properties/>
+  <testcase name="deletedWordsCanBeBroughtBack" classname="app.danskly.ui.SettingsScreenTest" time="0.555"/>
+  <testcase name="withoutNotificationPermissionTheLearnerIsTold" classname="app.danskly.ui.SettingsScreenTest" time="0.287"/>
+  <testcase name="cancellingTheFilePickerChangesNothing" classname="app.danskly.ui.SettingsScreenTest" time="0.242"/>
+  <testcase name="dailyReminderAsksForNotificationsThenSetsTheTime" classname="app.danskly.ui.SettingsScreenTest" time="0.277"/>
+  <testcase name="progressIsSavedToAFile" classname="app.danskly.ui.SettingsScreenTest" time="0.3"/>
+  <testcase name="voiceRowOpensAListOfVoices" classname="app.danskly.ui.SettingsScreenTest" time="0.358"/>
+  <testcase name="brokenFilesAreReported" classname="app.danskly.ui.SettingsScreenTest" time="0.134"/>
+  <testcase name="withPermissionAlreadyGrantedNothingIsAsked" classname="app.danskly.ui.SettingsScreenTest" time="0.13"/>
+  <testcase name="saysTheProgressIsBackedUpByItself" classname="app.danskly.ui.SettingsScreenTest" time="0.106"/>
+  <testcase name="noVoicesExplainsHowToInstall" classname="app.danskly.ui.SettingsScreenTest" time="0.087"/>
+  <testcase name="aFileThatIsNotABackupChangesNothing" classname="app.danskly.ui.SettingsScreenTest" time="0.096"/>
+  <testcase name="speedPresetsSlidersAndTest" classname="app.danskly.ui.SettingsScreenTest" time="0.16"/>
+  <testcase name="progressIsRestoredFromAFile" classname="app.danskly.ui.SettingsScreenTest" time="0.121"/>
+  <testcase name="learningOptionsAndResetWithConfirmation" classname="app.danskly.ui.SettingsScreenTest" time="0.205"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

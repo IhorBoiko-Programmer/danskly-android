@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.NumbersScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:36:00.297Z" hostname="ip-10-0-131-150" time="1.163">
+  <properties/>
+  <testcase name="opensFromExercisesAndSaysTheFirstNumber" classname="app.danskly.ui.NumbersScreenTest" time="0.07"/>
+  <testcase name="aWeakRoundSuggestsListeningSlowly" classname="app.danskly.ui.NumbersScreenTest" time="0.354"/>
+  <testcase name="aRoundOfTenWithRightAndWrongAnswers" classname="app.danskly.ui.NumbersScreenTest" time="0.357"/>
+  <testcase name="aPerfectRoundIsGreen" classname="app.danskly.ui.NumbersScreenTest" time="0.323"/>
+  <testcase name="everyKindCanBeChosenAndSlowPlaybackWorks" classname="app.danskly.ui.NumbersScreenTest" time="0.057"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

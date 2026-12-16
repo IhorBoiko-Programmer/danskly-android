@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.TabBarTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:36:41.846Z" hostname="ip-10-0-131-150" time="0.602">
+  <properties/>
+  <testcase name="theSmallTitleShowsOnceTheLargeOneScrollsAway" classname="app.danskly.ui.TabBarTest" time="0.061"/>
+  <testcase name="oneButtonLeadsThroughTheDay" classname="app.danskly.ui.TabBarTest" time="0.163"/>
+  <testcase name="theTabBarSwitchesSectionsOnTheirRoots" classname="app.danskly.ui.TabBarTest" time="0.255"/>
+  <testcase name="continueOnceAStepIsDoneAndHomeEndsTheSession" classname="app.danskly.ui.TabBarTest" time="0.121"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
