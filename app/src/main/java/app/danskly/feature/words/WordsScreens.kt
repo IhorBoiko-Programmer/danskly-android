@@ -40,7 +40,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -560,7 +559,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val open = graph.openCards[key]
     var word by remember { mutableStateOf(open?.let { (danish, _) -> pool.firstOrNull { it.danish == danish } } ?: pick(null)) }
     var flipped by remember { mutableStateOf(open != null && open.second && open.first == word.danish) }
-    SideEffect { graph.openCards[key] = word.danish to flipped }
+    LaunchedEffect(word, flipped) { graph.openCards[key] = word.danish to flipped }
     var exampleError by remember { mutableStateOf<String?>(null) }
     var loadingExample by remember { mutableStateOf(false) }
     val auto = progress.settings.autoSpeak
