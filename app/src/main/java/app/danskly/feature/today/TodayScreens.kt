@@ -1,6 +1,6 @@
 package app.danskly.feature.today
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -203,9 +203,12 @@ fun ReviewScreen(graph: AppGraph) {
  */
 @Composable
 fun FlipCard(word: Word, flipped: Boolean, example: LabeledExample? = null, onFlip: () -> Unit) {
-    val turn = animateFloatAsState(if (flipped) HALF_TURN else 0f, tween(FLIP_MS), label = "flip")
+    // A new word starts on the side it should show, with no turn: turning back from the last word's
+    // translation would flash the new word's translation for a moment. Only a tap on the same word turns it.
+    val turn = remember(word) { Animatable(if (flipped) HALF_TURN else 0f) }
+    LaunchedEffect(turn, flipped) { turn.animateTo(if (flipped) HALF_TURN else 0f, tween(FLIP_MS)) }
     // Past the middle of the turn the back is showing. Read once per side, not on every frame of the turn.
-    val backShowing by remember { derivedStateOf { turn.value > HALF_TURN / 2 } }
+    val backShowing by remember(turn) { derivedStateOf { turn.value > HALF_TURN / 2 } }
     val p = LocalPalette.current
     val shape = RoundedCornerShape(24.dp)
     // Plain glass like the home tiles, with an outline in the theme's colour (green theme, green card). Both sides are laid out at once,

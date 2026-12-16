@@ -295,6 +295,20 @@ class CardsScreenTest : UiTest() {
     }
 
     @Test
+    fun aNewCardShowsItsWordAtOnceNotItsTranslation() {
+        launch(Route.Cards("Подорожі"))
+        clickTag("flip-card")
+        compose.mainClock.autoAdvance = false
+        click("✓ Знаю")
+        compose.mainClock.advanceTimeByFrame()
+        // On the very first frame of the new word: its front, never a glimpse of its back.
+        val next = graph.repository.wordsIn("Подорожі").first { it.danish == graph.openCards.getValue("Подорожі").first }
+        assertTrue(exists("торкнись, щоб побачити переклад"))
+        assertFalse(exists(next.ukrainian))
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
     fun aCardThatIsGoneIsReplaced() {
         val g = testGraph()
         g.openCards["Подорожі"] = "not a word" to true
