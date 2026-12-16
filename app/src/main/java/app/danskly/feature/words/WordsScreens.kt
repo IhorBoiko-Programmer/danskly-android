@@ -557,7 +557,6 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     var word by remember { mutableStateOf(pick(null)) }
     var flipped by remember { mutableStateOf(false) }
     // What happened to the word answered last (its new level), shown under the buttons.
-    var lastAnswer by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     var exampleError by remember { mutableStateOf<String?>(null) }
     var loadingExample by remember { mutableStateOf(false) }
     val auto = progress.settings.autoSpeak
@@ -608,7 +607,6 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 4.dp)) {
             val next = { correct: Boolean ->
                 repo.grade(word, correct)
-                lastAnswer = WordLevels.after(word.display, repo.progress.value.boxOf(word), correct) to correct
                 word = pick(word)
                 flipped = false
                 exampleError = null
@@ -616,21 +614,17 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = p.bad) { next(false) }
             SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) { next(true) }
         }
-        lastAnswer?.let { (text, correct) ->
-            Text(text, Modifier.fillMaxWidth().padding(top = 12.dp).testTag("last-answer"), color = if (correct) p.ok else p.bad, fontSize = 13.sp, textAlign = TextAlign.Center)
-        }
         // Dots in the theme's colour, like the card's outline.
         WordLevel(progress.boxOf(word), p.accent)
-        Subtitle("Вивчено ${pool.count { progress.isKnown(it) }} з ${pool.size}", Modifier.padding(top = 4.dp), center = true)
     }
 }
 
-/** How well the word is known: four dots in the topic's colour, and what that level means. */
+/** How well the word is known: four dots in the theme's colour. */
 @Composable
 private fun WordLevel(box: Int, color: Color) {
     val p = LocalPalette.current
     Column(
-        Modifier.fillMaxWidth().padding(top = 10.dp).semantics(mergeDescendants = true) { contentDescription = "Рівень слова: $box з $MAX_BOX" },
+        Modifier.fillMaxWidth().padding(top = 14.dp).semantics(mergeDescendants = true) { contentDescription = "Рівень слова: $box з $MAX_BOX" },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -645,7 +639,6 @@ private fun WordLevel(box: Int, color: Color) {
                 )
             }
         }
-        Text(WordLevels.hint(box), color = p.muted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp).testTag("level-hint"))
     }
 }
 

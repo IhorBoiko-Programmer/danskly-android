@@ -263,15 +263,14 @@ class CardsScreenTest : UiTest() {
         assertTrue(exists("Jeg læser en bog."))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: Jeg læser en bog.")).performClick()
         assertEquals("Jeg læser en bog.", speaker.last)
-        assertTrue(exists("Нове слово: кожне «Знаю» піднімає рівень"))
-        assertFalse(has("last-answer"))
+        // Under the buttons: only the level dots — no line about the last answer, no hint, no count.
+        assertFalse(exists("Нове слово", substring = true))
         click("✓ Знаю")
         assertEquals(1, graph.repository.progress.value.cards.size)
-        // The word just answered moved a level up, and when it comes back is said.
-        assertTrue(exists("→ рівень 1 з 4 · повтор завтра", substring = true))
+        assertFalse(exists("повтор завтра", substring = true))
+        assertFalse(exists("Вивчено", substring = true))
         clickTag("flip-card")
         click("✗ Не знаю")
-        assertTrue(exists("— знову з нуля, повторимо сьогодні", substring = true))
         assertEquals(2, graph.repository.todayLog().actions)
     }
 
