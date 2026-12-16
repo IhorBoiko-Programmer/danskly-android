@@ -279,6 +279,7 @@ class CardsScreenTest : UiTest() {
     fun theSameCardIsBackAfterItsDetailsUntilItIsAnswered() {
         launch(Route.Cards("Подорожі"))
         clickTag("flip-card")
+        compose.waitForIdle()
         val (danish, flipped) = graph.openCards.getValue("Подорожі")
         assertTrue(flipped)
         click("Усі форми й приклади ›")
@@ -289,6 +290,7 @@ class CardsScreenTest : UiTest() {
         assertEquals(danish to true, graph.openCards.getValue("Подорожі"))
         text("✓ Знаю").assertIsEnabled()
         click("✓ Знаю")
+        compose.waitForIdle()
         val (next, turned) = graph.openCards.getValue("Подорожі")
         assertTrue(next != danish)
         assertFalse(turned)
