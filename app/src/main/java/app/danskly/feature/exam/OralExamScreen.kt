@@ -6,11 +6,13 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -184,7 +187,7 @@ internal fun OralConversation(
     ScreenColumn {
         LargeTitle(exam.title)
         Subtitle("${exam.part.title(exam.level)} · відповідь ${minOf(exam.answered + 1, exam.part.answers)} з ${exam.part.answers}")
-        talk?.let { Pictures(it, translated = exam.isOver) }
+        talk?.let { Pictures(it, danish = exam.isOver) }
         exam.turns.forEachIndexed { i, t -> Bubble(t.examiner, t.text, Modifier.testTag("turn:$i")) }
         when {
             exam.waitsForExaminer && error == null -> Bubble(true, null, Modifier, if (exam.part == OralPart.PAIR) "Партнер думає" else "Екзаменатор думає")
@@ -219,17 +222,35 @@ internal fun OralConversation(
     }
 }
 
+/**
+ * The exam's two pictures. The app has no photos, so a picture is a scene: an emoji and what it shows, in
+ * Ukrainian. Saying it in Danish is the learner's job; the Danish description is the sample, shown when [danish]
+ * (after the talk) or on a tap when [peek] (in practice).
+ */
 @Composable
-internal fun Pictures(talk: PictureTalk, translated: Boolean) {
+internal fun Pictures(talk: PictureTalk, danish: Boolean, peek: Boolean = false) {
     val p = LocalPalette.current
-    // Both pictures are the same height, and, as on the real exam, in Danish only until the talk is over.
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         talk.pictures.forEachIndexed { i, pic ->
+            var shown by remember(pic) { mutableStateOf(false) }
             Glass(Modifier.weight(1f).fillMaxHeight().testTag("picture:$i"), padding = 12.dp) {
                 // A fixed box for the emoji, so the texts of both pictures start at the same height.
-                Box(Modifier.fillMaxWidth().height(52.dp), contentAlignment = Alignment.Center) { Text(pic.emoji, fontSize = 40.sp, textAlign = TextAlign.Center) }
-                Text(pic.danish, color = p.ink, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
-                if (translated) Text(pic.ukrainian, color = p.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
+                Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.Center) { Text(pic.emoji, fontSize = 48.sp, textAlign = TextAlign.Center) }
+                Text("Картинка ${i + 1}", color = p.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+                Text(pic.ukrainian, color = p.ink, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 2.dp))
+                if (danish || shown) {
+                    Text(pic.danish, color = p.accent, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 8.dp).testTag("picture-da:$i"))
+                }
+                if (peek && !danish) {
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        if (shown) "Сховати ▴" else "💡 Як данською ▾",
+                        color = p.accent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(top = 8.dp).clickable(role = Role.Button) { shown = !shown }.padding(vertical = 4.dp).testTag("peek:$i"),
+                    )
+                }
             }
         }
     }

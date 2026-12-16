@@ -123,11 +123,11 @@ internal fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
         modifier = Modifier.padding(bottom = 8.dp),
     )
     SubTitle("1. Опиши картинки")
-    Pictures(text.pictureTalk(), translated = true)
+    Pictures(text.pictureTalk(), danish = false, peek = true)
     // The learner's own description, said or typed, checked by the AI like any answer.
     Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("describe"), padding = 14.dp) {
         Text("Твій опис", color = p.ink, fontWeight = FontWeight.Bold)
-        Text("Розкажи, що на обох картинках, чим вони схожі й чим різні", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+        Text("Скажи данською, що на обох картинках, чим вони схожі й чим різні, і що ти про це думаєш", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
         AnswerCheck(graph, "pictures", "${PICTURES_TASK} " + text.pictures.mapIndexed { n, pic -> "Billede ${n + 1}: ${pic.danish}" }.joinToString(" "))
     }
     Phrases("Як описати картинку", PICTURE_PHRASES)

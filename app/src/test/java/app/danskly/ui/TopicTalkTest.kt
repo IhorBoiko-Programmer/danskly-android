@@ -59,7 +59,15 @@ class TopicTalkTest : UiTest() {
     fun theTalkStartsWithPicturesAndEveryQuestionHasASampleAnswer() {
         openTalk()
         assertTrue(exists("1. Опиши картинки"))
-        topic.pictures.forEach { assertTrue(exists(it.danish)) }
+        // The scene is in Ukrainian; how to say it in Danish is a sample behind a tap.
+        topic.pictures.forEach { assertTrue(exists(it.ukrainian)); assertFalse(exists(it.danish)) }
+        clickTag("peek:0")
+        tag("picture-da:0").assertExists()
+        assertTrue(exists(topic.pictures[0].danish))
+        assertFalse(exists(topic.pictures[1].danish))
+        assertTrue(exists("Сховати ▴"))
+        clickTag("peek:0")
+        assertFalse(has("picture-da:0"))
         assertTrue(exists("På billedet kan jeg se …"))
         assertTrue(exists("На картинці я бачу …"))
         assertFalse(has("sample-answer:0"))
@@ -143,11 +151,12 @@ class TopicTalkTest : UiTest() {
         clickTag("talk-with-ai")
         assertEquals(Route.TopicTalk(index), graph.navigator.current)
         assertTrue(exists("Nu skal vi tale om emnet unge og alkohol. Se på billederne, og fortæl, hvad du ser."))
-        topic.pictures.forEach { assertTrue(exists(it.danish)) }
+        topic.pictures.forEach { assertTrue(exists(it.ukrainian)); assertFalse(exists(it.danish)) }
         repeat(6) {
             tag("oral-answer").performTextInput("Svar nummer $it.")
             click("Відповісти")
         }
+        topic.pictures.forEach { assertTrue(exists(it.danish)) }
         assertTrue(exists(OralExam.CLOSING))
         assertTrue(ai.requests.last().single().content.contains("Розмова на тему"))
         assertTrue(exists("Відгук екзаменатора"))

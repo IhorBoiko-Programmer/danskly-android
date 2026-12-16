@@ -18,6 +18,7 @@ import app.danskly.support.UiTest
 import app.danskly.support.testGraph
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -90,9 +91,12 @@ class OralExamScreenTest : UiTest() {
         val talk = graph.repository.content.pictureTalks.first()
         click(talk.title)
         assertTrue(has("picture:0") && has("picture:1"))
-        talk.pictures.forEach { assertTrue(exists(it.danish)) }
+        // A scene in Ukrainian while talking — the Danish is the learner's job — and the Danish sample after.
+        talk.pictures.forEach { assertTrue(exists(it.ukrainian)); assertFalse(exists(it.danish)) }
+        assertFalse(has("peek:0"))
         repeat(5) { say("Svar $it.") }
         assertTrue(exists(OralExam.CLOSING))
+        talk.pictures.forEach { assertTrue(exists(it.danish)) }
         click("Інша тема")
         assertTrue(exists("Sundhed og motion"))
     }
