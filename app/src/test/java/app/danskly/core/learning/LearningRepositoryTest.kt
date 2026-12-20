@@ -485,10 +485,11 @@ class LearningRepositoryTest {
         )
         repo.recordMistake(dictation("Nej da"))
         repo.recordMistake(dictation("ja"))
-        repo.recordMistake(dictation("bord"))
-        assertEquals(3, repo.progress.value.mistakeLog.size)
+        repo.recordMistake(dictation("her"))
+        repo.recordMistake(dictation("et bord"))
+        assertEquals(4, repo.progress.value.mistakeLog.size)
         val again = LearningRepository(TestContent.content, store, clock)
-        assertEquals(listOf("bord"), again.progress.value.mistakeLog.map { (it.question as app.danskly.core.exercise.TypingQuestion).accepted.single() })
+        assertEquals(listOf("et bord"), again.progress.value.mistakeLog.map { (it.question as app.danskly.core.exercise.TypingQuestion).accepted.single() })
     }
 
     @Test

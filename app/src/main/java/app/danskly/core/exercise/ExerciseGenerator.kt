@@ -190,7 +190,7 @@ class ExerciseGenerator(
         )
     }
 
-    private fun dictable(w: Word): Boolean = isDictable(w.verbBase)
+    private fun dictable(w: Word): Boolean = isDictable(w.display)
 
     private fun dictation(): TypingQuestion {
         val short = sentences.filter { it.danish.split(" ").size <= 6 }
@@ -206,8 +206,8 @@ class ExerciseGenerator(
                 explanation = s.ukrainian,
             )
         }
-        // A real word to write: one word of at least three letters (with its article, or «at» for a verb),
-        // never a little phrase like «nej da» that means nothing heard on its own.
+        // A real word to write: a noun with its article or a verb with «at» — never a pronoun, a little word
+        // like «her» or a phrase like «nej da» that means nothing heard on its own.
         val w = words().filter { dictable(it) }.ifEmpty { words() }.random(random)
         return TypingQuestion(
             tag = ExerciseType.DICTATION.title,
@@ -230,18 +230,25 @@ class ExerciseGenerator(
         /** The prompt of a dictation of one word. */
         const val WORD_DICTATION = "Послухай і запиши слово"
 
-        /** A word worth a dictation: one whole word of three letters or more, not a little phrase like "nej da". */
-        fun isDictable(base: String): Boolean {
-            val b = base.trim()
-            return ' ' !in b && b.length >= MIN_DICTATION_LETTERS && b.all { it.isLetter() || it == '-' }
+        /**
+         * A word worth a dictation, as shown ("en bog", "at gå"): a noun with its article or a verb with «at», of
+         * one word of three letters or more. Not a pronoun or a little word like "her", not a phrase like "nej da".
+         */
+        fun isDictable(display: String): Boolean {
+            val parts = display.trim().split(' ')
+            if (parts.size != 2 || parts[0].lowercase() !in DICTATION_PREFIXES) return false
+            val b = parts[1]
+            return b.length >= MIN_DICTATION_LETTERS && b.all { it.isLetter() || it == '-' }
         }
 
+        private val DICTATION_PREFIXES = setOf("en", "et", "at")
+
         /**
-         * False for a word dictation made before short phrases were left out of dictations, so a kept
-         * mistake like "Nej da" does not come back.
+         * False for a word dictation made before little words were left out of dictations, so a kept
+         * mistake like "Nej da" or "her" does not come back.
          */
         fun isStillAsked(q: Question): Boolean =
-            q !is TypingQuestion || q.prompt != WORD_DICTATION || isDictable(q.alternatives.firstOrNull() ?: q.accepted.first())
+            q !is TypingQuestion || q.prompt != WORD_DICTATION || isDictable(q.accepted.first())
         private const val MIN_STUDIED = 8
     }
 }

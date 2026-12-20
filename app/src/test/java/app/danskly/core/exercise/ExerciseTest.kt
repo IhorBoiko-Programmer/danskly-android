@@ -279,11 +279,14 @@ class ExerciseSessionTest {
     }
 
     @Test
-    fun dictationAsksForRealWordsNotLittlePhrases() {
-        val words = listOf(Word("nej da", "та ні", "T"), Word("ja", "так", "T"), Word("bog", "книга", "T", Article.EN), Word("at arbejde", "працювати", "T"))
+    fun dictationAsksOnlyForNounsAndVerbsNotLittleWords() {
+        val words = listOf(
+            Word("nej da", "та ні", "T"), Word("ja", "так", "T"), Word("her", "тут", "T"), Word("hende", "її", "T"), Word("glad", "радий", "T"),
+            Word("bog", "книга", "T", Article.EN), Word("hus", "дім", "T", Article.ET), Word("at arbejde", "працювати", "T"), Word("at glæde sig", "радіти", "T"),
+        )
         val g = ExerciseGenerator(content.copy(grammar = emptyList()), { words }, { false }, Random(3))
         val asked = (1..30).map { (g.next(ExerciseType.DICTATION) as TypingQuestion).accepted.single() }.toSet()
-        assertEquals(setOf("en bog", "at arbejde"), asked)
+        assertEquals(setOf("en bog", "et hus", "at arbejde"), asked)
         // With no such word at all, any word is still better than no dictation.
         val tiny = ExerciseGenerator(content.copy(grammar = emptyList()), { listOf(Word("ja", "так", "T")) }, { false }, Random(3))
         assertEquals("ja", (tiny.next(ExerciseType.DICTATION) as TypingQuestion).accepted.single())
