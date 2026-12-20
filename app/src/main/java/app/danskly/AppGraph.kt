@@ -34,6 +34,9 @@ import okhttp3.OkHttpClient
  * The app's dependencies in one place (manual dependency injection).
  * Screens receive the graph; tests build one with fakes.
  */
+/** A review of kept mistakes that can be left and taken up again. */
+class MistakeRun(val all: Boolean, val session: app.danskly.core.exercise.ExerciseSession)
+
 class AppGraph(
     val repository: LearningRepository,
     val speaker: Speaker,
@@ -64,6 +67,12 @@ class AppGraph(
      * coming back from "Усі форми й приклади" shows the same card until it is answered.
      */
     val openCards: MutableMap<String, Pair<String, Boolean>> = mutableMapOf()
+
+    /**
+     * The «Мої помилки» review under way ([all] for «Повторити всі», else today's), kept when the learner
+     * leaves in the middle, so it goes on from the same question.
+     */
+    var mistakeRun: MistakeRun? = null
 
     fun exerciseGenerator() = ExerciseGenerator(
         content = repository.content,

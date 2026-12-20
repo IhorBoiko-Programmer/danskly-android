@@ -29,13 +29,15 @@ data class SessionState(
 )
 
 /**
- * A run of [length] questions of one type. Keeps the score and the mistakes,
- * and does not ask the same thing twice in one session (the same prompt, or the same word or sentence).
+ * A run of [length] questions of one type. Keeps the score and the mistakes, and, when [distinct], does not ask
+ * the same thing twice in one session (the same prompt, or the same word or sentence). A list of kept mistakes
+ * is asked as it is, each once, so it is not [distinct].
  */
 class ExerciseSession(
     val type: ExerciseType,
     private val generator: QuestionSource,
     val length: Int = DEFAULT_LENGTH,
+    private val distinct: Boolean = true,
 ) {
     private var index: Int = 0
     var score: Int = 0
@@ -73,7 +75,7 @@ class ExerciseSession(
         asked += keysOf(question)
         var candidate = generator.next(type)
         var tries = 0
-        while (keysOf(candidate).any { it in asked } && tries++ < MAX_RETRIES) candidate = generator.next(type)
+        while (distinct && keysOf(candidate).any { it in asked } && tries++ < MAX_RETRIES) candidate = generator.next(type)
         question = candidate
     }
 

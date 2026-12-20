@@ -1,6 +1,7 @@
 package app.danskly.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ChoiceQuestion
@@ -115,5 +116,51 @@ class MistakesScreenTest : UiTest() {
             click(if (hasNode("quiz-counter") && exists("Результат")) "Результат" else "Далі")
         }
         assertEquals("Тест теми", graph.repository.progress.value.mistakeLog.first().question.tag)
+    }
+
+    private fun gapNo(n: Int) = ChoiceQuestion("Встав слово", "Sætning $n ___.", "Речення $n.", listOf("a$n", "b$n"), "a$n", "Sætning $n a$n.")
+
+    @Test
+    fun allMistakesAtOnceAndBackToWhereTheReviewWasLeft() {
+        val g = testGraph(clock = clock)
+        repeat(12) { g.repository.recordMistake(gapNo(it)) }
+        clock.advanceDays(1)
+        launch(Route.Mistakes, g)
+        // Not ten: all twelve due today in one review.
+        click("Повторити на сьогодні (12)")
+        assertTrue(exists("1 з 12", substring = true))
+        repeat(3) { n ->
+            val prompt = (0 until 12).first { exists("Sætning $it ___.") }
+            clickTag("option:a$prompt")
+            if (n < 2) click("Далі")
+        }
+        // Left on question 3, answered: coming back goes on from there.
+        clickTag("back")
+        g.navigator.open(Route.Mistakes)
+        compose.waitForIdle()
+        tag("mistakes-today").assertTextEquals("Продовжити: 3 з 12")
+        clickTag("mistakes-today")
+        assertTrue(exists("3 з 12", substring = true))
+        click("Далі")
+        assertTrue(exists("4 з 12", substring = true))
+    }
+
+    @Test
+    fun allOfThemNowIsOneReviewToo() {
+        val g = testGraph(clock = clock)
+        repeat(12) { g.repository.recordMistake(gapNo(it)) }
+        clock.advanceDays(1)
+        g.repository.recordMistake(gap)
+        launch(Route.Mistakes, g)
+        clickTag("mistakes-all")
+        assertTrue(exists("1 з 13", substring = true))
+        clickTag("back")
+        g.navigator.open(Route.Mistakes)
+        compose.waitForIdle()
+        tag("mistakes-all").assertTextEquals("Продовжити: 1 з 13")
+        // Today's review is another one: it starts on its own.
+        tag("mistakes-today").assertTextEquals("Повторити на сьогодні (12)")
+        clickTag("mistakes-today")
+        assertTrue(exists("1 з 12", substring = true))
     }
 }
