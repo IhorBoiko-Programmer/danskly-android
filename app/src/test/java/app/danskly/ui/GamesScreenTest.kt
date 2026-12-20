@@ -1,0 +1,170 @@
+package app.danskly.ui
+
+import app.danskly.core.games.ArticlesState
+import app.danskly.core.games.GameKind
+import app.danskly.core.games.PairsState
+import app.danskly.core.games.TrueFalseState
+import app.danskly.core.games.gameWords
+import app.danskly.core.model.Article
+import app.danskly.core.navigation.Route
+import app.danskly.support.UiTest
+import app.danskly.support.testGraph
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+/**
+ * The «Ігри» tab. Each game is mirrored: the app and the mirror use the same random seed (7) and draw in the
+ * same order, so the test always knows the answers.
+ */
+class GamesScreenTest : UiTest() {
+
+    private fun texts(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
+        .flatMap { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() } }.map { it.text }
+
+    private fun pool() = graph.repository.let { gameWords(it.words, it.level.number) }
+
+    @Test
+    fun theTabListsBlitzAndTheGames() {
+        launch()
+        clickTag("tab:Ігри")
+        assertEquals(Route.Games, graph.navigator.current)
+        assertTrue(exists("Бліц"))
+        GameKind.entries.forEach { assertTrue(it.title, exists(it.title)) }
+        assertTrue(exists(GameKind.PAIRS.about))
+        click("Бліц")
+        assertEquals(Route.Quiz(null), graph.navigator.current)
+        graph.navigator.back()
+        click(GameKind.ARTICLES.title)
+        assertEquals(Route.Game(GameKind.ARTICLES), graph.navigator.current)
+    }
+
+    @Test
+    fun recordsShowInTheList() {
+        val g = testGraph()
+        g.repository.saveBlitz(9)
+        g.repository.saveGame(GameKind.PAIRS, 41)
+        g.repository.saveGame(GameKind.TRUE_FALSE, 23)
+        launch(Route.Games, g)
+        assertTrue(exists("Рекорд: 9"))
+        assertTrue(exists("Рекорд: 41 с"))
+        assertTrue(exists("Рекорд: 23"))
+    }
+
+    @Test
+    fun pairsAreFoundAgainstTheClock() {
+        launch(Route.Game(GameKind.PAIRS))
+        val board = PairsState.start(pool(), Random(7))
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(3_100)
+        assertEquals(listOf("⏱ 3 с"), texts("pairs-time"))
+        val da = board.tiles.filter { it.danish }
+        val uk = board.tiles.filter { !it.danish }
+        // A miss first.
+        clickTag("tile:${da[0].text}")
+        clickTag("tile:${uk.first { it.pair != da[0].pair }.text}")
+        assertTrue(exists("Пар: 0 з 6 · помилок: 1"))
+        assertEquals(da[0].text, speaker.last)
+        da.forEach { d ->
+            clickTag("tile:${d.text}")
+            clickTag("tile:${uk.first { it.pair == d.pair }.text}")
+        }
+        compose.mainClock.advanceTimeBy(2_000)
+        assertEquals(listOf("3 с"), texts("game-result"))
+        assertTrue(exists("Помилок: 1"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        assertEquals(3, graph.repository.progress.value.gameBest["pairs"])
+        assertEquals(6, graph.repository.todayLog().actions)
+        clickTag("game-again")
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue(exists("Пар: 0 з 6 · помилок: 0"))
+    }
+
+    @Test
+    fun trueOrFalseForAMinute() {
+        launch(Route.Game(GameKind.TRUE_FALSE))
+        val mirror = Random(7)
+        val pool = pool()
+        TrueFalseState.claim(pool, mirror)
+        assertTrue(exists("Рекорду ще немає — постав перший!"))
+        compose.mainClock.autoAdvance = false
+        clickTag("game-start")
+        var claim = TrueFalseState.claim(pool, mirror)
+        compose.mainClock.advanceTimeBy(100)
+        repeat(6) {
+            assertEquals(listOf(claim.word.display), texts("tf-word"))
+            assertEquals(listOf(claim.shown), texts("tf-shown"))
+            clickTag(if (claim.isTrue) "tf-yes" else "tf-no")
+            claim = TrueFalseState.claim(pool, mirror)
+            compose.mainClock.advanceTimeBy(400)
+        }
+        assertEquals(listOf("×2  "), texts("tf-multiplier"))
+        assertEquals(listOf("✅ 7"), texts("tf-score"))
+        // A wrong answer ends the series.
+        clickTag(if (claim.isTrue) "tf-no" else "tf-yes")
+        compose.mainClock.advanceTimeBy(400)
+        assertTrue(texts("tf-multiplier").isEmpty())
+        compose.mainClock.advanceTimeBy(61_000)
+        assertEquals(listOf("7"), texts("game-result"))
+        assertTrue(exists("Правильно: 6 · помилок: 1"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        clickTag("game-again")
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue(exists("🏆 Твій рекорд: 7"))
+        clickTag("game-start")
+        compose.mainClock.advanceTimeBy(61_000)
+        assertTrue(exists("Рекорд: 7"))
+    }
+
+    @Test
+    fun enOrEtUntilTheLivesAreGone() {
+        launch(Route.Game(GameKind.ARTICLES))
+        val repo = graph.repository
+        val nouns = ArticlesState.nouns(pool(), repo.words)
+        val mirror = Random(7)
+        nouns.random(mirror)
+        compose.mainClock.autoAdvance = false
+        clickTag("game-start")
+        var word = nouns.random(mirror)
+        compose.mainClock.advanceTimeBy(100)
+        fun next() {
+            word = nouns.filter { it != word }.ifEmpty { nouns }.random(mirror)
+            compose.mainClock.advanceTimeBy(50)
+        }
+        assertEquals(listOf(word.danish), texts("articles-word"))
+        clickTag("article:${word.article!!.text}")
+        assertEquals(word.display, speaker.last)
+        next()
+        assertEquals(listOf("🔤 1"), texts("articles-score"))
+        // A wrong article takes a life.
+        clickTag("article:${if (word.article == Article.EN) "et" else "en"}")
+        next()
+        assertEquals(listOf("❤️❤️🤍"), texts("articles-lives"))
+        assertTrue(exists("Було не так — дивись уважно"))
+        // Time running out takes one too.
+        compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200)
+        next()
+        assertEquals(listOf("❤️🤍🤍"), texts("articles-lives"))
+        compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200)
+        assertEquals(listOf("1"), texts("game-result"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        assertEquals(1, repo.progress.value.gameBest["articles"])
+        clickTag("game-again")
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue(exists("🏆 Твій рекорд: 1"))
+    }
+
+    @Test
+    fun aGameWithoutARecordEndsQuietly() {
+        launch(Route.Game(GameKind.ARTICLES))
+        compose.mainClock.autoAdvance = false
+        clickTag("game-start")
+        compose.mainClock.advanceTimeBy(100)
+        repeat(3) { compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200) }
+        assertEquals(listOf("0"), texts("game-result"))
+        assertFalse(exists("🏆 Новий рекорд!"))
+        assertTrue(graph.repository.progress.value.gameBest.isEmpty())
+    }
+}

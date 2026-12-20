@@ -224,6 +224,10 @@ class ScreenshotTest : UiTest() {
         click("Перевірити відповіді")
         compose.onNodeWithTag("talk:4").performScrollTo()
     }
+    @Test fun games() = shoot("40_games", Route.Games)
+    @Test fun gamePairs() = shoot("41_game_pairs", Route.Game(app.danskly.core.games.GameKind.PAIRS))
+    @Test fun gameTrueFalse() = shoot("42_game_truefalse", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE)) { clickTag("game-start") }
+    @Test fun gameArticles() = shoot("43_game_articles", Route.Game(app.danskly.core.games.GameKind.ARTICLES)) { clickTag("game-start") }
     @Test fun readingPictures() = shoot("16f_reading_pictures", Route.TopicPictures(topicIndex()))
     @Test fun readingSample() = shoot("16g_reading_sample", Route.Reading(topicIndex())) {
         graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }

@@ -465,4 +465,17 @@ class LearningRepositoryTest {
         val again = LearningRepository(TestContent.content, store, clock)
         assertEquals(listOf("bord"), again.progress.value.mistakeLog.map { (it.question as app.danskly.core.exercise.TypingQuestion).accepted.single() })
     }
+
+    @Test
+    fun gameRecordsAreBestScoresOrShortestTimes() {
+        assertFalse(repo.saveGame(app.danskly.core.games.GameKind.TRUE_FALSE, 0))
+        assertTrue(repo.saveGame(app.danskly.core.games.GameKind.TRUE_FALSE, 12))
+        assertFalse(repo.saveGame(app.danskly.core.games.GameKind.TRUE_FALSE, 10))
+        assertTrue(repo.saveGame(app.danskly.core.games.GameKind.TRUE_FALSE, 15))
+        assertTrue(repo.saveGame(app.danskly.core.games.GameKind.PAIRS, 40))
+        assertFalse(repo.saveGame(app.danskly.core.games.GameKind.PAIRS, 45))
+        assertTrue(repo.saveGame(app.danskly.core.games.GameKind.PAIRS, 31))
+        assertEquals(mapOf("truefalse" to 15, "pairs" to 31), repo.progress.value.gameBest)
+        assertEquals(mapOf("truefalse" to 15, "pairs" to 31), LearningRepository(TestContent.content, store, clock).progress.value.gameBest)
+    }
 }

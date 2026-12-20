@@ -608,6 +608,7 @@ private val TAB_ITEMS = listOf(
     Triple(Route.Home, R.drawable.ic_section_home, "Головна"),
     Triple(Route.Topics, R.drawable.ic_section_words, "Слова"),
     Triple(Route.Exercises, R.drawable.ic_section_tasks, "Завдання"),
+    Triple(Route.Games, R.drawable.ic_section_games, "Ігри"),
     Triple(Route.Stats, R.drawable.ic_section_progress, "Прогрес"),
 )
 private const val TAB_PILL = 0.16f

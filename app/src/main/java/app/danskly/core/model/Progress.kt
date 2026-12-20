@@ -113,6 +113,8 @@ data class Progress(
     val passedWords: Map<String, Set<String>> = emptyMap(),
     /** The best Бліц score. */
     val blitzBest: Int = 0,
+    /** The record of each game of the «Ігри» tab, by [app.danskly.core.games.GameKind.key] (a time in seconds for «Знайди пару»). */
+    val gameBest: Map<String, Int> = emptyMap(),
     /** Questions answered wrong, waiting to come back (see [MistakeEntry]). */
     val mistakeLog: List<MistakeEntry> = emptyList(),
     /** Streak freezes held (one is earned for every 7 days in a row); each covers one missed day. */

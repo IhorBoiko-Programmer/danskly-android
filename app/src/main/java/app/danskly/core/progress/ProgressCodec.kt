@@ -62,6 +62,7 @@ object ProgressCodec {
             "passed" to p.passedTopics,
             "passedWords" to p.passedWords.mapValues { (_, v) -> v.sorted() },
             "blitz" to p.blitzBest,
+            "games" to p.gameBest,
             "review" to p.mistakeLog.map { json("q" to encodeQuestion(it.question), "step" to it.step, "due" to it.due) },
             "freezes" to p.freezes,
             "bestStreak" to p.bestStreak,
@@ -134,6 +135,7 @@ object ProgressCodec {
             passedTopics = counts(o.child("passed")),
             passedWords = o.child("passedWords")?.let { w -> w.fields.keys.associateWith { w.strings(it).toSet() } }.orEmpty(),
             blitzBest = o.int("blitz"),
+            gameBest = counts(o.child("games")),
             mistakeLog = o.list("review").mapNotNull { e ->
                 val x = e as? JsonValue.Obj ?: return@mapNotNull null
                 val q = x.child("q")?.let { decodeQuestion(it) } ?: return@mapNotNull null

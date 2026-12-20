@@ -38,6 +38,12 @@ sealed interface Route {
     data object Stats : Route
     data class Quiz(val topic: String?) : Route
     data object Exercises : Route
+
+    /** The «Ігри» tab. */
+    data object Games : Route
+
+    /** One game of the «Ігри» tab. */
+    data class Game(val kind: app.danskly.core.games.GameKind) : Route
     data class Exercise(val type: ExerciseType) : Route
     /** Practice of one grammar rule with its own sentences. */
     data class RulePractice(val section: Int, val rule: Int) : Route
@@ -60,7 +66,7 @@ sealed interface Route {
 }
 
 /** The sections in the bottom tab bar, in order. */
-val TABS: List<Route> = listOf(Route.Home, Route.Topics, Route.Exercises, Route.Stats)
+val TABS: List<Route> = listOf(Route.Home, Route.Topics, Route.Exercises, Route.Games, Route.Stats)
 
 /** A simple back stack. The UI shows whatever is on top. */
 class Navigator(start: Route = Route.Home) {

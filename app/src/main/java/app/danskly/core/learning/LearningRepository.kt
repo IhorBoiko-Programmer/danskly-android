@@ -4,6 +4,7 @@ import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.SavedChat
 import app.danskly.core.ai.TutorChats
 import app.danskly.core.exercise.ExerciseGenerator
+import app.danskly.core.games.GameKind
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.Question
 import app.danskly.core.exercise.forReview
@@ -100,6 +101,17 @@ class LearningRepository(
     fun isTopicPassed(topic: String): Boolean = current.hasPassed(topic, wordsIn(topic))
 
     /** Saves a Бліц score; true when it is a new record. */
+    /**
+     * Saves a game's result; true when it is a new record (a better score, or a shorter time where
+     * [GameKind.lowerIsBetter]). A score of 0 is never a record.
+     */
+    fun saveGame(kind: GameKind, score: Int): Boolean {
+        val old = current.gameBest[kind.key]
+        val record = score > 0 && (old == null || if (kind.lowerIsBetter) score < old else score > old)
+        if (record) update { it.copy(gameBest = it.gameBest + (kind.key to score)) }
+        return record
+    }
+
     fun saveBlitz(score: Int): Boolean {
         val record = score > current.blitzBest
         if (record) update { it.copy(blitzBest = score) }
