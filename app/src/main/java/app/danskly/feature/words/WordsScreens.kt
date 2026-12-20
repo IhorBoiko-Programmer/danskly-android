@@ -635,7 +635,7 @@ private fun AllLearned(count: Int, onTest: () -> Unit) {
         Text("🎉", fontSize = 34.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Text("Усі картки вивчено!", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = p.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
         Text(
-            "Ти знаєш усі $count сл. Можеш повторювати далі або перевірити себе тестом.",
+            "Ти знаєш усі ${plural(count, "слово", "слова", "слів")}. Можеш повторювати далі або перевірити себе тестом.",
             color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp),
         )
         PrimaryButton("Пройти тест", Modifier.fillMaxWidth(), onClick = onTest)
