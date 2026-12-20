@@ -229,13 +229,15 @@ private fun MainScreen(graph: AppGraph) {
 
 /**
  * While the daily session runs, a bar under a finished step offers the next one («Далі: Правило дня»), or the
- * way home once everything is done. Coming back to the home screen ends the session.
+ * way home once everything is done; during an exercise it waits for the results. Coming back to the home
+ * screen ends the session.
  */
 @Composable
 private fun SessionNextBar(graph: AppGraph, route: Route) {
     val running by graph.session.active.collectAsState()
+    val busy by graph.session.busy.collectAsState()
     val progress by graph.repository.progress.collectAsState()
-    if (!running) return
+    if (!running || busy) return
     val next = remember(progress, route) { graph.session.next() }
     if (next?.route == route) return
     val p = LocalPalette.current

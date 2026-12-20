@@ -362,6 +362,18 @@ class RuleScreenTest : UiTest() {
     }
 
     @Test
+    fun aRulesPracticeHasNoNextStepBarUntilItsResults() {
+        val g = testGraph(serverUrl = "")
+        g.repository.markDone(app.danskly.core.model.DailyTask.REVIEW)
+        g.repository.markDone(app.danskly.core.model.DailyTask.RULE)
+        g.session.start()
+        launch(Route.RulePractice(0, 0), g)
+        assertTrue(exists("1 з", substring = true))
+        assertFalse(exists("Далі: Вправа дня  ›"))
+        assertFalse(has("session-next"))
+    }
+
+    @Test
     fun withoutTheAiOnlyTheRulesOwnSentences() {
         val g = testGraph(serverUrl = "")
         launch(Route.RulePractice(0, 0), g)

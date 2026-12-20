@@ -296,6 +296,26 @@ class ExerciseSessionScreenTest : UiTest() {
     }
 
     @Test
+    fun theSessionsNextStepWaitsForTheResults() {
+        val g = testGraph()
+        g.session.start()
+        start(ExerciseType.GAP, g)
+        // Mid-exercise: no «Далі: …» to leave by.
+        assertFalse(has("session-next"))
+        assertTrue(g.session.busy.value)
+        repeat(10) {
+            answerChoice(correct = true)
+            assertFalse(has("session-next"))
+            next()
+        }
+        tag("score").assertExists()
+        assertFalse(g.session.busy.value)
+        assertTrue(has("session-next"))
+        clickTag("back")
+        assertFalse(g.session.busy.value)
+    }
+
+    @Test
     fun gapSessionToResultsAndAgain() {
         start(ExerciseType.GAP)
         repeat(10) { i ->

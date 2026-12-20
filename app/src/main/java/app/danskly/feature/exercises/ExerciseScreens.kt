@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -252,6 +253,12 @@ fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, 
     // ExerciseSession is plain Kotlin; the UI draws an immutable snapshot that is refreshed after every change.
     var state by remember { mutableStateOf(session.state()) }
     val p = LocalPalette.current
+    // While the questions run, the session's «Далі» bar stays away; it comes with the results.
+    val finished = state.isFinished
+    DisposableEffect(finished) {
+        graph.session.setBusy(!finished)
+        onDispose { graph.session.setBusy(false) }
+    }
 
     ScreenColumn {
         if (state.isFinished) {

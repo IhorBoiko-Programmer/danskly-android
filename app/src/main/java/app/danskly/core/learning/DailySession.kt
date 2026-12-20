@@ -21,6 +21,18 @@ class DailySession(private val repo: LearningRepository, private val navigator: 
     /** True while the learner goes through the steps from the home screen. */
     val active: StateFlow<Boolean> = running.asStateFlow()
 
+    private val drilling = MutableStateFlow(false)
+
+    /**
+     * True while an exercise is under way (a rule's practice, say): the «Далі» bar waits for its results,
+     * so it never invites the learner to leave in the middle.
+     */
+    val busy: StateFlow<Boolean> = drilling.asStateFlow()
+
+    fun setBusy(value: Boolean) {
+        drilling.value = value
+    }
+
     fun steps(): List<SessionStep> {
         val left = repo.tasksLeft()
         val (due, fresh) = repo.reviewCounts()
