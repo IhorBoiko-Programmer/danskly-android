@@ -496,25 +496,32 @@ class LearningRepositoryTest {
     @Test
     fun cardsGoInTheListsOrderFromWhereTheyStoppedOrShuffled() {
         val pool = repo.wordsIn("Подорожі")
-        val random = kotlin.random.Random(1)
         // In order: the list's first word, then the next one, skipping words already known.
-        assertEquals(pool[0], repo.nextCard("Подорожі", pool, null, random))
+        assertEquals(pool[0], repo.nextCard("Подорожі", pool, null))
         repeat(Progress.KNOWN_BOX) { repo.grade(pool[1], true) }
-        assertEquals(pool[2], repo.nextCard("Подорожі", pool, pool[0], random))
+        assertEquals(pool[2], repo.nextCard("Подорожі", pool, pool[0]))
         // Next time the cards open where they stopped, also after a restart.
         val again = LearningRepository(TestContent.content, store, clock)
-        assertEquals(pool[2], again.nextCard("Подорожі", pool, null, random))
-        assertEquals(pool[0], again.nextCard("Подорожі", pool, pool.last(), random))
+        assertEquals(pool[2], again.nextCard("Подорожі", pool, null))
+        assertEquals(pool[0], again.nextCard("Подорожі", pool, pool.last()))
         // Every word known: simply the next one; a single word comes again.
         val one = listOf(pool[1])
-        assertEquals(pool[1], again.nextCard("x", one, pool[1], random))
-        // Shuffled: words come in a random order, never the same twice in a row.
-        again.updateSettings { it.copy(shuffleCards = true) }
+        assertEquals(pool[1], again.nextCard("x", one, pool[1]))
+    }
+
+    @Test
+    fun shuffledCardsAreADeckEachWordOncePerRound() {
+        val pool = repo.wordsIn("Подорожі")
+        repo.updateSettings { it.copy(shuffleCards = true) }
         assertTrue(LearningRepository(TestContent.content, store, clock).progress.value.settings.shuffleCards)
-        val shown = (1..30).runningFold(pool[0]) { prev, _ -> again.nextCard("Подорожі", pool, prev, random) }
-        assertTrue(shown.zipWithNext().none { (a, b) -> a == b })
-        assertTrue(shown.map { pool.indexOf(it) }.zipWithNext().any { (a, b) -> b != a + 1 })
-        assertEquals(pool[1], again.nextCard("x", one, pool[1], random))
+        repeat(Progress.KNOWN_BOX) { repo.grade(pool[1], true) }
+        val round = (1 until pool.size - 1).runningFold(repo.nextCard("Подорожі", pool, null)) { prev, _ -> repo.nextCard("Подорожі", pool, prev) }
+        // Every word not known comes exactly once, in a random order; the known word never.
+        assertEquals((pool - pool[1]).toSet(), round.toSet())
+        assertEquals(round.size, round.toSet().size)
+        assertTrue(round.map { pool.indexOf(it) } != round.map { pool.indexOf(it) }.sorted())
+        // Then the next round starts with the same order.
+        assertEquals(round[0], repo.nextCard("Подорожі", pool, round.last()))
     }
 
     @Test

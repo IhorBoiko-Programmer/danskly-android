@@ -550,7 +550,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         ScreenColumn { EmptyState("🌱", "Тут поки немає слів", "Усі слова звідси вже вивчено або видалено.") }
         return
     }
-    fun pick(previous: Word?): Word = repo.nextCard(topic, pool, previous, graph.random)
+    fun pick(previous: Word?): Word = repo.nextCard(topic, pool, previous)
     // Back from a word's details, the same card is shown, as it was, until it is answered.
     val key = topic.orEmpty()
     val open = graph.openCards[key]
