@@ -250,7 +250,6 @@ class ScreenshotTest : UiTest() {
 
     @Test fun comparisonTable() = shoot("17c_comparison_table", Route.ComparisonTable)
 
-    @Test fun grammarSection() = shoot("17d_grammar_verbs", Route.GrammarSection(2))
     @Test fun grammarSection() = shoot("18_grammar_verbs", Route.GrammarSection(2))
     @Test fun grammarExam() = shoot("18b_grammar_exam", Route.GrammarSection(9))
     @Test fun pronunciation() = shoot("19_pronunciation", Route.Pronunciation)
