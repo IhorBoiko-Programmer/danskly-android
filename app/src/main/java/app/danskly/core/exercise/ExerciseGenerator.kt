@@ -190,10 +190,7 @@ class ExerciseGenerator(
         )
     }
 
-    private fun dictable(w: Word): Boolean {
-        val base = w.verbBase.trim()
-        return ' ' !in base && base.length >= MIN_DICTATION_LETTERS && base.all { it.isLetter() || it == '-' }
-    }
+    private fun dictable(w: Word): Boolean = isDictable(w.verbBase)
 
     private fun dictation(): TypingQuestion {
         val short = sentences.filter { it.danish.split(" ").size <= 6 }
@@ -214,7 +211,7 @@ class ExerciseGenerator(
         val w = words().filter { dictable(it) }.ifEmpty { words() }.random(random)
         return TypingQuestion(
             tag = ExerciseType.DICTATION.title,
-            prompt = "Послухай і запиши слово",
+            prompt = WORD_DICTATION,
             hint = null,
             accepted = listOf(w.display),
             alternatives = listOf(w.verbBase),
@@ -229,6 +226,22 @@ class ExerciseGenerator(
         const val GAP = "_____"
         private const val WRONG_OPTIONS = 3
         private const val MIN_DICTATION_LETTERS = 3
+
+        /** The prompt of a dictation of one word. */
+        const val WORD_DICTATION = "Послухай і запиши слово"
+
+        /** A word worth a dictation: one whole word of three letters or more, not a little phrase like "nej da". */
+        fun isDictable(base: String): Boolean {
+            val b = base.trim()
+            return ' ' !in b && b.length >= MIN_DICTATION_LETTERS && b.all { it.isLetter() || it == '-' }
+        }
+
+        /**
+         * False for a word dictation made before short phrases were left out of dictations, so a kept
+         * mistake like "Nej da" does not come back.
+         */
+        fun isStillAsked(q: Question): Boolean =
+            q !is TypingQuestion || q.prompt != WORD_DICTATION || isDictable(q.alternatives.firstOrNull() ?: q.accepted.first())
         private const val MIN_STUDIED = 8
     }
 }

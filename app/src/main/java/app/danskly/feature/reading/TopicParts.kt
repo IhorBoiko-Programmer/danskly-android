@@ -79,6 +79,32 @@ fun TopicTalkScreen(graph: AppGraph, index: Int) {
 }
 
 /**
+ * Describing a topic's two pictures, as the oral exam's conversation starts: the scenes, the learner's own
+ * description by voice or typing, checked by the AI, and phrases for describing a picture.
+ */
+@Composable
+fun TopicPicturesScreen(graph: AppGraph, index: Int) {
+    val text = graph.repository.content.reading[index]
+    val p = LocalPalette.current
+    ScreenColumn {
+        LargeTitle("Опиши картинки")
+        Subtitle("${text.icon} ${text.title}", Modifier.padding(top = 4.dp))
+        Pictures(text.pictureTalk(), danish = false, peek = true)
+        Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("describe"), padding = 14.dp) {
+            Text("Твій опис", color = p.ink, fontWeight = FontWeight.Bold)
+            Text(
+                "Скажи данською, що на обох картинках, чим вони схожі й чим різні, і що ти про це думаєш",
+                color = p.muted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+            AnswerCheck(graph, "pictures", "$PICTURES_TASK " + text.pictures.mapIndexed { n, pic -> "Billede ${n + 1}: ${pic.danish}" }.joinToString(" "))
+        }
+        Phrases("Як описати картинку", PICTURE_PHRASES)
+    }
+}
+
+/**
  * The key words of a topic: Danish, tap 🔊 to hear, Ukrainian under it, and a button that adds them to the
  * word [topic] they fit (e.g. «Транспорт»), to learn with cards and review.
  */

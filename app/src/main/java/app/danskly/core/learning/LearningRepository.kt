@@ -3,6 +3,7 @@ package app.danskly.core.learning
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.SavedChat
 import app.danskly.core.ai.TutorChats
+import app.danskly.core.exercise.ExerciseGenerator
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.Question
 import app.danskly.core.exercise.forReview
@@ -45,7 +46,10 @@ class LearningRepository(
     private val clock: Clock,
     private val srs: SpacedRepetition = SpacedRepetition(),
 ) {
-    private val state = MutableStateFlow(ProgressCodec.decode(store.load()))
+    // Kept mistakes that would no longer be asked (dictations of little phrases) are dropped on load.
+    private val state = MutableStateFlow(
+        ProgressCodec.decode(store.load()).let { p -> p.copy(mistakeLog = p.mistakeLog.filter { ExerciseGenerator.isStillAsked(it.question) }) },
+    )
     val progress: StateFlow<Progress> = state.asStateFlow()
 
     private val current: Progress get() = state.value

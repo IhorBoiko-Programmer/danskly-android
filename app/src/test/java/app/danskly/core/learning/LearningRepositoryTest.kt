@@ -446,4 +446,23 @@ class LearningRepositoryTest {
         assertEquals(1, repo.addTopicWords(listOf(word), "Нема такої теми"))
         assertEquals(repo.suggestTopic(word.danish, word.ukrainian), repo.progress.value.customWords.single().topic)
     }
+
+    @Test
+    fun keptDictationsOfLittlePhrasesAreDroppedOnLoad() {
+        fun dictation(word: String) = app.danskly.core.exercise.TypingQuestion(
+            tag = "Диктант",
+            prompt = app.danskly.core.exercise.ExerciseGenerator.WORD_DICTATION,
+            hint = null,
+            accepted = listOf(word),
+            alternatives = listOf(word),
+            speak = word,
+            audio = word,
+        )
+        repo.recordMistake(dictation("Nej da"))
+        repo.recordMistake(dictation("ja"))
+        repo.recordMistake(dictation("bord"))
+        assertEquals(3, repo.progress.value.mistakeLog.size)
+        val again = LearningRepository(TestContent.content, store, clock)
+        assertEquals(listOf("bord"), again.progress.value.mistakeLog.map { (it.question as app.danskly.core.exercise.TypingQuestion).accepted.single() })
+    }
 }
