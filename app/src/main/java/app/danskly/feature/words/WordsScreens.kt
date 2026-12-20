@@ -82,6 +82,7 @@ import app.danskly.core.learning.WordSearch
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
 import app.danskly.core.model.Level
+import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.feature.today.FlipCard
@@ -543,7 +544,6 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val progress by repo.progress.collectAsState()
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
-    val scope = rememberCoroutineScope()
     val pool = remember { repo.wordsIn(topic) }
     // No words to show (every hard word learned meanwhile, or all of a topic's words deleted): say so instead of crashing.
     if (pool.isEmpty()) {
@@ -564,7 +564,25 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     if (auto && !flipped) LaunchedEffect(word) { speaker.speak(word.display) }
 
     ScreenColumn {
+        // The example on the card's back: the bundled one, else one made earlier (word page or AI) for the learner's own words.
         val cardExample = repo.content.details[word.danish]?.examples?.firstOrNull()
+            ?: progress.wordDetails[word.danish]?.examples?.firstOrNull()
+            ?: progress.exampleSentences[word.danish]?.let { LabeledExample("", it.danish, it.ukrainian) }
+        // A word with no example yet (one added from a text, say) gets one made when its card is turned — no button.
+        if (flipped && cardExample == null && graph.isAiConfigured) {
+            LaunchedEffect(word) {
+                loadingExample = true
+                exampleError = null
+                try {
+                    val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.examplePrompt(word))), json = true)
+                    repo.cacheExample(word, AiTasks.parseExample(reply.text))
+                } catch (e: AiException) {
+                    exampleError = e.message
+                } finally {
+                    loadingExample = false
+                }
+            }
+        }
         FlipCard(word, flipped, cardExample) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
@@ -577,33 +595,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             }
         }
         if (flipped) {
-            val example = progress.exampleSentences[word.danish]
-            when {
-                // The card already shows an example: no second one, and no button to make one.
-                cardExample != null -> Unit
-                example != null -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(example.danish, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                        Text(example.ukrainian, color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                    }
-                    SpeakButton(example.danish)
-                }
-                loadingExample -> Thinking("Складаю приклад")
-                graph.isAiConfigured -> SecondaryButton("Показати приклад", Modifier.fillMaxWidth()) {
-                    loadingExample = true
-                    exampleError = null
-                    val forWord = word
-                    scope.launch {
-                        try {
-                            val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.examplePrompt(forWord))), json = true)
-                            repo.cacheExample(forWord, AiTasks.parseExample(reply.text))
-                        } catch (e: AiException) {
-                            exampleError = e.message
-                        }
-                        loadingExample = false
-                    }
-                }
-            }
+            if (loadingExample) Thinking("Складаю приклад")
             exampleError?.let { Note(it) }
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(vertical = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }

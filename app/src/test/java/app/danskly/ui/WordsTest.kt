@@ -262,10 +262,10 @@ class CardsScreenTest : UiTest() {
         assertFalse(has("level:1") || has("level:2") || has("level:3"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
         clickTag("flip-card")
-        click("Показати приклад")
+        // The own word has no example yet: one is made at once, with no button, and shown on the card.
+        assertFalse(exists("Показати приклад"))
         assertTrue(exists("Jeg læser en bog."))
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: Jeg læser en bog.")).performClick()
-        assertEquals("Jeg læser en bog.", speaker.last)
+        assertTrue(has("card-example"))
         // Under the buttons: only the level dots — no line about the last answer, no hint, no count.
         assertFalse(exists("Нове слово", substring = true))
         click("✓ Знаю")
@@ -357,7 +357,6 @@ class CardsScreenTest : UiTest() {
     fun opensDetailsAndShowsExampleErrors() {
         launch(own, ownWord(testGraph(ai = FakeAiClient(error = AiErrorKind.NETWORK))))
         clickTag("flip-card")
-        click("Показати приклад")
         assertTrue(exists(AiErrorKind.NETWORK.message))
         click("Усі форми й приклади ›")
         assertTrue(graph.navigator.current is Route.WordDetails)
@@ -367,7 +366,8 @@ class CardsScreenTest : UiTest() {
     fun noExampleButtonWithoutServer() {
         launch(own, ownWord(testGraph(serverUrl = "")))
         clickTag("flip-card")
-        assertFalse(exists("Показати приклад"))
+        assertFalse(exists("Складаю приклад"))
+        assertFalse(has("card-example"))
     }
 }
 

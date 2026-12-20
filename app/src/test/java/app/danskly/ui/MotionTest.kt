@@ -154,7 +154,6 @@ class MotionTest : UiTest() {
         graph.navigator.open(Route.Cards("Пробна тема"))
         compose.waitForIdle()
         clickTag("flip-card")
-        click("Показати приклад")
         assertTrue(exists("Складаю приклад"))
         release()
         assertTrue(exists("Jeg læser en bog."))
