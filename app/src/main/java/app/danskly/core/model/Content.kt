@@ -56,6 +56,9 @@ data class WritingTask(
     val titleDanish: String = "",
 )
 
+/** A key word of a reading topic and the word topic it fits (e.g. «Транспорт»), where it can be added to be learned. */
+data class KeyWord(val danish: String, val ukrainian: String, val topic: String)
+
 /** A question to talk about, with a sample answer (Danish and its translation) to learn from. */
 data class TalkQuestion(val danish: String, val ukrainian: String, val answer: Example)
 
@@ -73,14 +76,12 @@ data class ReadingText(
     val level: Int = Level.DEFAULT.number,
     /** The title in Danish, shown under the Ukrainian one. */
     val titleDanish: String = "",
-    /** Key words of a conversation topic, Danish with Ukrainian. */
-    val words: List<Example> = emptyList(),
+    /** Key words of a conversation topic, each with the word topic it belongs in. */
+    val words: List<KeyWord> = emptyList(),
     /** Questions to talk about, as at the oral Prøve i Dansk 3; empty for ordinary texts. */
     val talk: List<TalkQuestion> = emptyList(),
     /** Two pictures to describe, the way the oral exam's conversation starts. */
     val pictures: List<Picture> = emptyList(),
-    /** The word topic the key words belong in (e.g. «Транспорт»), where they are added to be learned. */
-    val wordTopic: String = "",
 ) {
     /** A conversation topic for the oral exam, not just a text to read. */
     val isTopic: Boolean get() = talk.isNotEmpty()

@@ -1,5 +1,6 @@
 package app.danskly.ui
 
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -91,22 +92,37 @@ class ReadingScreensTest : UiTest() {
     }
 
     @Test
+    fun talkIsASectionOfReadingWithAScreenPerTopic() {
+        launch(Route.ReadingList)
+        tag("speak-note").assertExists()
+        val texts = graph.repository.content.reading
+        val i = texts.indexOfFirst { it.title == "Молодь і алкоголь" }
+        // The second row with this title: the one in «Поговоримо».
+        compose.onAllNodesWithText("Молодь і алкоголь")[1].performScrollTo().performClick()
+        assertEquals(Route.TopicSpeak(i), graph.navigator.current)
+        assertEquals("Поговоримо", titleOf(Route.TopicSpeak(i), graph))
+        assertTrue(exists("🍺 Молодь і алкоголь"))
+        tag("talk:0").assertExists()
+        assertTrue(exists(texts[i].talk[0].ukrainian))
+        assertTrue(exists("Efter min mening …"))
+        assertTrue(exists("Як висловити думку"))
+        assertTrue(exists("Опиши картинки"))
+    }
+
+    @Test
     fun aTopicHasWordsQuestionsAndThingsToTalkAbout() {
         val texts = testGraph().repository.content.reading
         val i = texts.indexOfFirst { it.title == "Молодь і алкоголь" }
         launch(Route.Reading(i))
         assertTrue(exists("Слова до теми"))
-        assertTrue(exists("aldersgrænsen"))
+        assertTrue(exists("en aldersgrænse"))
         assertTrue(exists("Питання до тексту"))
-        // The talk is there before the questions on the text are answered.
-        assertTrue(exists("Поговоримо"))
-        assertTrue(exists("Опиши картинки"))
+        // The talk is a section of its own, not part of the text.
+        assertFalse(exists("Поговоримо"))
+        assertFalse(has("talk:0"))
         answerAll(correct = true)
         click("Перевірити відповіді")
-        tag("talk:0").assertExists()
-        assertTrue(exists(texts[i].talk[0].ukrainian))
-        assertTrue(exists("Efter min mening …"))
-        assertTrue(exists("Як висловити думку"))
+        assertFalse(has("talk:0"))
         assertTrue(exists("Результат: 3 з 3"))
         click("Наступна тема")
         assertEquals(Route.Reading(i + 1), graph.navigator.current)

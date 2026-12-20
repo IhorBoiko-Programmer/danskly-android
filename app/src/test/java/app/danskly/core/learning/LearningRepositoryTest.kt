@@ -2,6 +2,7 @@ package app.danskly.core.learning
 
 import app.danskly.core.TestContent
 import app.danskly.core.model.Article
+import app.danskly.core.model.KeyWord
 import app.danskly.core.model.CardState
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Example
@@ -426,24 +427,34 @@ class LearningRepositoryTest {
     }
 
     @Test
-    fun aTopicsWordsGoIntoTheWordTopicTheyFitWithTheirArticles() {
-        val words = listOf(Example("et pres", "тиск"), Example("en ladestander", "зарядна станція"), Example("at lade op", "заряджати"), Example("en bog", "книга"))
+    fun eachKeyWordGoesIntoItsOwnTopicWithItsArticle() {
+        val words = listOf(
+            KeyWord("et pres", "тиск", "Почуття й характер"),
+            KeyWord("en ladestander", "зарядна станція", "Транспорт"),
+            KeyWord("at lade op", "заряджати", "Техніка й інтернет"),
+            KeyWord("en bog", "книга", "Освіта"),
+        )
         assertFalse(repo.hasWords(words))
-        assertEquals(3, repo.addTopicWords(words, "Транспорт"))
+        assertEquals("bog", repo.dictionaryWord(words[3])?.danish)
+        assertEquals(null, repo.dictionaryWord(words[1]))
+        assertTrue(repo.addKeyWord(words[1]))
+        assertFalse(repo.addKeyWord(words[1]))
+        assertEquals(2, repo.addTopicWords(words))
         val mine = repo.progress.value.customWords.associateBy { it.danish }
         assertEquals(Article.ET, mine.getValue("pres").article)
+        assertEquals("Почуття й характер", mine.getValue("pres").topic)
         assertEquals(Article.EN, mine.getValue("ladestander").article)
+        assertEquals("Транспорт", mine.getValue("ladestander").topic)
         assertEquals(null, mine.getValue("at lade op").article)
-        assertTrue(mine.values.all { it.topic == "Транспорт" })
         assertTrue(repo.wordsIn("Транспорт").any { it.danish == "ladestander" })
         assertTrue(repo.hasWords(words))
-        assertEquals(0, repo.addTopicWords(words, "Транспорт"))
+        assertEquals(0, repo.addTopicWords(words))
     }
 
     @Test
-    fun withoutAKnownTopicEachWordGoesWhereItIsGuessed() {
-        val word = Example("en ladeboks", "домашній зарядний пристрій")
-        assertEquals(1, repo.addTopicWords(listOf(word), "Нема такої теми"))
+    fun aKeyWordWithoutAKnownTopicGoesWhereItIsGuessed() {
+        val word = KeyWord("en ladeboks", "домашній зарядний пристрій", "Нема такої теми")
+        assertTrue(repo.addKeyWord(word))
         assertEquals(repo.suggestTopic(word.danish, word.ukrainian), repo.progress.value.customWords.single().topic)
     }
 

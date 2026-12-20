@@ -61,11 +61,12 @@ fun ReadingListScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Читання", danish = "Læsning")
         Subtitle("Короткі тексти з життя в Данії: читай, слухай за бажанням і відповідай на питання")
-        // Conversation topics for the oral exam come first: a text, its words and questions to talk about.
+        // Conversation topics for the oral exam come first: a text and its words to read, then, on its own,
+        // «Поговоримо» — pictures and questions to talk about.
         val (topics, others) = texts.withIndex().partition { it.value.isTopic }
         SectionTitle("Теми для розмови")
         Text(
-            "Як на усному іспиті: прочитай текст, вивчи слова й відповідай уголос на питання — з аргументами за і проти",
+            "Тексти до тем усного іспиту: прочитай, вивчи слова й відповідай на питання до тексту",
             color = LocalPalette.current.muted,
             fontSize = 13.sp,
             modifier = Modifier.padding(bottom = 8.dp).testTag("topics-note"),
@@ -73,6 +74,16 @@ fun ReadingListScreen(graph: AppGraph) {
         GroupedList(topics) { (i, t) ->
             val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
             ListRow(t.icon, t.title, t.titleDanish + score, TileColors.reading.first) { graph.navigator.open(Route.Reading(i)) }
+        }
+        SectionTitle("Поговоримо")
+        Text(
+            "Як на усному іспиті: опиши картинки, відповідай уголос на питання екзаменатора й поговори з ШІ",
+            color = LocalPalette.current.muted,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(bottom = 8.dp).testTag("speak-note"),
+        )
+        GroupedList(topics) { (i, t) ->
+            ListRow(t.icon, t.title, "Картинки · ${t.talk.size} питань · розмова з ШІ", TileColors.reading.first) { graph.navigator.open(Route.TopicSpeak(i)) }
         }
         // The learner's level first, then the others.
         val mine = graph.repository.level
@@ -131,7 +142,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
                 )
             }
         }
-        if (text.words.isNotEmpty()) TopicWords(graph, text.words, text.wordTopic)
+        if (text.words.isNotEmpty()) TopicWords(graph, text.words)
         SectionTitle(if (text.isTopic) "Питання до тексту" else "Питання")
         text.questions.forEachIndexed { qi, q ->
             Column(Modifier.padding(bottom = 14.dp)) {
@@ -160,7 +171,6 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
             }
         }
         // A conversation topic goes on to the talk at once: pictures, the examiner's questions and the AI.
-        if (text.isTopic) TalkAbout(graph, index, text)
         if (checked) {
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 SecondaryButton("На головну", Modifier.weight(1f)) { graph.navigator.home() }

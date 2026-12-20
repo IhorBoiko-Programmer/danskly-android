@@ -64,12 +64,16 @@ class GamesScreenTest : UiTest() {
         val uk = board.tiles.filter { !it.danish }
         // A miss first.
         clickTag("tile:${da[0].text}")
+        compose.mainClock.advanceTimeBy(20)
         clickTag("tile:${uk.first { it.pair != da[0].pair }.text}")
+        compose.mainClock.advanceTimeBy(50)
         assertTrue(exists("Пар: 0 з 6 · помилок: 1"))
         assertEquals(da[0].text, speaker.last)
         da.forEach { d ->
             clickTag("tile:${d.text}")
+            compose.mainClock.advanceTimeBy(20)
             clickTag("tile:${uk.first { it.pair == d.pair }.text}")
+            compose.mainClock.advanceTimeBy(20)
         }
         compose.mainClock.advanceTimeBy(2_000)
         assertEquals(listOf("3 с"), texts("game-result"))

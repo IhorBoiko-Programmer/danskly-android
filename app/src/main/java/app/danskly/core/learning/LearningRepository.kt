@@ -13,6 +13,7 @@ import app.danskly.core.model.DailyPlan
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.DayLog
 import app.danskly.core.model.Example
+import app.danskly.core.model.KeyWord
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.model.MistakeEntry
@@ -164,23 +165,28 @@ class LearningRepository(
 
     /** The topic a new word most likely belongs to, or «Мої слова» when none fits clearly. */
     /**
-     * Adds a reading topic's key words to the dictionary to learn with cards and review, nouns with their article
-     * and verbs with "at". Each goes into [topic] (the word topic that fits the text, e.g. «Транспорт»), or, when
-     * that is not a topic of the app, into the topic guessed from the word itself, else "Мої слова". Words already
-     * in the dictionary are skipped. Returns how many were added.
+     * Adds a reading topic's key word to the dictionary to learn with cards and review, a noun with its article
+     * and a verb with "at", into the word topic it fits (or, if that is not a topic of the app, the topic guessed
+     * from the word, else "Мої слова"). False when it is in the dictionary already.
      */
-    fun addTopicWords(words: List<Example>, topic: String = ""): Int = words.count { w ->
+    fun addKeyWord(w: KeyWord): Boolean {
         val kind = CustomWordFactory.detectKind(w.danish) ?: WordKind.OTHER
-        val home = topic.takeIf { t -> content.topics.any { it.name == t } } ?: suggestTopic(w.danish, w.ukrainian)
+        val home = w.topic.takeIf { t -> content.topics.any { it.name == t } } ?: suggestTopic(w.danish, w.ukrainian)
         val made = CustomWordFactory.create(w.danish, w.ukrainian, kind, home) as NewWordResult.Ok
-        addCustomWord(made.word) is AddWordResult.Added
+        return addCustomWord(made.word) is AddWordResult.Added
+    }
+
+    /** Adds every key word of a reading topic, each into its own topic; returns how many were new. */
+    fun addTopicWords(words: List<KeyWord>): Int = words.count { addKeyWord(it) }
+
+    /** The dictionary's word for a key word ("en nøgle" finds "nøgle"), or null when it is not there yet. */
+    fun dictionaryWord(w: KeyWord): Word? {
+        val bare = w.danish.trim().replace(Regex("^(en|et) ", RegexOption.IGNORE_CASE), "")
+        return allWords.firstOrNull { it.danish.equals(bare, ignoreCase = true) }
     }
 
     /** True when every key word of a reading topic is already in the dictionary. */
-    fun hasWords(words: List<Example>): Boolean = words.all { w ->
-        val bare = w.danish.trim().replace(Regex("^(en|et) ", RegexOption.IGNORE_CASE), "")
-        allWords.any { it.danish.equals(bare, ignoreCase = true) }
-    }
+    fun hasWords(words: List<KeyWord>): Boolean = words.all { dictionaryWord(it) != null }
 
     fun suggestTopic(danish: String, ukrainian: String): String = topicGuess.guess(danish, ukrainian) ?: MY_WORDS
 

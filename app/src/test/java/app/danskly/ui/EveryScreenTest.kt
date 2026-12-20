@@ -29,7 +29,7 @@ class EveryScreenTest : UiTest() {
             ExerciseType.entries.map { Route.Exercise(it) } +
             content.reading.indices.map { Route.Reading(it) } +
             listOf(Route.Games) + app.danskly.core.games.GameKind.entries.map { Route.Game(it) } +
-            content.reading.indices.filter { content.reading[it].isTopic }.flatMap { listOf(Route.TopicTalk(it), Route.TopicPictures(it)) } +
+            content.reading.indices.filter { content.reading[it].isTopic }.flatMap { listOf(Route.TopicTalk(it), Route.TopicPictures(it), Route.TopicSpeak(it)) } +
             content.grammar.indices.map { Route.GrammarSection(it) } +
             content.grammar.flatMapIndexed { s, section -> section.rules.indices.map { Route.Rule(s, it) } } +
             content.writingTasks.indices.map { Route.Writing(it) } +

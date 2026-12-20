@@ -30,7 +30,7 @@ class ContentParserTest {
             assertTrue(t.title, t.talk.all { "?" in it.danish && it.ukrainian.isNotBlank() })
             assertTrue(t.title, t.talk.all { it.answer.danish.split(" ").size >= 25 && it.answer.ukrainian.isNotBlank() })
             assertEquals(t.title, 2, t.pictures.size)
-            assertTrue(t.title, content.topics.any { it.name == t.wordTopic })
+            assertTrue(t.title, t.words.all { w -> content.topics.any { it.name == w.topic } })
         }
         assertTrue(content.reading.filterNot { it.isTopic }.all { it.words.isEmpty() && it.pictures.isEmpty() })
         assertEquals(setOf(1, 2, 3), content.reading.map { it.level }.toSet())

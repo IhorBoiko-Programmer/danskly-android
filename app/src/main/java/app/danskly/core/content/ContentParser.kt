@@ -30,6 +30,7 @@ import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
 import app.danskly.core.model.ListenQuestion
 import app.danskly.core.model.Listening
+import app.danskly.core.model.KeyWord
 import app.danskly.core.model.Level
 import app.danskly.core.model.MockExam
 import app.danskly.core.model.NounEntry
@@ -215,10 +216,9 @@ object ContentParser {
         questions = list("questions").map {
             it.obj().let { q -> ReadingQuestion(q.str("question"), q.str("hint"), q.strings("options")) }
         },
-        words = pairs("words"),
+        words = list("words").map { it.obj().let { o -> KeyWord(o.str("da"), o.str("uk"), o.strOrNull("topic").orEmpty()) } },
         talk = list("talk").map { it.obj().let { o -> TalkQuestion(o.str("da"), o.str("uk"), Example(o.str("answer"), o.str("answerUk"))) } },
         pictures = list("pictures").map { it.obj().let { o -> Picture(o.str("emoji"), o.str("da"), o.str("uk")) } },
-        wordTopic = strOrNull("wordTopic").orEmpty(),
     )
 
     private fun JsonValue.Obj.toVerb() =

@@ -6,6 +6,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,8 +35,7 @@ import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.exam.OralExam
-import app.danskly.core.learning.LearningRepository
-import app.danskly.core.model.Example
+import app.danskly.core.model.KeyWord
 import app.danskly.core.model.PictureTalk
 import app.danskly.core.model.ReadingText
 import app.danskly.core.model.TalkQuestion
@@ -105,50 +106,75 @@ fun TopicPicturesScreen(graph: AppGraph, index: Int) {
 }
 
 /**
- * The key words of a topic: Danish, tap 🔊 to hear, Ukrainian under it, and a button that adds them to the
- * word [topic] they fit (e.g. «Транспорт»), to learn with cards and review.
+ * The key words of a topic: Danish, tap 🔊 to hear, Ukrainian under it, and under that its own button that adds
+ * the word to the word topic it fits (e.g. «+ Транспорт»), to learn with cards and review — or where it is now.
  */
 @Composable
-internal fun TopicWords(graph: AppGraph, words: List<Example>, topic: String) {
+internal fun TopicWords(graph: AppGraph, words: List<KeyWord>) {
     val p = LocalPalette.current
-    var added by remember(words) { mutableStateOf<Int?>(null) }
-    val home = topic.ifBlank { LearningRepository.MY_WORDS }
+    val repo = graph.repository
+    // Read so the rows change as soon as a word is added.
+    val progress by repo.progress.collectAsState()
     SectionTitle("Слова до теми")
     Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp), padding = 14.dp) {
         words.forEachIndexed { i, w ->
+            val there = progress.let { repo.dictionaryWord(w) }
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).testTag("topic-word:$i"), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(w.danish, color = p.ink, fontWeight = FontWeight.SemiBold)
                     Text(w.ukrainian, color = p.muted, fontSize = 13.sp)
+                    if (there == null) {
+                        Text(
+                            "+ ${w.topic}",
+                            color = p.accent,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .padding(top = 6.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .border(1.dp, p.accent.copy(alpha = EDGE), RoundedCornerShape(12.dp))
+                                .clickable(role = Role.Button, onClickLabel = "Додати в тему ${w.topic}") { repo.addKeyWord(w) }
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                                .testTag("add-word:$i"),
+                        )
+                    } else {
+                        Text(
+                            if (there.isCustom) "✓ У темі «${there.topic}»" else "✓ Уже є в словнику",
+                            color = p.ok,
+                            fontSize = 13.sp,
+                            modifier = Modifier.padding(top = 6.dp).testTag("word-added:$i"),
+                        )
+                    }
                 }
                 SpeakPair(w.danish)
             }
         }
-        val count = added
-        when {
-            count != null -> Text(
-                if (count > 0) "✓ Додано в тему «$home»: $count — вони будуть у картках і повторенні" else "✓ Ці слова вже є в словнику",
-                color = p.ok,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(top = 10.dp).testTag("words-added"),
-            )
-            graph.repository.hasWords(words) -> Text("✓ Ці слова вже є в словнику", color = p.ok, modifier = Modifier.padding(top = 10.dp).testTag("words-added"))
-            else -> SecondaryButton("⭐ Додати в тему «$home»", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
-                added = graph.repository.addTopicWords(words, topic)
+        if (!repo.hasWords(words)) {
+            SecondaryButton("⭐ Додати всі — кожне у свою тему", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
+                repo.addTopicWords(words)
             }
         }
     }
 }
 
 /**
- * After the questions on the text: the conversation as at the oral exam. A way to the pictures to describe
- * (their own screen), then the examiner's questions, each with a sample answer and a check of the learner's own spoken answer,
- * and at the end a talk with the AI examiner.
+ * «Поговоримо» about a reading topic, its own screen in «Читання»: as at the oral exam, a way to the pictures to
+ * describe, then the examiner's questions, each with a sample answer and a check of the learner's own spoken
+ * answer, and at the end a talk with the AI examiner.
  */
 @Composable
-internal fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
+fun TopicSpeakScreen(graph: AppGraph, index: Int) {
+    val text = graph.repository.content.reading[index]
+    ScreenColumn {
+        LargeTitle("Поговоримо", danish = "Lad os tale")
+        Subtitle("${text.icon} ${text.title}", Modifier.padding(top = 4.dp))
+        TalkAbout(graph, index, text)
+    }
+}
+
+@Composable
+private fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
     val p = LocalPalette.current
-    SectionTitle("Поговоримо")
     Text(
         "Відповідай уголос, 3–4 речення: твоя думка → чому → приклад → а що скажуть інші",
         color = p.muted,
@@ -315,6 +341,7 @@ private fun Phrases(title: String, phrases: List<Pair<String, String>>) {
 }
 
 private const val TINT = 0.07f
+private const val EDGE = 0.5f
 
 /** What the examiner says at the start of the conversation; the AI also gets what the pictures show. */
 private const val PICTURES_TASK = "Se på billederne, og fortæl, hvad du ser."

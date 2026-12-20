@@ -5,6 +5,7 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.result.ActivityResult
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performTextInput
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiErrorKind
@@ -28,23 +29,28 @@ class TopicTalkTest : UiTest() {
     private val topic = texts[index]
 
     private fun openTalk(g: AppGraph = testGraph()) {
-        launch(Route.Reading(index), g)
-        topic.questions.forEach { clickTag("option:${it.options[0]}") }
-        click("Перевірити відповіді")
+        launch(Route.TopicSpeak(index), g)
     }
 
     @Test
-    fun keyWordsGoIntoTheTopicTheyFit() {
+    fun eachKeyWordGoesIntoItsOwnTopic() {
         launch(Route.Reading(index))
-        assertTrue(exists("⭐ Додати в тему «Здоров’я»"))
+        val repo = graph.repository
+        val (known, fresh) = topic.words.withIndex().partition { repo.dictionaryWord(it.value) != null }
+        // "at fejre" is a word of the dictionary already.
+        assertTrue(known.any { it.value.danish == "at fejre" })
+        known.forEach { tag("word-added:${it.index}").assertTextEquals("✓ Уже є в словнику") }
+        val (i, first) = fresh.first()
+        tag("add-word:$i").assertTextEquals("+ ${first.topic}")
+        clickTag("add-word:$i")
+        tag("word-added:$i").assertTextEquals("✓ У темі «${first.topic}»")
+        assertTrue(repo.wordsIn(first.topic).any { it.isCustom })
+        // The rest at once, each into its own topic.
         clickTag("add-topic-words")
-        // "at fejre" is already in the dictionary.
-        assertTrue(exists("✓ Додано в тему «Здоров’я»: 5 — вони будуть у картках і повторенні"))
         assertFalse(has("add-topic-words"))
-        val mine = graph.repository.progress.value.customWords
-        assertEquals(5, mine.size)
-        assertTrue(mine.all { it.topic == "Здоров’я" })
-        assertEquals(5, graph.repository.wordsIn("Здоров’я").count { it.isCustom })
+        fresh.forEach { (n, w) -> tag("word-added:$n").assertTextEquals("✓ У темі «${w.topic}»") }
+        assertEquals(fresh.map { it.value.topic }.toSet(), repo.progress.value.customWords.map { it.topic }.toSet())
+        assertTrue(fresh.map { it.value.topic }.toSet().size > 1)
     }
 
     @Test
@@ -52,8 +58,8 @@ class TopicTalkTest : UiTest() {
         val g = testGraph()
         g.repository.addTopicWords(topic.words)
         launch(Route.Reading(index), g)
-        assertTrue(exists("✓ Ці слова вже є в словнику"))
         assertFalse(has("add-topic-words"))
+        assertFalse(has("add-word:0"))
     }
 
     @Test
@@ -172,7 +178,7 @@ class TopicTalkTest : UiTest() {
         assertTrue(ai.requests.last().single().content.contains("Розмова на тему"))
         assertTrue(exists("Відгук екзаменатора"))
         click("До теми")
-        assertEquals(Route.Reading(index), graph.navigator.current)
+        assertEquals(Route.TopicSpeak(index), graph.navigator.current)
     }
 
     @Test

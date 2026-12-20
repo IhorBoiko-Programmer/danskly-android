@@ -219,19 +219,13 @@ class ScreenshotTest : UiTest() {
     private fun topicIndex() = testGraph().repository.content.reading.indexOfFirst { it.title == "Діти й екрани" }
     @Test fun readingTopic() = shoot("16c_reading_topic", Route.Reading(topicIndex()))
     @Test fun readingTopicWords() = shoot("16d_reading_topic_words", Route.Reading(topicIndex())) { compose.onNodeWithTag("topic-word:5").performScrollTo() }
-    @Test fun readingTalk() = shoot("16e_reading_talk", Route.Reading(topicIndex())) {
-        graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
-        click("Перевірити відповіді")
-        compose.onNodeWithTag("talk:4").performScrollTo()
-    }
+    @Test fun readingTalk() = shoot("16e_reading_talk", Route.TopicSpeak(topicIndex()))
     @Test fun games() = shoot("40_games", Route.Games)
     @Test fun gamePairs() = shoot("41_game_pairs", Route.Game(app.danskly.core.games.GameKind.PAIRS))
     @Test fun gameTrueFalse() = shoot("42_game_truefalse", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE)) { clickTag("game-start") }
     @Test fun gameArticles() = shoot("43_game_articles", Route.Game(app.danskly.core.games.GameKind.ARTICLES)) { clickTag("game-start") }
     @Test fun readingPictures() = shoot("16f_reading_pictures", Route.TopicPictures(topicIndex()))
-    @Test fun readingSample() = shoot("16g_reading_sample", Route.Reading(topicIndex())) {
-        graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
-        click("Перевірити відповіді")
+    @Test fun readingSample() = shoot("16g_reading_sample", Route.TopicSpeak(topicIndex())) {
         clickTag("sample:0")
         clickTag("mine:0")
         tag("my-answer:0").performTextInput("Jeg synes, at børn skal være 12 år.")
