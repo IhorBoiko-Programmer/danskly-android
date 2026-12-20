@@ -258,6 +258,8 @@ class CardsScreenTest : UiTest() {
     fun flipGradeSpeakAndExample() {
         launch(own, ownWord())
         assertTrue(exists("торкнись, щоб побачити переклад"))
+        // The learner's own word has no level pill.
+        assertFalse(has("level:1") || has("level:2") || has("level:3"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
         clickTag("flip-card")
         click("Показати приклад")
@@ -332,8 +334,9 @@ class CardsScreenTest : UiTest() {
     fun shuffleToggle() {
         launch(Route.Cards("Подорожі"))
         val pool = graph.repository.wordsIn("Подорожі")
-        // In order: the topic's first word first.
+        // In order: the topic's first word first, with its level on the card.
         assertEquals(pool[0].danish, graph.openCards.getValue("Подорожі").first)
+        assertTrue(has("level:${pool[0].level}"))
         clickTag("shuffle")
         assertTrue(graph.repository.progress.value.settings.shuffleCards)
         clickTag("shuffle")

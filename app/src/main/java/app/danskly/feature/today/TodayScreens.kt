@@ -234,6 +234,8 @@ fun FlipCard(word: Word, flipped: Boolean, example: LabeledExample? = null, onFl
         contentAlignment = Alignment.Center,
     ) {
         CardSide(visible = !backShowing, Modifier.graphicsLayer { alpha = if (turn.value > HALF_TURN / 2) 0f else 1f }) {
+            // The word's level (A1–A2, A2–B1, B2+) above it; the learner's own words have none.
+            if (!word.isCustom) Box(Modifier.padding(bottom = 12.dp)) { app.danskly.feature.words.LevelPill(word.level) }
             // A long phrase gets a smaller size, so it fits on two lines instead of four.
             val size = if (word.display.length > LONG_PHRASE) 28 else 36
             Text(word.display, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)

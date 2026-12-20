@@ -103,12 +103,13 @@ object ContentParser {
             verbs = forms.list("verbs").map { it.obj().toVerb() }.associateBy { it.infinitive },
             nouns = forms.list("nouns").map { it.obj().toNoun() }.associateBy { it.singular },
             adjectives = forms.list("adjectives").map { it.obj().toAdjective() }.associateBy { it.base },
-            tables = forms.child("tables")?.let { t ->
+            // Content bundled with an older version may have no tables yet.
+            tables = (forms.child("tables") ?: JsonValue.Obj(emptyMap())).let { t ->
                 GrammarTables(
                     t.list("verbs").map { it.obj() }.map { IrregularVerb(it.str("inf"), it.str("present"), it.str("past"), it.str("participle"), it.str("aux"), it.str("uk")) },
                     t.list("adjectives").map { it.obj() }.map { Comparison(it.str("base"), it.str("comparative"), it.str("superlative"), it.str("uk"), it.bool("irregular")) },
                 )
-            } ?: GrammarTables(),
+            },
             alphabet = pronunciation.list("alphabet").map {
                 it.obj().let { o -> Letter(o.str("letter"), o.str("word"), o.str("uk")) }
             },
