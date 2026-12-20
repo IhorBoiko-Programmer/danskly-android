@@ -45,7 +45,7 @@ fun GrammarScreen(graph: AppGraph) {
     val sections = graph.repository.content.grammar
     ScreenColumn {
         LargeTitle("Граматика", danish = "Grammatik")
-        Subtitle("Частини мови")
+        SectionTitle("Таблиці")
         val tables = graph.repository.content.tables
         GroupedList(listOf(0, 1)) { t ->
             if (t == 0) {
@@ -56,7 +56,7 @@ fun GrammarScreen(graph: AppGraph) {
                 }
             }
         }
-        SectionTitle("Розділи")
+        SectionTitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
             ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
         }

@@ -611,6 +611,22 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         }
         // Dots in the theme's colour, like the card's outline.
         WordLevel(progress.boxOf(word), p.accent)
+        // Every word here is learned: say so under the cards, with the topic's test as the next step.
+        if (pool.all { progress.isKnown(it) }) AllLearned(pool.size) { graph.navigator.open(Route.Quiz(topic)) }
+    }
+}
+
+@Composable
+private fun AllLearned(count: Int, onTest: () -> Unit) {
+    val p = LocalPalette.current
+    Glass(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("all-learned"), padding = 18.dp) {
+        Text("🎉", fontSize = 34.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        Text("Усі картки вивчено!", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = p.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+        Text(
+            "Ти знаєш усі $count сл. Можеш повторювати далі або перевірити себе тестом.",
+            color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp),
+        )
+        PrimaryButton("Пройти тест", Modifier.fillMaxWidth(), onClick = onTest)
     }
 }
 

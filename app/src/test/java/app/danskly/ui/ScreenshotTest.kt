@@ -37,6 +37,27 @@ class ScreenshotTest : UiTest() {
         compose.onRoot().captureRoboImage("screenshots/${if (dark) "dark" else "light"}/$name.png")
     }
 
+    /** The look the learner uses (dark, blue), for the screens changed most recently. */
+    private fun mine(name: String, route: Route, prepare: () -> Unit = {}) {
+        val g = testGraph()
+        g.repository.updateSettings { it.copy(accent = app.danskly.core.model.AccentColor.BLUE) }
+        launch(route, g, dark = true)
+        prepare()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/mine/$name.png")
+    }
+
+    @Test fun mineCards() = mine("06_cards", Route.Cards("Подорожі"))
+    @Test fun mineAllLearned() = mine("06b_cards_all_learned", Route.Cards("Подорожі")) {
+        graph.repository.wordsIn("Подорожі").forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { graph.repository.grade(w, true) } }
+    }
+    @Test fun mineGrammar() = mine("17_grammar", Route.Grammar)
+    @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
+    @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)
+    @Test fun mineGrammarVerbs() = mine("18_grammar_verbs", Route.GrammarSection(2))
+    @Test fun mineGames() = mine("40_games", Route.Games)
+    @Test fun mineDictation() = mine("14_ex_dictation", Route.Exercise(ExerciseType.DICTATION))
+
     @Test
     fun intro() {
         compose.mainClock.autoAdvance = false

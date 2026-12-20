@@ -344,6 +344,23 @@ class CardsScreenTest : UiTest() {
     }
 
     @Test
+    fun allLearnedSaysSoAndOffersTheTest() {
+        val g = testGraph()
+        val words = g.repository.wordsIn("Подорожі")
+        words.drop(1).forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { g.repository.grade(w, true) } }
+        repeat(app.danskly.core.model.Progress.KNOWN_BOX - 1) { g.repository.grade(words[0], true) }
+        launch(Route.Cards("Подорожі"), g)
+        // One word is still to learn (the first card): no note yet.
+        assertEquals(words[0].danish, graph.openCards.getValue("Подорожі").first)
+        assertFalse(has("all-learned"))
+        clickTag("flip-card")
+        click("✓ Знаю")
+        assertTrue(exists("Усі картки вивчено!"))
+        click("Пройти тест")
+        assertEquals(Route.Quiz("Подорожі"), graph.navigator.current)
+    }
+
+    @Test
     fun autoSpeakToggle() {
         launch(Route.Cards(null))
         click("Автоозвучення", substring = true)
