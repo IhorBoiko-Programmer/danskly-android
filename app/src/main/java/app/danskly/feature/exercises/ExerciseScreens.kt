@@ -190,7 +190,7 @@ fun OptionButton(text: String, state: OptionState, tag: String = "option:$text",
 /** A session of 10 exercises of one type, then a results screen. Wrong answers go to «Мої помилки». */
 @Composable
 fun ExerciseScreen(graph: AppGraph, type: ExerciseType) {
-    ExerciseRun(graph, start = { ExerciseSession(type, graph.exerciseGenerator()) }, review = false)
+    ExerciseRun(graph, start = { ExerciseSession(type, graph.exerciseGenerator()) }, review = false, daily = true)
 }
 
 /**
@@ -245,9 +245,10 @@ fun RulePracticeScreen(graph: AppGraph, section: Int, rule: Int) {
 /**
  * Runs a session made by [start]. In a [review] of kept mistakes each answer moves the mistake on (or back);
  * otherwise a wrong answer is kept as a new mistake. [onAgain] replaces "start again" on the results screen.
+ * Only a [daily] exercise, finished to its results, ticks «Вправа дня»: a rule's practice or the mistakes do not.
  */
 @Composable
-fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, onAgain: (() -> Unit)? = null) {
+fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, onAgain: (() -> Unit)? = null, daily: Boolean = false) {
     val repo = graph.repository
     var session by remember { mutableStateOf(start()) }
     // ExerciseSession is plain Kotlin; the UI draws an immutable snapshot that is refreshed after every change.
@@ -262,7 +263,7 @@ fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, 
 
     ScreenColumn {
         if (state.isFinished) {
-            LaunchedEffect(session) { repo.markDone(DailyTask.EXERCISE) }
+            if (daily) LaunchedEffect(session) { repo.markDone(DailyTask.EXERCISE) }
             Results(state, againText = if (onAgain == null) "Ще раз" else "До списку", onAgain = onAgain ?: {
                 session = start()
                 state = session.state()

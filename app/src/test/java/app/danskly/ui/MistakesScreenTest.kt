@@ -11,6 +11,7 @@ import app.danskly.core.time.FixedClock
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -67,6 +68,8 @@ class MistakesScreenTest : UiTest() {
         assertTrue(exists("Не зовсім."))
         click("Результат")
         assertTrue(exists("1/2"))
+        // Going over mistakes is not «Вправа дня».
+        assertFalse(app.danskly.core.model.DailyTask.EXERCISE in g.repository.todayLog().done)
         click("До списку")
         // Back to the list: the right one moved on, the wrong one starts again.
         assertTrue(exists("Встав слово · через 3 дн. · ●○○"))
