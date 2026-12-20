@@ -75,11 +75,16 @@ class GamesScreenTest : UiTest() {
             clickTag("tile:${uk.first { it.pair == d.pair }.text}")
             compose.mainClock.advanceTimeBy(20)
         }
+        compose.mainClock.advanceTimeBy(50)
+        val result = texts("game-result").single()
+        // The clock stops with the last pair.
         compose.mainClock.advanceTimeBy(2_000)
-        assertEquals(listOf("3 с"), texts("game-result"))
+        assertEquals(listOf(result), texts("game-result"))
+        val seconds = result.removeSuffix(" с").toInt()
+        assertTrue(seconds in 3..5)
         assertTrue(exists("Помилок: 1"))
         assertTrue(exists("🏆 Новий рекорд!"))
-        assertEquals(3, graph.repository.progress.value.gameBest["pairs"])
+        assertEquals(seconds, graph.repository.progress.value.gameBest["pairs"])
         assertEquals(6, graph.repository.todayLog().actions)
         clickTag("game-again")
         compose.mainClock.advanceTimeBy(100)

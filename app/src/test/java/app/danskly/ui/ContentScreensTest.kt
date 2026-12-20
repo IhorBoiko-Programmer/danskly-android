@@ -86,7 +86,8 @@ class ReadingScreensTest : UiTest() {
         launch(Route.ReadingList)
         assertTrue(exists("Теми для розмови"))
         tag("topics-note").assertExists()
-        click("Діти й екрани")
+        // The first of the two rows with this title: the text (the second one is its «Поговоримо»).
+        compose.onAllNodesWithText("Діти й екрани")[0].performScrollTo().performClick()
         val i = graph.repository.content.reading.indexOfFirst { it.title == "Діти й екрани" }
         assertEquals(Route.Reading(i), graph.navigator.current)
     }
