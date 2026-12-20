@@ -25,6 +25,9 @@ data class Word(
 
     val isVerb: Boolean get() = danish.startsWith("at ")
 
+    /** False for the learner's own word whose level is not known yet ([level] 0). */
+    val hasLevel: Boolean get() = level in Level.entries.map { it.number }
+
     /** The part after "at" for verbs, e.g. "glæde sig" for "at glæde sig". */
     val verbBase: String get() = danish.removePrefix("at ")
 }

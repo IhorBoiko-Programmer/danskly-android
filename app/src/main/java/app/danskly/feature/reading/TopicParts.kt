@@ -110,7 +110,7 @@ fun TopicPicturesScreen(graph: AppGraph, index: Int) {
  * the word to the word topic it fits (e.g. «+ Транспорт»), to learn with cards and review — or where it is now.
  */
 @Composable
-internal fun TopicWords(graph: AppGraph, words: List<KeyWord>) {
+internal fun TopicWords(graph: AppGraph, words: List<KeyWord>, level: Int) {
     val p = LocalPalette.current
     val repo = graph.repository
     // Read so the rows change as soon as a word is added.
@@ -133,7 +133,7 @@ internal fun TopicWords(graph: AppGraph, words: List<KeyWord>) {
                                 .padding(top = 6.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .border(1.dp, p.accent.copy(alpha = EDGE), RoundedCornerShape(12.dp))
-                                .clickable(role = Role.Button, onClickLabel = "Додати в тему ${w.topic}") { repo.addKeyWord(w) }
+                                .clickable(role = Role.Button, onClickLabel = "Додати в тему ${w.topic}") { repo.addKeyWord(w, level) }
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                                 .testTag("add-word:$i"),
                         )
@@ -151,7 +151,7 @@ internal fun TopicWords(graph: AppGraph, words: List<KeyWord>) {
         }
         if (!repo.hasWords(words)) {
             SecondaryButton("⭐ Додати всі — кожне у свою тему", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
-                repo.addTopicWords(words)
+                repo.addTopicWords(words, level)
             }
         }
     }

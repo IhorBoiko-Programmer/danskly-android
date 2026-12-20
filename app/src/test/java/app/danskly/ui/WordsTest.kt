@@ -344,6 +344,24 @@ class CardsScreenTest : UiTest() {
     }
 
     @Test
+    fun ownWordsGetALevelFromTheAi() {
+        launch(Route.Topic(OWN), ownWord())
+        compose.waitForIdle()
+        // The fake AI rates every word B2+: both own words now show the pill, and the list asks no more.
+        assertEquals(listOf(3, 3), graph.repository.progress.value.customWords.map { it.level })
+        assertTrue(has("level:3"))
+        assertTrue(graph.repository.wordsWithoutLevel().isEmpty())
+    }
+
+    @Test
+    fun withoutAnAnswerOwnWordsStayWithoutALevel() {
+        launch(Route.Topic(OWN), ownWord(testGraph(ai = FakeAiClient(error = AiErrorKind.NETWORK))))
+        compose.waitForIdle()
+        assertFalse(has("level:3") || has("level:2") || has("level:1"))
+        assertEquals(2, graph.repository.wordsWithoutLevel().size)
+    }
+
+    @Test
     fun allLearnedSaysSoAndOffersTheTest() {
         val g = testGraph()
         val words = g.repository.wordsIn("Подорожі")

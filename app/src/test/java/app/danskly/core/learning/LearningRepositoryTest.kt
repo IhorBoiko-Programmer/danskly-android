@@ -141,7 +141,7 @@ class LearningRepositoryTest {
         assertTrue(result is AddWordResult.Added)
         assertEquals(LearningRepository.MY_WORDS, repo.topics.first().name)
         assertEquals("⭐", repo.topics.first().icon)
-        assertEquals(listOf(word.copy(isCustom = true)), repo.wordsIn(LearningRepository.MY_WORDS))
+        assertEquals(listOf(word.copy(isCustom = true, level = 0)), repo.wordsIn(LearningRepository.MY_WORDS))
         assertEquals(repo.words.size, repo.wordsIn(null).size)
         repo.addCustomWord(Word("x-ord", "x", "Власна тема"))
         assertEquals("•", repo.topics.first { it.name == "Власна тема" }.icon)
@@ -464,6 +464,24 @@ class LearningRepositoryTest {
         assertTrue(repo.wordsIn("Транспорт").any { it.danish == "ladestander" })
         assertTrue(repo.hasWords(words))
         assertEquals(0, repo.addTopicWords(words))
+    }
+
+    @Test
+    fun ownWordsGetTheirLevelFromTheTextOrLater() {
+        assertTrue(repo.addKeyWord(KeyWord("en ladeboks", "зарядний пристрій", "Транспорт"), level = 3))
+        repo.addCustomWord(Word("skraldespand", "смітник", LearningRepository.MY_WORDS, Article.EN))
+        val (fromText, typed) = repo.progress.value.customWords
+        assertEquals(3, fromText.level)
+        assertTrue(fromText.hasLevel)
+        assertFalse(typed.hasLevel)
+        assertEquals(listOf(typed), repo.wordsWithoutLevel())
+        repo.setLevels(mapOf("skraldespand" to 9))
+        assertEquals(listOf(typed), repo.wordsWithoutLevel())
+        repo.setLevels(mapOf("skraldespand" to 1, "nope" to 2))
+        assertTrue(repo.wordsWithoutLevel().isEmpty())
+        // Kept after a restart, and an unknown level stays unknown.
+        val again = LearningRepository(TestContent.content, store, clock).progress.value.customWords
+        assertEquals(listOf(3, 1), again.map { it.level })
     }
 
     @Test

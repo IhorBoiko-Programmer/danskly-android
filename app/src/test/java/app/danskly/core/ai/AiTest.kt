@@ -7,6 +7,7 @@ import app.danskly.core.model.Word
 import app.danskly.core.model.WritingTask
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -110,6 +111,14 @@ class AiTasksTest {
         assertTrue(check.content.startsWith(AiTasks.TEACHER))
         assertTrue(check.content.endsWith("Питання: Hvad synes du?\nВідповідь студента: Jeg synes godt om det."))
         assertEquals(4, AiTasks.chatStarters.size)
+    }
+
+    @Test
+    fun levelsAreAskedPerWordAndRead() {
+        val prompt = AiTasks.levelsPrompt(listOf(Word("afsnit", "випуск", "T", Article.ET)))
+        assertTrue(prompt.contains("\n- afsnit (випуск)"))
+        assertEquals(mapOf("afsnit" to 2), AiTasks.parseLevels("{\"afsnit\": 2, \"x\": \"high\"}"))
+        assertEquals(AiErrorKind.BAD_RESPONSE, assertThrows(AiException::class.java) { AiTasks.parseLevels("[1]") }.kind)
     }
 
     @Test

@@ -54,7 +54,7 @@ object ProgressCodec {
             "quizCorrect" to p.quizCorrect,
             "quizTotal" to p.quizTotal,
             "reading" to p.readingScores.mapKeys { it.key.toString() },
-            "custom" to p.customWords.map { json("da" to it.danish, "uk" to it.ukrainian, "topic" to it.topic, "article" to it.article?.text) },
+            "custom" to p.customWords.map { json("da" to it.danish, "uk" to it.ukrainian, "topic" to it.topic, "article" to it.article?.text, "level" to it.level.takeIf { _ -> it.hasLevel }) },
             "details" to p.wordDetails.mapValues { (_, d) -> encodeDetails(d) },
             "examples" to p.exampleSentences.mapValues { (_, e) -> json("da" to e.danish, "uk" to e.ukrainian) },
             "history" to p.history,
@@ -128,7 +128,7 @@ object ProgressCodec {
             quizTotal = o.int("quizTotal"),
             readingScores = scores(o.child("reading")),
             customWords = o.list("custom").map { it.obj() }.map {
-                Word(it.str("da"), it.str("uk"), it.str("topic"), Article.fromText(it.strOrNull("article")), isCustom = true)
+                Word(it.str("da"), it.str("uk"), it.str("topic"), Article.fromText(it.strOrNull("article")), isCustom = true, level = it.int("level", 0))
             },
             wordDetails = o.child("details")?.fields.orEmpty().mapValues { (_, v) -> decodeDetails(v.obj()) },
             exampleSentences = o.child("examples")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { Example(it.str("da"), it.str("uk")) } },

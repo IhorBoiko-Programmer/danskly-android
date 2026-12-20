@@ -102,6 +102,9 @@ class FakeAiClient(
         fun smart() = FakeAiClient(reply = { prompt ->
             when {
                 prompt.contains("словникову статтю") -> DETAILS_JSON
+                // Every listed word gets level 3 (B2+), so a test can see the pill appear.
+                prompt.contains("Визнач рівень") -> prompt.lines().filter { it.startsWith("- ") }
+                    .joinToString(",", "{", "}") { "\"" + it.removePrefix("- ").substringBefore(" (") + "\":3" }
                 prompt.contains("розпізнаний з фото") -> FakeTextReader.SAMPLE
                 prompt.contains("вибрав із данського тексту") -> """["en beboer|мешканець","en ulejlighed|незручність","at lukke|закривати"]"""
                 prompt.contains("8 нових данських слів і 4 корисні вирази") -> """["en billetautomat|квитковий автомат","Hvor ligger gaten?|Де вихід на посадку?"]"""

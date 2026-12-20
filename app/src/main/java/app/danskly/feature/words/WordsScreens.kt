@@ -174,7 +174,7 @@ private fun TopicCount(known: Int, words: List<Word>) {
             Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
                 if (total > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(known / total.toFloat()).clip(RoundedCornerShape(50)).background(p.accent))
             }
-            val levels = words.filterNot { it.isCustom }.groupingBy { it.level }.eachCount().toSortedMap()
+            val levels = words.filter { it.hasLevel }.groupingBy { it.level }.eachCount().toSortedMap()
             if (levels.size > 1) {
                 Row(Modifier.padding(top = 14.dp).testTag("topic-levels"), verticalAlignment = Alignment.CenterVertically) {
                     levels.entries.forEachIndexed { i, (level, count) ->
@@ -375,6 +375,18 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     // Read here, not only inside the list, so words added or deleted show up at once.
     val words = remember(progress) { repo.wordsIn(topic) }
     var toDelete by remember { mutableStateOf<Word?>(null) }
+    // The learner's own words get their level from the AI, a batch at a time; without a server they simply have none.
+    val unleveled = remember(progress) { repo.wordsWithoutLevel().map { it.danish } }
+    if (unleveled.isNotEmpty() && graph.isAiConfigured) {
+        LaunchedEffect(unleveled) {
+            try {
+                val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.levelsPrompt(repo.wordsWithoutLevel()))), json = true)
+                repo.setLevels(AiTasks.parseLevels(reply.text))
+            } catch (ignored: AiException) {
+                // No level this time; the next visit asks again.
+            }
+        }
+    }
 
     val list = rememberKeptList()
     // The large title is the first item: once it has scrolled away, the top bar shows the small one.
@@ -512,7 +524,7 @@ private fun WordRow(word: Word, progress: Progress, onDelete: (() -> Unit)? = nu
             }
         }
         // The level of a built-in word; the learner's own words have none.
-        if (!word.isCustom) LevelPill(word.level)
+        if (word.hasLevel) LevelPill(word.level)
         Spacer(Modifier.width(6.dp))
         SpeakButton(word.display)
         onDelete?.let { DeleteButton(word, it) }

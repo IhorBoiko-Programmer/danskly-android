@@ -189,6 +189,17 @@ object AiTasks {
         }
     }
 
+    /** Asks for the level of each of [words]: 1 = A1–A2, 2 = A2–B1, 3 = B2+. One word per line, «- danish». */
+    fun levelsPrompt(words: List<Word>): String =
+        "$TEACHER\nВизнач рівень кожного данського слова чи виразу: 1 — A1–A2 (найчастіші, побутові), 2 — A2–B1, 3 — B2+ (рідкісні, абстрактні, фахові). " +
+            "Поверни ЛИШЕ JSON-об’єкт {\"слово точно як у списку\": рівень}.\n" + words.joinToString("\n") { "- ${it.danish} (${it.ukrainian})" } + JSON_ONLY
+
+    /** The levels from [levelsPrompt]'s reply, by word; a reply that is not an object is an error. */
+    fun parseLevels(reply: String): Map<String, Int> {
+        val obj = AiText.parseJsonLoose(reply) as? JsonValue.Obj ?: throw AiException(AiErrorKind.BAD_RESPONSE)
+        return obj.fields.mapNotNull { (k, v) -> (v as? JsonValue.Num)?.value?.toInt()?.let { k to it } }.toMap()
+    }
+
     fun examplePrompt(word: Word): String =
         "Склади одне коротке речення данською (рівень A2–B1) зі словом «${word.display}» і дай його переклад українською. " +
             "Поверни ЛИШЕ JSON {\"da\":\"...\",\"uk\":\"...\"}$JSON_ONLY"

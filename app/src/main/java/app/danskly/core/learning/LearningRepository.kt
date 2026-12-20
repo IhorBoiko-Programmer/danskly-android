@@ -156,13 +156,14 @@ class LearningRepository(
 
     fun findWord(danish: String): Word? = allWords.firstOrNull { it.danish == danish }
 
-    fun addCustomWord(word: Word): AddWordResult {
+    /** Adds the learner's own word; [level] 0 means not known yet (the AI is asked later, see [wordsWithoutLevel]). */
+    fun addCustomWord(word: Word, level: Int = 0): AddWordResult {
         allWords.firstOrNull { it.danish.equals(word.danish, ignoreCase = true) }?.let { found ->
             // Adding a word the learner deleted earlier brings it back.
             update { it.copy(removedWords = it.removedWords - found.danish) }
             return AddWordResult.Duplicate(found)
         }
-        val added = word.copy(isCustom = true)
+        val added = word.copy(isCustom = true, level = level)
         update { it.copy(customWords = it.customWords + added) }
         return AddWordResult.Added(added)
     }
@@ -187,15 +188,23 @@ class LearningRepository(
      * and a verb with "at", into the word topic it fits (or, if that is not a topic of the app, the topic guessed
      * from the word, else "Мої слова"). False when it is in the dictionary already.
      */
-    fun addKeyWord(w: KeyWord): Boolean {
+    fun addKeyWord(w: KeyWord, level: Int = 0): Boolean {
         val kind = CustomWordFactory.detectKind(w.danish) ?: WordKind.OTHER
         val home = w.topic.takeIf { t -> content.topics.any { it.name == t } } ?: suggestTopic(w.danish, w.ukrainian)
         val made = CustomWordFactory.create(w.danish, w.ukrainian, kind, home) as NewWordResult.Ok
-        return addCustomWord(made.word) is AddWordResult.Added
+        return addCustomWord(made.word, level) is AddWordResult.Added
     }
 
-    /** Adds every key word of a reading topic, each into its own topic; returns how many were new. */
-    fun addTopicWords(words: List<KeyWord>): Int = words.count { addKeyWord(it) }
+    /** Adds every key word of a reading topic (of [level]), each into its own topic; returns how many were new. */
+    fun addTopicWords(words: List<KeyWord>, level: Int = 0): Int = words.count { addKeyWord(it, level) }
+
+    /** The learner's own words whose level is not known yet, at most [MAX_LEVEL_CHECK] at a time. */
+    fun wordsWithoutLevel(): List<Word> = current.customWords.filterNot { it.hasLevel }.take(MAX_LEVEL_CHECK)
+
+    /** Levels for the learner's own words, by Danish form; anything not 1–3 is left out. */
+    fun setLevels(levels: Map<String, Int>) = update { p ->
+        p.copy(customWords = p.customWords.map { w -> levels[w.danish]?.takeIf { it in 1..Level.entries.size }?.let { w.copy(level = it) } ?: w })
+    }
 
     /** The dictionary's word for a key word ("en nøgle" finds "nøgle"), or null when it is not there yet. */
     fun dictionaryWord(w: KeyWord): Word? {
@@ -507,6 +516,7 @@ class LearningRepository(
 
     companion object {
         const val MY_WORDS = "Мої слова"
+        const val MAX_LEVEL_CHECK = 40
         const val MY_WORDS_ICON = "⭐"
         const val NEW_WORDS_PER_DAY = 10
         /** At most this many due words in one day's review; the rest wait for the next days. */
