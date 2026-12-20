@@ -25,7 +25,8 @@
       ]
      }
     ],
-    "da": "Køn: en eller et"
+    "da": "Køn: en eller et",
+    "level": 1
    },
    {
     "title": "Означена форма",
@@ -44,7 +45,8 @@
       "uk": "дівчина → ця дівчина"
      }
     ],
-    "da": "Bestemt form"
+    "da": "Bestemt form",
+    "level": 1
    },
    {
     "title": "Множина",
@@ -67,7 +69,8 @@
       "uk": "вчитель → вчителі"
      }
     ],
-    "da": "Flertal"
+    "da": "Flertal",
+    "level": 1
    },
    {
     "title": "Присвійний -s",
@@ -82,7 +85,8 @@
       "uk": "будинок мого друга"
      }
     ],
-    "da": "Ejefald med -s"
+    "da": "Ejefald med -s",
+    "level": 1
    },
    {
     "title": "Неправильна множина",
@@ -134,7 +138,8 @@
       ]
      }
     ],
-    "da": "Uregelmæssigt flertal"
+    "da": "Uregelmæssigt flertal",
+    "level": 2
    },
    {
     "title": "Складні слова",
@@ -168,7 +173,8 @@
       ]
      }
     ],
-    "da": "Sammensatte ord"
+    "da": "Sammensatte ord",
+    "level": 2
    },
    {
     "title": "Незлічувані іменники",
@@ -202,7 +208,8 @@
       ]
      }
     ],
-    "da": "Utællelige navneord"
+    "da": "Utællelige navneord",
+    "level": 2
    },
    {
     "title": "Означена множина: -ne, -ene",
@@ -221,7 +228,8 @@
       "uk": "діти → ці діти"
      }
     ],
-    "da": "Bestemt flertal: -ne, -ene"
+    "da": "Bestemt flertal: -ne, -ene",
+    "level": 2
    },
    {
     "title": "Прикметник перед іменником: den, det, de",
@@ -255,7 +263,8 @@
       ]
      }
     ],
-    "da": "Tillægsord foran navneord: den, det, de"
+    "da": "Tillægsord foran navneord: den, det, de",
+    "level": 2
    },
    {
     "title": "Суфікси -ing, -hed, -else, -skab",
@@ -278,7 +287,103 @@
       "uk": "дружба"
      }
     ],
-    "da": "Endelser: -ing, -hed, -else, -skab"
+    "da": "Endelser: -ing, -hed, -else, -skab",
+    "level": 3
+   },
+   {
+    "title": "Країна, мова, людина",
+    "da": "Land, sprog og person",
+    "level": 1,
+    "body": "Країна пишеться з великої літери, а мова й прикметник — з малої: Danmark — dansk — en dansker. Людина: en dansker, en ukrainer, en tysker; у множині -e: danskere, ukrainere.",
+    "examples": [
+     {
+      "da": "Jeg kommer fra Ukraine og taler *ukrainsk*.",
+      "uk": "Я з України й говорю українською.",
+      "wrong": [
+       "Ukrainsk",
+       "ukrainer",
+       "ukraine"
+      ]
+     },
+     {
+      "da": "Min nabo er *dansker*.",
+      "uk": "Мій сусід — данець.",
+      "wrong": [
+       "Danmark",
+       "danskere",
+       "danske"
+      ]
+     },
+     {
+      "da": "Der bor mange *ukrainere* i Danmark.",
+      "uk": "У Данії живе багато українців.",
+      "wrong": [
+       "ukrainer",
+       "ukrainsk",
+       "ukrainerne"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Професія без артикля",
+    "da": "Erhverv uden artikel",
+    "level": 1,
+    "body": "Після være і blive професію, національність і релігію кажуть без артикля: Jeg er lærer (не en lærer). Артикль з’являється, коли є прикметник: Hun er en god lærer.",
+    "examples": [
+     {
+      "da": "Min mor er *sygeplejerske*.",
+      "uk": "Моя мама — медсестра.",
+      "wrong": [
+       "en sygeplejerske",
+       "sygeplejersken",
+       "et sygeplejerske"
+      ]
+     },
+     {
+      "da": "Han vil gerne blive *kok*.",
+      "uk": "Він хоче стати кухарем.",
+      "wrong": [
+       "en kok",
+       "kokken",
+       "koks"
+      ]
+     },
+     {
+      "da": "Hun er en dygtig læge.",
+      "uk": "Вона вправна лікарка."
+     }
+    ]
+   },
+   {
+    "title": "Іменник після en/et: кількість і міри",
+    "da": "Mængder og mål",
+    "level": 2,
+    "body": "Після слів кількості й міри іменник стоїть без прийменника af, як в українському «склянка води»: en kop kaffe, et glas vand, to kilo kartofler. Af — тільки перед означеним словом: en kop af den gode kaffe.",
+    "examples": [
+     {
+      "da": "Kan jeg få et glas *vand*?",
+      "uk": "Можна склянку води?",
+      "wrong": [
+       "af vand",
+       "vandet",
+       "vande"
+      ]
+     },
+     {
+      "da": "Jeg køber to kilo *kartofler*.",
+      "uk": "Я купую два кілограми картоплі.",
+      "wrong": [
+       "af kartofler",
+       "kartoflerne",
+       "kartoffel"
+      ]
+     },
+     {
+      "da": "En kop af den gode kaffe, tak.",
+      "uk": "Чашку тієї доброї кави, будь ласка."
+     }
+    ]
    }
   ],
   "da": "Navneord"
@@ -319,7 +424,8 @@
       ]
      }
     ],
-    "da": "Personlige stedord"
+    "da": "Personlige stedord",
+    "level": 1
    },
    {
     "title": "Присвійні",
@@ -343,7 +449,8 @@
       "uk": "наша квартира"
      }
     ],
-    "da": "Ejestedord"
+    "da": "Ejestedord",
+    "level": 1
    },
    {
     "title": "Свій: sin/sit/sine",
@@ -368,7 +475,8 @@
       ]
      }
     ],
-    "da": "Tilbagevisende ejestedord: sin, sit, sine"
+    "da": "Tilbagevisende ejestedord: sin, sit, sine",
+    "level": 2
    },
    {
     "title": "Питальні й вказівні",
@@ -393,7 +501,8 @@
       ]
      }
     ],
-    "da": "Spørgende og påpegende stedord"
+    "da": "Spørgende og påpegende stedord",
+    "level": 1
    },
    {
     "title": "Зворотний sig",
@@ -418,7 +527,8 @@
       ]
      }
     ],
-    "da": "Refleksivt stedord: sig"
+    "da": "Refleksivt stedord: sig",
+    "level": 2
    },
    {
     "title": "Відносні som і der",
@@ -447,7 +557,8 @@
       "uk": "Книга, яку я читаю, добра."
      }
     ],
-    "da": "Henførende stedord: som og der"
+    "da": "Henførende stedord: som og der",
+    "level": 2
    },
    {
     "title": "Неозначені займенники",
@@ -499,7 +610,8 @@
       ]
      }
     ],
-    "da": "Ubestemte stedord"
+    "da": "Ubestemte stedord",
+    "level": 2
    },
    {
     "title": "Безособове man",
@@ -524,7 +636,8 @@
       ]
      }
     ],
-    "da": "Det upersonlige man"
+    "da": "Det upersonlige man",
+    "level": 2
    },
    {
     "title": "Формальні det і der",
@@ -562,7 +675,8 @@
       ]
      }
     ],
-    "da": "Formelt grundled: det og der"
+    "da": "Formelt grundled: det og der",
+    "level": 2
    },
    {
     "title": "hinanden — один одного",
@@ -587,7 +701,8 @@
       ]
      }
     ],
-    "da": "Gensidigt stedord: hinanden"
+    "da": "Gensidigt stedord: hinanden",
+    "level": 2
    },
    {
     "title": "selv — сам, навіть",
@@ -612,7 +727,8 @@
       ]
      }
     ],
-    "da": "selv"
+    "da": "selv",
+    "level": 2
    },
    {
     "title": "begge, hver, hele",
@@ -646,7 +762,78 @@
       ]
      }
     ],
-    "da": "begge, hver, hele"
+    "da": "begge, hver, hele",
+    "level": 2
+   },
+   {
+    "title": "Займенник після прийменника",
+    "da": "Pronomen efter præposition",
+    "level": 1,
+    "body": "Після прийменника займенник стоїть у формі додатка: til mig, med dig, hos ham, fra hende, for os, til jer, med dem. Не «til jeg» і не «med de».",
+    "examples": [
+     {
+      "da": "Kommer du med *mig*?",
+      "uk": "Підеш зі мною?",
+      "wrong": [
+       "jeg",
+       "min",
+       "mit"
+      ]
+     },
+     {
+      "da": "Jeg har købt en gave til *hende*.",
+      "uk": "Я купив їй подарунок.",
+      "wrong": [
+       "hun",
+       "hendes",
+       "sin"
+      ]
+     },
+     {
+      "da": "Vi spiser hos *dem* i aften.",
+      "uk": "Ми вечеряємо в них сьогодні.",
+      "wrong": [
+       "de",
+       "deres",
+       "sig"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "nogen, nogle, ingen",
+    "da": "nogen, nogle, ingen",
+    "level": 2,
+    "body": "Nogle — «кілька, деякі» у ствердженні: Jeg har nogle spørgsmål. Nogen — «хтось, якісь» у питанні й запереченні: Er der nogen hjemme? Ingen / intet — «жоден, ніхто, ніщо»: Der er ingen mælk.",
+    "examples": [
+     {
+      "da": "Er der *nogen* hjemme?",
+      "uk": "Є хтось удома?",
+      "wrong": [
+       "nogle",
+       "hvem",
+       "nogens"
+      ]
+     },
+     {
+      "da": "Jeg har *nogle* spørgsmål.",
+      "uk": "У мене є кілька питань.",
+      "wrong": [
+       "noget",
+       "ingenting",
+       "nogens"
+      ]
+     },
+     {
+      "da": "Der er *ingen* mælk i køleskabet.",
+      "uk": "У холодильнику немає молока.",
+      "wrong": [
+       "ingenting",
+       "nogle",
+       "inden"
+      ]
+     }
+    ]
    }
   ],
   "da": "Stedord"
@@ -672,7 +859,8 @@
       "uk": "їсти → вони їдять"
      }
     ],
-    "da": "Nutid"
+    "da": "Nutid",
+    "level": 1
    },
    {
     "title": "Минулий час",
@@ -696,7 +884,8 @@
       ]
      }
     ],
-    "da": "Datid"
+    "da": "Datid",
+    "level": 1
    },
    {
     "title": "Перфект: har/er + дієприкметник",
@@ -730,7 +919,8 @@
       ]
      }
     ],
-    "da": "Førnutid: har/er + kort tillægsform"
+    "da": "Førnutid: har/er + kort tillægsform",
+    "level": 2
    },
    {
     "title": "Неправильні дієслова",
@@ -777,7 +967,8 @@
       "uk": "пити"
      }
     ],
-    "da": "Uregelmæssige udsagnsord"
+    "da": "Uregelmæssige udsagnsord",
+    "level": 2
    },
    {
     "title": "Модальні дієслова",
@@ -820,7 +1011,8 @@
       ]
      }
     ],
-    "da": "Modalverber"
+    "da": "Modalverber",
+    "level": 1
    },
    {
     "title": "Майбутнє",
@@ -854,7 +1046,8 @@
       ]
      }
     ],
-    "da": "Fremtid"
+    "da": "Fremtid",
+    "level": 2
    },
    {
     "title": "Наказовий спосіб",
@@ -883,7 +1076,8 @@
       ]
      }
     ],
-    "da": "Bydeform"
+    "da": "Bydeform",
+    "level": 1
    },
    {
     "title": "Пасив",
@@ -908,7 +1102,8 @@
       ]
      }
     ],
-    "da": "Passiv"
+    "da": "Passiv",
+    "level": 3
    },
    {
     "title": "Плюсквамперфект",
@@ -933,7 +1128,8 @@
       ]
      }
     ],
-    "da": "Førdatid"
+    "da": "Førdatid",
+    "level": 3
    },
    {
     "title": "Дієслова на -s",
@@ -967,7 +1163,8 @@
       ]
      }
     ],
-    "da": "Udsagnsord på -s"
+    "da": "Udsagnsord på -s",
+    "level": 3
    },
    {
     "title": "Зворотні дієслова",
@@ -1010,7 +1207,8 @@
       ]
      }
     ],
-    "da": "Refleksive udsagnsord"
+    "da": "Refleksive udsagnsord",
+    "level": 2
    },
    {
     "title": "Дієслова з часткою",
@@ -1053,7 +1251,8 @@
       ]
      }
     ],
-    "da": "Udsagnsord med biord (står op, tager med)"
+    "da": "Udsagnsord med biord (står op, tager med)",
+    "level": 2
    },
    {
     "title": "Дія в процесі",
@@ -1087,7 +1286,8 @@
       ]
      }
     ],
-    "da": "Handling i gang: sidder og læser"
+    "da": "Handling i gang: sidder og læser",
+    "level": 2
    },
    {
     "title": "Звичка й щойно",
@@ -1121,7 +1321,8 @@
       ]
      }
     ],
-    "da": "Vane og lige: plejer, har lige"
+    "da": "Vane og lige: plejer, har lige",
+    "level": 2
    },
    {
     "title": "Умовний спосіб",
@@ -1155,7 +1356,8 @@
       ]
      }
     ],
-    "da": "Betinget form: ville, kunne, hvis"
+    "da": "Betinget form: ville, kunne, hvis",
+    "level": 3
    },
    {
     "title": "Модальні в минулому",
@@ -1189,7 +1391,8 @@
       ]
      }
     ],
-    "da": "Modalverber i datid"
+    "da": "Modalverber i datid",
+    "level": 3
    },
    {
     "title": "Інфінітив з at і без at",
@@ -1223,7 +1426,8 @@
       ]
      }
     ],
-    "da": "Navneform med og uden at"
+    "da": "Navneform med og uden at",
+    "level": 2
    },
    {
     "title": "Непряма мова",
@@ -1248,7 +1452,8 @@
       ]
      }
     ],
-    "da": "Indirekte tale"
+    "da": "Indirekte tale",
+    "level": 3
    },
    {
     "title": "Дієприкметник на -ende",
@@ -1273,7 +1478,8 @@
       ]
      }
     ],
-    "da": "Lang tillægsform: -ende"
+    "da": "Lang tillægsform: -ende",
+    "level": 3
    },
    {
     "title": "Як справи: at have det",
@@ -1307,7 +1513,8 @@
       ]
      }
     ],
-    "da": "at have det godt"
+    "da": "at have det godt",
+    "level": 1
    },
    {
     "title": "Ще неправильні дієслова",
@@ -1362,7 +1569,8 @@
       "uk": "знати"
      }
     ],
-    "da": "Flere uregelmæssige udsagnsord"
+    "da": "Flere uregelmæssige udsagnsord",
+    "level": 2
    },
    {
     "title": "Перфект з er: рух і зміна",
@@ -1396,7 +1604,8 @@
       ]
      }
     ],
-    "da": "Førnutid med er: bevægelse og forandring"
+    "da": "Førnutid med er: bevægelse og forandring",
+    "level": 2
    },
    {
     "title": "Пасив з blive",
@@ -1430,7 +1639,8 @@
       ]
      }
     ],
-    "da": "Passiv med blive"
+    "da": "Passiv med blive",
+    "level": 3
    },
    {
     "title": "ligge/lægge, sidde/sætte, stå/stille",
@@ -1473,7 +1683,8 @@
       ]
      }
     ],
-    "da": "At være et sted eller at flytte noget"
+    "da": "At være et sted eller at flytte noget",
+    "level": 2
    },
    {
     "title": "kan lide, har lyst til, har brug for",
@@ -1507,7 +1718,8 @@
       ]
      }
     ],
-    "da": "Lyst og behov"
+    "da": "Lyst og behov",
+    "level": 1
    },
    {
     "title": "skulle: план і обов’язок",
@@ -1541,7 +1753,8 @@
       ]
      }
     ],
-    "da": "skulle: plan og pligt"
+    "da": "skulle: plan og pligt",
+    "level": 2
    },
    {
     "title": "Дієприкметник як прикметник",
@@ -1575,7 +1788,98 @@
       ]
      }
     ],
-    "da": "Tillægsform som tillægsord"
+    "da": "Tillægsform som tillægsord",
+    "level": 3
+   },
+   {
+    "title": "blive: ставати й лишатися",
+    "da": "blive: at blive og forblive",
+    "level": 2,
+    "body": "Blive має два головні значення: «ставати» (Han blev læge — він став лікарем; Det bliver koldt — стає холодно) і «лишатися» (Jeg bliver hjemme — я лишаюся вдома). Минулий час — blev, перфект — er blevet.",
+    "examples": [
+     {
+      "da": "Det *bliver* koldt i aften.",
+      "uk": "Увечері стане холодно.",
+      "wrong": [
+       "bliv",
+       "får",
+       "gør"
+      ]
+     },
+     {
+      "da": "Hun *blev* sygeplejerske for to år siden.",
+      "uk": "Вона стала медсестрою два роки тому.",
+      "wrong": [
+       "blive",
+       "bliver",
+       "har blevet"
+      ]
+     },
+     {
+      "da": "Jeg bliver hjemme i dag, fordi jeg er syg.",
+      "uk": "Я лишаюся вдома сьогодні, бо хворію."
+     }
+    ]
+   },
+   {
+    "title": "få: отримати, мати, встигнути",
+    "da": "få: at modtage og andre betydninger",
+    "level": 2,
+    "body": "Få — частотне дієслово з кількома значеннями: отримати (Jeg fik en gave), «на обід буде» (Vi får fisk i aften), встигнути чи вдатися (Jeg fik ikke tid), «попросити» в кафе (Kan jeg få en kaffe?). Минулий — fik, перфект — har fået.",
+    "examples": [
+     {
+      "da": "Jeg *fik* et brev fra kommunen i går.",
+      "uk": "Учора я отримав лист від комуни.",
+      "wrong": [
+       "får",
+       "fået",
+       "fåede"
+      ]
+     },
+     {
+      "da": "Kan jeg *få* regningen?",
+      "uk": "Можна рахунок?",
+      "wrong": [
+       "have",
+       "gøre",
+       "give"
+      ]
+     },
+     {
+      "da": "Vi får fisk til middag i aften.",
+      "uk": "Сьогодні на вечерю в нас риба."
+     }
+    ]
+   },
+   {
+    "title": "Теперішній час про майбутнє",
+    "da": "Nutid om fremtid",
+    "level": 1,
+    "body": "Коли зрозуміло, що мова про майбутнє (є слово часу або план), данці часто кажуть просто теперішній час: I morgen rejser jeg til Aarhus. Так звучить природніше, ніж vil або skal в кожному реченні.",
+    "examples": [
+     {
+      "da": "I morgen *rejser* jeg til Aarhus.",
+      "uk": "Завтра я їду до Орхуса.",
+      "wrong": [
+       "rejste",
+       "rejse",
+       "har rejst"
+      ]
+     },
+     {
+      "da": "Vi *ses* på mandag!",
+      "uk": "Побачимося в понеділок!",
+      "wrong": [
+       "så",
+       "set",
+       "sås"
+      ]
+     },
+     {
+      "da": "Toget kører klokken otte.",
+      "uk": "Потяг відходить о восьмій."
+     }
+    ]
    }
   ],
   "da": "Udsagnsord"
@@ -1611,7 +1915,8 @@
       "uk": "великі міста"
      }
     ],
-    "da": "Bøjning efter køn og tal"
+    "da": "Bøjning efter køn og tal",
+    "level": 1
    },
    {
     "title": "Означена форма",
@@ -1645,7 +1950,8 @@
       ]
      }
     ],
-    "da": "Bestemt form"
+    "da": "Bestemt form",
+    "level": 1
    },
    {
     "title": "Ступені порівняння",
@@ -1668,7 +1974,8 @@
       "uk": "малий – менший – найменший"
      }
     ],
-    "da": "Gradbøjning"
+    "da": "Gradbøjning",
+    "level": 2
    },
    {
     "title": "Незмінні прикметники",
@@ -1706,7 +2013,8 @@
       ]
      }
     ],
-    "da": "Ubøjelige tillægsord"
+    "da": "Ubøjelige tillægsord",
+    "level": 2
    },
    {
     "title": "lille і små",
@@ -1735,7 +2043,8 @@
       ]
      }
     ],
-    "da": "lille og små"
+    "da": "lille og små",
+    "level": 2
    },
    {
     "title": "egen, eget, egne",
@@ -1769,7 +2078,8 @@
       ]
      }
     ],
-    "da": "egen, eget, egne"
+    "da": "egen, eget, egne",
+    "level": 2
    },
    {
     "title": "Прислівник з прикметника",
@@ -1794,7 +2104,8 @@
       ]
      }
     ],
-    "da": "Biord af tillægsord: -t"
+    "da": "Biord af tillægsord: -t",
+    "level": 2
    },
    {
     "title": "Порівняння: end, som, mere",
@@ -1828,7 +2139,8 @@
       ]
      }
     ],
-    "da": "Sammenligning: end, som, mere"
+    "da": "Sammenligning: end, som, mere",
+    "level": 2
    },
    {
     "title": "Прикметник після er",
@@ -1847,7 +2159,8 @@
       "uk": "Їжа смачна."
      }
     ],
-    "da": "Tillægsord efter er"
+    "da": "Tillægsord efter er",
+    "level": 1
    },
    {
     "title": "mange/meget, få/lidt",
@@ -1881,7 +2194,68 @@
       ]
      }
     ],
-    "da": "Mængde: mange, meget, få, lidt"
+    "da": "Mængde: mange, meget, få, lidt",
+    "level": 1
+   },
+   {
+    "title": "Прикметник як іменник",
+    "da": "Adjektiv som substantiv",
+    "level": 2,
+    "body": "Прикметник у означеній формі може означати людей: den gamle — старий (чоловік), de unge — молодь, de syge — хворі, de ældre — літні люди. Без іменника, але з den/de.",
+    "examples": [
+     {
+      "da": "*De unge* drikker mindre end før.",
+      "uk": "Молодь п’є менше, ніж раніше.",
+      "wrong": [
+       "De ung",
+       "Det unge",
+       "De unges"
+      ]
+     },
+     {
+      "da": "Vi skal hjælpe *de ældre*.",
+      "uk": "Ми маємо допомагати літнім людям.",
+      "wrong": [
+       "den ældre",
+       "dem ældre",
+       "det ældre"
+      ]
+     },
+     {
+      "da": "Den gamle sidder på bænken.",
+      "uk": "Старий сидить на лавці."
+     }
+    ]
+   },
+   {
+    "title": "Прикметник у множині й означеній формі: -e",
+    "da": "Endelsen -e",
+    "level": 1,
+    "body": "Закінчення -e у прикметника буває у трьох випадках: множина (gode bøger), означена форма (den gode bog) і після присвійного слова (min gode ven). В усіх трьох — однаково -e.",
+    "examples": [
+     {
+      "da": "Vi har to *store* børn.",
+      "uk": "У нас двоє великих дітей.",
+      "wrong": [
+       "stor",
+       "stort",
+       "største"
+      ]
+     },
+     {
+      "da": "Det er min *nye* cykel.",
+      "uk": "Це мій новий велосипед.",
+      "wrong": [
+       "ny",
+       "nyt",
+       "nyere"
+      ]
+     },
+     {
+      "da": "Den røde bil er min.",
+      "uk": "Червона машина — моя."
+     }
+    ]
    }
   ],
   "da": "Tillægsord"
@@ -1926,7 +2300,8 @@
       ]
      }
     ],
-    "da": "Sted og retning"
+    "da": "Sted og retning",
+    "level": 2
    },
    {
     "title": "Позиція коротких прислівників",
@@ -1960,7 +2335,8 @@
       ]
      }
     ],
-    "da": "Korte biords plads"
+    "da": "Korte biords plads",
+    "level": 2
    },
    {
     "title": "gerne",
@@ -1985,7 +2361,8 @@
       ]
      }
     ],
-    "da": "gerne"
+    "da": "gerne",
+    "level": 2
    },
    {
     "title": "Частки jo, nok, vel",
@@ -2019,7 +2396,8 @@
       ]
      }
     ],
-    "da": "Småord: jo, nok, vel"
+    "da": "Småord: jo, nok, vel",
+    "level": 3
    },
    {
     "title": "Ще, вже, досі",
@@ -2053,7 +2431,8 @@
       ]
      }
     ],
-    "da": "stadig, allerede, endnu"
+    "da": "stadig, allerede, endnu",
+    "level": 2
    },
    {
     "title": "altid, ofte, aldrig: де ставити",
@@ -2087,7 +2466,8 @@
       ]
      }
     ],
-    "da": "altid, ofte, aldrig: placering"
+    "da": "altid, ofte, aldrig: placering",
+    "level": 2
    },
    {
     "title": "også і heller ikke",
@@ -2121,7 +2501,68 @@
       ]
      }
     ],
-    "da": "også og heller ikke"
+    "da": "også og heller ikke",
+    "level": 2
+   },
+   {
+    "title": "for, alt for, ret, ganske",
+    "da": "for, alt for, ret, ganske",
+    "level": 2,
+    "body": "Ступінь: for — «занадто» (Det er for dyrt), alt for — «аж надто» (alt for meget), ret — «досить» (ret godt), ganske — «цілком, доволі» (ganske normal), meget — «дуже», lidt — «трохи».",
+    "examples": [
+     {
+      "da": "Lejligheden er *for* dyr til os.",
+      "uk": "Квартира для нас задорога.",
+      "wrong": [
+       "også",
+       "fordi",
+       "før"
+      ]
+     },
+     {
+      "da": "Du arbejder *alt for* meget.",
+      "uk": "Ти аж надто багато працюєш.",
+      "wrong": [
+       "alt",
+       "for alt",
+       "allerede"
+      ]
+     },
+     {
+      "da": "Det gik ret godt til prøven.",
+      "uk": "На іспиті все пройшло досить добре."
+     }
+    ]
+   },
+   {
+    "title": "hjem, hjemme, ude, ud",
+    "da": "hjem/hjemme, ud/ude",
+    "level": 1,
+    "body": "Короткі прислівники мають дві форми: куди (рух) — hjem, ud, ind, op, ned; де (місце) — hjemme, ude, inde, oppe, nede. Jeg går hjem, men jeg er hjemme.",
+    "examples": [
+     {
+      "da": "Børnene leger *ude* i haven.",
+      "uk": "Діти граються надворі в саду.",
+      "wrong": [
+       "ud",
+       "uden",
+       "udad"
+      ]
+     },
+     {
+      "da": "Kom *ind*, det er koldt!",
+      "uk": "Заходь, холодно!",
+      "wrong": [
+       "inde",
+       "indad",
+       "i"
+      ]
+     },
+     {
+      "da": "Hun er oppe på tredje sal.",
+      "uk": "Вона нагорі, на третьому поверсі."
+     }
+    ]
    }
   ],
   "da": "Biord"
@@ -2171,7 +2612,8 @@
       ]
      }
     ],
-    "da": "Sted"
+    "da": "Sted",
+    "level": 1
    },
    {
     "title": "Напрямок",
@@ -2205,7 +2647,8 @@
       ]
      }
     ],
-    "da": "Retning"
+    "da": "Retning",
+    "level": 1
    },
    {
     "title": "Час",
@@ -2248,7 +2691,8 @@
       ]
      }
     ],
-    "da": "Tid"
+    "da": "Tid",
+    "level": 1
    },
    {
     "title": "Інші частотні",
@@ -2291,7 +2735,8 @@
       ]
      }
     ],
-    "da": "Andre almindelige forholdsord"
+    "da": "Andre almindelige forholdsord",
+    "level": 2
    },
    {
     "title": "Час: for … siden, på, i",
@@ -2325,7 +2770,8 @@
       ]
      }
     ],
-    "da": "Tid: for … siden, på, i"
+    "da": "Tid: for … siden, på, i",
+    "level": 2
    },
    {
     "title": "Сталі прийменники після дієслів",
@@ -2377,7 +2823,8 @@
       ]
      }
     ],
-    "da": "Faste forholdsord efter udsagnsord"
+    "da": "Faste forholdsord efter udsagnsord",
+    "level": 3
    },
    {
     "title": "Транспорт і місця: med, på, i",
@@ -2420,7 +2867,8 @@
       ]
      }
     ],
-    "da": "Transport og steder: med, på, i"
+    "da": "Transport og steder: med, på, i",
+    "level": 1
    },
    {
     "title": "til, hos, for у сталих фразах",
@@ -2454,7 +2902,72 @@
       ]
      }
     ],
-    "da": "til, hos, for i faste udtryk"
+    "da": "til, hos, for i faste udtryk",
+    "level": 2
+   },
+   {
+    "title": "Прийменник у кінці речення",
+    "da": "Præposition til sidst",
+    "level": 2,
+    "body": "У питаннях і підрядних реченнях прийменник часто стоїть у кінці, а не перед питальним словом: Hvem taler du med? (не «Med hvem taler du?»). Hvad tænker du på? Det er den bog, jeg fortalte om.",
+    "examples": [
+     {
+      "da": "Hvad venter du *på*?",
+      "uk": "На що ти чекаєш?",
+      "wrong": [
+       "til",
+       "om",
+       "af"
+      ]
+     },
+     {
+      "da": "Hvad tænker du *på*?",
+      "uk": "Про що ти думаєш?",
+      "wrong": [
+       "til",
+       "af",
+       "med"
+      ]
+     },
+     {
+      "da": "Hvem taler du med?",
+      "uk": "З ким ти говориш?"
+     },
+     {
+      "da": "Det er huset, vi bor i.",
+      "uk": "Це будинок, у якому ми живемо."
+     }
+    ]
+   },
+   {
+    "title": "af, fra, om, over",
+    "da": "af, fra, om, over",
+    "level": 2,
+    "body": "Af — «з/від» про матеріал і автора (lavet af træ, en bog af Andersen), fra — звідки (fra Kyiv), om — «про» (en film om krigen), over — «над, через» і час (over broen, kvart over tre).",
+    "examples": [
+     {
+      "da": "Bordet er lavet *af* træ.",
+      "uk": "Стіл зроблений з дерева.",
+      "wrong": [
+       "fra",
+       "med",
+       "i"
+      ]
+     },
+     {
+      "da": "Vi så en film *om* krigen.",
+      "uk": "Ми дивилися фільм про війну.",
+      "wrong": [
+       "af",
+       "over",
+       "på"
+      ]
+     },
+     {
+      "da": "Hun kommer fra Odesa.",
+      "uk": "Вона з Одеси."
+     }
+    ]
    }
   ],
   "da": "Forholdsord"
@@ -2486,7 +2999,8 @@
       ]
      }
     ],
-    "da": "Sideordnende bindeord: og, men, eller, for, så"
+    "da": "Sideordnende bindeord: og, men, eller, for, så",
+    "level": 1
    },
    {
     "title": "Підрядні: at, fordi, hvis, når, selvom",
@@ -2529,7 +3043,8 @@
       ]
      }
     ],
-    "da": "Underordnende bindeord: at, fordi, hvis, når, selvom"
+    "da": "Underordnende bindeord: at, fordi, hvis, når, selvom",
+    "level": 2
    },
    {
     "title": "Зв’язки для письма",
@@ -2572,7 +3087,8 @@
       ]
      }
     ],
-    "da": "Bindeord i skriftlig dansk"
+    "da": "Bindeord i skriftlig dansk",
+    "level": 3
    },
    {
     "title": "da чи når",
@@ -2597,7 +3113,8 @@
       ]
      }
     ],
-    "da": "da eller når"
+    "da": "da eller når",
+    "level": 2
    },
    {
     "title": "hvis чи om",
@@ -2622,7 +3139,8 @@
       ]
      }
     ],
-    "da": "hvis eller om"
+    "da": "hvis eller om",
+    "level": 2
    },
    {
     "title": "fordi чи for",
@@ -2647,7 +3165,8 @@
       ]
      }
     ],
-    "da": "fordi eller for"
+    "da": "fordi eller for",
+    "level": 3
    },
    {
     "title": "Парні сполучники",
@@ -2681,7 +3200,8 @@
       ]
      }
     ],
-    "da": "Dobbelte bindeord: både … og"
+    "da": "Dobbelte bindeord: både … og",
+    "level": 3
    },
    {
     "title": "Мета: for at",
@@ -2697,7 +3217,8 @@
       ]
      }
     ],
-    "da": "Formål: for at"
+    "da": "Formål: for at",
+    "level": 2
    },
    {
     "title": "før, efter at, mens, indtil, siden",
@@ -2740,7 +3261,8 @@
       ]
      }
     ],
-    "da": "Tid: før, efter at, mens, indtil, siden"
+    "da": "Tid: før, efter at, mens, indtil, siden",
+    "level": 2
    },
    {
     "title": "så, derfor, selvom",
@@ -2774,7 +3296,68 @@
       ]
      }
     ],
-    "da": "Følge og modsætning: så, derfor, selvom"
+    "da": "Følge og modsætning: så, derfor, selvom",
+    "level": 2
+   },
+   {
+    "title": "hvor у підрядному реченні",
+    "da": "hvor i bisætning",
+    "level": 2,
+    "body": "Hvor — не лише «де?» у питанні, а й «де, в якому» в підрядному реченні про місце чи час: Byen, hvor jeg bor. Den dag, hvor vi mødtes. Порядок слів — як у підрядному: hvor jeg ikke bor.",
+    "examples": [
+     {
+      "da": "Det er byen, *hvor* jeg er født.",
+      "uk": "Це місто, де я народився.",
+      "wrong": [
+       "som",
+       "hvad",
+       "når"
+      ]
+     },
+     {
+      "da": "Jeg husker dagen, *hvor* vi mødtes.",
+      "uk": "Я пам’ятаю день, коли ми познайомилися.",
+      "wrong": [
+       "hvis",
+       "hvad",
+       "om"
+      ]
+     },
+     {
+      "da": "Skolen, hvor min søn går, er ny.",
+      "uk": "Школа, де вчиться мій син, нова."
+     }
+    ]
+   },
+   {
+    "title": "men, alligevel, til gengæld",
+    "da": "men, alligevel, til gengæld",
+    "level": 2,
+    "body": "Протиставлення: men — «але» (сполучник), alligevel — «все одно, попри це» (прислівник: після нього дієслово на другому місці), til gengæld — «натомість». Det regnede, men vi gik alligevel en tur.",
+    "examples": [
+     {
+      "da": "Det regnede, *men* vi gik ud.",
+      "uk": "Ішов дощ, але ми вийшли.",
+      "wrong": [
+       "eller",
+       "hvis",
+       "om"
+      ]
+     },
+     {
+      "da": "Det var dyrt, men vi købte det *alligevel*.",
+      "uk": "Було дорого, але ми все одно купили.",
+      "wrong": [
+       "heller",
+       "selvom",
+       "fordi"
+      ]
+     },
+     {
+      "da": "Lønnen er lav, til gengæld er arbejdet spændende.",
+      "uk": "Зарплата низька, натомість робота цікава."
+     }
+    ]
    }
   ],
   "da": "Bindeord"
@@ -2806,7 +3389,8 @@
       ]
      }
     ],
-    "da": "Udsagnsordet på andenpladsen"
+    "da": "Udsagnsordet på andenpladsen",
+    "level": 1
    },
    {
     "title": "Питання",
@@ -2831,7 +3415,8 @@
       ]
      }
     ],
-    "da": "Spørgsmål"
+    "da": "Spørgsmål",
+    "level": 1
    },
    {
     "title": "Заперечення ikke",
@@ -2865,7 +3450,8 @@
       ]
      }
     ],
-    "da": "Nægtelse: ikke"
+    "da": "Nægtelse: ikke",
+    "level": 1
    },
    {
     "title": "Непрямі питання",
@@ -2890,7 +3476,8 @@
       ]
      }
     ],
-    "da": "Indirekte spørgsmål"
+    "da": "Indirekte spørgsmål",
+    "level": 2
    },
    {
     "title": "Підрядне речення на початку",
@@ -2915,7 +3502,8 @@
       ]
      }
     ],
-    "da": "Ledsætning først"
+    "da": "Ledsætning først",
+    "level": 2
    },
    {
     "title": "Займенник-додаток та ikke",
@@ -2940,7 +3528,8 @@
       ]
      }
     ],
-    "da": "Stedord som genstand og ikke"
+    "da": "Stedord som genstand og ikke",
+    "level": 3
    },
    {
     "title": "Виділення: det er … der/som",
@@ -2965,7 +3554,8 @@
       ]
      }
     ],
-    "da": "Fremhævelse: det er … der/som"
+    "da": "Fremhævelse: det er … der/som",
+    "level": 3
    },
    {
     "title": "Схема головного речення",
@@ -2990,7 +3580,8 @@
       ]
      }
     ],
-    "da": "Sætningsskema for hovedsætninger"
+    "da": "Sætningsskema for hovedsætninger",
+    "level": 2
    },
    {
     "title": "Інверсія після слова часу чи прислівника",
@@ -3014,7 +3605,8 @@
       ]
      }
     ],
-    "da": "Omvendt ordstilling efter tid eller biord"
+    "da": "Omvendt ordstilling efter tid eller biord",
+    "level": 2
    },
    {
     "title": "ikke у підрядному реченні",
@@ -3048,7 +3640,8 @@
       ]
      }
     ],
-    "da": "ikke i ledsætninger"
+    "da": "ikke i ledsætninger",
+    "level": 2
    },
    {
     "title": "Модальне дієслово + інфінітив",
@@ -3082,7 +3675,68 @@
       ]
      }
     ],
-    "da": "Modalverbum + navneform"
+    "da": "Modalverbum + navneform",
+    "level": 1
+   },
+   {
+    "title": "Спершу місце, потім час",
+    "da": "Sted før tid",
+    "level": 2,
+    "body": "У кінці речення місце зазвичай стоїть перед часом: Vi mødes på biblioteket klokken tre. Jeg har boet i Danmark i to år. Час можна винести на початок — тоді дієслово одразу після нього: Klokken tre mødes vi på biblioteket.",
+    "examples": [
+     {
+      "da": "Vi mødes på biblioteket *klokken tre*.",
+      "uk": "Зустрінемося в бібліотеці о третій.",
+      "wrong": [
+       "klokken tre på",
+       "tre klokken",
+       "på klokken tre"
+      ]
+     },
+     {
+      "da": "Jeg har boet i Danmark *i to år*.",
+      "uk": "Я живу в Данії два роки.",
+      "wrong": [
+       "for to år",
+       "to år siden",
+       "på to år"
+      ]
+     },
+     {
+      "da": "Klokken tre mødes vi på biblioteket.",
+      "uk": "О третій ми зустрічаємося в бібліотеці."
+     }
+    ]
+   },
+   {
+    "title": "Короткі відповіді: Ja, det gør jeg",
+    "da": "Korte svar",
+    "level": 2,
+    "body": "На питання з дієсловом відповідають коротко, повторюючи допоміжне: Kan du lide kaffe? — Ja, det kan jeg. Bor du her? — Ja, det gør jeg (gør замінює звичайне дієслово). Har du set filmen? — Nej, det har jeg ikke.",
+    "examples": [
+     {
+      "da": "Bor du i København? — Ja, det *gør* jeg.",
+      "uk": "Ти живеш у Копенгагені? — Так.",
+      "wrong": [
+       "bor",
+       "er",
+       "har"
+      ]
+     },
+     {
+      "da": "Kan du svømme? — Nej, det *kan* jeg ikke.",
+      "uk": "Ти вмієш плавати? — Ні.",
+      "wrong": [
+       "gør",
+       "er",
+       "vil"
+      ]
+     },
+     {
+      "da": "Har du været i Skagen? — Ja, det har jeg.",
+      "uk": "Ти був у Скагені? — Так."
+     }
+    ]
    }
   ],
   "da": "Ordstilling"
@@ -3112,7 +3766,8 @@
       "uk": "100, 1000"
      }
     ],
-    "da": "Tal 20–100"
+    "da": "Tal 20–100",
+    "level": 1
    },
    {
     "title": "Година",
@@ -3146,7 +3801,8 @@
       ]
      }
     ],
-    "da": "Hvad er klokken?"
+    "da": "Hvad er klokken?",
+    "level": 1
    },
    {
     "title": "Порядкові числівники й дати",
@@ -3171,7 +3827,8 @@
       ]
      }
     ],
-    "da": "Ordenstal og datoer"
+    "da": "Ordenstal og datoer",
+    "level": 1
    },
    {
     "title": "Складені числа",
@@ -3205,7 +3862,8 @@
       ]
      }
     ],
-    "da": "Store tal"
+    "da": "Store tal",
+    "level": 2
    },
    {
     "title": "Роки, ціни, телефони",
@@ -3239,7 +3897,68 @@
       ]
      }
     ],
-    "da": "Årstal, priser og telefonnumre"
+    "da": "Årstal, priser og telefonnumre",
+    "level": 1
+   },
+   {
+    "title": "Дні, місяці й дати",
+    "da": "Dage, måneder og datoer",
+    "level": 1,
+    "body": "Дні тижня й місяці пишуться з малої літери: mandag, januar. Дата: den 3. maj (третього травня), i maj (у травні), på mandag (у цей понеділок), om mandagen (щопонеділка).",
+    "examples": [
+     {
+      "da": "Jeg har fødselsdag *den* 3. maj.",
+      "uk": "У мене день народження третього травня.",
+      "wrong": [
+       "på",
+       "i",
+       "om"
+      ]
+     },
+     {
+      "da": "Vi har dansk *om* mandagen.",
+      "uk": "У нас данська щопонеділка.",
+      "wrong": [
+       "i",
+       "den",
+       "til"
+      ]
+     },
+     {
+      "da": "Ferien starter i juli.",
+      "uk": "Відпустка починається в липні."
+     }
+    ]
+   },
+   {
+    "title": "Вік і тривалість",
+    "da": "Alder og varighed",
+    "level": 1,
+    "body": "Вік: Hvor gammel er du? — Jeg er 34 (år). Тривалість: i to timer (дві години), i tre år. Скільки часу: Hvor lang tid tager det? — Det tager en halv time.",
+    "examples": [
+     {
+      "da": "Hvor *gammel* er din datter?",
+      "uk": "Скільки років твоїй доньці?",
+      "wrong": [
+       "mange år",
+       "lang",
+       "alder"
+      ]
+     },
+     {
+      "da": "Hvor lang tid *tager* det med toget?",
+      "uk": "Скільки часу їхати потягом?",
+      "wrong": [
+       "laver",
+       "går",
+       "bruger"
+      ]
+     },
+     {
+      "da": "Jeg har læst dansk i to år.",
+      "uk": "Я вчу данську два роки."
+     }
+    ]
    }
   ],
   "da": "Tal og tid"
@@ -3280,7 +3999,8 @@
       ]
      }
     ],
-    "da": "At sige sin mening"
+    "da": "At sige sin mening",
+    "level": 2
    },
    {
     "title": "Згода й незгода",
@@ -3323,7 +4043,8 @@
       ]
      }
     ],
-    "da": "Enig og uenig"
+    "da": "Enig og uenig",
+    "level": 2
    },
    {
     "title": "Порівняти й навести приклад",
@@ -3357,7 +4078,8 @@
       ]
      }
     ],
-    "da": "At sammenligne og give eksempler"
+    "da": "At sammenligne og give eksempler",
+    "level": 2
    },
    {
     "title": "Ввічливе прохання",
@@ -3395,7 +4117,8 @@
       "uk": "Будь ласка, зачини двері."
      }
     ],
-    "da": "Høflige ønsker"
+    "da": "Høflige ønsker",
+    "level": 1
    },
    {
     "title": "Розповідь про досвід",
@@ -3424,7 +4147,68 @@
       "uk": "Тепер я живу тут уже три роки."
      }
     ],
-    "da": "At fortælle om en oplevelse"
+    "da": "At fortælle om en oplevelse",
+    "level": 2
+   },
+   {
+    "title": "Перепитати й попросити повторити",
+    "da": "Bed om at gentage",
+    "level": 1,
+    "body": "Не зрозуміли — це нормально, і на іспиті теж. Undskyld, hvad sagde du? Kan du sige det igen? Kan du tale lidt langsommere? Hvad betyder …? Mener du, at …?",
+    "examples": [
+     {
+      "da": "Undskyld, kan du sige det *igen*?",
+      "uk": "Перепрошую, можете сказати ще раз?",
+      "wrong": [
+       "tilbage",
+       "også",
+       "imod"
+      ]
+     },
+     {
+      "da": "Kan du tale lidt *langsommere*?",
+      "uk": "Можете говорити трохи повільніше?",
+      "wrong": [
+       "langsom",
+       "langsomt",
+       "langsomst"
+      ]
+     },
+     {
+      "da": "Hvad betyder ordet ”bekymret”?",
+      "uk": "Що означає слово «bekymret»?"
+     }
+    ]
+   },
+   {
+    "title": "Підсумувати й закінчити",
+    "da": "Opsummér og afslut",
+    "level": 2,
+    "body": "Щоб завершити думку: Alt i alt … (загалом), Så derfor mener jeg … (тому я вважаю), Kort sagt … (коротко кажучи), Til sidst vil jeg sige … (наостанок скажу).",
+    "examples": [
+     {
+      "da": "*Alt i alt* synes jeg, det er en god idé.",
+      "uk": "Загалом я вважаю, що це добра ідея.",
+      "wrong": [
+       "Alle i alt",
+       "Alt for",
+       "Til alt"
+      ]
+     },
+     {
+      "da": "Kort *sagt*: Det er for dyrt.",
+      "uk": "Коротко кажучи: це задорого.",
+      "wrong": [
+       "sige",
+       "siger",
+       "sagde"
+      ]
+     },
+     {
+      "da": "Så derfor mener jeg, at skolen skal være mobilfri.",
+      "uk": "Тому я вважаю, що школа має бути без мобільних."
+     }
+    ]
    }
   ],
   "da": "At tale til prøven"
@@ -3465,7 +4249,8 @@
       ]
      }
     ],
-    "da": "vide, kende eller kunne"
+    "da": "vide, kende eller kunne",
+    "level": 2
    },
    {
     "title": "spørge чи bede",
@@ -3508,7 +4293,8 @@
       ]
      }
     ],
-    "da": "spørge eller bede"
+    "da": "spørge eller bede",
+    "level": 2
    },
    {
     "title": "lære, undervise, studere",
@@ -3542,7 +4328,8 @@
       ]
      }
     ],
-    "da": "lære, undervise eller studere"
+    "da": "lære, undervise eller studere",
+    "level": 2
    },
    {
     "title": "tid, gang, time",
@@ -3576,7 +4363,8 @@
       ]
      }
     ],
-    "da": "tid, gang eller time"
+    "da": "tid, gang eller time",
+    "level": 2
    },
    {
     "title": "Заперечення в питанні",
@@ -3601,7 +4389,8 @@
       ]
      }
     ],
-    "da": "Nægtelse i spørgsmål"
+    "da": "Nægtelse i spørgsmål",
+    "level": 2
    },
    {
     "title": "hvis чи om",
@@ -3635,7 +4424,8 @@
       ]
      }
     ],
-    "da": "hvis eller om"
+    "da": "hvis eller om",
+    "level": 2
    },
    {
     "title": "da чи når",
@@ -3669,7 +4459,8 @@
       ]
      }
     ],
-    "da": "da eller når"
+    "da": "da eller når",
+    "level": 2
    },
    {
     "title": "sin, sit, sine чи hans, hendes",
@@ -3721,7 +4512,8 @@
       ]
      }
     ],
-    "da": "sin, sit, sine eller hans, hendes"
+    "da": "sin, sit, sine eller hans, hendes",
+    "level": 2
    },
    {
     "title": "mange чи meget",
@@ -3755,7 +4547,8 @@
       ]
      }
     ],
-    "da": "mange eller meget"
+    "da": "mange eller meget",
+    "level": 1
    },
    {
     "title": "få чи lidt",
@@ -3789,7 +4582,8 @@
       ]
      }
     ],
-    "da": "få eller lidt"
+    "da": "få eller lidt",
+    "level": 2
    },
    {
     "title": "ligge, sidde, stå чи lægge, sætte, stille",
@@ -3832,7 +4626,8 @@
       ]
      }
     ],
-    "da": "ligge, sidde, stå eller lægge, sætte, stille"
+    "da": "ligge, sidde, stå eller lægge, sætte, stille",
+    "level": 2
    },
    {
     "title": "Дієслово на другому місці",
@@ -3866,7 +4661,8 @@
       ]
      }
     ],
-    "da": "Udsagnsordet på andenpladsen"
+    "da": "Udsagnsordet på andenpladsen",
+    "level": 1
    },
    {
     "title": "ikke в підрядному реченні",
@@ -3900,7 +4696,8 @@
       ]
      }
     ],
-    "da": "ikke i ledsætninger"
+    "da": "ikke i ledsætninger",
+    "level": 2
    },
    {
     "title": "hjem чи hjemme",
@@ -3943,7 +4740,8 @@
       ]
      }
     ],
-    "da": "hjem eller hjemme"
+    "da": "hjem eller hjemme",
+    "level": 1
    },
    {
     "title": "synes, tro, tænke",
@@ -3977,7 +4775,8 @@
       ]
      }
     ],
-    "da": "synes, tro eller tænke"
+    "da": "synes, tro eller tænke",
+    "level": 2
    },
    {
     "title": "gå, køre, tage",
@@ -4011,7 +4810,8 @@
       ]
      }
     ],
-    "da": "gå, køre eller tage"
+    "da": "gå, køre eller tage",
+    "level": 1
    },
    {
     "title": "i, på, om — коли",
@@ -4054,7 +4854,8 @@
       ]
      }
     ],
-    "da": "Tid: i, på, om"
+    "da": "Tid: i, på, om",
+    "level": 2
    },
    {
     "title": "i чи på — де",
@@ -4097,7 +4898,8 @@
       ]
      }
     ],
-    "da": "Sted: i eller på"
+    "da": "Sted: i eller på",
+    "level": 2
    },
    {
     "title": "anden, andet, andre",
@@ -4131,7 +4933,8 @@
       ]
      }
     ],
-    "da": "anden, andet eller andre"
+    "da": "anden, andet eller andre",
+    "level": 2
    },
    {
     "title": "den store bil, а не store bilen",
@@ -4165,7 +4968,8 @@
       ]
      }
     ],
-    "da": "Dobbelt bestemmelse: den store bil"
+    "da": "Dobbelt bestemmelse: den store bil",
+    "level": 2
    },
    {
     "title": "begge чи både",
@@ -4190,7 +4994,8 @@
       ]
      }
     ],
-    "da": "begge eller både"
+    "da": "begge eller både",
+    "level": 3
    },
    {
     "title": "høre, lytte, lyde",
@@ -4224,7 +5029,68 @@
       ]
      }
     ],
-    "da": "høre, lytte eller lyde"
+    "da": "høre, lytte eller lyde",
+    "level": 2
+   },
+   {
+    "title": "bo чи leve",
+    "da": "bo eller leve",
+    "level": 1,
+    "body": "Bo — жити десь, мати житло: Jeg bor i Odense. Leve — бути живим, жити певним життям: Han lever sundt. Min bedstemor lever stadig. Про адресу — завжди bo.",
+    "examples": [
+     {
+      "da": "Vi *bor* i en lejlighed i Aarhus.",
+      "uk": "Ми живемо в квартирі в Орхусі.",
+      "wrong": [
+       "lever",
+       "er",
+       "boer"
+      ]
+     },
+     {
+      "da": "Min bedstefar *lever* stadig.",
+      "uk": "Мій дідусь досі живий.",
+      "wrong": [
+       "bor",
+       "er levende",
+       "liver"
+      ]
+     },
+     {
+      "da": "Hun lever et roligt liv på landet.",
+      "uk": "Вона живе спокійним життям на селі."
+     }
+    ]
+   },
+   {
+    "title": "flere чи mere",
+    "da": "flere eller mere",
+    "level": 2,
+    "body": "Flere — «більше» для того, що можна порахувати (flere bøger, flere mennesker). Mere — для незлічуваного (mere vand, mere tid) і для порівняння прикметників (mere interessant).",
+    "examples": [
+     {
+      "da": "Vi har brug for *flere* stole.",
+      "uk": "Нам потрібно більше стільців.",
+      "wrong": [
+       "mere",
+       "mest",
+       "meget"
+      ]
+     },
+     {
+      "da": "Kan jeg få lidt *mere* kaffe?",
+      "uk": "Можна ще трохи кави?",
+      "wrong": [
+       "flere",
+       "meget",
+       "mange"
+      ]
+     },
+     {
+      "da": "Der kommer flere turister om sommeren.",
+      "uk": "Влітку приїжджає більше туристів."
+     }
+    ]
    }
   ],
   "da": "Typiske fejl"
@@ -4274,7 +5140,8 @@
       ]
      }
     ],
-    "da": "Stort begyndelsesbogstav"
+    "da": "Stort begyndelsesbogstav",
+    "level": 1
    },
    {
     "title": "Кома",
@@ -4289,7 +5156,8 @@
       "uk": "Якщо піде дощ, лишимося вдома."
      }
     ],
-    "da": "Komma"
+    "da": "Komma",
+    "level": 3
    },
    {
     "title": "Присвійний апостроф",
@@ -4304,7 +5172,38 @@
       "uk": "машина Анни"
      }
     ],
-    "da": "Apostrof i ejefald"
+    "da": "Apostrof i ejefald",
+    "level": 2
+   },
+   {
+    "title": "Розділові знаки",
+    "da": "Tegnsætning",
+    "level": 1,
+    "body": "Крапка в кінці речення, знак питання після питання (Hvor bor du?). Лапки в данській — „ ” або » «. Числа: десятковий знак — кома (2,5 kg), тисячі — крапка (10.000 kr.).",
+    "examples": [
+     {
+      "da": "Det koster *2,50* kr.",
+      "uk": "Це коштує 2,50 крони.",
+      "wrong": [
+       "2.50",
+       "2-50",
+       "2:50"
+      ]
+     },
+     {
+      "da": "Huset koster *2.000.000* kr.",
+      "uk": "Будинок коштує 2 000 000 крон.",
+      "wrong": [
+       "2,000,000",
+       "2 000,000",
+       "2:000:000"
+      ]
+     },
+     {
+      "da": "Hvornår starter kurset?",
+      "uk": "Коли починається курс?"
+     }
+    ]
    }
   ],
   "da": "Retskrivning og komma"

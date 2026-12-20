@@ -59,6 +59,12 @@ sealed interface Route {
     /** A talk with the AI examiner about the conversation topic at [index] in reading. */
     data class TopicTalk(val index: Int) : Route
     data object Grammar : Route
+
+    /** The table of irregular verbs. */
+    data object VerbTable : Route
+
+    /** The table of the comparison of adjectives. */
+    data object ComparisonTable : Route
     data class GrammarSection(val index: Int) : Route
     data class Rule(val section: Int, val rule: Int) : Route
     data object Pronunciation : Route

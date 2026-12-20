@@ -354,7 +354,7 @@
    "infinitive": "gælde",
    "present": "gælder",
    "past": "gjaldt",
-   "participle": "gjaldt",
+   "participle": "gældt",
    "auxiliary": "har"
   },
   {
@@ -1618,5 +1618,1264 @@
    "comparative": "mattere",
    "superlative": "mattest"
   }
- ]
+ ],
+ "tables": {
+  "verbs": [
+   {
+    "inf": "bede",
+    "present": "beder",
+    "past": "bad",
+    "participle": "bedt",
+    "aux": "har",
+    "uk": "просити"
+   },
+   {
+    "inf": "bestå",
+    "present": "består",
+    "past": "bestod",
+    "participle": "bestået",
+    "aux": "har",
+    "uk": "скласти (іспит)"
+   },
+   {
+    "inf": "betyde",
+    "present": "betyder",
+    "past": "betød",
+    "participle": "betydet",
+    "aux": "har",
+    "uk": "означати"
+   },
+   {
+    "inf": "bide",
+    "present": "bider",
+    "past": "bed",
+    "participle": "bidt",
+    "aux": "har",
+    "uk": "кусати"
+   },
+   {
+    "inf": "binde",
+    "present": "binder",
+    "past": "bandt",
+    "participle": "bundet",
+    "aux": "har",
+    "uk": "зв’язувати"
+   },
+   {
+    "inf": "blive",
+    "present": "bliver",
+    "past": "blev",
+    "participle": "blevet",
+    "aux": "er",
+    "uk": "ставати, лишатися"
+   },
+   {
+    "inf": "bringe",
+    "present": "bringer",
+    "past": "bragte",
+    "participle": "bragt",
+    "aux": "har",
+    "uk": "приносити"
+   },
+   {
+    "inf": "bryde",
+    "present": "bryder",
+    "past": "brød",
+    "participle": "brudt",
+    "aux": "har",
+    "uk": "ламати, порушувати"
+   },
+   {
+    "inf": "burde",
+    "present": "bør",
+    "past": "burde",
+    "participle": "burdet",
+    "aux": "har",
+    "uk": "слід, варто"
+   },
+   {
+    "inf": "byde",
+    "present": "byder",
+    "past": "bød",
+    "participle": "budt",
+    "aux": "har",
+    "uk": "пропонувати"
+   },
+   {
+    "inf": "bære",
+    "present": "bærer",
+    "past": "bar",
+    "participle": "båret",
+    "aux": "har",
+    "uk": "нести"
+   },
+   {
+    "inf": "deltage",
+    "present": "deltager",
+    "past": "deltog",
+    "participle": "deltaget",
+    "aux": "har",
+    "uk": "брати участь"
+   },
+   {
+    "inf": "drikke",
+    "present": "drikker",
+    "past": "drak",
+    "participle": "drukket",
+    "aux": "har",
+    "uk": "пити"
+   },
+   {
+    "inf": "drive",
+    "present": "driver",
+    "past": "drev",
+    "participle": "drevet",
+    "aux": "har",
+    "uk": "керувати, рухати"
+   },
+   {
+    "inf": "dø",
+    "present": "dør",
+    "past": "døde",
+    "participle": "død",
+    "aux": "er",
+    "uk": "помирати"
+   },
+   {
+    "inf": "falde",
+    "present": "falder",
+    "past": "faldt",
+    "participle": "faldet",
+    "aux": "er",
+    "uk": "падати"
+   },
+   {
+    "inf": "finde",
+    "present": "finder",
+    "past": "fandt",
+    "participle": "fundet",
+    "aux": "har",
+    "uk": "знаходити"
+   },
+   {
+    "inf": "flyde",
+    "present": "flyder",
+    "past": "flød",
+    "participle": "flydt",
+    "aux": "har",
+    "uk": "текти"
+   },
+   {
+    "inf": "flyve",
+    "present": "flyver",
+    "past": "fløj",
+    "participle": "fløjet",
+    "aux": "har/er",
+    "uk": "летіти"
+   },
+   {
+    "inf": "forbyde",
+    "present": "forbyder",
+    "past": "forbød",
+    "participle": "forbudt",
+    "aux": "har",
+    "uk": "забороняти"
+   },
+   {
+    "inf": "foreslå",
+    "present": "foreslår",
+    "past": "foreslog",
+    "participle": "foreslået",
+    "aux": "har",
+    "uk": "пропонувати"
+   },
+   {
+    "inf": "forstå",
+    "present": "forstår",
+    "past": "forstod",
+    "participle": "forstået",
+    "aux": "har",
+    "uk": "розуміти"
+   },
+   {
+    "inf": "forsvinde",
+    "present": "forsvinder",
+    "past": "forsvandt",
+    "participle": "forsvundet",
+    "aux": "er",
+    "uk": "зникати"
+   },
+   {
+    "inf": "fortsætte",
+    "present": "fortsætter",
+    "past": "fortsatte",
+    "participle": "fortsat",
+    "aux": "har",
+    "uk": "продовжувати"
+   },
+   {
+    "inf": "fortælle",
+    "present": "fortæller",
+    "past": "fortalte",
+    "participle": "fortalt",
+    "aux": "har",
+    "uk": "розповідати"
+   },
+   {
+    "inf": "fryse",
+    "present": "fryser",
+    "past": "frøs",
+    "participle": "frosset",
+    "aux": "har",
+    "uk": "мерзнути"
+   },
+   {
+    "inf": "følge",
+    "present": "følger",
+    "past": "fulgte",
+    "participle": "fulgt",
+    "aux": "har",
+    "uk": "слідувати"
+   },
+   {
+    "inf": "få",
+    "present": "får",
+    "past": "fik",
+    "participle": "fået",
+    "aux": "har",
+    "uk": "отримувати"
+   },
+   {
+    "inf": "gentage",
+    "present": "gentager",
+    "past": "gentog",
+    "participle": "gentaget",
+    "aux": "har",
+    "uk": "повторювати"
+   },
+   {
+    "inf": "gide",
+    "present": "gider",
+    "past": "gad",
+    "participle": "gidet",
+    "aux": "har",
+    "uk": "мати охоту"
+   },
+   {
+    "inf": "give",
+    "present": "giver",
+    "past": "gav",
+    "participle": "givet",
+    "aux": "har",
+    "uk": "давати"
+   },
+   {
+    "inf": "gribe",
+    "present": "griber",
+    "past": "greb",
+    "participle": "grebet",
+    "aux": "har",
+    "uk": "хапати, ловити"
+   },
+   {
+    "inf": "græde",
+    "present": "græder",
+    "past": "græd",
+    "participle": "grædt",
+    "aux": "har",
+    "uk": "плакати"
+   },
+   {
+    "inf": "gælde",
+    "present": "gælder",
+    "past": "gjaldt",
+    "participle": "gældt",
+    "aux": "har",
+    "uk": "стосуватися, бути чинним"
+   },
+   {
+    "inf": "gøre",
+    "present": "gør",
+    "past": "gjorde",
+    "participle": "gjort",
+    "aux": "har",
+    "uk": "робити"
+   },
+   {
+    "inf": "gå",
+    "present": "går",
+    "past": "gik",
+    "participle": "gået",
+    "aux": "er",
+    "uk": "йти"
+   },
+   {
+    "inf": "have",
+    "present": "har",
+    "past": "havde",
+    "participle": "haft",
+    "aux": "har",
+    "uk": "мати"
+   },
+   {
+    "inf": "hedde",
+    "present": "hedder",
+    "past": "hed",
+    "participle": "heddet",
+    "aux": "har",
+    "uk": "називатися"
+   },
+   {
+    "inf": "hjælpe",
+    "present": "hjælper",
+    "past": "hjalp",
+    "participle": "hjulpet",
+    "aux": "har",
+    "uk": "допомагати"
+   },
+   {
+    "inf": "holde",
+    "present": "holder",
+    "past": "holdt",
+    "participle": "holdt",
+    "aux": "har",
+    "uk": "тримати"
+   },
+   {
+    "inf": "hænge",
+    "present": "hænger",
+    "past": "hang",
+    "participle": "hængt",
+    "aux": "har",
+    "uk": "висіти"
+   },
+   {
+    "inf": "komme",
+    "present": "kommer",
+    "past": "kom",
+    "participle": "kommet",
+    "aux": "er",
+    "uk": "приходити"
+   },
+   {
+    "inf": "krybe",
+    "present": "kryber",
+    "past": "krøb",
+    "participle": "krøbet",
+    "aux": "har",
+    "uk": "повзати"
+   },
+   {
+    "inf": "kunne",
+    "present": "kan",
+    "past": "kunne",
+    "participle": "kunnet",
+    "aux": "har",
+    "uk": "могти, вміти"
+   },
+   {
+    "inf": "kvæle",
+    "present": "kvæler",
+    "past": "kvalte",
+    "participle": "kvalt",
+    "aux": "har",
+    "uk": "душити"
+   },
+   {
+    "inf": "lade",
+    "present": "lader",
+    "past": "lod",
+    "participle": "ladet",
+    "aux": "har",
+    "uk": "дозволяти, залишати"
+   },
+   {
+    "inf": "le",
+    "present": "ler",
+    "past": "lo",
+    "participle": "leet",
+    "aux": "har",
+    "uk": "сміятися"
+   },
+   {
+    "inf": "lide",
+    "present": "lider",
+    "past": "led",
+    "participle": "lidt",
+    "aux": "har",
+    "uk": "страждати"
+   },
+   {
+    "inf": "ligge",
+    "present": "ligger",
+    "past": "lå",
+    "participle": "ligget",
+    "aux": "har",
+    "uk": "лежати"
+   },
+   {
+    "inf": "lyde",
+    "present": "lyder",
+    "past": "lød",
+    "participle": "lydt",
+    "aux": "har",
+    "uk": "звучати"
+   },
+   {
+    "inf": "lyve",
+    "present": "lyver",
+    "past": "løj",
+    "participle": "løjet",
+    "aux": "har",
+    "uk": "брехати"
+   },
+   {
+    "inf": "lægge",
+    "present": "lægger",
+    "past": "lagde",
+    "participle": "lagt",
+    "aux": "har",
+    "uk": "класти"
+   },
+   {
+    "inf": "løbe",
+    "present": "løber",
+    "past": "løb",
+    "participle": "løbet",
+    "aux": "har/er",
+    "uk": "бігти"
+   },
+   {
+    "inf": "modtage",
+    "present": "modtager",
+    "past": "modtog",
+    "participle": "modtaget",
+    "aux": "har",
+    "uk": "отримувати"
+   },
+   {
+    "inf": "måtte",
+    "present": "må",
+    "past": "måtte",
+    "participle": "måttet",
+    "aux": "har",
+    "uk": "могти (мати дозвіл); мусити"
+   },
+   {
+    "inf": "nyde",
+    "present": "nyder",
+    "past": "nød",
+    "participle": "nydt",
+    "aux": "har",
+    "uk": "насолоджуватися"
+   },
+   {
+    "inf": "nyse",
+    "present": "nyser",
+    "past": "nøs",
+    "participle": "nyst",
+    "aux": "har",
+    "uk": "чхати"
+   },
+   {
+    "inf": "oversætte",
+    "present": "oversætter",
+    "past": "oversatte",
+    "participle": "oversat",
+    "aux": "har",
+    "uk": "перекладати"
+   },
+   {
+    "inf": "planlægge",
+    "present": "planlægger",
+    "past": "planlagde",
+    "participle": "planlagt",
+    "aux": "har",
+    "uk": "планувати"
+   },
+   {
+    "inf": "ride",
+    "present": "rider",
+    "past": "red",
+    "participle": "redet",
+    "aux": "har",
+    "uk": "їздити верхи"
+   },
+   {
+    "inf": "rive",
+    "present": "river",
+    "past": "rev",
+    "participle": "revet",
+    "aux": "har",
+    "uk": "рвати"
+   },
+   {
+    "inf": "ryge",
+    "present": "ryger",
+    "past": "røg",
+    "participle": "røget",
+    "aux": "har",
+    "uk": "курити"
+   },
+   {
+    "inf": "række",
+    "present": "rækker",
+    "past": "rakte",
+    "participle": "rakt",
+    "aux": "har",
+    "uk": "простягати, вистачати"
+   },
+   {
+    "inf": "se",
+    "present": "ser",
+    "past": "så",
+    "participle": "set",
+    "aux": "har",
+    "uk": "бачити"
+   },
+   {
+    "inf": "sidde",
+    "present": "sidder",
+    "past": "sad",
+    "participle": "siddet",
+    "aux": "har",
+    "uk": "сидіти"
+   },
+   {
+    "inf": "sige",
+    "present": "siger",
+    "past": "sagde",
+    "participle": "sagt",
+    "aux": "har",
+    "uk": "казати"
+   },
+   {
+    "inf": "skrige",
+    "present": "skriger",
+    "past": "skreg",
+    "participle": "skreget",
+    "aux": "har",
+    "uk": "кричати"
+   },
+   {
+    "inf": "skrive",
+    "present": "skriver",
+    "past": "skrev",
+    "participle": "skrevet",
+    "aux": "har",
+    "uk": "писати"
+   },
+   {
+    "inf": "skulle",
+    "present": "skal",
+    "past": "skulle",
+    "participle": "skullet",
+    "aux": "har",
+    "uk": "мати (щось зробити), збиратися"
+   },
+   {
+    "inf": "skyde",
+    "present": "skyder",
+    "past": "skød",
+    "participle": "skudt",
+    "aux": "har",
+    "uk": "стріляти"
+   },
+   {
+    "inf": "skære",
+    "present": "skærer",
+    "past": "skar",
+    "participle": "skåret",
+    "aux": "har",
+    "uk": "різати"
+   },
+   {
+    "inf": "slippe",
+    "present": "slipper",
+    "past": "slap",
+    "participle": "sluppet",
+    "aux": "har",
+    "uk": "відпускати"
+   },
+   {
+    "inf": "slå",
+    "present": "slår",
+    "past": "slog",
+    "participle": "slået",
+    "aux": "har",
+    "uk": "бити"
+   },
+   {
+    "inf": "smide",
+    "present": "smider",
+    "past": "smed",
+    "participle": "smidt",
+    "aux": "har",
+    "uk": "кидати"
+   },
+   {
+    "inf": "smøre",
+    "present": "smører",
+    "past": "smurte",
+    "participle": "smurt",
+    "aux": "har",
+    "uk": "намащувати"
+   },
+   {
+    "inf": "snyde",
+    "present": "snyder",
+    "past": "snød",
+    "participle": "snydt",
+    "aux": "har",
+    "uk": "обманювати"
+   },
+   {
+    "inf": "sove",
+    "present": "sover",
+    "past": "sov",
+    "participle": "sovet",
+    "aux": "har",
+    "uk": "спати"
+   },
+   {
+    "inf": "springe",
+    "present": "springer",
+    "past": "sprang",
+    "participle": "sprunget",
+    "aux": "har",
+    "uk": "стрибати"
+   },
+   {
+    "inf": "spørge",
+    "present": "spørger",
+    "past": "spurgte",
+    "participle": "spurgt",
+    "aux": "har",
+    "uk": "питати"
+   },
+   {
+    "inf": "stige",
+    "present": "stiger",
+    "past": "steg",
+    "participle": "steget",
+    "aux": "er",
+    "uk": "підніматися"
+   },
+   {
+    "inf": "stikke",
+    "present": "stikker",
+    "past": "stak",
+    "participle": "stukket",
+    "aux": "har",
+    "uk": "колоти, встромляти"
+   },
+   {
+    "inf": "stjæle",
+    "present": "stjæler",
+    "past": "stjal",
+    "participle": "stjålet",
+    "aux": "har",
+    "uk": "красти"
+   },
+   {
+    "inf": "stryge",
+    "present": "stryger",
+    "past": "strøg",
+    "participle": "strøget",
+    "aux": "har",
+    "uk": "прасувати"
+   },
+   {
+    "inf": "strække",
+    "present": "strækker",
+    "past": "strakte",
+    "participle": "strakt",
+    "aux": "har",
+    "uk": "розтягувати"
+   },
+   {
+    "inf": "stå",
+    "present": "står",
+    "past": "stod",
+    "participle": "stået",
+    "aux": "har",
+    "uk": "стояти"
+   },
+   {
+    "inf": "sværge",
+    "present": "sværger",
+    "past": "svor",
+    "participle": "svoret",
+    "aux": "har",
+    "uk": "присягатися"
+   },
+   {
+    "inf": "synge",
+    "present": "synger",
+    "past": "sang",
+    "participle": "sunget",
+    "aux": "har",
+    "uk": "співати"
+   },
+   {
+    "inf": "synke",
+    "present": "synker",
+    "past": "sank",
+    "participle": "sunket",
+    "aux": "er",
+    "uk": "тонути; ковтати"
+   },
+   {
+    "inf": "sælge",
+    "present": "sælger",
+    "past": "solgte",
+    "participle": "solgt",
+    "aux": "har",
+    "uk": "продавати"
+   },
+   {
+    "inf": "sætte",
+    "present": "sætter",
+    "past": "satte",
+    "participle": "sat",
+    "aux": "har",
+    "uk": "ставити, класти"
+   },
+   {
+    "inf": "tage",
+    "present": "tager",
+    "past": "tog",
+    "participle": "taget",
+    "aux": "har",
+    "uk": "брати"
+   },
+   {
+    "inf": "tillade",
+    "present": "tillader",
+    "past": "tillod",
+    "participle": "tilladt",
+    "aux": "har",
+    "uk": "дозволяти"
+   },
+   {
+    "inf": "træde",
+    "present": "træder",
+    "past": "trådte",
+    "participle": "trådt",
+    "aux": "har",
+    "uk": "ступати"
+   },
+   {
+    "inf": "træffe",
+    "present": "træffer",
+    "past": "traf",
+    "participle": "truffet",
+    "aux": "har",
+    "uk": "зустрічати; влучати"
+   },
+   {
+    "inf": "trække",
+    "present": "trækker",
+    "past": "trak",
+    "participle": "trukket",
+    "aux": "har",
+    "uk": "тягнути"
+   },
+   {
+    "inf": "turde",
+    "present": "tør",
+    "past": "turde",
+    "participle": "turdet",
+    "aux": "har",
+    "uk": "наважуватися"
+   },
+   {
+    "inf": "tælle",
+    "present": "tæller",
+    "past": "talte",
+    "participle": "talt",
+    "aux": "har",
+    "uk": "рахувати"
+   },
+   {
+    "inf": "undgå",
+    "present": "undgår",
+    "past": "undgik",
+    "participle": "undgået",
+    "aux": "har",
+    "uk": "уникати"
+   },
+   {
+    "inf": "vide",
+    "present": "ved",
+    "past": "vidste",
+    "participle": "vidst",
+    "aux": "har",
+    "uk": "знати (факт)"
+   },
+   {
+    "inf": "ville",
+    "present": "vil",
+    "past": "ville",
+    "participle": "villet",
+    "aux": "har",
+    "uk": "хотіти"
+   },
+   {
+    "inf": "vinde",
+    "present": "vinder",
+    "past": "vandt",
+    "participle": "vundet",
+    "aux": "har",
+    "uk": "вигравати"
+   },
+   {
+    "inf": "vække",
+    "present": "vækker",
+    "past": "vakte",
+    "participle": "vakt",
+    "aux": "har",
+    "uk": "будити"
+   },
+   {
+    "inf": "vælge",
+    "present": "vælger",
+    "past": "valgte",
+    "participle": "valgt",
+    "aux": "har",
+    "uk": "обирати"
+   },
+   {
+    "inf": "være",
+    "present": "er",
+    "past": "var",
+    "participle": "været",
+    "aux": "har",
+    "uk": "бути"
+   },
+   {
+    "inf": "æde",
+    "present": "æder",
+    "past": "åd",
+    "participle": "ædt",
+    "aux": "har",
+    "uk": "їсти (про тварин)"
+   }
+  ],
+  "adjectives": [
+   {
+    "base": "god",
+    "comparative": "bedre",
+    "superlative": "bedst",
+    "uk": "добрий",
+    "irregular": true
+   },
+   {
+    "base": "dårlig",
+    "comparative": "værre / dårligere",
+    "superlative": "værst / dårligst",
+    "uk": "поганий",
+    "irregular": true
+   },
+   {
+    "base": "gammel",
+    "comparative": "ældre",
+    "superlative": "ældst",
+    "uk": "старий",
+    "irregular": true
+   },
+   {
+    "base": "ung",
+    "comparative": "yngre",
+    "superlative": "yngst",
+    "uk": "молодий",
+    "irregular": true
+   },
+   {
+    "base": "stor",
+    "comparative": "større",
+    "superlative": "størst",
+    "uk": "великий",
+    "irregular": true
+   },
+   {
+    "base": "lille",
+    "comparative": "mindre",
+    "superlative": "mindst",
+    "uk": "маленький",
+    "irregular": true
+   },
+   {
+    "base": "lang",
+    "comparative": "længere",
+    "superlative": "længst",
+    "uk": "довгий",
+    "irregular": true
+   },
+   {
+    "base": "kort",
+    "comparative": "kortere",
+    "superlative": "kortest",
+    "uk": "карта",
+    "irregular": false
+   },
+   {
+    "base": "høj",
+    "comparative": "højere",
+    "superlative": "højest",
+    "uk": "високий",
+    "irregular": false
+   },
+   {
+    "base": "ny",
+    "comparative": "nyere",
+    "superlative": "nyest",
+    "uk": "новий",
+    "irregular": false
+   },
+   {
+    "base": "glad",
+    "comparative": "gladere",
+    "superlative": "gladest",
+    "uk": "радісний",
+    "irregular": false
+   },
+   {
+    "base": "billig",
+    "comparative": "billigere",
+    "superlative": "billigst",
+    "uk": "дешевий",
+    "irregular": false
+   },
+   {
+    "base": "dyr",
+    "comparative": "dyrere",
+    "superlative": "dyrest",
+    "uk": "дорогий",
+    "irregular": false
+   },
+   {
+    "base": "varm",
+    "comparative": "varmere",
+    "superlative": "varmest",
+    "uk": "теплий",
+    "irregular": false
+   },
+   {
+    "base": "kold",
+    "comparative": "koldere",
+    "superlative": "koldest",
+    "uk": "холодний",
+    "irregular": false
+   },
+   {
+    "base": "træt",
+    "comparative": "mere træt",
+    "superlative": "mest træt",
+    "uk": "втомлений",
+    "irregular": false
+   },
+   {
+    "base": "sød",
+    "comparative": "sødere",
+    "superlative": "sødest",
+    "uk": "милий, солодкий",
+    "irregular": false
+   },
+   {
+    "base": "let",
+    "comparative": "lettere",
+    "superlative": "lettest",
+    "uk": "легкий",
+    "irregular": false
+   },
+   {
+    "base": "svær",
+    "comparative": "sværere",
+    "superlative": "sværest",
+    "uk": "складний",
+    "irregular": false
+   },
+   {
+    "base": "vigtig",
+    "comparative": "vigtigere",
+    "superlative": "vigtigst",
+    "uk": "важливий",
+    "irregular": false
+   },
+   {
+    "base": "interessant",
+    "comparative": "mere interessant",
+    "superlative": "mest interessant",
+    "uk": "цікавий",
+    "irregular": false
+   },
+   {
+    "base": "moderne",
+    "comparative": "mere moderne",
+    "superlative": "mest moderne",
+    "uk": "сучасний",
+    "irregular": false
+   },
+   {
+    "base": "hurtig",
+    "comparative": "hurtigere",
+    "superlative": "hurtigst",
+    "uk": "швидкий",
+    "irregular": false
+   },
+   {
+    "base": "smuk",
+    "comparative": "smukkere",
+    "superlative": "smukkest",
+    "uk": "гарний",
+    "irregular": false
+   },
+   {
+    "base": "tung",
+    "comparative": "tungere",
+    "superlative": "tungest",
+    "uk": "важкий",
+    "irregular": false
+   },
+   {
+    "base": "nem",
+    "comparative": "nemmere",
+    "superlative": "nemmest",
+    "uk": "простий",
+    "irregular": false
+   },
+   {
+    "base": "grøn",
+    "comparative": "grønnere",
+    "superlative": "grønnest",
+    "uk": "зелений",
+    "irregular": false
+   },
+   {
+    "base": "rød",
+    "comparative": "rødere",
+    "superlative": "rødest",
+    "uk": "червоний",
+    "irregular": false
+   },
+   {
+    "base": "rund",
+    "comparative": "rundere",
+    "superlative": "rundest",
+    "uk": "круглий",
+    "irregular": false
+   },
+   {
+    "base": "flad",
+    "comparative": "fladere",
+    "superlative": "fladest",
+    "uk": "плаский, рівний",
+    "irregular": false
+   },
+   {
+    "base": "dyb",
+    "comparative": "dybere",
+    "superlative": "dybest",
+    "uk": "глибокий",
+    "irregular": false
+   },
+   {
+    "base": "stejl",
+    "comparative": "stejlere",
+    "superlative": "stejlest",
+    "uk": "крутий (схил)",
+    "irregular": false
+   },
+   {
+    "base": "spids",
+    "comparative": "spidsere",
+    "superlative": "spidsest",
+    "uk": "гострий (кінцем), загострений",
+    "irregular": false
+   },
+   {
+    "base": "vældig",
+    "comparative": "vældigere",
+    "superlative": "vældigst",
+    "uk": "величезний; дуже",
+    "irregular": false
+   },
+   {
+    "base": "trang",
+    "comparative": "trangere",
+    "superlative": "trangest",
+    "uk": "тісний",
+    "irregular": false
+   },
+   {
+    "base": "skæv",
+    "comparative": "skævere",
+    "superlative": "skævest",
+    "uk": "кривий, перекошений",
+    "irregular": false
+   },
+   {
+    "base": "fyldig",
+    "comparative": "fyldigere",
+    "superlative": "fyldigst",
+    "uk": "повний, пишний; насичений",
+    "irregular": false
+   },
+   {
+    "base": "elendig",
+    "comparative": "elendigere",
+    "superlative": "elendigst",
+    "uk": "жахливий, нікчемний",
+    "irregular": false
+   },
+   {
+    "base": "skøn",
+    "comparative": "skønnere",
+    "superlative": "skønnest",
+    "uk": "чудовий, прекрасний",
+    "irregular": false
+   },
+   {
+    "base": "fornuftig",
+    "comparative": "fornuftigere",
+    "superlative": "fornuftigst",
+    "uk": "розсудливий, розумний",
+    "irregular": false
+   },
+   {
+    "base": "rimelig",
+    "comparative": "rimeligere",
+    "superlative": "rimeligst",
+    "uk": "розумний, помірний; досить",
+    "irregular": false
+   },
+   {
+    "base": "enkel",
+    "comparative": "enklere",
+    "superlative": "enklest",
+    "uk": "простий",
+    "irregular": true
+   },
+   {
+    "base": "rask",
+    "comparative": "raskere",
+    "superlative": "raskest",
+    "uk": "здоровий, одужалий",
+    "irregular": false
+   },
+   {
+    "base": "flink",
+    "comparative": "flinkere",
+    "superlative": "flinkest",
+    "uk": "милий, добрий, люб’язний",
+    "irregular": false
+   },
+   {
+    "base": "lun",
+    "comparative": "lunere",
+    "superlative": "lunest",
+    "uk": "теплий, тепленький",
+    "irregular": false
+   },
+   {
+    "base": "kølig",
+    "comparative": "køligere",
+    "superlative": "køligst",
+    "uk": "прохолодний",
+    "irregular": false
+   },
+   {
+    "base": "fed",
+    "comparative": "federe",
+    "superlative": "fedest",
+    "uk": "жирний; класний (розмовне)",
+    "irregular": false
+   },
+   {
+    "base": "mager",
+    "comparative": "magrere",
+    "superlative": "magrest",
+    "uk": "пісний, худий",
+    "irregular": true
+   },
+   {
+    "base": "sprød",
+    "comparative": "sprødere",
+    "superlative": "sprødest",
+    "uk": "хрусткий",
+    "irregular": false
+   },
+   {
+    "base": "saftig",
+    "comparative": "saftigere",
+    "superlative": "saftigst",
+    "uk": "соковитий",
+    "irregular": false
+   },
+   {
+    "base": "klam",
+    "comparative": "klammere",
+    "superlative": "klammest",
+    "uk": "вологий і неприємний, липкий",
+    "irregular": false
+   },
+   {
+    "base": "blank",
+    "comparative": "blankere",
+    "superlative": "blankest",
+    "uk": "блискучий; чистий (аркуш)",
+    "irregular": false
+   },
+   {
+    "base": "mat",
+    "comparative": "mattere",
+    "superlative": "mattest",
+    "uk": "матовий; млявий",
+    "irregular": false
+   },
+   {
+    "base": "mange",
+    "comparative": "flere",
+    "superlative": "flest",
+    "uk": "багато (чого можна порахувати)",
+    "irregular": true
+   },
+   {
+    "base": "meget",
+    "comparative": "mere",
+    "superlative": "mest",
+    "uk": "дуже, багато",
+    "irregular": true
+   },
+   {
+    "base": "få",
+    "comparative": "færre",
+    "superlative": "færrest",
+    "uk": "мало (зліч.)",
+    "irregular": true
+   },
+   {
+    "base": "lidt",
+    "comparative": "mindre",
+    "superlative": "mindst",
+    "uk": "трохи",
+    "irregular": true
+   },
+   {
+    "base": "nær",
+    "comparative": "nærmere",
+    "superlative": "nærmest",
+    "uk": "близький",
+    "irregular": false
+   },
+   {
+    "base": "ond",
+    "comparative": "værre",
+    "superlative": "værst",
+    "uk": "злий, поганий",
+    "irregular": true
+   }
+  ]
+ }
 }

@@ -89,7 +89,8 @@ fun GameScreen(graph: AppGraph, kind: GameKind) {
     when (kind) {
         GameKind.PAIRS -> PairsGame(graph)
         GameKind.TRUE_FALSE -> TrueFalseGame(graph)
-        GameKind.ARTICLES -> ArticlesGame(graph)
+        // `else` (here GameKind.ARTICLES): an exhaustive `when` adds a branch no test can reach.
+        else -> ArticlesGame(graph)
     }
 }
 
@@ -259,7 +260,7 @@ private fun TrueFalseGame(graph: AppGraph) {
                     }
                 }
             }
-            false -> Result(
+            else -> Result(
                 big = "${game.score}",
                 line = "Правильно: ${game.right} · помилок: ${game.wrong}",
                 record = record,
@@ -348,7 +349,7 @@ private fun ArticlesGame(graph: AppGraph) {
                 }
                 if (game.lastWrong) Text("Було не так — дивись уважно", color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 14.dp))
             }
-            false -> Result(
+            else -> Result(
                 big = "${game.score}",
                 line = "Слів із правильним артиклем",
                 record = record,

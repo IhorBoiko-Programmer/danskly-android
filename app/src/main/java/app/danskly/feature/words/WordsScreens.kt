@@ -190,7 +190,7 @@ private fun TopicCount(known: Int, words: List<Word>) {
 
 /** A word's level as a small outlined pill: green for the easiest, amber, orange for the hardest. */
 @Composable
-private fun LevelPill(level: Int) {
+internal fun LevelPill(level: Int) {
     val color = levelColor(level)
     Text(
         Level.of(level).cefr,

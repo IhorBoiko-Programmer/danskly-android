@@ -245,6 +245,12 @@ class ScreenshotTest : UiTest() {
         clickTag(tag)
     }
     @Test fun grammar() = shoot("17_grammar", Route.Grammar)
+
+    @Test fun verbTable() = shoot("17b_verb_table", Route.VerbTable)
+
+    @Test fun comparisonTable() = shoot("17c_comparison_table", Route.ComparisonTable)
+
+    @Test fun grammarSection() = shoot("17d_grammar_verbs", Route.GrammarSection(2))
     @Test fun grammarSection() = shoot("18_grammar_verbs", Route.GrammarSection(2))
     @Test fun grammarExam() = shoot("18b_grammar_exam", Route.GrammarSection(9))
     @Test fun pronunciation() = shoot("19_pronunciation", Route.Pronunciation)

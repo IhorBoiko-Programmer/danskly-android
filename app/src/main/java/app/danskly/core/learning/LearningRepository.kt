@@ -400,10 +400,11 @@ class LearningRepository(
         if (planned && word.danish !in plan.reviewed) update { it.copy(plan = plan.copy(reviewed = plan.reviewed + word.danish)) }
     }
 
-    /** Index (section, rule) of today's grammar rule; changes every day. */
+    /** Index (section, rule) of today's grammar rule, one of the learner's level or easier; changes every day. */
     fun ruleOfDay(): Pair<Int, Int> {
         val all = content.grammar.flatMapIndexed { s, section -> section.rules.indices.map { s to it } }
-        return all[Math.floorMod(clock.today().toEpochDay(), all.size.toLong()).toInt()]
+        val fit = all.filter { (s, r) -> content.grammar[s].rules[r].level <= level.number }.ifEmpty { all }
+        return fit[Math.floorMod(clock.today().toEpochDay(), fit.size.toLong()).toInt()]
     }
 
     /** Today's text: one at the learner's level, a different one each day (any level if none fits). */

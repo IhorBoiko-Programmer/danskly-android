@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.VoiceSelector
+import app.danskly.feature.words.LevelPill
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.DanishLine
@@ -45,6 +46,17 @@ fun GrammarScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Граматика", danish = "Grammatik")
         Subtitle("Частини мови")
+        val tables = graph.repository.content.tables
+        GroupedList(listOf(0, 1)) { t ->
+            if (t == 0) {
+                ListRow("📋", "Неправильні дієслова", "Таблиця: ${tables.verbs.size} дієслів — gå, gik, gået", TileColors.grammar.first) { graph.navigator.open(Route.VerbTable) }
+            } else {
+                ListRow("📊", "Ступені порівняння", "Таблиця: god – bedre – bedst і ще ${tables.adjectives.size - 1}", TileColors.grammar.first) {
+                    graph.navigator.open(Route.ComparisonTable)
+                }
+            }
+        }
+        SectionTitle("Розділи")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
             ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
         }
@@ -60,7 +72,10 @@ fun GrammarSectionScreen(graph: AppGraph, index: Int) {
         DanishLine(section.danish, Modifier.padding(bottom = 12.dp), fontSize = 16.sp)
         section.rules.forEach { rule ->
             Glass(Modifier.padding(bottom = 12.dp), padding = 16.dp) {
-                Text(rule.title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = p.ink)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(rule.title, Modifier.weight(1f).padding(end = 8.dp), fontWeight = FontWeight.Bold, fontSize = 17.sp, color = p.ink)
+                    LevelPill(rule.level)
+                }
                 HighlightedText(rule.body, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
                 rule.examples.forEach { ExampleRow(it.danish, it.ukrainian) }
             }

@@ -16,7 +16,19 @@ class ContentParserTest {
         assertEquals(50, content.topics.size)
         assertTrue(content.words.size >= 1100)
         assertEquals(12, content.grammar.size)
-        assertTrue(content.ruleCount >= 110)
+        assertTrue(content.ruleCount >= 150)
+        // Every rule has a level.
+        assertTrue(content.grammar.flatMap { it.rules }.all { it.level in 1..3 })
+        // The tables of «Граматика».
+        val verbs = content.tables.verbs
+        assertTrue(verbs.size >= 100)
+        assertEquals(verbs.size, verbs.map { it.infinitive }.toSet().size)
+        assertTrue(verbs.all { it.ukrainian.isNotBlank() && it.auxiliary in setOf("har", "er", "har/er") })
+        verbs.first { it.infinitive == "gå" }.let { assertEquals(listOf("går", "gik", "gået", "er"), listOf(it.present, it.past, it.participle, it.auxiliary)) }
+        val adjectives = content.tables.adjectives
+        assertEquals("bedre", adjectives.first { it.base == "god" }.comparative)
+        assertTrue(adjectives.first { it.base == "god" }.irregular)
+        assertTrue(adjectives.count { it.irregular } >= 10)
         assertEquals(15, content.writingTasks.size)
         assertEquals(setOf(1, 2, 3), content.writingTasks.map { it.level }.toSet())
         assertTrue(content.writingTasks.all { it.icon != "📝" && it.sample.length > 100 })

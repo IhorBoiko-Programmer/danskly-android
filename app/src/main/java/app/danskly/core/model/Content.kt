@@ -40,7 +40,8 @@ data class TopicGroup(val name: String, val topics: List<Topic>, val danish: Str
 /** A Danish sentence with its translation. In grammar, [wrong] holds hand-picked wrong words for the gap exercise. */
 data class Example(val danish: String, val ukrainian: String, val wrong: List<String> = emptyList())
 
-data class GrammarRule(val title: String, val body: String, val examples: List<Example>, val danish: String = "")
+/** A grammar rule; [level] is the level it belongs to (1 = A1–A2, 2 = A2–B1, 3 = B2+, see [Level]). */
+data class GrammarRule(val title: String, val body: String, val examples: List<Example>, val danish: String = "", val level: Int = Level.DEFAULT.number)
 
 data class GrammarSection(val title: String, val icon: String, val rules: List<GrammarRule>, val danish: String = "")
 
@@ -204,11 +205,21 @@ data class Content(
     val pairTasks: List<PairTask> = emptyList(),
     val listening: Listening = Listening(),
     val citizen: Citizen = Citizen(),
+    /** The tables of «Граматика»: irregular verbs and comparison of adjectives. */
+    val tables: GrammarTables = GrammarTables(),
 ) {
     val ruleCount: Int get() = grammar.sumOf { it.rules.size }
 }
 
 /** A line of a dialogue to listen to: who says it (A or B), the Danish and its translation. */
+/** One irregular verb: its four forms, the auxiliary of its perfect (har, er or har/er) and its meaning. */
+data class IrregularVerb(val infinitive: String, val present: String, val past: String, val participle: String, val auxiliary: String, val ukrainian: String)
+
+/** An adjective with its comparative and superlative; [irregular] for the ones like god – bedre – bedst. */
+data class Comparison(val base: String, val comparative: String, val superlative: String, val ukrainian: String, val irregular: Boolean)
+
+data class GrammarTables(val verbs: List<IrregularVerb> = emptyList(), val adjectives: List<Comparison> = emptyList())
+
 data class DialogueLine(val who: String, val danish: String, val ukrainian: String)
 
 /** A question about what was heard, in Ukrainian, with the index of the right option. */

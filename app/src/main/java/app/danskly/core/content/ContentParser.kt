@@ -4,6 +4,7 @@ import app.danskly.core.json.Json
 import app.danskly.core.json.JsonException
 import app.danskly.core.json.JsonValue
 import app.danskly.core.json.arr
+import app.danskly.core.json.bool
 import app.danskly.core.json.child
 import app.danskly.core.json.int
 import app.danskly.core.json.list
@@ -30,6 +31,9 @@ import app.danskly.core.model.GrammarSection
 import app.danskly.core.model.Letter
 import app.danskly.core.model.ListenQuestion
 import app.danskly.core.model.Listening
+import app.danskly.core.model.Comparison
+import app.danskly.core.model.GrammarTables
+import app.danskly.core.model.IrregularVerb
 import app.danskly.core.model.KeyWord
 import app.danskly.core.model.Level
 import app.danskly.core.model.MockExam
@@ -99,6 +103,12 @@ object ContentParser {
             verbs = forms.list("verbs").map { it.obj().toVerb() }.associateBy { it.infinitive },
             nouns = forms.list("nouns").map { it.obj().toNoun() }.associateBy { it.singular },
             adjectives = forms.list("adjectives").map { it.obj().toAdjective() }.associateBy { it.base },
+            tables = forms.child("tables")?.let { t ->
+                GrammarTables(
+                    t.list("verbs").map { it.obj() }.map { IrregularVerb(it.str("inf"), it.str("present"), it.str("past"), it.str("participle"), it.str("aux"), it.str("uk")) },
+                    t.list("adjectives").map { it.obj() }.map { Comparison(it.str("base"), it.str("comparative"), it.str("superlative"), it.str("uk"), it.bool("irregular")) },
+                )
+            } ?: GrammarTables(),
             alphabet = pronunciation.list("alphabet").map {
                 it.obj().let { o -> Letter(o.str("letter"), o.str("word"), o.str("uk")) }
             },
@@ -201,7 +211,7 @@ object ContentParser {
     private fun JsonValue.Obj.toSection() = GrammarSection(
         title = str("title"),
         icon = str("icon"),
-        rules = list("rules").map { it.obj().let { r -> GrammarRule(r.str("title"), r.str("body"), r.examples(), r.strOrNull("da").orEmpty()) } },
+        rules = list("rules").map { it.obj().let { r -> GrammarRule(r.str("title"), r.str("body"), r.examples(), r.strOrNull("da").orEmpty(), r.int("level", Level.DEFAULT.number)) } },
         danish = strOrNull("da").orEmpty(),
     )
 

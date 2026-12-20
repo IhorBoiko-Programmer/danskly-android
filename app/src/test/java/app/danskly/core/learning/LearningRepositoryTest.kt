@@ -120,6 +120,20 @@ class LearningRepositoryTest {
     }
 
     @Test
+    fun ruleOfDayIsOfTheLearnersLevelOrEasier() {
+        val grammar = TestContent.content.grammar
+        repo.setLevel(Level.BEGINNER)
+        repeat(40) {
+            val (s, r) = repo.ruleOfDay()
+            assertEquals(1, grammar[s].rules[r].level)
+            clock.advanceDays(1)
+        }
+        repo.setLevel(Level.ADVANCED)
+        val seen = (1..400).map { clock.advanceDays(1); repo.ruleOfDay().let { (s, r) -> grammar[s].rules[r].level } }.toSet()
+        assertEquals(setOf(1, 2, 3), seen)
+    }
+
+    @Test
     fun customWordsAppearInMyWordsTopicFirst() {
         val word = Word("skraldespand", "смітник", LearningRepository.MY_WORDS, Article.EN)
         val result = repo.addCustomWord(word)

@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.exercise.ExerciseType
@@ -171,6 +172,52 @@ class GrammarScreensTest : UiTest() {
         assertTrue(speaker.spoken.isNotEmpty())
         // Highlight marks are removed before speaking (the real speaker speaks these utterances).
         assertFalse(VoiceSelector.utterances(speaker.last!!).any { it.contains("*") })
+    }
+
+    @Test
+    fun rulesShowTheirLevel() {
+        launch(Route.GrammarSection(2))
+        // «Теперішній час» is level 1, «Пасив» level 3: each card has its pill.
+        assertTrue(has("level:1"))
+        assertTrue(has("level:3"))
+    }
+
+    @Test
+    fun verbTableSpeaksAndSearches() {
+        launch(Route.Grammar)
+        click("Неправильні дієслова")
+        assertEquals(Route.VerbTable, graph.navigator.current)
+        assertTrue(exists("går · gik · er gået"))
+        compose.onNode(hasContentDescription("Прослухати: at gå,", substring = true)).performClick()
+        assertEquals("at gå, går, gik, er gået", speaker.last)
+        tag("table-search").performTextInput("знати")
+        compose.waitForIdle()
+        assertTrue(has("verb:vide"))
+        assertFalse(has("verb:gå"))
+        tag("table-search").performTextReplacement("qqq")
+        compose.waitForIdle()
+        assertTrue(has("table-empty"))
+    }
+
+    @Test
+    fun comparisonTablePutsIrregularFirst() {
+        launch(Route.Grammar)
+        click("Ступені порівняння")
+        assertEquals(Route.ComparisonTable, graph.navigator.current)
+        assertTrue(exists("god – bedre – bedst"))
+        assertTrue(exists("Неправильні"))
+        compose.onNode(hasContentDescription("Прослухати: god,", substring = true)).performClick()
+        assertEquals("god, bedre, bedst", speaker.last)
+        tag("table-search").performTextInput("billig")
+        compose.waitForIdle()
+        assertFalse(exists("Неправильні"))
+        assertTrue(exists("Інші"))
+        tag("table-search").performTextReplacement("god")
+        compose.waitForIdle()
+        assertFalse(exists("Інші"))
+        tag("table-search").performTextReplacement("qqq")
+        compose.waitForIdle()
+        assertTrue(has("table-empty"))
     }
 }
 
@@ -343,7 +390,7 @@ class TitlesTest : UiTest() {
             Route.Cards(null) to "Усі слова", Route.WordDetails("bog") to "en bog", Route.WordDetails("xyz") to "xyz",
             Route.AddWord(null) to "Нове слово", Route.Quiz(null) to "Бліц", Route.Exercises to "Завдання",
             Route.Exercise(ExerciseType.GAP) to "Встав слово", Route.ReadingList to "Читання", Route.Reading(0) to "Оголошення",
-            Route.Grammar to "Граматика", Route.GrammarSection(0) to "Іменники", Route.Rule(0, 0) to "Правило",
+            Route.Grammar to "Граматика", Route.VerbTable to "Неправильні дієслова", Route.ComparisonTable to "Ступені порівняння", Route.GrammarSection(0) to "Іменники", Route.Rule(0, 0) to "Правило",
             Route.Pronunciation to "Вимова", Route.WritingList to "Письмо", Route.Writing(3) to "Скарга",
             Route.Tutor to "ШІ-тренер", Route.Settings to "Налаштування",
         )
