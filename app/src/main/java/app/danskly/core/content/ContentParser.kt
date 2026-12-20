@@ -218,6 +218,7 @@ object ContentParser {
         words = pairs("words"),
         talk = list("talk").map { it.obj().let { o -> TalkQuestion(o.str("da"), o.str("uk"), Example(o.str("answer"), o.str("answerUk"))) } },
         pictures = list("pictures").map { it.obj().let { o -> Picture(o.str("emoji"), o.str("da"), o.str("uk")) } },
+        wordTopic = strOrNull("wordTopic").orEmpty(),
     )
 
     private fun JsonValue.Obj.toVerb() =

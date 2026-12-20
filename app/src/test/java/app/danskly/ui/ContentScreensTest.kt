@@ -100,7 +100,7 @@ class ReadingScreensTest : UiTest() {
         assertTrue(exists("Питання до тексту"))
         // The talk is there before the questions on the text are answered.
         assertTrue(exists("Поговоримо"))
-        assertTrue(exists("1. Опиши картинки"))
+        assertTrue(exists("Опиши картинки"))
         answerAll(correct = true)
         click("Перевірити відповіді")
         tag("talk:0").assertExists()

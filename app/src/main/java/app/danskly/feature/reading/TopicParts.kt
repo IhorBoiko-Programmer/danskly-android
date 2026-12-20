@@ -33,6 +33,7 @@ import app.danskly.AppGraph
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.exam.OralExam
+import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.Example
 import app.danskly.core.model.PictureTalk
 import app.danskly.core.model.ReadingText
@@ -45,12 +46,14 @@ import app.danskly.feature.speaking.recognizeIntent
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.LargeTitle
+import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.ListeningMic
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakPair
+import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
@@ -75,11 +78,15 @@ fun TopicTalkScreen(graph: AppGraph, index: Int) {
     }
 }
 
-/** The key words of a topic: Danish, tap 🔊 to hear, Ukrainian under it, and a button to learn them with cards. */
+/**
+ * The key words of a topic: Danish, tap 🔊 to hear, Ukrainian under it, and a button that adds them to the
+ * word [topic] they fit (e.g. «Транспорт»), to learn with cards and review.
+ */
 @Composable
-internal fun TopicWords(graph: AppGraph, words: List<Example>) {
+internal fun TopicWords(graph: AppGraph, words: List<Example>, topic: String) {
     val p = LocalPalette.current
     var added by remember(words) { mutableStateOf<Int?>(null) }
+    val home = topic.ifBlank { LearningRepository.MY_WORDS }
     SectionTitle("Слова до теми")
     Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp), padding = 14.dp) {
         words.forEachIndexed { i, w ->
@@ -94,22 +101,22 @@ internal fun TopicWords(graph: AppGraph, words: List<Example>) {
         val count = added
         when {
             count != null -> Text(
-                if (count > 0) "✓ Додано в «Мої слова»: $count — вони будуть у картках і повторенні" else "✓ Ці слова вже є в словнику",
+                if (count > 0) "✓ Додано в тему «$home»: $count — вони будуть у картках і повторенні" else "✓ Ці слова вже є в словнику",
                 color = p.ok,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(top = 10.dp).testTag("words-added"),
             )
             graph.repository.hasWords(words) -> Text("✓ Ці слова вже є в словнику", color = p.ok, modifier = Modifier.padding(top = 10.dp).testTag("words-added"))
-            else -> SecondaryButton("⭐ Додати в «Мої слова»", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
-                added = graph.repository.addTopicWords(words)
+            else -> SecondaryButton("⭐ Додати в тему «$home»", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
+                added = graph.repository.addTopicWords(words, topic)
             }
         }
     }
 }
 
 /**
- * After the questions on the text: the conversation as at the oral exam. First the pictures to describe,
- * then the examiner's questions, each with a sample answer and a check of the learner's own spoken answer,
+ * After the questions on the text: the conversation as at the oral exam. A way to the pictures to describe
+ * (their own screen), then the examiner's questions, each with a sample answer and a check of the learner's own spoken answer,
  * and at the end a talk with the AI examiner.
  */
 @Composable
@@ -122,16 +129,13 @@ internal fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
         fontSize = 13.sp,
         modifier = Modifier.padding(bottom = 8.dp),
     )
-    SubTitle("1. Опиши картинки")
-    Pictures(text.pictureTalk(), danish = false, peek = true)
-    // The learner's own description, said or typed, checked by the AI like any answer.
-    Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("describe"), padding = 14.dp) {
-        Text("Твій опис", color = p.ink, fontWeight = FontWeight.Bold)
-        Text("Скажи данською, що на обох картинках, чим вони схожі й чим різні, і що ти про це думаєш", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
-        AnswerCheck(graph, "pictures", "${PICTURES_TASK} " + text.pictures.mapIndexed { n, pic -> "Billede ${n + 1}: ${pic.danish}" }.joinToString(" "))
+    // Describing the pictures is an exercise of its own, on its own screen.
+    Glass(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp), padding = 4.dp) {
+        ListRow("🖼", "Опиши картинки", "Дві картинки до теми — опиши їх данською", TileColors.reading.first) {
+            graph.navigator.open(Route.TopicPictures(index))
+        }
     }
-    Phrases("Як описати картинку", PICTURE_PHRASES)
-    SubTitle("2. Питання екзаменатора")
+    SubTitle("Питання екзаменатора")
     text.talk.forEachIndexed { i, q -> TalkCard(graph, i, q) }
     Phrases("Як висловити думку", OPINION_PHRASES)
     PrimaryButton("🎙 Поговорити з ШІ-екзаменатором", Modifier.fillMaxWidth().padding(top = 12.dp).testTag("talk-with-ai")) {

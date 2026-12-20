@@ -9,7 +9,6 @@ import androidx.compose.ui.test.performTextInput
 import app.danskly.AppGraph
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.exam.OralExam
-import app.danskly.core.learning.LearningRepository
 import app.danskly.core.navigation.Route
 import app.danskly.feature.speaking.NO_RECOGNIZER
 import app.danskly.support.FakeAiClient
@@ -35,15 +34,17 @@ class TopicTalkTest : UiTest() {
     }
 
     @Test
-    fun keyWordsGoToMyWords() {
+    fun keyWordsGoIntoTheTopicTheyFit() {
         launch(Route.Reading(index))
+        assertTrue(exists("⭐ Додати в тему «Здоров’я»"))
         clickTag("add-topic-words")
         // "at fejre" is already in the dictionary.
-        assertTrue(exists("✓ Додано в «Мої слова»: 5 — вони будуть у картках і повторенні"))
+        assertTrue(exists("✓ Додано в тему «Здоров’я»: 5 — вони будуть у картках і повторенні"))
         assertFalse(has("add-topic-words"))
         val mine = graph.repository.progress.value.customWords
         assertEquals(5, mine.size)
-        assertTrue(mine.all { it.topic == LearningRepository.MY_WORDS })
+        assertTrue(mine.all { it.topic == "Здоров’я" })
+        assertEquals(5, graph.repository.wordsIn("Здоров’я").count { it.isCustom })
     }
 
     @Test
@@ -56,9 +57,13 @@ class TopicTalkTest : UiTest() {
     }
 
     @Test
-    fun theTalkStartsWithPicturesAndEveryQuestionHasASampleAnswer() {
+    fun thePicturesAreAnExerciseOfTheirOwn() {
         openTalk()
-        assertTrue(exists("1. Опиши картинки"))
+        // Not inside the text's page: a way to their own screen.
+        assertFalse(has("describe"))
+        click("Опиши картинки")
+        assertEquals(Route.TopicPictures(index), graph.navigator.current)
+        assertTrue(exists("${topic.icon} ${topic.title}"))
         // The scene is in Ukrainian; how to say it in Danish is a sample behind a tap.
         topic.pictures.forEach { assertTrue(exists(it.ukrainian)); assertFalse(exists(it.danish)) }
         clickTag("peek:0")
@@ -70,6 +75,12 @@ class TopicTalkTest : UiTest() {
         assertFalse(has("picture-da:0"))
         assertTrue(exists("På billedet kan jeg se …"))
         assertTrue(exists("На картинці я бачу …"))
+        tag("describe").assertExists()
+    }
+
+    @Test
+    fun everyQuestionHasASampleAnswer() {
+        openTalk()
         assertFalse(has("sample-answer:0"))
         clickTag("sample:0")
         tag("sample-answer:0").assertExists()
@@ -166,7 +177,7 @@ class TopicTalkTest : UiTest() {
 
     @Test
     fun thePicturesAreDescribedAndCheckedByTheAi() {
-        launch(Route.Reading(index))
+        launch(Route.TopicPictures(index))
         tag("describe").assertExists()
         tag("my-answer:pictures").performTextInput("Jeg kan se en fest og en lastbil.")
         clickTag("check-answer:pictures")

@@ -426,16 +426,24 @@ class LearningRepositoryTest {
     }
 
     @Test
-    fun aTopicsWordsGoToMyWordsWithTheirArticles() {
+    fun aTopicsWordsGoIntoTheWordTopicTheyFitWithTheirArticles() {
         val words = listOf(Example("et pres", "тиск"), Example("en ladestander", "зарядна станція"), Example("at lade op", "заряджати"), Example("en bog", "книга"))
         assertFalse(repo.hasWords(words))
-        assertEquals(3, repo.addTopicWords(words))
+        assertEquals(3, repo.addTopicWords(words, "Транспорт"))
         val mine = repo.progress.value.customWords.associateBy { it.danish }
         assertEquals(Article.ET, mine.getValue("pres").article)
         assertEquals(Article.EN, mine.getValue("ladestander").article)
         assertEquals(null, mine.getValue("at lade op").article)
-        assertTrue(mine.values.all { it.topic == LearningRepository.MY_WORDS })
+        assertTrue(mine.values.all { it.topic == "Транспорт" })
+        assertTrue(repo.wordsIn("Транспорт").any { it.danish == "ladestander" })
         assertTrue(repo.hasWords(words))
-        assertEquals(0, repo.addTopicWords(words))
+        assertEquals(0, repo.addTopicWords(words, "Транспорт"))
+    }
+
+    @Test
+    fun withoutAKnownTopicEachWordGoesWhereItIsGuessed() {
+        val word = Example("en ladeboks", "домашній зарядний пристрій")
+        assertEquals(1, repo.addTopicWords(listOf(word), "Нема такої теми"))
+        assertEquals(repo.suggestTopic(word.danish, word.ukrainian), repo.progress.value.customWords.single().topic)
     }
 }

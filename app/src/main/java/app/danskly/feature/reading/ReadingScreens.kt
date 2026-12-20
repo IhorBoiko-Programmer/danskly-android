@@ -131,7 +131,7 @@ fun ReadingScreen(graph: AppGraph, index: Int) {
                 )
             }
         }
-        if (text.words.isNotEmpty()) TopicWords(graph, text.words)
+        if (text.words.isNotEmpty()) TopicWords(graph, text.words, text.wordTopic)
         SectionTitle(if (text.isTopic) "Питання до тексту" else "Питання")
         text.questions.forEachIndexed { qi, q ->
             Column(Modifier.padding(bottom = 14.dp)) {

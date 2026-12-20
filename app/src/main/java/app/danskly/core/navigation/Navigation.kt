@@ -44,6 +44,9 @@ sealed interface Route {
     data object ReadingList : Route
     data class Reading(val index: Int) : Route
 
+    /** Describing the pictures of the conversation topic at [index] in reading. */
+    data class TopicPictures(val index: Int) : Route
+
     /** A talk with the AI examiner about the conversation topic at [index] in reading. */
     data class TopicTalk(val index: Int) : Route
     data object Grammar : Route

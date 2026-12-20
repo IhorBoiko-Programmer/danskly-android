@@ -148,12 +148,15 @@ class LearningRepository(
 
     /** The topic a new word most likely belongs to, or «Мої слова» when none fits clearly. */
     /**
-     * Puts a reading topic's key words into "Мої слова" to learn with cards and review, nouns with their article
-     * and verbs with "at". Words already in the dictionary are skipped. Returns how many were added.
+     * Adds a reading topic's key words to the dictionary to learn with cards and review, nouns with their article
+     * and verbs with "at". Each goes into [topic] (the word topic that fits the text, e.g. «Транспорт»), or, when
+     * that is not a topic of the app, into the topic guessed from the word itself, else "Мої слова". Words already
+     * in the dictionary are skipped. Returns how many were added.
      */
-    fun addTopicWords(words: List<Example>): Int = words.count { w ->
+    fun addTopicWords(words: List<Example>, topic: String = ""): Int = words.count { w ->
         val kind = CustomWordFactory.detectKind(w.danish) ?: WordKind.OTHER
-        val made = CustomWordFactory.create(w.danish, w.ukrainian, kind, MY_WORDS) as NewWordResult.Ok
+        val home = topic.takeIf { t -> content.topics.any { it.name == t } } ?: suggestTopic(w.danish, w.ukrainian)
+        val made = CustomWordFactory.create(w.danish, w.ukrainian, kind, home) as NewWordResult.Ok
         addCustomWord(made.word) is AddWordResult.Added
     }
 

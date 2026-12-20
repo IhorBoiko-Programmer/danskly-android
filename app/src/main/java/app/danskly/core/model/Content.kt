@@ -79,6 +79,8 @@ data class ReadingText(
     val talk: List<TalkQuestion> = emptyList(),
     /** Two pictures to describe, the way the oral exam's conversation starts. */
     val pictures: List<Picture> = emptyList(),
+    /** The word topic the key words belong in (e.g. «Транспорт»), where they are added to be learned. */
+    val wordTopic: String = "",
 ) {
     /** A conversation topic for the oral exam, not just a text to read. */
     val isTopic: Boolean get() = talk.isNotEmpty()

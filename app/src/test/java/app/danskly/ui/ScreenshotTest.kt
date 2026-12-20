@@ -224,11 +224,7 @@ class ScreenshotTest : UiTest() {
         click("Перевірити відповіді")
         compose.onNodeWithTag("talk:4").performScrollTo()
     }
-    @Test fun readingPictures() = shoot("16f_reading_pictures", Route.Reading(topicIndex())) {
-        graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
-        click("Перевірити відповіді")
-        compose.onNodeWithTag("describe").performScrollTo()
-    }
+    @Test fun readingPictures() = shoot("16f_reading_pictures", Route.TopicPictures(topicIndex()))
     @Test fun readingSample() = shoot("16g_reading_sample", Route.Reading(topicIndex())) {
         graph.repository.content.reading[topicIndex()].questions.forEach { clickTag("option:${it.options[0]}") }
         click("Перевірити відповіді")

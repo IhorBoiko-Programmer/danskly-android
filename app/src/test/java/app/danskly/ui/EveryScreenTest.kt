@@ -28,7 +28,7 @@ class EveryScreenTest : UiTest() {
             repo.words.take(WORDS).map { Route.WordDetails(it.danish) } +
             ExerciseType.entries.map { Route.Exercise(it) } +
             content.reading.indices.map { Route.Reading(it) } +
-            content.reading.indices.filter { content.reading[it].isTopic }.map { Route.TopicTalk(it) } +
+            content.reading.indices.filter { content.reading[it].isTopic }.flatMap { listOf(Route.TopicTalk(it), Route.TopicPictures(it)) } +
             content.grammar.indices.map { Route.GrammarSection(it) } +
             content.grammar.flatMapIndexed { s, section -> section.rules.indices.map { Route.Rule(s, it) } } +
             content.writingTasks.indices.map { Route.Writing(it) } +

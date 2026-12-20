@@ -1625,7 +1625,8 @@
     "da": "Nogle børn spiller fodbold i en park. Det er solskin, og de griner.",
     "uk": "Кілька дітей грають у футбол у парку. Сонячно, вони сміються."
    }
-  ]
+  ],
+  "wordTopic": "Техніка й інтернет"
  },
  {
   "title": "Молодь і алкоголь",
@@ -1733,7 +1734,8 @@
     "da": "Nye studenter med huer kører rundt i en lastbil og fejrer, at de er færdige med gymnasiet.",
     "uk": "Випускники в кашкетах катаються у вантажівці й святкують закінчення гімназії."
    }
-  ]
+  ],
+  "wordTopic": "Здоров’я"
  },
  {
   "title": "Молодь і нікотин",
@@ -1841,7 +1843,8 @@
     "da": "En kiosk med mange farverige e-cigaretter og dåser med snus i vinduet.",
     "uk": "Кіоск, у вітрині якого багато яскравих електронних цигарок і баночок зі снюсом."
    }
-  ]
+  ],
+  "wordTopic": "Здоров’я"
  },
  {
   "title": "Соцмережі й демократія",
@@ -1949,7 +1952,8 @@
     "da": "Mennesker står i kø foran et valgsted for at stemme.",
     "uk": "Люди стоять у черзі перед виборчою дільницею, щоб проголосувати."
    }
-  ]
+  ],
+  "wordTopic": "Суспільство й держава"
  },
  {
   "title": "Клімат: людина чи система",
@@ -2057,7 +2061,8 @@
     "da": "En stor fabrik med høje skorstene, der sender røg op i luften.",
     "uk": "Великий завод із високими трубами, з яких іде дим у повітря."
    }
-  ]
+  ],
+  "wordTopic": "Природа й тварини"
  },
  {
   "title": "Секонд-хенд і швидка мода",
@@ -2165,7 +2170,8 @@
     "da": "Mennesker kigger på brugt tøj på et loppemarked en lørdag formiddag.",
     "uk": "Люди роздивляються вживаний одяг на блошиному ринку в суботу вранці."
    }
-  ]
+  ],
+  "wordTopic": "Одяг"
  },
  {
   "title": "Робота з дому",
@@ -2273,7 +2279,8 @@
     "da": "Kolleger drikker kaffe og griner sammen i et frokostrum på en arbejdsplads.",
     "uk": "Колеги п’ють каву й сміються разом в обідній кімнаті на роботі."
    }
-  ]
+  ],
+  "wordTopic": "Робота й навчання"
  },
  {
   "title": "Декрет і рівність",
@@ -2381,7 +2388,8 @@
     "da": "En kvinde holder et oplæg for sine kolleger i et mødelokale.",
     "uk": "Жінка виступає з презентацією перед колегами в переговорній."
    }
-  ]
+  ],
+  "wordTopic": "Суспільство й держава"
  },
  {
   "title": "Зайва вага в дітей",
@@ -2489,7 +2497,8 @@
     "da": "Skolebørn spiser frugt og grøntsager sammen i en skolekantine.",
     "uk": "Школярі разом їдять фрукти й овочі в шкільній їдальні."
    }
-  ]
+  ],
+  "wordTopic": "Здоров’я"
  },
  {
   "title": "Телефони й планшети в школі",
@@ -2597,7 +2606,8 @@
     "da": "En klasse sidder og arbejder med iPads, mens læreren går rundt og hjælper.",
     "uk": "Клас сидить і працює з iPad, а вчитель ходить і допомагає."
    }
-  ]
+  ],
+  "wordTopic": "Освіта"
  },
  {
   "title": "Волонтерство",
@@ -2705,7 +2715,8 @@
     "da": "Frivillige i gule veste hjælper gæster på en stor musikfestival.",
     "uk": "Волонтери в жовтих жилетах допомагають гостям на великому музичному фестивалі."
    }
-  ]
+  ],
+  "wordTopic": "Суспільство й держава"
  },
  {
   "title": "Податки й держава добробуту",
@@ -2813,7 +2824,8 @@
     "da": "En mand ser på sin lønseddel og ser, hvor meget han betaler i skat.",
     "uk": "Чоловік дивиться на розрахунковий листок і бачить, скільки платить податків."
    }
-  ]
+  ],
+  "wordTopic": "Суспільство й держава"
  },
  {
   "title": "Інтеграція",
@@ -2921,7 +2933,8 @@
     "da": "En ukrainsk familie er inviteret til fødselsdag hos deres danske naboer.",
     "uk": "Українську родину запросили на день народження до сусідів-данців."
    }
-  ]
+  ],
+  "wordTopic": "Суспільство й держава"
  },
  {
   "title": "Пенсійний вік і літні люди",
@@ -3029,7 +3042,8 @@
     "da": "Tre generationer spiser middag sammen: bedsteforældre, forældre og børn.",
     "uk": "Три покоління обідають разом: бабуся з дідусем, батьки й діти."
    }
-  ]
+  ],
+  "wordTopic": "Суспільство й держава"
  },
  {
   "title": "Тиск на молодь",
@@ -3137,7 +3151,8 @@
     "da": "En lærer og en elev sidder og taler roligt sammen i et klasselokale.",
     "uk": "Учитель і учень сидять і спокійно розмовляють у класі."
    }
-  ]
+  ],
+  "wordTopic": "Почуття й характер"
  },
  {
   "title": "Електромобілі й транспорт",
@@ -3245,6 +3260,7 @@
     "da": "Mennesker venter på en bus ved et stoppested på landet. Bussen kører kun hver anden time.",
     "uk": "Люди чекають на автобус на зупинці в селі. Автобус ходить лише раз на дві години."
    }
-  ]
+  ],
+  "wordTopic": "Транспорт"
  }
 ]

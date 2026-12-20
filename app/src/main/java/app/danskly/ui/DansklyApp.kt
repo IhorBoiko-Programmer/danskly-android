@@ -85,6 +85,7 @@ import app.danskly.feature.quiz.BlitzScreen
 import app.danskly.feature.quiz.QuizScreen
 import app.danskly.feature.reading.ReadingListScreen
 import app.danskly.feature.reading.ReadingScreen
+import app.danskly.feature.reading.TopicPicturesScreen
 import app.danskly.feature.reading.TopicTalkScreen
 import app.danskly.feature.settings.SettingsScreen
 import app.danskly.feature.speaking.SpeakingScreen
@@ -333,6 +334,7 @@ private fun RouteScreen(route: Route, graph: AppGraph) = when (route) {
     Route.ReadingList -> ReadingListScreen(graph)
     is Route.Reading -> ReadingScreen(graph, route.index)
     is Route.TopicTalk -> TopicTalkScreen(graph, route.index)
+    is Route.TopicPictures -> TopicPicturesScreen(graph, route.index)
     Route.Grammar -> GrammarScreen(graph)
     is Route.GrammarSection -> GrammarSectionScreen(graph, route.index)
     is Route.Rule -> RuleScreen(graph, route.section, route.rule)
@@ -377,6 +379,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.ReadingList -> "Читання"
         is Route.Reading -> content.reading[route.index].kind
         is Route.TopicTalk -> "Розмова з ШІ"
+        is Route.TopicPictures -> "Картинки"
         Route.Grammar -> "Граматика"
         is Route.GrammarSection -> content.grammar[route.index].title
         is Route.Rule -> "Правило"
