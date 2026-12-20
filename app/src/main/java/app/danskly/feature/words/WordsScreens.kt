@@ -550,10 +550,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
         ScreenColumn { EmptyState("🌱", "Тут поки немає слів", "Усі слова звідси вже вивчено або видалено.") }
         return
     }
-    fun pick(previous: Word?): Word {
-        val weighted = pool.filter { it != previous }.flatMap { w -> List(5 - progress.boxOf(w).coerceAtMost(4)) { w } }
-        return (weighted.ifEmpty { pool }).random(graph.random)
-    }
+    fun pick(previous: Word?): Word = repo.nextCard(topic, pool, previous, graph.random)
     // Back from a word's details, the same card is shown, as it was, until it is answered.
     val key = topic.orEmpty()
     val open = graph.openCards[key]
@@ -569,11 +566,14 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     ScreenColumn {
         val cardExample = repo.content.details[word.danish]?.examples?.firstOrNull()
         FlipCard(word, flipped, cardExample) { flipped = !flipped }
-        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-            SpeakPair(word.display, big = true)
-            Chip("Автоозвучення", selected = auto) {
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
+        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            Chip("🔊 Автоозвучення", selected = auto) {
                 repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                 if (!auto) speaker.speak(word.display)
+            }
+            Chip("🔀 Вперемішку", selected = progress.settings.shuffleCards, modifier = Modifier.testTag("shuffle")) {
+                repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) }
             }
         }
         if (flipped) {

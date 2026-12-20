@@ -49,6 +49,8 @@ data class Settings(
     val haptics: Boolean = true,
     /** Text size of reading texts: one of [READING_SIZES], 1 = normal. */
     val readingSize: Float = 1f,
+    /** Cards in a random order (the less known words more often) instead of the list's order. */
+    val shuffleCards: Boolean = false,
 ) {
     companion object {
         val READING_SIZES = listOf(0.85f, 1f, 1.15f, 1.3f, 1.5f)
@@ -115,6 +117,8 @@ data class Progress(
     val blitzBest: Int = 0,
     /** The record of each game of the «Ігри» tab, by [app.danskly.core.games.GameKind.key] (a time in seconds for «Знайди пару»). */
     val gameBest: Map<String, Int> = emptyMap(),
+    /** For cards in the list's order: the word (Danish form) each topic's cards stopped at, by topic ("" = all words). */
+    val cardPlace: Map<String, String> = emptyMap(),
     /** Questions answered wrong, waiting to come back (see [MistakeEntry]). */
     val mistakeLog: List<MistakeEntry> = emptyList(),
     /** Streak freezes held (one is earned for every 7 days in a row); each covers one missed day. */

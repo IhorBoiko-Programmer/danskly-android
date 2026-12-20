@@ -329,12 +329,24 @@ class CardsScreenTest : UiTest() {
     }
 
     @Test
+    fun shuffleToggle() {
+        launch(Route.Cards("Подорожі"))
+        val pool = graph.repository.wordsIn("Подорожі")
+        // In order: the topic's first word first.
+        assertEquals(pool[0].danish, graph.openCards.getValue("Подорожі").first)
+        clickTag("shuffle")
+        assertTrue(graph.repository.progress.value.settings.shuffleCards)
+        clickTag("shuffle")
+        assertFalse(graph.repository.progress.value.settings.shuffleCards)
+    }
+
+    @Test
     fun autoSpeakToggle() {
         launch(Route.Cards(null))
-        click("Автоозвучення")
+        click("Автоозвучення", substring = true)
         assertTrue(graph.repository.progress.value.settings.autoSpeak)
         assertTrue(speaker.spoken.isNotEmpty())
-        click("Автоозвучення")
+        click("Автоозвучення", substring = true)
         assertFalse(graph.repository.progress.value.settings.autoSpeak)
     }
 

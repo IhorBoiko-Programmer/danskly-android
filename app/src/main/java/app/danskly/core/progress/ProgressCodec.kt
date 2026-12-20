@@ -63,6 +63,7 @@ object ProgressCodec {
             "passedWords" to p.passedWords.mapValues { (_, v) -> v.sorted() },
             "blitz" to p.blitzBest,
             "games" to p.gameBest,
+            "cardPlace" to p.cardPlace,
             "review" to p.mistakeLog.map { json("q" to encodeQuestion(it.question), "step" to it.step, "due" to it.due) },
             "freezes" to p.freezes,
             "bestStreak" to p.bestStreak,
@@ -79,6 +80,7 @@ object ProgressCodec {
                     "rate" to it.speechRate,
                     "volume" to it.volume,
                     "auto" to it.autoSpeak,
+                    "shuffle" to it.shuffleCards,
                     "code" to it.accessCode,
                     "server" to it.serverUrl,
                     "level" to it.level.number,
@@ -136,6 +138,7 @@ object ProgressCodec {
             passedWords = o.child("passedWords")?.let { w -> w.fields.keys.associateWith { w.strings(it).toSet() } }.orEmpty(),
             blitzBest = o.int("blitz"),
             gameBest = counts(o.child("games")),
+            cardPlace = o.child("cardPlace")?.let { c -> c.fields.keys.associateWith { c.str(it) } }.orEmpty(),
             mistakeLog = o.list("review").mapNotNull { e ->
                 val x = e as? JsonValue.Obj ?: return@mapNotNull null
                 val q = x.child("q")?.let { decodeQuestion(it) } ?: return@mapNotNull null
@@ -166,6 +169,7 @@ object ProgressCodec {
                     speechRate = s.double("rate", Settings().speechRate.toDouble()).toFloat(),
                     volume = s.double("volume", 1.0).toFloat(),
                     autoSpeak = s.bool("auto"),
+                    shuffleCards = s.bool("shuffle"),
                     accessCode = s.strOrNull("code").orEmpty(),
                     serverUrl = s.strOrNull("server").orEmpty(),
                     level = Level.of(s.int("level", Level.DEFAULT.number)),

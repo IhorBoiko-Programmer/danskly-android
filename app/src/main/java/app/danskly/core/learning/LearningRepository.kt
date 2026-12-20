@@ -18,6 +18,7 @@ import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.model.MistakeEntry
 import app.danskly.core.model.Progress
+import kotlin.random.Random
 import app.danskly.core.model.Settings
 import app.danskly.core.model.Topic
 import app.danskly.core.model.TopicGroup
@@ -91,6 +92,25 @@ class LearningRepository(
         null -> words
         HARD_WORDS -> hardWords()
         else -> words.filter { it.topic == topic }
+    }
+
+    /**
+     * The next card of [topic] after [previous] (null for the first card). Shuffled: a random word, the less known
+     * ones more often. In order: the next word of the list (easier words first) that is not known yet, going on from
+     * where the learner stopped last time; when every word is known, the next word of the list.
+     */
+    fun nextCard(topic: String?, pool: List<Word>, previous: Word?, random: Random): Word {
+        val p = current
+        if (p.settings.shuffleCards) {
+            val weighted = pool.filter { it != previous }.flatMap { w -> List(CARD_WEIGHT - p.boxOf(w).coerceAtMost(CARD_WEIGHT - 1)) { w } }
+            return weighted.ifEmpty { pool }.random(random)
+        }
+        val from = previous ?: p.cardPlace[topic.orEmpty()]?.let { place -> pool.firstOrNull { it.danish == place } }
+        val start = from?.let { pool.indexOf(it) + if (previous != null) 1 else 0 } ?: 0
+        val ring = pool.indices.map { pool[(start + it) % pool.size] }
+        val next = ring.firstOrNull { p.boxOf(it) < Progress.KNOWN_BOX && (it != previous || pool.size == 1) } ?: ring.first()
+        update { it.copy(cardPlace = it.cardPlace + (topic.orEmpty() to next.danish)) }
+        return next
     }
 
     /** Marks [topic] as done: its test was passed with all the words it has now. */
@@ -489,6 +509,7 @@ class LearningRepository(
 
     companion object {
         const val MY_WORDS = "Мої слова"
+        private const val CARD_WEIGHT = 5
         const val MY_WORDS_ICON = "⭐"
         const val NEW_WORDS_PER_DAY = 10
         /** At most this many due words in one day's review; the rest wait for the next days. */

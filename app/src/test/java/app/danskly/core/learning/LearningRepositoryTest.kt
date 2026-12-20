@@ -9,6 +9,7 @@ import app.danskly.core.model.Example
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
+import app.danskly.core.model.Progress
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 import app.danskly.core.progress.InMemoryProgressStore
@@ -490,6 +491,30 @@ class LearningRepositoryTest {
         assertEquals(4, repo.progress.value.mistakeLog.size)
         val again = LearningRepository(TestContent.content, store, clock)
         assertEquals(listOf("et bord"), again.progress.value.mistakeLog.map { (it.question as app.danskly.core.exercise.TypingQuestion).accepted.single() })
+    }
+
+    @Test
+    fun cardsGoInTheListsOrderFromWhereTheyStoppedOrShuffled() {
+        val pool = repo.wordsIn("Подорожі")
+        val random = kotlin.random.Random(1)
+        // In order: the list's first word, then the next one, skipping words already known.
+        assertEquals(pool[0], repo.nextCard("Подорожі", pool, null, random))
+        repeat(Progress.KNOWN_BOX) { repo.grade(pool[1], true) }
+        assertEquals(pool[2], repo.nextCard("Подорожі", pool, pool[0], random))
+        // Next time the cards open where they stopped, also after a restart.
+        val again = LearningRepository(TestContent.content, store, clock)
+        assertEquals(pool[2], again.nextCard("Подорожі", pool, null, random))
+        assertEquals(pool[0], again.nextCard("Подорожі", pool, pool.last(), random))
+        // Every word known: simply the next one; a single word comes again.
+        val one = listOf(pool[1])
+        assertEquals(pool[1], again.nextCard("x", one, pool[1], random))
+        // Shuffled: words come in a random order, never the same twice in a row.
+        again.updateSettings { it.copy(shuffleCards = true) }
+        assertTrue(LearningRepository(TestContent.content, store, clock).progress.value.settings.shuffleCards)
+        val shown = (1..30).runningFold(pool[0]) { prev, _ -> again.nextCard("Подорожі", pool, prev, random) }
+        assertTrue(shown.zipWithNext().none { (a, b) -> a == b })
+        assertTrue(shown.map { pool.indexOf(it) }.zipWithNext().any { (a, b) -> b != a + 1 })
+        assertEquals(pool[1], again.nextCard("x", one, pool[1], random))
     }
 
     @Test
