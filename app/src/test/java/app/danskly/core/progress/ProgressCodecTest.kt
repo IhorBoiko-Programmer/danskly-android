@@ -40,6 +40,7 @@ class ProgressCodecTest {
         mistakes = mapOf("bog" to 2),
         freezes = 1,
         cardPlace = mapOf("" to "bog", "Подорожі" to "tog"),
+        ordle = app.danskly.core.model.OrdleDay("2026-12-21", listOf("hotel", "onkel"), hint = true),
         bestStreak = 9,
         freezeUsedOn = "2026-11-21",
         mistakesFixed = 3,

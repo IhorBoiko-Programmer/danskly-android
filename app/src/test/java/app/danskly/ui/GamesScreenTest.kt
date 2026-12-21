@@ -3,6 +3,7 @@ package app.danskly.ui
 import app.danskly.core.games.ArticlesState
 import app.danskly.core.games.GameKind
 import app.danskly.core.games.LettersState
+import app.danskly.core.games.Ordle
 import app.danskly.core.games.PairsState
 import app.danskly.core.games.TrueFalseState
 import app.danskly.core.games.gameWords
@@ -230,5 +231,63 @@ class GamesScreenTest : UiTest() {
         clickTag("game-again")
         compose.mainClock.advanceTimeBy(100)
         assertTrue(exists("🏆 Твій рекорд: ${game.score}"))
+    }
+
+    private fun typeWord(word: String) {
+        word.forEach { clickTag("key:$it") }
+        clickTag("key-enter")
+    }
+
+    @Test
+    fun ordleIsGuessedOnceADay() {
+        launch(Route.Game(GameKind.ORDLE))
+        val repo = graph.repository
+        val word = Ordle.wordOfDay(Ordle.answers(repo.words), repo.today())
+        val answer = Ordle.answerOf(word)
+        val other = Ordle.dictionary(repo.content).first { it != answer && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
+        // Too short, then not a word: shaken, not counted.
+        typeWord("abc")
+        assertTrue(exists("Потрібно 5 літер"))
+        clickTag("key-back")
+        clickTag("key-back")
+        clickTag("key-back")
+        typeWord("qqqqq")
+        assertTrue(exists("Такого слова немає в словнику"))
+        repeat(5) { clickTag("key-back") }
+        assertFalse(has("ordle-problem"))
+        // A real word: its letters are coloured; the translation can be shown.
+        typeWord(other)
+        assertEquals(listOf(other), repo.ordleToday()!!.guesses)
+        assertEquals(listOf(other[0].uppercase()), texts("cell:0:0"))
+        clickTag("ordle-show-hint")
+        assertTrue(exists("💡 ${word.ukrainian}"))
+        assertTrue(repo.ordleToday()!!.hint)
+        // The word itself: won in two, said aloud, a record.
+        typeWord(answer)
+        assertTrue(exists("🎉 Вгадано за 2 спроби!"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        assertEquals(listOf(word.display), texts("ordle-word"))
+        assertEquals(word.display, speaker.last)
+        assertEquals(2, repo.progress.value.gameBest["ordle"])
+        assertFalse(has("key-enter"))
+        // Opened again the same day: the finished game, no keyboard.
+        graph.navigator.back()
+        compose.waitForIdle()
+        assertTrue(exists("🏆 Рекорд: за 2 спроби"))
+        clickTag("row:Ordle")
+        assertTrue(has("ordle-end"))
+        assertTrue(exists("💡 ${word.ukrainian}").not())
+    }
+
+    @Test
+    fun ordleCanBeLost() {
+        launch(Route.Game(GameKind.ORDLE))
+        val repo = graph.repository
+        val answer = Ordle.answerOf(Ordle.wordOfDay(Ordle.answers(repo.words), repo.today()))
+        val other = Ordle.dictionary(repo.content).first { it != answer && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
+        repeat(Ordle.TRIES) { typeWord(other) }
+        assertTrue(exists("Цього разу ні"))
+        assertTrue(exists("Нове слово — завтра"))
+        assertEquals(null, repo.progress.value.gameBest["ordle"])
     }
 }

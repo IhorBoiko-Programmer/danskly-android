@@ -32,6 +32,7 @@ import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.model.MistakeEntry
+import app.danskly.core.model.OrdleDay
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Settings
 import app.danskly.core.model.ThemeMode
@@ -64,6 +65,7 @@ object ProgressCodec {
             "blitz" to p.blitzBest,
             "games" to p.gameBest,
             "cardPlace" to p.cardPlace,
+            "ordle" to p.ordle?.let { mapOf("day" to it.day, "guesses" to it.guesses, "hint" to it.hint) },
             "review" to p.mistakeLog.map { json("q" to encodeQuestion(it.question), "step" to it.step, "due" to it.due) },
             "freezes" to p.freezes,
             "bestStreak" to p.bestStreak,
@@ -138,6 +140,7 @@ object ProgressCodec {
             passedWords = o.child("passedWords")?.let { w -> w.fields.keys.associateWith { w.strings(it).toSet() } }.orEmpty(),
             blitzBest = o.int("blitz"),
             gameBest = counts(o.child("games")),
+            ordle = o.child("ordle")?.let { OrdleDay(it.str("day"), it.list("guesses").map { g -> (g as JsonValue.Str).value }, it.bool("hint")) },
             cardPlace = o.child("cardPlace")?.let { c -> c.fields.keys.associateWith { c.str(it) } }.orEmpty(),
             mistakeLog = o.list("review").mapNotNull { e ->
                 val x = e as? JsonValue.Obj ?: return@mapNotNull null

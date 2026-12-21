@@ -4,10 +4,10 @@ import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.SavedChat
 import app.danskly.core.ai.TutorChats
 import app.danskly.core.exercise.ExerciseGenerator
-import app.danskly.core.games.GameKind
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.Question
 import app.danskly.core.exercise.forReview
+import app.danskly.core.games.GameKind
 import app.danskly.core.model.Content
 import app.danskly.core.model.DailyPlan
 import app.danskly.core.model.DailyTask
@@ -17,8 +17,8 @@ import app.danskly.core.model.KeyWord
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
 import app.danskly.core.model.MistakeEntry
+import app.danskly.core.model.OrdleDay
 import app.danskly.core.model.Progress
-import kotlin.random.Random
 import app.danskly.core.model.Settings
 import app.danskly.core.model.Topic
 import app.danskly.core.model.TopicGroup
@@ -30,6 +30,7 @@ import app.danskly.core.time.Clock
 import app.danskly.core.time.FixedClock
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -130,6 +131,12 @@ class LearningRepository(
         if (record) update { it.copy(gameBest = it.gameBest + (kind.key to score)) }
         return record
     }
+
+    /** Today's Ordle so far, or null when it has not been played today. */
+    fun ordleToday(): OrdleDay? = current.ordle?.takeIf { it.day == clock.today().toString() }
+
+    /** Keeps today's Ordle, so it goes on where it stopped and can be played once a day. */
+    fun saveOrdle(guesses: List<String>, hint: Boolean) = update { it.copy(ordle = OrdleDay(clock.today().toString(), guesses, hint)) }
 
     fun saveBlitz(score: Int): Boolean {
         val record = score > current.blitzBest

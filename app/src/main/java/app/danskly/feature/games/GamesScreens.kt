@@ -13,13 +13,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -45,12 +48,18 @@ import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.games.ArticlesState
 import app.danskly.core.games.GameKind
+import app.danskly.core.games.GuessProblem
+import app.danskly.core.games.LetterMark
 import app.danskly.core.games.LettersState
+import app.danskly.core.games.Ordle
+import app.danskly.core.games.OrdleState
 import app.danskly.core.games.PairsState
 import app.danskly.core.games.TrueFalseState
 import app.danskly.core.games.gameWords
 import app.danskly.core.model.Article
+import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -60,6 +69,7 @@ import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
+import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.animationsOn
 import app.danskly.ui.components.beatOn
@@ -78,7 +88,7 @@ fun GamesScreen(graph: AppGraph) {
         GroupedList(listOf<GameKind?>(null) + GameKind.entries) { kind ->
             if (kind == null) {
                 val best = progress.blitzBest
-                ListRow("⚡", "Бліц", if (best > 0) "🏆 Рекорд: $best" else "Хвилина, три життя, якомога більше слів", TileColors.quiz.first) {
+                ListRow("⚡", "Бліц", if (best > 0) "🏆 Рекорд: $best" else "Хвилина · три життя", TileColors.quiz.first) {
                     graph.navigator.open(Route.Quiz(null))
                 }
             } else {
@@ -93,6 +103,7 @@ fun GamesScreen(graph: AppGraph) {
 
 /** Each game's own pair of colours: its icon, its timer line, its score and its big buttons. */
 private val GAME_COLORS = mapOf(
+    GameKind.ORDLE to TileColors.reading,
     GameKind.PAIRS to TileColors.tutor,
     GameKind.LETTERS to TileColors.writing,
     GameKind.TRUE_FALSE to TileColors.exercises,
@@ -100,13 +111,18 @@ private val GAME_COLORS = mapOf(
 )
 private val GameKind.colors: Pair<Color, Color> get() = GAME_COLORS.getValue(this)
 
-/** A record as it is shown: a time for «Знайди пару», points for the others. */
-private fun recordText(kind: GameKind, best: Int) = if (kind.lowerIsBetter) "Рекорд: $best с" else "Рекорд: $best"
+/** A record as it is shown: guesses for Ordle, a time for «Знайди пару», points for the others. */
+private fun recordText(kind: GameKind, best: Int) = when {
+    kind == GameKind.ORDLE -> "Рекорд: за ${plural(best, "спробу", "спроби", "спроб")}"
+    kind.lowerIsBetter -> "Рекорд: $best с"
+    else -> "Рекорд: $best"
+}
 
 /** One game of the «Ігри» tab. */
 @Composable
 fun GameScreen(graph: AppGraph, kind: GameKind) {
     when (kind) {
+        GameKind.ORDLE -> OrdleGame(graph)
         GameKind.PAIRS -> PairsGame(graph)
         GameKind.LETTERS -> LettersGame(graph)
         GameKind.TRUE_FALSE -> TrueFalseGame(graph)
@@ -245,7 +261,7 @@ private fun TrueFalseGame(graph: AppGraph) {
         when (playing) {
             null -> Rules(
                 GameKind.TRUE_FALSE,
-                "Бачиш слово й переклад — тисни «Так», якщо правильно, «Ні», якщо ні. 60 секунд. Кожні ${TrueFalseState.STEP} правильних поспіль — множник очок більший.",
+                "Переклад правильний? «Так» чи «Ні».\n60 секунд · серія — більше очок",
                 repo.progress.value.gameBest[GameKind.TRUE_FALSE.key],
             ) {
                 game = TrueFalseState()
@@ -347,7 +363,7 @@ private fun ArticlesGame(graph: AppGraph) {
         when (playing) {
             null -> Rules(
                 GameKind.ARTICLES,
-                "Іменник з’являється без артикля — обери en чи et, поки не скінчився час. З кожним словом часу менше. Три життя.",
+                "Обери en чи et, поки не скінчився час.\nЩораз швидше · три життя",
                 repo.progress.value.gameBest[GameKind.ARTICLES.key],
             ) {
                 game = ArticlesState()
@@ -403,6 +419,149 @@ private fun ArticlesGame(graph: AppGraph) {
     }
 }
 
+// ---------- Ordle ----------
+
+/** The keyboard of Ordle, with the Danish letters where a Danish keyboard has them. */
+private val KEY_ROWS = listOf("qwertyuiopå", "asdfghjklæø", "zxcvbnm")
+
+@Composable
+private fun OrdleGame(graph: AppGraph) {
+    val repo = graph.repository
+    val p = LocalPalette.current
+    val speaker = LocalSpeaker.current
+    val colors = GameKind.ORDLE.colors
+    val word = remember { Ordle.wordOfDay(Ordle.answers(repo.words), repo.today()) }
+    val dictionary = remember { Ordle.dictionary(repo.content) }
+    val saved = remember { repo.ordleToday() }
+    var game by remember { mutableStateOf(OrdleState(Ordle.answerOf(word), saved?.guesses.orEmpty())) }
+    var hint by remember { mutableStateOf(saved?.hint == true) }
+    var problem by remember { mutableStateOf<GuessProblem?>(null) }
+    var shakes by remember { mutableIntStateOf(0) }
+    var record by remember { mutableStateOf(false) }
+    fun enter() {
+        problem = game.problem(dictionary)
+        if (problem != null) {
+            shakes++
+            return
+        }
+        game = game.submit()
+        repo.recordAction()
+        repo.saveOrdle(game.guesses, hint)
+        if (game.isWon) record = repo.saveGame(GameKind.ORDLE, game.guesses.size)
+        if (game.isOver) speaker.speak(word.display)
+    }
+    ScreenColumn {
+        LargeTitle(GameKind.ORDLE.title, danish = GameKind.ORDLE.danish, center = true)
+        Subtitle("Вгадай данське слово з 5 літер за 6 спроб", center = true)
+        // The board: six rows of five; a row's colours spring in when it is guessed.
+        Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            repeat(Ordle.TRIES) { row ->
+                val guess = game.guesses.getOrNull(row)
+                val letters = guess ?: if (row == game.guesses.size) game.typed else ""
+                val marks = guess?.let { Ordle.marks(it, game.answer) }
+                Row(
+                    Modifier.padding(bottom = 6.dp).shakeOn(if (row == game.guesses.size) shakes else 0),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    repeat(Ordle.LENGTH) { col ->
+                        val letter = letters.getOrNull(col)
+                        val mark = marks?.get(col)
+                        Box(
+                            Modifier
+                                .size(CELL.dp)
+                                .popIn(mark ?: letter)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(mark?.let { markColor(it) } ?: p.glass)
+                                .border(1.5.dp, if (mark != null) Color.Transparent else if (letter != null) colors.first else p.line, RoundedCornerShape(10.dp))
+                                .testTag("cell:$row:$col"),
+                            contentAlignment = Alignment.Center,
+                        ) { Text(letter?.uppercase().orEmpty(), color = if (mark != null) Color.White else p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold) }
+                    }
+                }
+            }
+        }
+        problem?.let { Text(it.message, color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("ordle-problem")) }
+        if (game.isOver) {
+            OrdleEnd(word, game, record)
+        } else {
+            // The translation as a way out, when nothing comes to mind.
+            if (hint) {
+                Text("💡 ${word.ukrainian}", color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("ordle-hint"))
+            } else {
+                Box(Modifier.fillMaxWidth().padding(bottom = 6.dp), contentAlignment = Alignment.Center) {
+                    TextButton(onClick = {
+                        hint = true
+                        repo.saveOrdle(game.guesses, true)
+                    }, Modifier.testTag("ordle-show-hint")) { Text("💡 Показати переклад", color = p.accent) }
+                }
+            }
+            OrdleKeyboard(game.keyMarks, onKey = {
+                problem = null
+                game = game.type(it)
+            }, onBack = {
+                problem = null
+                game = game.back()
+            }, onEnter = ::enter)
+        }
+    }
+}
+
+/** Green: right place; amber: in the word elsewhere; grey: not in it. */
+private val MARK_COLORS = mapOf(
+    LetterMark.RIGHT to Color(0xFF2FA84F),
+    LetterMark.PLACE to Color(0xFFD4A21C),
+    LetterMark.NONE to Color(0xFF4A4F5C),
+)
+
+private fun markColor(mark: LetterMark): Color = MARK_COLORS.getValue(mark)
+
+@Composable
+private fun OrdleKeyboard(marks: Map<Char, LetterMark>, onKey: (Char) -> Unit, onBack: () -> Unit, onEnter: () -> Unit) {
+    val p = LocalPalette.current
+    KEY_ROWS.forEachIndexed { i, row ->
+        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
+            if (i == KEY_ROWS.lastIndex) Key("✓", Modifier.weight(WIDE_KEY).testTag("key-enter"), p.accent, onEnter)
+            row.forEach { c -> Key(c.toString(), Modifier.weight(1f).testTag("key:$c"), marks[c]?.let { markColor(it) } ?: p.glass) { onKey(c) } }
+            if (i == KEY_ROWS.lastIndex) Key("⌫", Modifier.weight(WIDE_KEY).testTag("key-back"), p.glass, onBack)
+        }
+    }
+}
+
+@Composable
+private fun Key(label: String, modifier: Modifier, color: Color, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Box(
+        modifier.height(KEY_HEIGHT.dp).clip(RoundedCornerShape(8.dp)).background(color).border(1.dp, p.line, RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(label, color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+}
+
+/** The end of the day's game: the word with its translation, how it went, and when the next one comes. */
+@Composable
+private fun OrdleEnd(word: Word, game: OrdleState, record: Boolean) {
+    val p = LocalPalette.current
+    Glass(Modifier.fillMaxWidth().popIn(game.isWon).testTag("ordle-end"), padding = 18.dp) {
+        Text(
+            if (game.isWon) "🎉 Вгадано за ${plural(game.guesses.size, "спробу", "спроби", "спроб")}!" else "Цього разу ні",
+            color = p.ink,
+            fontSize = 19.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (record) Text("🏆 Новий рекорд!", color = p.ok, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(word.display, color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("ordle-word"))
+                Text(word.ukrainian, color = p.muted)
+            }
+            Spacer(Modifier.width(14.dp))
+            SpeakPair(word.display)
+        }
+        Text("Нове слово — завтра", color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+    }
+}
+
 // ---------- Склади слово ----------
 
 @Composable
@@ -443,7 +602,7 @@ private fun LettersGame(graph: AppGraph) {
         when {
             now == null -> Rules(
                 GameKind.LETTERS,
-                "Бачиш переклад, а данське слово розсипалося на літери — склади його. 90 секунд. Слово дає стільки очок, скільки в ньому літер; підказка забирає ${LettersState.HINT_COST}.",
+                "Склади данське слово з літер.\n90 секунд · підказка −${LettersState.HINT_COST}",
                 repo.progress.value.gameBest[GameKind.LETTERS.key],
             ) {
                 seconds = LettersState.SECONDS
@@ -655,6 +814,10 @@ private const val FLASH_MS = 350L
 private const val HURRY = 10
 private const val HURRY_SHARE = 0.3f
 private const val MADE_MS = 700L
+private const val CELL = 54
+private const val KEY_HEIGHT = 48
+private const val WIDE_KEY = 1.6f
+
 private const val BOUNCY = 0.55f
 private const val CHOSEN_SCALE = 1.06f
 private const val USED_SCALE = 0.85f

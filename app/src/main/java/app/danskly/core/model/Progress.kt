@@ -75,6 +75,9 @@ enum class AccentColor(val title: String, val light: Long, val dark: Long) {
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)
 
 /** An AI-written dictionary entry for a word, cached after the first request. */
+/** A day's Ordle: the day (ISO date), the guesses made and whether the translation was shown. */
+data class OrdleDay(val day: String, val guesses: List<String>, val hint: Boolean = false)
+
 data class WordDetails(
     val partOfSpeech: String,
     val usage: String,
@@ -119,6 +122,8 @@ data class Progress(
     val gameBest: Map<String, Int> = emptyMap(),
     /** The word (Danish form) each topic's cards stopped at, by topic ("" = all words). */
     val cardPlace: Map<String, String> = emptyMap(),
+    /** Today's (or the last played day's) Ordle. */
+    val ordle: OrdleDay? = null,
     /** Questions answered wrong, waiting to come back (see [MistakeEntry]). */
     val mistakeLog: List<MistakeEntry> = emptyList(),
     /** Streak freezes held (one is earned for every 7 days in a row); each covers one missed day. */

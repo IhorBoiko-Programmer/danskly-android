@@ -60,6 +60,11 @@ class ScreenshotTest : UiTest() {
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)
     @Test fun mineGrammarVerbs() = mine("18_grammar_verbs", Route.GrammarSection(2))
     @Test fun mineGames() = mine("40_games", Route.Games)
+    @Test fun mineOrdle() = mine("45_game_ordle", Route.Game(app.danskly.core.games.GameKind.ORDLE)) {
+        "hotel".forEach { compose.onNodeWithTag("key:$it").performClick() }
+        compose.onNodeWithTag("key-enter").performClick()
+        "tan".forEach { compose.onNodeWithTag("key:$it").performClick() }
+    }
     @Test fun minePairs() = mine("41_game_pairs", Route.Game(app.danskly.core.games.GameKind.PAIRS))
     @Test fun mineTrueFalse() = mine("42_game_truefalse", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE))
     @Test fun mineTrueFalsePlaying() = mine("42b_game_truefalse_playing", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE)) { startPaused() }

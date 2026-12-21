@@ -275,8 +275,6 @@ private fun BadgeGrid(badges: List<Badge>) {
                             Text(b.title, color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp, textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(4.dp))
                             Text(if (b.earned) "✓ Отримано" else "${minOf(b.value, b.target)} / ${b.target}", color = if (b.earned) p.ok else p.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
-                            Spacer(Modifier.height(4.dp))
-                            Text(b.description, color = p.muted, fontSize = 11.sp, lineHeight = 14.sp, textAlign = TextAlign.Center)
                         }
                     }
                 }
