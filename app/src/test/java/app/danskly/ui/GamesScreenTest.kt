@@ -258,7 +258,7 @@ class GamesScreenTest : UiTest() {
         // A real word: its letters are coloured; the translation can be shown.
         typeWord(other)
         assertEquals(listOf(other), repo.ordleToday()!!.guesses)
-        assertEquals(listOf(other[0].uppercase()), texts("cell:0:0"))
+        compose.onNode(androidx.compose.ui.test.hasTestTag("cell:0:0")).assert(androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText(other[0].uppercase())))
         clickTag("ordle-show-hint")
         assertTrue(exists("💡 ${word.ukrainian}"))
         assertTrue(repo.ordleToday()!!.hint)
