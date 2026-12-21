@@ -48,9 +48,6 @@ class ScreenshotTest : UiTest() {
     }
 
     @Test fun mineCards() = mine("06_cards", Route.Cards("Подорожі"))
-    @Test fun mineAllLearned() = mine("06b_cards_all_learned", Route.Cards("Подорожі")) {
-        graph.repository.wordsIn("Подорожі").forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { graph.repository.grade(w, true) } }
-    }
     @Test fun mineGrammar() = mine("17_grammar", Route.Grammar)
     @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)

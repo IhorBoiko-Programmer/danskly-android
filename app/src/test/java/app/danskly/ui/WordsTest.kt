@@ -362,7 +362,7 @@ class CardsScreenTest : UiTest() {
     }
 
     @Test
-    fun allLearnedSaysSoAndOffersTheTest() {
+    fun allLearnedPopsUpASmallNote() {
         val g = testGraph()
         val words = g.repository.wordsIn("Подорожі")
         words.drop(1).forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { g.repository.grade(w, true) } }
@@ -370,12 +370,27 @@ class CardsScreenTest : UiTest() {
         launch(Route.Cards("Подорожі"), g)
         // One word is still to learn (the first card): no note yet.
         assertEquals(words[0].danish, graph.openCards.getValue("Подорожі").first)
-        assertFalse(has("all-learned"))
+        assertFalse(has("toast"))
         clickTag("flip-card")
+        compose.mainClock.autoAdvance = false
         click("✓ Знаю")
+        compose.mainClock.advanceTimeBy(500)
+        assertTrue(has("toast"))
         assertTrue(exists("Усі картки вивчено!"))
-        click("Пройти тест")
-        assertEquals(Route.Quiz("Подорожі"), graph.navigator.current)
+        // It goes away by itself; the cards go on for repeating.
+        compose.mainClock.advanceTimeBy(5_000)
+        assertFalse(has("toast"))
+        assertTrue(has("flip-card"))
+    }
+
+    @Test
+    fun aLearnedTopicSaysSoOnOpening() {
+        val g = testGraph()
+        g.repository.wordsIn("Подорожі").forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { g.repository.grade(w, true) } }
+        compose.mainClock.autoAdvance = false
+        launch(Route.Cards("Подорожі"), g)
+        compose.mainClock.advanceTimeBy(500)
+        assertTrue(exists("Усі картки вивчено!"))
     }
 
     @Test
