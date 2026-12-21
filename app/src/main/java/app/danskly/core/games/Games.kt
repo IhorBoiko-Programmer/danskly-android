@@ -7,6 +7,7 @@ import kotlin.random.Random
 /** The games of the «Ігри» tab. [key] names the game's record; [lowerIsBetter] for a record kept as a time. */
 enum class GameKind(val emoji: String, val title: String, val danish: String, val about: String, val key: String, val lowerIsBetter: Boolean = false) {
     PAIRS("🧩", "Знайди пару", "Find parret", "Шість слів і шість перекладів — з’єднай їх якнайшвидше", "pairs", lowerIsBetter = true),
+    LETTERS("🔡", "Склади слово", "Byg ordet", "Літери переплутано — склади з них данське слово. 90 секунд", "letters"),
     TRUE_FALSE("✅", "Правда чи ні", "Sandt eller falsk", "Переклад правильний? 60 секунд, серія правильних — множник очок", "truefalse"),
     ARTICLES("🔤", "en чи et", "En eller et", "Іменники летять один за одним, швидкість зростає. Три життя", "articles"),
 }
@@ -127,5 +128,80 @@ data class ArticlesState(val score: Int = 0, val lives: Int = LIVES, val lastWro
             pool.filter { it.article != null }.takeIf { it.size >= MIN_NOUNS } ?: all.filter { it.article != null }
 
         private const val MIN_NOUNS = 10
+    }
+}
+
+// ---------- Склади слово ----------
+
+/** One letter tile of «Склади слово». */
+data class LetterTile(val id: Int, val letter: Char)
+
+/**
+ * «Склади слово»: the translation is shown, the Danish word's letters are mixed up. Tap them in order; a full
+ * wrong word is cleared and counts as a miss, a right one is worth its letters (two fewer for every hint, never
+ * under one). [SECONDS] to make as many words as possible.
+ */
+data class LettersState(
+    val word: Word,
+    val tiles: List<LetterTile>,
+    val typed: List<Int> = emptyList(),
+    val score: Int = 0,
+    val solved: Int = 0,
+    val misses: Int = 0,
+    val hints: Int = 0,
+) {
+    val answer: String get() = word.danish.lowercase()
+    val typedText: String get() = typed.joinToString("") { id -> tiles.first { it.id == id }.letter.toString() }
+    val isRight: Boolean get() = typedText == answer
+
+    /** What this word is worth if made now. */
+    val points: Int get() = maxOf(1, answer.length - HINT_COST * hints)
+
+    fun tap(id: Int): LettersState {
+        if (isRight || id in typed) return this
+        val next = copy(typed = typed + id)
+        return if (next.typed.size == answer.length && !next.isRight) next.copy(typed = emptyList(), misses = misses + 1) else next
+    }
+
+    /** Takes the last letter back. */
+    fun back(): LettersState = if (isRight) this else copy(typed = typed.dropLast(1))
+
+    /** Keeps the right beginning of what is typed and adds the next right letter. */
+    fun hint(): LettersState {
+        if (isRight) return this
+        val keep = typed.take(typedText.commonPrefixWith(answer).length)
+        val letter = answer[keep.size]
+        val tile = tiles.first { it.letter == letter && it.id !in keep }
+        return copy(typed = keep + tile.id, hints = hints + 1)
+    }
+
+    /** The next word, after this one was made: its points are added. */
+    fun solvedThen(next: Word, random: Random): LettersState =
+        start(next, random).copy(score = score + points, solved = solved + 1, misses = misses)
+
+    /** The next word, this one left unmade. */
+    fun skippedThen(next: Word, random: Random): LettersState = start(next, random).copy(score = score, solved = solved, misses = misses)
+
+    companion object {
+        const val SECONDS = 90
+        const val HINT_COST = 2
+        private const val MIN_LETTERS = 3
+        private const val MAX_LETTERS = 9
+
+        /** Words to make: one word of 3–9 letters (no spaces or hyphens). */
+        fun words(pool: List<Word>, all: List<Word>): List<Word> {
+            fun fit(w: Word) = w.danish.length in MIN_LETTERS..MAX_LETTERS && w.danish.all { it.isLetter() }
+            return pool.filter(::fit).takeIf { it.size >= MIN_WORDS } ?: all.filter(::fit)
+        }
+
+        private const val MIN_WORDS = 10
+
+        /** [word]'s letters, mixed so that they never already spell it (when they can be mixed at all). */
+        fun start(word: Word, random: Random): LettersState {
+            val letters = word.danish.lowercase().toList()
+            var mixed = letters.shuffled(random)
+            while (mixed == letters && letters.toSet().size > 1) mixed = letters.shuffled(random)
+            return LettersState(word, mixed.mapIndexed { i, c -> LetterTile(i, c) })
+        }
     }
 }

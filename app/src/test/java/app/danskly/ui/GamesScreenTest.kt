@@ -2,6 +2,7 @@ package app.danskly.ui
 
 import app.danskly.core.games.ArticlesState
 import app.danskly.core.games.GameKind
+import app.danskly.core.games.LettersState
 import app.danskly.core.games.PairsState
 import app.danskly.core.games.TrueFalseState
 import app.danskly.core.games.gameWords
@@ -48,9 +49,9 @@ class GamesScreenTest : UiTest() {
         g.repository.saveGame(GameKind.PAIRS, 41)
         g.repository.saveGame(GameKind.TRUE_FALSE, 23)
         launch(Route.Games, g)
-        assertTrue(exists("Рекорд: 9"))
-        assertTrue(exists("Рекорд: 41 с"))
-        assertTrue(exists("Рекорд: 23"))
+        assertTrue(exists("🏆 Рекорд: 9"))
+        assertTrue(exists("🏆 Рекорд: 41 с"))
+        assertTrue(exists("🏆 Рекорд: 23"))
     }
 
     @Test
@@ -175,5 +176,59 @@ class GamesScreenTest : UiTest() {
         assertEquals(listOf("0"), texts("game-result"))
         assertFalse(exists("🏆 Новий рекорд!"))
         assertTrue(graph.repository.progress.value.gameBest.isEmpty())
+    }
+
+    @Test
+    fun lettersMakeWordsAgainstTheClock() {
+        launch(Route.Game(GameKind.LETTERS))
+        val repo = graph.repository
+        val words = LettersState.words(pool(), repo.words)
+        val mirror = Random(7)
+        assertTrue(exists("Рекорду ще немає — постав перший!"))
+        compose.mainClock.autoAdvance = false
+        clickTag("game-start")
+        var game = LettersState.start(words.random(mirror), mirror)
+        compose.mainClock.advanceTimeBy(100)
+        fun nextWord() = words.filter { it != game.word }.ifEmpty { words }.random(mirror)
+        fun id(c: Char) = game.tiles.first { it.letter == c && it.id !in game.typed }.id
+        fun tap(id: Int) {
+            clickTag("letter:$id")
+            game = game.tap(id)
+            compose.mainClock.advanceTimeByFrame()
+        }
+        assertEquals(listOf(game.word.ukrainian), texts("letters-hint"))
+        // The whole word, letter by letter: said aloud, then the next one.
+        game.answer.forEach { tap(id(it)) }
+        assertTrue(game.isRight)
+        compose.mainClock.advanceTimeBy(800)
+        assertEquals(game.word.display, speaker.last)
+        game = game.solvedThen(nextWord(), mirror)
+        assertEquals(listOf(game.word.ukrainian), texts("letters-hint"))
+        assertEquals(listOf("🔡 ${game.score}"), texts("letters-score"))
+        // A letter taken back, a hint, then skipping.
+        tap(game.tiles[0].id)
+        clickTag("letters-back")
+        game = game.back()
+        compose.mainClock.advanceTimeByFrame()
+        clickTag("letters-help")
+        game = game.hint()
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(1, game.typed.size)
+        clickTag("letters-skip")
+        game = game.skippedThen(nextWord(), mirror)
+        compose.mainClock.advanceTimeBy(100)
+        assertEquals(listOf(game.word.ukrainian), texts("letters-hint"))
+        // A wrong full word is a miss.
+        val wrong = game.tiles.map { it.id }.let { if (game.tiles.joinToString("") { t -> t.letter.toString() } == game.answer) it.reversed() else it }
+        wrong.forEach { tap(it) }
+        assertEquals(1, game.misses)
+        compose.mainClock.advanceTimeBy(91_000)
+        assertEquals(listOf("${game.score}"), texts("game-result"))
+        assertTrue(exists("Слів: 1 · помилок: 1"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        assertEquals(game.score, repo.progress.value.gameBest["letters"])
+        clickTag("game-again")
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue(exists("🏆 Твій рекорд: ${game.score}"))
     }
 }

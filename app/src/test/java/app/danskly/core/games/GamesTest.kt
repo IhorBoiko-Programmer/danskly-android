@@ -111,4 +111,53 @@ class GamesTest {
         assertTrue(GameKind.PAIRS.lowerIsBetter)
         assertNotEquals(true, GameKind.TRUE_FALSE.lowerIsBetter)
     }
+
+    @Test
+    fun lettersAreMadeIntoTheWord() {
+        val bog = Word("bog", "книга", "T", Article.EN)
+        val game = LettersState.start(bog, Random(3))
+        // The letters are mixed: never already the word.
+        assertEquals("bgo".toList(), game.tiles.map { it.letter }.sorted())
+        assertNotEquals("bog", game.tiles.joinToString("") { it.letter.toString() })
+        fun id(g: LettersState, c: Char) = g.tiles.first { it.letter == c && it.id !in g.typed }.id
+        // A full wrong word is cleared and counts as a miss.
+        var g = game.tap(id(game, 'o'))
+        assertEquals(g, g.tap(g.typed.single()))
+        g = g.tap(id(g, 'b')).tap(id(g, 'g'))
+        assertEquals(listOf<Int>(), g.typed)
+        assertEquals(1, g.misses)
+        // Taking a letter back, then the right word.
+        g = g.tap(id(g, 'b')).tap(id(g, 'g')).back()
+        assertEquals("b", g.typedText)
+        g = g.tap(id(g, 'o')).tap(id(g, 'g'))
+        assertTrue(g.isRight)
+        assertEquals(3, g.points)
+        assertEquals(g, g.tap(0))
+        assertEquals(g, g.back())
+        assertEquals(g, g.hint())
+        val next = g.solvedThen(Word("hus", "дім", "T", Article.ET), Random(1))
+        assertEquals(listOf(3, 1, 1, 0), listOf(next.score, next.solved, next.misses, next.hints))
+        assertEquals("hus", next.answer)
+        // A hint keeps the right start and adds the next letter, and costs two points.
+        var h = next.tap(id(next, 'h')).tap(id(next, 's')).hint()
+        assertEquals("hu", h.typedText)
+        assertEquals(1, h.points)
+        h = h.hint()
+        assertTrue(h.isRight)
+        assertEquals(1, h.points)
+        // Skipping keeps the score but adds nothing.
+        val skipped = h.skippedThen(bog, Random(2))
+        assertEquals(listOf(3, 1, 0), listOf(skipped.score, skipped.solved, skipped.hints))
+        // A word of one repeated letter can't be mixed, and still starts.
+        assertEquals("aaa", LettersState.start(Word("aaa", "x", "T"), Random(1)).tiles.joinToString("") { it.letter.toString() })
+    }
+
+    @Test
+    fun lettersUseShortSingleWords() {
+        val chosen = LettersState.words(gameWords(words, 1), words)
+        assertTrue(chosen.size >= 10)
+        assertTrue(chosen.all { it.danish.length in 3..9 && it.danish.all(Char::isLetter) })
+        // Too few at the level: all the words that fit.
+        assertEquals(LettersState.words(words, words), LettersState.words(words.take(3), words))
+    }
 }

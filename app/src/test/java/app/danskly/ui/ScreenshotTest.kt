@@ -47,12 +47,25 @@ class ScreenshotTest : UiTest() {
         compose.onRoot().captureRoboImage("screenshots/mine/$name.png")
     }
 
+    /** Starts a game with the clock held, so the screenshot shows it being played, not its end. */
+    private fun startPaused() {
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("game-start").performClick()
+        compose.mainClock.advanceTimeBy(1_500)
+    }
+
     @Test fun mineCards() = mine("06_cards", Route.Cards("Подорожі"))
     @Test fun mineGrammar() = mine("17_grammar", Route.Grammar)
     @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)
     @Test fun mineGrammarVerbs() = mine("18_grammar_verbs", Route.GrammarSection(2))
     @Test fun mineGames() = mine("40_games", Route.Games)
+    @Test fun minePairs() = mine("41_game_pairs", Route.Game(app.danskly.core.games.GameKind.PAIRS))
+    @Test fun mineTrueFalse() = mine("42_game_truefalse", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE))
+    @Test fun mineTrueFalsePlaying() = mine("42b_game_truefalse_playing", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE)) { startPaused() }
+    @Test fun mineArticlesPlaying() = mine("43_game_articles", Route.Game(app.danskly.core.games.GameKind.ARTICLES)) { startPaused() }
+    @Test fun mineLettersRules() = mine("44a_game_letters_rules", Route.Game(app.danskly.core.games.GameKind.LETTERS))
+    @Test fun mineLetters() = mine("44_game_letters", Route.Game(app.danskly.core.games.GameKind.LETTERS)) { startPaused() }
     @Test fun mineDictation() = mine("14_ex_dictation", Route.Exercise(ExerciseType.DICTATION))
 
     @Test
