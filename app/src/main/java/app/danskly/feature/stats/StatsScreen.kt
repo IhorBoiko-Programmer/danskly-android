@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
@@ -271,7 +272,7 @@ private fun BadgeGrid(badges: List<Badge>) {
                                 Text(b.icon, fontSize = 20.sp, lineHeight = 24.sp, textAlign = TextAlign.Center)
                             }
                             Spacer(Modifier.height(8.dp))
-                            Text(b.title, color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp, textAlign = TextAlign.Center, minLines = 2, maxLines = 2)
+                            Text(b.title, color = p.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp, textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(4.dp))
                             Text(if (b.earned) "✓ Отримано" else "${minOf(b.value, b.target)} / ${b.target}", color = if (b.earned) p.ok else p.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
                             Spacer(Modifier.height(4.dp))

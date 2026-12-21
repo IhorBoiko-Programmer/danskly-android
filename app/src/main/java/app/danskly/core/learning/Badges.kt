@@ -43,7 +43,7 @@ object Badges {
             repo.content.mockExams[level.key]?.reading.orEmpty().mapIndexed { i, part ->
                 val total = part.sheet().size
                 val key = scoreKey(level, i)
-                Badge("exam:$key", "🎓", "${level.short} · ${part.title} без помилок", "Усі $total відповідей правильно — ця частина іспиту під контролем", p.examBest[key] ?: 0, total)
+                Badge("exam:$key", "🎓", "${level.short} · ${part.title} — 100%", "Усі $total відповідей правильно — ця частина іспиту під контролем", p.examBest[key] ?: 0, total)
             }
         }
     }

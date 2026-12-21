@@ -91,7 +91,7 @@ class StreakAndBadgesTest {
         repo.saveExamScore(scoreKey(ExamLevel.PD3, 0), 9)
         assertEquals(15, p.examBest["pd3:0"])
         assertTrue(badge("exam").earned && badge("exam:pd3:0").earned)
-        assertEquals("PD3 · Читання 1 без помилок", badge("exam:pd3:0").title)
+        assertEquals("PD3 · Читання 1 — 100%", badge("exam:pd3:0").title)
         assertFalse(badge("exam:pd3:1").earned)
         repo.saveExamScore(scoreKey(ExamLevel.PD3, 1), 16)
         assertTrue(badge("exam:pd3:1").earned)
