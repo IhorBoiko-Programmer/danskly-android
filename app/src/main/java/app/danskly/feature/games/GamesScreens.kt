@@ -137,7 +137,7 @@ private fun PairsGame(graph: AppGraph) {
         if (board.isDone) record = repo.saveGame(GameKind.PAIRS, seconds)
     }
     ScreenColumn {
-        LargeTitle(GameKind.PAIRS.title, danish = GameKind.PAIRS.danish)
+        LargeTitle(GameKind.PAIRS.title, danish = GameKind.PAIRS.danish, center = true)
         if (board.isDone) {
             Result(
                 kind = GameKind.PAIRS,
@@ -241,7 +241,7 @@ private fun TrueFalseGame(graph: AppGraph) {
         }
     }
     ScreenColumn {
-        LargeTitle(GameKind.TRUE_FALSE.title, danish = GameKind.TRUE_FALSE.danish)
+        LargeTitle(GameKind.TRUE_FALSE.title, danish = GameKind.TRUE_FALSE.danish, center = true)
         when (playing) {
             null -> Rules(
                 GameKind.TRUE_FALSE,
@@ -343,7 +343,7 @@ private fun ArticlesGame(graph: AppGraph) {
         }
     }
     ScreenColumn {
-        LargeTitle(GameKind.ARTICLES.title, danish = GameKind.ARTICLES.danish)
+        LargeTitle(GameKind.ARTICLES.title, danish = GameKind.ARTICLES.danish, center = true)
         when (playing) {
             null -> Rules(
                 GameKind.ARTICLES,
@@ -438,7 +438,7 @@ private fun LettersGame(graph: AppGraph) {
         }
     }
     ScreenColumn {
-        LargeTitle(GameKind.LETTERS.title, danish = GameKind.LETTERS.danish)
+        LargeTitle(GameKind.LETTERS.title, danish = GameKind.LETTERS.danish, center = true)
         val now = game
         when {
             now == null -> Rules(

@@ -186,15 +186,27 @@ fun Glass(modifier: Modifier = Modifier, radius: Dp = 18.dp, padding: Dp = 0.dp,
 }
 
 @Composable
-fun LargeTitle(text: String, modifier: Modifier = Modifier, danish: String = "") {
+fun LargeTitle(text: String, modifier: Modifier = Modifier, danish: String = "", center: Boolean = false) {
     // While the large title is in view, the top bar keeps its small title hidden.
     val titles = LocalTitleState.current
     DisposableEffect(titles) {
         titles.large++
         onDispose { titles.large-- }
     }
-    Text(text, modifier.padding(top = 8.dp, bottom = 4.dp), fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = LocalPalette.current.ink)
-    if (danish.isNotEmpty()) DanishLine(danish, Modifier.padding(bottom = 6.dp), fontSize = 16.sp)
+    // [center]: for screens built around the middle, like the games.
+    val wide = if (center) Modifier.fillMaxWidth() else Modifier
+    val align = if (center) TextAlign.Center else TextAlign.Start
+    Text(
+        text,
+        modifier.then(wide).padding(top = 8.dp, bottom = 4.dp),
+        fontSize = 32.sp,
+        lineHeight = 38.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.5).sp,
+        color = LocalPalette.current.ink,
+        textAlign = align,
+    )
+    if (danish.isNotEmpty()) DanishLine(danish, wide.padding(bottom = 6.dp), fontSize = 16.sp, align = align)
 }
 
 @Composable
@@ -210,7 +222,7 @@ fun SectionTitle(text: String) {
 
 /** A heading's name in Danish, in small italics under the Ukrainian one. */
 @Composable
-fun DanishLine(text: String, modifier: Modifier = Modifier, fontSize: TextUnit = 13.sp) {
+fun DanishLine(text: String, modifier: Modifier = Modifier, fontSize: TextUnit = 13.sp, align: TextAlign = TextAlign.Start) {
     Text(
         "🇩🇰 $text",
         modifier.testTag("da:$text"),
@@ -218,6 +230,7 @@ fun DanishLine(text: String, modifier: Modifier = Modifier, fontSize: TextUnit =
         fontSize = fontSize,
         lineHeight = fontSize * DANISH_LINE_HEIGHT,
         fontStyle = FontStyle.Italic,
+        textAlign = align,
     )
 }
 
