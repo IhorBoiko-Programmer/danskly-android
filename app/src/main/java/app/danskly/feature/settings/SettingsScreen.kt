@@ -76,7 +76,7 @@ const val VOICE_HELP =
     "Щоб додати голос: налаштування телефону → Мова → Синтез мовлення → Google → встанови данську мову. " +
         "Потім повернись сюди."
 
-private val RATE_PRESETS = listOf("Повільно" to 0.6f, "Нормально" to 0.95f, "Швидко" to 1.25f)
+private val RATE_PRESETS = listOf("Повільно" to 0.6f, "Нормально" to 1f, "Швидко" to 1.25f)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

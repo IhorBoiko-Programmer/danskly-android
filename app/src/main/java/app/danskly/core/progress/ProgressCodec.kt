@@ -169,7 +169,8 @@ object ProgressCodec {
             settings = o.child("settings")?.let { s ->
                 Settings(
                     voiceName = s.strOrNull("voice"),
-                    speechRate = s.double("rate", Settings().speechRate.toDouble()).toFloat(),
+                    // 0.95 was the default before 1×: it becomes the new default, a speed the learner chose stays.
+                    speechRate = s.double("rate", Settings().speechRate.toDouble()).toFloat().let { if (it == OLD_DEFAULT_RATE) Settings().speechRate else it },
                     volume = s.double("volume", 1.0).toFloat(),
                     autoSpeak = s.bool("auto"),
                     shuffleCards = s.bool("shuffle"),
@@ -267,3 +268,5 @@ class InMemoryProgressStore(private var text: String? = null) : ProgressStore {
         this.text = text
     }
 }
+
+private const val OLD_DEFAULT_RATE = 0.95f

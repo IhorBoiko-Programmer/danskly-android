@@ -112,10 +112,16 @@ class AndroidSpeaker(
         engine.setSpeechRate(VoiceSelector.rate(s, slow))
         val params = Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, s.volume) }
         // Slow: two words at a time with a short pause between, on top of the lower rate.
-        val parts = VoiceSelector.utterances(text).flatMap { if (slow) VoiceSelector.slowParts(it) else listOf(it) }
-        parts.forEachIndexed { i, part ->
-            engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, params, "danskly-$i")
-            if (slow) engine.playSilentUtterance(VoiceSelector.SLOW_PAUSE_MS, TextToSpeech.QUEUE_ADD, "danskly-pause-$i")
+        // A break (a letter, then its word): a longer silence between the stretches.
+        var i = 0
+        VoiceSelector.stretches(text).forEachIndexed { s, stretch ->
+            if (s > 0) engine.playSilentUtterance(VoiceSelector.BREAK_MS, TextToSpeech.QUEUE_ADD, "danskly-break-$s")
+            val parts = VoiceSelector.utterances(stretch).flatMap { if (slow) VoiceSelector.slowParts(it) else listOf(it) }
+            parts.forEach { part ->
+                engine.speak(part, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, params, "danskly-$i")
+                if (slow) engine.playSilentUtterance(VoiceSelector.SLOW_PAUSE_MS, TextToSpeech.QUEUE_ADD, "danskly-pause-$i")
+                i++
+            }
         }
     }
 

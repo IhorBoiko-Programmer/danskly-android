@@ -82,6 +82,9 @@ class ProgressCodecTest {
         assertEquals(mapOf(2 to 0, 3 to 2), p.readingScores)
         assertNull(p.settings.voiceName)
         assertEquals(Settings().speechRate, p.settings.speechRate)
+        // The old default speed (0.95) becomes the new one, 1×; a chosen speed stays.
+        assertEquals(1f, ProgressCodec.decode("""{"settings":{"rate":0.95}}""").settings.speechRate)
+        assertEquals(0.8f, ProgressCodec.decode("""{"settings":{"rate":0.8}}""").settings.speechRate)
     }
 
     @Test

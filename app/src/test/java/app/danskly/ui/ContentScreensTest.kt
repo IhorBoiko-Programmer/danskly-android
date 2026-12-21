@@ -228,7 +228,7 @@ class PronunciationScreenTest : UiTest() {
         launch(Route.Pronunciation)
         assertTrue(exists("Слухай літери й звуки, а потім перевір себе вголос"))
         clickTag("letter:Ø")
-        assertEquals("Ø. øl", speaker.last)
+        assertEquals("Ø⏸øl", speaker.last)
         compose.onAllNodes(hasContentDescription("Повільно: hund"))[0].performScrollTo().performClick()
         assertEquals("hund" to true, speaker.spoken.last())
     }

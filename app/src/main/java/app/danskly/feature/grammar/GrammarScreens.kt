@@ -117,7 +117,7 @@ fun PronunciationScreen(graph: AppGraph) {
                             .clip(shape)
                             .background(p.glass)
                             .border(1.dp, tileEdge(), shape)
-                            .clickable(onClickLabel = "${l.letter}: ${l.word}, ${l.ukrainian}", role = Role.Button) { speaker.speak("${l.letter}. ${l.word}") }
+                            .clickable(onClickLabel = "${l.letter}: ${l.word}, ${l.ukrainian}", role = Role.Button) { speaker.speak("${l.letter}${VoiceSelector.BREAK}${l.word}") }
                             .padding(vertical = 10.dp)
                             .testTag("letter:${l.letter}"),
                         horizontalAlignment = Alignment.CenterHorizontally,

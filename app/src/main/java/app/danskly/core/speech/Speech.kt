@@ -72,6 +72,16 @@ object VoiceSelector {
     const val SLOW_MIN_RATE = 0.3f
     private const val SLOW_WORDS = 2
 
+    /**
+     * Put between two things to say with a clear break between them, like a letter and its word in the
+     * alphabet: «A», a pause of [BREAK_MS], then «and».
+     */
+    const val BREAK = "⏸"
+    const val BREAK_MS = 1500L
+
+    /** Text with [BREAK]s as the stretches to say, a pause going between each two. */
+    fun stretches(text: String): List<String> = text.split(BREAK).map { it.trim() }.filter { it.isNotEmpty() }
+
     /** The pause between the pieces of a slow sentence. */
     const val SLOW_PAUSE_MS = 350L
 

@@ -27,7 +27,7 @@ enum class VoiceGender { FEMALE, MALE }
 data class Settings(
     /** The chosen voice; null means "the best voice on the phone". */
     val voiceName: String? = null,
-    val speechRate: Float = 0.95f,
+    val speechRate: Float = 1f,
     val volume: Float = 1f,
     val autoSpeak: Boolean = false,
     val accessCode: String = "",

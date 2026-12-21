@@ -176,6 +176,11 @@ class AndroidSpeakerTest {
             engine.spoken.map { it.first },
         )
         assertEquals(TextToSpeech.QUEUE_FLUSH, engine.spoken.first().second)
+        // A letter, a break of a second and a half, then its word.
+        engine.spoken.clear()
+        s.speak("Ø⏸øl")
+        assertEquals(listOf("Ø", "<pause 1500>", "øl"), engine.spoken.map { it.first })
+        assertEquals(TextToSpeech.QUEUE_FLUSH, engine.spoken.first().second)
     }
 
     @Test
