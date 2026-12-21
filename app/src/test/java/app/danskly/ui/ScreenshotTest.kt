@@ -59,6 +59,11 @@ class ScreenshotTest : UiTest() {
     @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)
     @Test fun mineGrammarVerbs() = mine("18_grammar_verbs", Route.GrammarSection(2))
+    @Test fun mineReminder() = mine("50_settings_reminder", Route.Settings) {
+        graph.repository.updateSettings { it.copy(reminderMinutes = 20 * 60) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("reminder-minute-down").performScrollTo()
+    }
     @Test fun mineGames() = mine("40_games", Route.Games)
     @Test fun mineOrdle() = mine("45_game_ordle", Route.Game(app.danskly.core.games.GameKind.ORDLE)) {
         "hotel".forEach { compose.onNodeWithTag("key:$it").performClick() }

@@ -76,6 +76,27 @@ const val VOICE_HELP =
     "Щоб додати голос: налаштування телефону → Мова → Синтез мовлення → Google → встанови данську мову. " +
         "Потім повернись сюди."
 
+private const val HOURS_IN_DAY = 24
+private const val MINUTES_IN_HOUR = 60
+private const val TIME_STEP_BUTTON = 44
+
+/**
+ * One column of the reminder's time: the value big in the middle, the one before and after it small above and
+ * below. ▲ ▼ and the small values move it by one [step]; [onMove] gets −1 or +1.
+ */
+@Composable
+private fun TimeColumn(name: String, value: Int, size: Int, step: Int = 1, onMove: (Int) -> Unit) {
+    val p = LocalPalette.current
+    fun two(n: Int) = "%02d".format(Math.floorMod(n, size))
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        TextButton(onClick = { onMove(-1) }, Modifier.size(TIME_STEP_BUTTON.dp).testTag("reminder-$name-up")) { Text("▲", color = p.accent) }
+        Text(two(value - step), color = p.muted, fontSize = 18.sp, modifier = Modifier.clickable { onMove(-1) }.padding(4.dp))
+        Text(two(value), color = p.ink, fontSize = 36.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("reminder-$name"))
+        Text(two(value + step), color = p.muted, fontSize = 18.sp, modifier = Modifier.clickable { onMove(1) }.padding(4.dp))
+        TextButton(onClick = { onMove(1) }, Modifier.size(TIME_STEP_BUTTON.dp).testTag("reminder-$name-down")) { Text("▼", color = p.accent) }
+    }
+}
+
 private val RATE_PRESETS = listOf("Повільно" to 0.6f, "Нормально" to 1f, "Швидко" to 1.25f)
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -231,9 +252,15 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
         if (reminder != null) {
-            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Reminders.TIMES.forEach { t ->
-                    Chip(Reminders.label(t), selected = t == reminder, modifier = Modifier.testTag("reminder:${Reminders.label(t)}")) { setReminder(t) }
+            // Any time of the day: an hours column and a minutes column, each turned with ▲ ▼ or by tapping
+            // the time above or below.
+            Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 12.dp) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    TimeColumn("hour", reminder / 60, HOURS_IN_DAY) { setReminder(Reminders.shiftHour(reminder, it)) }
+                    Text(":", color = p.ink, fontSize = 34.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 14.dp))
+                    TimeColumn("minute", reminder % 60 / Reminders.MINUTE_STEP * Reminders.MINUTE_STEP, MINUTES_IN_HOUR, Reminders.MINUTE_STEP) {
+                        setReminder(Reminders.shiftMinute(reminder, it))
+                    }
                 }
             }
         }

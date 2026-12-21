@@ -23,9 +23,19 @@ fun interface ReminderAlarm {
 data class ReminderMessage(val title: String, val text: String, val details: String = text)
 
 object Reminders {
-    /** Times offered in Settings, in minutes after midnight. */
-    val TIMES = listOf(7 * 60, 9 * 60, 12 * 60, 18 * 60, 20 * 60, 21 * 60 + 30)
     const val DEFAULT_TIME = 20 * 60
+
+    /** The minutes column of the time picker moves in steps of this many minutes. */
+    const val MINUTE_STEP = 5
+    private const val HOURS = 24
+    private const val MINUTES = 60
+
+    /** [minutes] after midnight with the hour moved by [by], round the clock; the minutes stay. */
+    fun shiftHour(minutes: Int, by: Int): Int = Math.floorMod(minutes / MINUTES + by, HOURS) * MINUTES + minutes % MINUTES
+
+    /** [minutes] after midnight with the minutes moved by [by] steps, round the hour; the hour stays. */
+    fun shiftMinute(minutes: Int, by: Int): Int =
+        minutes / MINUTES * MINUTES + Math.floorMod(minutes % MINUTES / MINUTE_STEP * MINUTE_STEP + by * MINUTE_STEP, MINUTES)
 
     fun label(minutes: Int): String = "%02d:%02d".format(minutes / 60, minutes % 60)
 

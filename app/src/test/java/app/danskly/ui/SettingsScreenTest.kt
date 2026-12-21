@@ -118,13 +118,26 @@ class SettingsScreenTest : UiTest() {
         assertEquals(listOf<Any?>(android.Manifest.permission.POST_NOTIFICATIONS), activityResults.inputs)
         assertTrue(exists("Щодня о 20:00"))
 
-        clickTag("reminder:07:00")
-        assertEquals(7 * 60, graph.repository.progress.value.settings.reminderMinutes)
-        assertTrue(exists("Щодня о 07:00"))
+        // Any time: the hour up and down, the minutes in fives, also by tapping the small times.
+        clickTag("reminder-hour-down")
+        assertEquals(21 * 60, graph.repository.progress.value.settings.reminderMinutes)
+        clickTag("reminder-hour-up")
+        clickTag("reminder-hour-up")
+        assertEquals(listOf("19"), texts("reminder-hour"))
+        clickTag("reminder-minute-up")
+        assertEquals(19 * 60 + 55, graph.repository.progress.value.settings.reminderMinutes)
+        clickTag("reminder-minute-down")
+        clickTag("reminder-minute-down")
+        assertEquals(listOf("05"), texts("reminder-minute"))
+        click("10")
+        assertTrue(exists("Щодня о 19:10"))
+        click("18")
+        click("05")
+        assertEquals(18 * 60 + 5, graph.repository.progress.value.settings.reminderMinutes)
 
         clickTag("row:Щоденне нагадування")
         assertEquals(null, graph.repository.progress.value.settings.reminderMinutes)
-        assertEquals(listOf<Int?>(20 * 60, 7 * 60, null), reminders.scheduled)
+        assertEquals(null, reminders.scheduled.last())
         assertTrue(exists("Вимкнено"))
     }
 

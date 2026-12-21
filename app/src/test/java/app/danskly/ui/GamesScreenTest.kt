@@ -272,7 +272,7 @@ class GamesScreenTest : UiTest() {
         assertEquals(2, repo.progress.value.gameBest["ordle"])
         assertFalse(has("key-enter"))
         // Opened again the same day: the finished game, no keyboard.
-        graph.navigator.back()
+        compose.runOnUiThread { graph.navigator.open(Route.Games) }
         compose.waitForIdle()
         assertTrue(exists("🏆 Рекорд: за 2 спроби"))
         clickTag("row:Ordle")

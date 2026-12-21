@@ -23,7 +23,15 @@ class RemindersTest {
     fun labelsTimes() {
         assertEquals("07:00", Reminders.label(7 * 60))
         assertEquals("21:30", Reminders.label(21 * 60 + 30))
-        assertTrue(Reminders.DEFAULT_TIME in Reminders.TIMES)
+        assertEquals(20 * 60, Reminders.DEFAULT_TIME)
+        // The picker's columns: hours round the clock, minutes in fives round the hour.
+        assertEquals(21 * 60 + 30, Reminders.shiftHour(20 * 60 + 30, 1))
+        assertEquals(23 * 60, Reminders.shiftHour(0, -1))
+        assertEquals(0, Reminders.shiftHour(23 * 60, 1))
+        assertEquals(20 * 60 + 5, Reminders.shiftMinute(20 * 60, 1))
+        assertEquals(20 * 60 + 55, Reminders.shiftMinute(20 * 60, -1))
+        assertEquals(20 * 60, Reminders.shiftMinute(20 * 60 + 55, 1))
+        assertEquals(7 * 60 + 35, Reminders.shiftMinute(7 * 60 + 32, 1))
         ReminderAlarm.NONE.schedule(5)
     }
 
