@@ -265,12 +265,24 @@ class GamesScreenTest : UiTest() {
         assertTrue(repo.ordleToday()!!.hint)
         // The word itself: won in two, said aloud, a record.
         typeWord(answer)
-        assertTrue(exists("🎉 Вгадано за 2 спроби!"))
+        assertTrue(exists("Вгадано за 2 спроби!"))
         assertTrue(exists("🏆 Новий рекорд!"))
         assertEquals(listOf(word.display), texts("ordle-word"))
         assertEquals(word.display, speaker.last)
         assertEquals(2, repo.progress.value.gameBest["ordle"])
         assertFalse(has("key-enter"))
+        assertTrue(exists("Нове слово дня — завтра"))
+        // One more word, as many as wanted: a new game that is not the day's and is not kept.
+        clickTag("ordle-more")
+        assertTrue(has("key-enter"))
+        assertFalse(has("ordle-end"))
+        clickTag("ordle-show-hint")
+        val more = Ordle.answers(repo.words).first { "💡 ${it.ukrainian}".let { t -> exists(t) } && Ordle.answerOf(it) != answer }
+        typeWord(Ordle.answerOf(more))
+        assertTrue(exists("Вгадано за 1 спробу!"))
+        assertTrue(exists("🏆 Новий рекорд!"))
+        assertFalse(exists("Нове слово дня — завтра"))
+        assertEquals(listOf(other, answer), repo.ordleToday()!!.guesses)
         // Opened again the same day: the finished game, no keyboard.
         compose.runOnUiThread { graph.navigator.open(Route.Games) }
         compose.waitForIdle()
@@ -288,7 +300,7 @@ class GamesScreenTest : UiTest() {
         val other = Ordle.dictionary(repo.content).first { it != answer && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
         repeat(Ordle.TRIES) { typeWord(other) }
         assertTrue(exists("Цього разу ні"))
-        assertTrue(exists("Нове слово — завтра"))
+        assertTrue(exists("Нове слово дня — завтра"))
         assertEquals(null, repo.progress.value.gameBest["ordle"])
     }
 }

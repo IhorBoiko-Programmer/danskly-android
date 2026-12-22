@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -430,7 +428,10 @@ private fun OrdleGame(graph: AppGraph) {
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
     val colors = GameKind.ORDLE.colors
-    val word = remember { Ordle.wordOfDay(Ordle.answers(repo.words), repo.today()) }
+    val answers = remember { Ordle.answers(repo.words) }
+    // First the word of the day (kept for the day); after it, as many more words as the learner wants.
+    var word by remember { mutableStateOf(Ordle.wordOfDay(answers, repo.today())) }
+    var daily by remember { mutableStateOf(true) }
     val dictionary = remember { Ordle.dictionary(repo.content) }
     val saved = remember { repo.ordleToday() }
     var game by remember { mutableStateOf(OrdleState(Ordle.answerOf(word), saved?.guesses.orEmpty())) }
@@ -446,7 +447,7 @@ private fun OrdleGame(graph: AppGraph) {
         }
         game = game.submit()
         repo.recordAction()
-        repo.saveOrdle(game.guesses, hint)
+        if (daily) repo.saveOrdle(game.guesses, hint)
         if (game.isWon) record = repo.saveGame(GameKind.ORDLE, game.guesses.size)
         if (game.isOver) speaker.speak(word.display)
     }
@@ -482,7 +483,13 @@ private fun OrdleGame(graph: AppGraph) {
         }
         problem?.let { Text(it.message, color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("ordle-problem")) }
         if (game.isOver) {
-            OrdleEnd(word, game, record)
+            OrdleEnd(word, game, record, daily) {
+                word = answers.filter { it != word }.random(graph.random)
+                daily = false
+                game = OrdleState(Ordle.answerOf(word))
+                hint = false
+                record = false
+            }
         } else {
             // The translation as a way out, when nothing comes to mind.
             if (hint) {
@@ -491,7 +498,7 @@ private fun OrdleGame(graph: AppGraph) {
                 Box(Modifier.fillMaxWidth().padding(bottom = 6.dp), contentAlignment = Alignment.Center) {
                     TextButton(onClick = {
                         hint = true
-                        repo.saveOrdle(game.guesses, true)
+                        if (daily) repo.saveOrdle(game.guesses, true)
                     }, Modifier.testTag("ordle-show-hint")) { Text("💡 Показати переклад", color = p.accent) }
                 }
             }
@@ -536,13 +543,13 @@ private fun Key(label: String, modifier: Modifier, color: Color, onClick: () -> 
     ) { Text(label, color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
 }
 
-/** The end of the day's game: the word with its translation, how it went, and when the next one comes. */
+/** The end of a game: how it went, the word with its translation, and another word to play. */
 @Composable
-private fun OrdleEnd(word: Word, game: OrdleState, record: Boolean) {
+private fun OrdleEnd(word: Word, game: OrdleState, record: Boolean, daily: Boolean, onMore: () -> Unit) {
     val p = LocalPalette.current
-    Glass(Modifier.fillMaxWidth().popIn(game.isWon).testTag("ordle-end"), padding = 18.dp) {
+    Glass(Modifier.fillMaxWidth().popIn(game.answer to game.isWon).testTag("ordle-end"), padding = 18.dp) {
         Text(
-            if (game.isWon) "🎉 Вгадано за ${plural(game.guesses.size, "спробу", "спроби", "спроб")}!" else "Цього разу ні",
+            if (game.isWon) "Вгадано за ${plural(game.guesses.size, "спробу", "спроби", "спроб")}!" else "Цього разу ні",
             color = p.ink,
             fontSize = 19.sp,
             fontWeight = FontWeight.Bold,
@@ -550,15 +557,12 @@ private fun OrdleEnd(word: Word, game: OrdleState, record: Boolean) {
             modifier = Modifier.fillMaxWidth(),
         )
         if (record) Text("🏆 Новий рекорд!", color = p.ok, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
-        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(word.display, color = p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("ordle-word"))
-                Text(word.ukrainian, color = p.muted)
-            }
-            Spacer(Modifier.width(14.dp))
-            SpeakPair(word.display)
-        }
-        Text("Нове слово — завтра", color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+        // The word, its translation and the speak buttons, one under another in the middle.
+        Text(word.display, color = p.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 14.dp).testTag("ordle-word"))
+        Text(word.ukrainian, color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display) }
+        if (daily) Text("Нове слово дня — завтра", color = p.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+        PrimaryButton("Ще одне слово", Modifier.fillMaxWidth().padding(top = 14.dp).testTag("ordle-more"), onClick = onMore)
     }
 }
 
