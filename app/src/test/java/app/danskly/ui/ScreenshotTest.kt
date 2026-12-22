@@ -70,6 +70,13 @@ class ScreenshotTest : UiTest() {
         compose.onNodeWithTag("key-enter").performClick()
         "tan".forEach { compose.onNodeWithTag("key:$it").performClick() }
     }
+    @Test fun mineOrdleWon() = mine("45b_game_ordle_won", Route.Game(app.danskly.core.games.GameKind.ORDLE)) {
+        val repo = graph.repository
+        val answer = app.danskly.core.games.Ordle.answerOf(app.danskly.core.games.Ordle.wordOfDay(app.danskly.core.games.Ordle.answers(repo.words), repo.today()))
+        answer.forEach { compose.onNodeWithTag("key:$it").performClick() }
+        compose.onNodeWithTag("key-enter").performClick()
+        compose.onNodeWithTag("ordle-more").performScrollTo()
+    }
     @Test fun minePairs() = mine("41_game_pairs", Route.Game(app.danskly.core.games.GameKind.PAIRS))
     @Test fun mineTrueFalse() = mine("42_game_truefalse", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE))
     @Test fun mineTrueFalsePlaying() = mine("42b_game_truefalse_playing", Route.Game(app.danskly.core.games.GameKind.TRUE_FALSE)) { startPaused() }
