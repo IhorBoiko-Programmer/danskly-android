@@ -38,6 +38,7 @@ import app.danskly.core.model.Settings
 import app.danskly.core.model.ThemeMode
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
+import app.danskly.core.text.TextTools
 
 /** Converts [Progress] to and from JSON. Unknown or missing fields fall back to defaults. */
 object ProgressCodec {
@@ -130,7 +131,7 @@ object ProgressCodec {
             quizTotal = o.int("quizTotal"),
             readingScores = scores(o.child("reading")),
             customWords = o.list("custom").map { it.obj() }.map {
-                Word(it.str("da"), it.str("uk"), it.str("topic"), Article.fromText(it.strOrNull("article")), isCustom = true, level = it.int("level", 0))
+                Word(it.str("da"), TextTools.meanings(it.str("uk")), it.str("topic"), Article.fromText(it.strOrNull("article")), isCustom = true, level = it.int("level", 0))
             },
             wordDetails = o.child("details")?.fields.orEmpty().mapValues { (_, v) -> decodeDetails(v.obj()) },
             exampleSentences = o.child("examples")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { Example(it.str("da"), it.str("uk")) } },

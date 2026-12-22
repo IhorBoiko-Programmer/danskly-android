@@ -5,6 +5,9 @@ data class TextSegment(val text: String, val highlighted: Boolean)
 
 object TextTools {
 
+    /** A word's meanings are listed with commas: «тонути, ковтати», never «тонути; ковтати». */
+    fun meanings(text: String): String = text.replace(Regex("\\s*;\\s*"), ", ")
+
     private val punctuation = Regex("[.,!?;:«»\"“”]")
     private val spaces = Regex("\\s+")
     private val speakerPrefix = Regex("^\\p{Lu}[\\p{L}]+:\\s*", RegexOption.MULTILINE)

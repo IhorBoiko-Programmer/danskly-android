@@ -26,6 +26,7 @@ import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 import app.danskly.core.progress.ProgressCodec
 import app.danskly.core.progress.ProgressStore
+import app.danskly.core.text.TextTools
 import app.danskly.core.time.Clock
 import app.danskly.core.time.FixedClock
 import java.time.LocalDate
@@ -170,7 +171,7 @@ class LearningRepository(
             update { it.copy(removedWords = it.removedWords - found.danish) }
             return AddWordResult.Duplicate(found)
         }
-        val added = word.copy(isCustom = true, level = level)
+        val added = word.copy(isCustom = true, level = level, ukrainian = TextTools.meanings(word.ukrainian))
         update { it.copy(customWords = it.customWords + added) }
         return AddWordResult.Added(added)
     }

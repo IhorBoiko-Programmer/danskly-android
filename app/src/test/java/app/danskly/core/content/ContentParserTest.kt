@@ -34,6 +34,9 @@ class ContentParserTest {
         assertTrue(content.writingTasks.all { it.icon != "📝" && it.sample.length > 100 })
         assertEquals(12, content.writingPhrases.size)
         assertEquals(56, content.reading.size)
+        // Meanings are listed with commas, in the dictionary and the verb table alike.
+        assertTrue(content.words.none { ';' in it.ukrainian })
+        assertTrue(content.tables.verbs.none { ';' in it.ukrainian })
         val topics = content.reading.filter { it.isTopic }
         assertEquals(16, topics.size)
         topics.forEach { t ->

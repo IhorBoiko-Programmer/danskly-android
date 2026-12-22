@@ -17,6 +17,7 @@ import app.danskly.core.model.Article
 import app.danskly.core.model.Citizen
 import app.danskly.core.model.CitizenQuestion
 import app.danskly.core.model.CitizenTopic
+import app.danskly.core.model.Comparison
 import app.danskly.core.model.Content
 import app.danskly.core.model.Dialogue
 import app.danskly.core.model.DialogueLine
@@ -28,14 +29,13 @@ import app.danskly.core.model.GapTask
 import app.danskly.core.model.GapText
 import app.danskly.core.model.GrammarRule
 import app.danskly.core.model.GrammarSection
-import app.danskly.core.model.Letter
-import app.danskly.core.model.ListenQuestion
-import app.danskly.core.model.Listening
-import app.danskly.core.model.Comparison
 import app.danskly.core.model.GrammarTables
 import app.danskly.core.model.IrregularVerb
 import app.danskly.core.model.KeyWord
+import app.danskly.core.model.Letter
 import app.danskly.core.model.Level
+import app.danskly.core.model.ListenQuestion
+import app.danskly.core.model.Listening
 import app.danskly.core.model.MockExam
 import app.danskly.core.model.NounEntry
 import app.danskly.core.model.OralTopic
@@ -57,6 +57,7 @@ import app.danskly.core.model.WritingPart
 import app.danskly.core.model.WritingSlot
 import app.danskly.core.model.WritingTask
 import app.danskly.core.progress.ProgressCodec
+import app.danskly.core.text.TextTools
 
 /** Names of the bundled content files (in `assets/content/`). */
 object ContentFiles {
@@ -106,8 +107,8 @@ object ContentParser {
             // Content bundled with an older version may have no tables yet.
             tables = (forms.child("tables") ?: JsonValue.Obj(emptyMap())).let { t ->
                 GrammarTables(
-                    t.list("verbs").map { it.obj() }.map { IrregularVerb(it.str("inf"), it.str("present"), it.str("past"), it.str("participle"), it.str("aux"), it.str("uk")) },
-                    t.list("adjectives").map { it.obj() }.map { Comparison(it.str("base"), it.str("comparative"), it.str("superlative"), it.str("uk"), it.bool("irregular")) },
+                    t.list("verbs").map { it.obj() }.map { IrregularVerb(it.str("inf"), it.str("present"), it.str("past"), it.str("participle"), it.str("aux"), TextTools.meanings(it.str("uk"))) },
+                    t.list("adjectives").map { it.obj() }.map { Comparison(it.str("base"), it.str("comparative"), it.str("superlative"), TextTools.meanings(it.str("uk")), it.bool("irregular")) },
                 )
             },
             alphabet = pronunciation.list("alphabet").map {
@@ -203,7 +204,7 @@ object ContentParser {
     )
 
     private fun JsonValue.Obj.toWord() =
-        Word(danish = str("da"), ukrainian = str("uk"), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
+        Word(danish = str("da"), ukrainian = TextTools.meanings(str("uk")), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
 
     private fun JsonValue.Obj.pairs(name: String) = list(name).map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } }
 

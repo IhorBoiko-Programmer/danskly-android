@@ -6,6 +6,13 @@ import org.junit.Test
 class TextToolsTest {
 
     @Test
+    fun meaningsAreListedWithCommas() {
+        assertEquals("тонути, ковтати", TextTools.meanings("тонути; ковтати"))
+        assertEquals("a, b, c", TextTools.meanings("a ;b;  c"))
+        assertEquals("книга", TextTools.meanings("книга"))
+    }
+
+    @Test
     fun normalizeIgnoresCasePunctuationAndSpaces() {
         assertEquals("en bok", TextTools.normalize("  En   Bok. "))
         assertEquals("hvad hedder du", TextTools.normalize("«Hvad hedder du?»"))

@@ -135,6 +135,15 @@ class LearningRepositoryTest {
     }
 
     @Test
+    fun ownWordsListTheirMeaningsWithCommas() {
+        repo.addCustomWord(Word("synke", "тонути; ковтати", LearningRepository.MY_WORDS))
+        assertEquals("тонути, ковтати", repo.progress.value.customWords.single().ukrainian)
+        // A word saved before, with a semicolon, comes back with a comma.
+        store.save(store.load()!!.replace("тонути, ковтати", "тонути; ковтати"))
+        assertEquals("тонути, ковтати", LearningRepository(TestContent.content, store, clock).progress.value.customWords.single().ukrainian)
+    }
+
+    @Test
     fun customWordsAppearInMyWordsTopicFirst() {
         val word = Word("skraldespand", "смітник", LearningRepository.MY_WORDS, Article.EN)
         val result = repo.addCustomWord(word)
