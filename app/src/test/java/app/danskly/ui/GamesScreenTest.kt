@@ -286,7 +286,7 @@ class GamesScreenTest : UiTest() {
         // Opened again the same day: the finished game, no keyboard.
         compose.runOnUiThread { graph.navigator.open(Route.Games) }
         compose.waitForIdle()
-        assertTrue(exists("🏆 Рекорд: за 2 спроби"))
+        assertTrue(exists("🏆 Рекорд: за 1 спробу"))
         clickTag("row:Ordle")
         assertTrue(has("ordle-end"))
         assertTrue(exists("💡 ${word.ukrainian}").not())
