@@ -28,6 +28,11 @@ import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
 
+private const val NBSP = '\u00A0'
+
+/** «værre / dårligere» kept on one line. */
+private fun keep(form: String) = form.replace(" / ", "${NBSP}/$NBSP")
+
 /** Whether [text] has what the learner typed in the search field, in Danish or Ukrainian. */
 private fun matches(query: String, vararg text: String) = query.isBlank() || text.any { it.contains(query.trim(), ignoreCase = true) }
 
@@ -67,12 +72,17 @@ fun VerbTableScreen(graph: AppGraph) {
 private fun VerbRow(v: IrregularVerb) {
     val p = LocalPalette.current
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).testTag("verb:${v.infinitive}"), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text("at ${v.infinitive}", color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                Text("  ${v.ukrainian}", color = p.muted, fontSize = 13.sp)
-            }
-            Text("${v.present} · ${v.past} · ${v.auxiliary} ${v.participle}", color = p.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 2.dp))
+        // The infinitive, its meaning under it, then the forms; «har gået» never splits across lines.
+        Column(Modifier.weight(1f).padding(end = 8.dp)) {
+            Text("at ${v.infinitive}", color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(v.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 1.dp))
+            Text(
+                "${v.present} · ${v.past} · ${v.auxiliary}$NBSP${v.participle}",
+                color = p.accent,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
         SpeakPair("at ${v.infinitive}, ${v.present}, ${v.past}, ${v.auxiliary.substringBefore('/')} ${v.participle}")
     }
@@ -105,8 +115,8 @@ fun ComparisonTableScreen(graph: AppGraph) {
 private fun ComparisonRow(a: Comparison) {
     val p = LocalPalette.current
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).testTag("adjective:${a.base}"), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text("${a.base} – ${a.comparative} – ${a.superlative}", color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Column(Modifier.weight(1f).padding(end = 8.dp)) {
+            Text("${a.base} – ${keep(a.comparative)} – ${keep(a.superlative)}", color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Text(a.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
         }
         SpeakPair("${a.base}, ${a.comparative.substringBefore(" /")}, ${a.superlative.substringBefore(" /")}")

@@ -187,7 +187,7 @@ class GrammarScreensTest : UiTest() {
         launch(Route.Grammar)
         click("Неправильні дієслова")
         assertEquals(Route.VerbTable, graph.navigator.current)
-        assertTrue(exists("går · gik · er gået"))
+        assertTrue(exists("går · gik · er\u00A0gået"))
         compose.onNode(hasContentDescription("Прослухати: at gå,", substring = true)).performScrollTo().performClick()
         assertEquals("at gå, går, gik, er gået", speaker.last)
         tag("table-search").performTextInput("знати")
