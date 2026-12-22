@@ -459,7 +459,7 @@ class TabBarTest : UiTest() {
         assertTrue(graph.navigator.current is Route.Rule)
         graph.repository.finishDay()
         compose.waitForIdle()
-        assertTrue(exists("🎉 Сесію завершено · На головну"))
+        assertTrue(exists("Сесію завершено · На головну"))
         clickTag("session-next")
         assertEquals(Route.Home, graph.navigator.current)
         assertFalse(graph.session.active.value)

@@ -631,7 +631,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             // Dots in the theme's colour, like the card's outline.
             WordLevel(progress.boxOf(word), p.accent)
         }
-        if (learnedNote) QuietToast("Усі картки вивчено!", emoji = "🎉") { learnedNote = false }
+        if (learnedNote) QuietToast("Усі картки вивчено!", emoji = "✅") { learnedNote = false }
     }
 }
 

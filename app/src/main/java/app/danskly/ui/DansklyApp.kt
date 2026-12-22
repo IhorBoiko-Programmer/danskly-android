@@ -254,7 +254,7 @@ private fun SessionNextBar(graph: AppGraph, route: Route) {
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        PrimaryButton(next?.let { "Далі: ${it.title}  ›" } ?: "🎉 Сесію завершено · На головну", Modifier.fillMaxWidth().testTag("session-next")) {
+        PrimaryButton(next?.let { "Далі: ${it.title}  ›" } ?: "Сесію завершено · На головну", Modifier.fillMaxWidth().testTag("session-next")) {
             graph.session.advance()
         }
     }

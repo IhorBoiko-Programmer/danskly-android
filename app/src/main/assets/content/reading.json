@@ -1104,7 +1104,7 @@
  {
   "title": "Лист сусідам: свято двору",
   "kind": "Лист",
-  "icon": "🎉",
+  "icon": "🎈",
   "level": 2,
   "da": "Kære naboer\n\nLørdag den 14. juni holder vi gårdfest fra kl. 15. Foreningen sørger for grill, borde og drikkevarer. Vi beder hver familie om at tage en ret med til fællesbordet, fx en salat eller en kage. Der bliver leg for børnene og musik om aftenen. Skriv jer på listen i opgangen senest den 7. juni, så vi ved, hvor mange vi bliver.\n\nVi glæder os til at se jer!\nBestyrelsen",
   "uk": "Шановні сусіди!\n\nУ суботу, 14 червня, з 15:00 ми влаштовуємо свято у дворі. Об’єднання подбає про гриль, столи й напої. Просимо кожну родину принести страву на спільний стіл, наприклад салат чи пиріг. Будуть ігри для дітей і музика ввечері. Запишіться у список у під’їзді не пізніше 7 червня, щоб ми знали, скільки нас буде.\n\nЧекаємо на вас!\nПравління",
@@ -1736,7 +1736,7 @@
   ],
   "pictures": [
    {
-    "emoji": "🎉",
+    "emoji": "🍻",
     "da": "Nogle unge er til fest. De har øl og drinks i hænderne, og musikken er høj.",
     "uk": "Кілька молодих людей на вечірці. В руках пиво й напої, музика гучна."
    },

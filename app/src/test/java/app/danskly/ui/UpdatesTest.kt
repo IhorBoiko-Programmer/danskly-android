@@ -41,11 +41,11 @@ class UpdatesTest : UiTest() {
     @Test
     fun newerAppIsOfferedOnHome() {
         launch(g = graphWithServer(newestApp = 6))
-        assertTrue(exists("🎉 Доступна нова версія 1.2.0 (збірка 6)"))
+        assertTrue(exists("Доступна нова версія 1.2.0 (збірка 6)"))
         click("Оновити")
         assertEquals(listOf(apk), openedLinks)
         click("Пізніше")
-        assertFalse(exists("🎉 Доступна нова версія 1.2.0 (збірка 6)"))
+        assertFalse(exists("Доступна нова версія 1.2.0 (збірка 6)"))
     }
 
     @Test

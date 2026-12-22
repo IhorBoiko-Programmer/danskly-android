@@ -418,7 +418,7 @@ private fun NewVersionCard(release: AppRelease, installer: AppInstaller?, onLate
     var progress by remember { mutableStateOf<Float?>(null) }
     var failed by remember { mutableStateOf(false) }
     Glass(Modifier.padding(bottom = 12.dp).testTag("new-version"), padding = 16.dp) {
-        Text("🎉 Доступна нова версія ${release.versionName} (збірка ${release.versionCode})", fontWeight = FontWeight.Bold, color = p.ink)
+        Text("Доступна нова версія ${release.versionName} (збірка ${release.versionCode})", fontWeight = FontWeight.Bold, color = p.ink)
         val note = when {
             failed -> "Не вдалося завантажити. Перевір інтернет або завантаж через браузер."
             progress != null -> "Завантажую… ${Math.round(progress!! * 100)}%"

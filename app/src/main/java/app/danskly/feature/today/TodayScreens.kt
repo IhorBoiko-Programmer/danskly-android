@@ -155,7 +155,7 @@ fun ReviewScreen(graph: AppGraph) {
         val word = current
         if (word == null) {
             if (toGo > 0) LaunchedEffect(Unit) { repo.markDone(DailyTask.REVIEW) }
-            Text("🎉", Modifier.fillMaxWidth().padding(top = 24.dp), fontSize = 64.sp, textAlign = TextAlign.Center)
+            Text("✅", Modifier.fillMaxWidth().padding(top = 24.dp), fontSize = 64.sp, textAlign = TextAlign.Center)
             Text(
                 if (toGo > 0) "Готово!" else "Усе повторено",
                 Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
