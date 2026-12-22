@@ -2059,7 +2059,7 @@
     "past": "måtte",
     "participle": "måttet",
     "aux": "har",
-    "uk": "могти (мати дозвіл); мусити"
+    "uk": "могти (мати дозвіл), мусити"
    },
    {
     "inf": "nyde",
@@ -2323,7 +2323,7 @@
     "past": "sank",
     "participle": "sunket",
     "aux": "er",
-    "uk": "тонути; ковтати"
+    "uk": "тонути, ковтати"
    },
    {
     "inf": "sælge",
@@ -2371,7 +2371,7 @@
     "past": "traf",
     "participle": "truffet",
     "aux": "har",
-    "uk": "зустрічати; влучати"
+    "uk": "зустрічати, влучати"
    },
    {
     "inf": "trække",
@@ -2698,7 +2698,7 @@
     "base": "vældig",
     "comparative": "vældigere",
     "superlative": "vældigst",
-    "uk": "величезний; дуже",
+    "uk": "величезний, дуже",
     "irregular": false
    },
    {
@@ -2719,7 +2719,7 @@
     "base": "fyldig",
     "comparative": "fyldigere",
     "superlative": "fyldigst",
-    "uk": "повний, пишний; насичений",
+    "uk": "повний, пишний, насичений",
     "irregular": false
    },
    {
@@ -2747,7 +2747,7 @@
     "base": "rimelig",
     "comparative": "rimeligere",
     "superlative": "rimeligst",
-    "uk": "розумний, помірний; досить",
+    "uk": "розумний, помірний, досить",
     "irregular": false
    },
    {
@@ -2789,7 +2789,7 @@
     "base": "fed",
     "comparative": "federe",
     "superlative": "fedest",
-    "uk": "жирний; класний (розмовне)",
+    "uk": "жирний, класний (розмовне)",
     "irregular": false
    },
    {
@@ -2824,14 +2824,14 @@
     "base": "blank",
     "comparative": "blankere",
     "superlative": "blankest",
-    "uk": "блискучий; чистий (аркуш)",
+    "uk": "блискучий, чистий (аркуш)",
     "irregular": false
    },
    {
     "base": "mat",
     "comparative": "mattere",
     "superlative": "mattest",
-    "uk": "матовий; млявий",
+    "uk": "матовий, млявий",
     "irregular": false
    },
    {
