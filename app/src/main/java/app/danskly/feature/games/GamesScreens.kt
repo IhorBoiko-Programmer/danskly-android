@@ -434,7 +434,7 @@ private fun OrdleGame(graph: AppGraph) {
     var daily by remember { mutableStateOf(true) }
     val dictionary = remember { Ordle.dictionary(repo.content) }
     val saved = remember { repo.ordleToday() }
-    var game by remember { mutableStateOf(OrdleState(Ordle.answerOf(word), saved?.guesses.orEmpty())) }
+    var game by remember { mutableStateOf(OrdleState(Ordle.answerOf(word), saved?.guesses.orEmpty(), revealed = saved?.letters.orEmpty())) }
     var hint by remember { mutableStateOf(saved?.hint == true) }
     var problem by remember { mutableStateOf<GuessProblem?>(null) }
     var shakes by remember { mutableIntStateOf(0) }
@@ -447,7 +447,7 @@ private fun OrdleGame(graph: AppGraph) {
         }
         game = game.submit()
         repo.recordAction()
-        if (daily) repo.saveOrdle(game.guesses, hint)
+        if (daily) repo.saveOrdle(game.guesses, hint, game.revealed)
         if (game.isWon) record = repo.saveGame(GameKind.ORDLE, game.guesses.size)
         if (game.isOver) speaker.speak(word.display)
     }
@@ -469,6 +469,8 @@ private fun OrdleGame(graph: AppGraph) {
                     repeat(game.answer.length) { col ->
                         val letter = letters.getOrNull(col)
                         val mark = marks?.get(col)
+                        // An opened letter shows faintly in the row being typed until a letter is typed there.
+                        val opened = if (row == game.guesses.size && letter == null && col in game.revealed) game.answer[col] else null
                         Box(
                             Modifier
                                 .size(cell.dp)
@@ -478,7 +480,14 @@ private fun OrdleGame(graph: AppGraph) {
                                 .border(1.5.dp, if (mark != null) Color.Transparent else if (letter != null) colors.first else p.line, RoundedCornerShape(10.dp))
                                 .testTag("cell:$row:$col"),
                             contentAlignment = Alignment.Center,
-                        ) { Text(letter?.uppercase().orEmpty(), color = if (mark != null) Color.White else p.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold) }
+                        ) {
+                            Text(
+                                (letter ?: opened)?.uppercase().orEmpty(),
+                                color = if (mark != null) Color.White else if (letter == null) p.muted else p.ink,
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
                 }
             }
@@ -494,14 +503,20 @@ private fun OrdleGame(graph: AppGraph) {
             }
         } else {
             // The translation as a way out, when nothing comes to mind.
-            if (hint) {
-                Text("💡 ${word.ukrainian}", color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("ordle-hint"))
-            } else {
-                Box(Modifier.fillMaxWidth().padding(bottom = 6.dp), contentAlignment = Alignment.Center) {
+            // Two kinds of help: the translation, and one letter at a time.
+            if (hint) Text("💡 ${word.ukrainian}", color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp).testTag("ordle-hint"))
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.Center) {
+                if (!hint) {
                     TextButton(onClick = {
                         hint = true
-                        if (daily) repo.saveOrdle(game.guesses, true)
-                    }, Modifier.testTag("ordle-show-hint")) { Text("💡 Показати переклад", color = p.accent) }
+                        if (daily) repo.saveOrdle(game.guesses, true, game.revealed)
+                    }, Modifier.testTag("ordle-show-hint")) { Text("💡 Переклад", color = p.accent) }
+                }
+                if (game.canReveal) {
+                    TextButton(onClick = {
+                        game = game.reveal()
+                        if (daily) repo.saveOrdle(game.guesses, hint, game.revealed)
+                    }, Modifier.testTag("ordle-letter")) { Text("🔤 Одна літера", color = p.accent) }
                 }
             }
             OrdleKeyboard(game.keyMarks, onKey = {

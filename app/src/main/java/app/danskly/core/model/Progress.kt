@@ -75,8 +75,8 @@ enum class AccentColor(val title: String, val light: Long, val dark: Long) {
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)
 
 /** An AI-written dictionary entry for a word, cached after the first request. */
-/** A day's Ordle: the day (ISO date), the guesses made and whether the translation was shown. */
-data class OrdleDay(val day: String, val guesses: List<String>, val hint: Boolean = false)
+/** A day's Ordle: the day (ISO date), the guesses made, whether the translation was shown and the letters opened. */
+data class OrdleDay(val day: String, val guesses: List<String>, val hint: Boolean = false, val letters: List<Int> = emptyList())
 
 data class WordDetails(
     val partOfSpeech: String,

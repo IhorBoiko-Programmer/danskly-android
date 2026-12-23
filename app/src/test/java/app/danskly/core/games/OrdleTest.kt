@@ -83,6 +83,25 @@ class OrdleTest {
     }
 
     @Test
+    fun aLetterCanBeOpenedAtATime() {
+        var g = OrdleState("onkel")
+        assertTrue(g.canReveal)
+        g = g.reveal()
+        assertEquals(listOf(0), g.revealed)
+        // Places guessed right are skipped: «hotel» has e and l right.
+        g = "hotel".fold(g) { s, c -> s.type(c) }.submit().reveal()
+        assertEquals(listOf(0, 1), g.revealed)
+        g = g.reveal()
+        assertEquals(listOf(0, 1, 2), g.revealed)
+        // Never the whole word: four of five at most, and nothing left to open here.
+        assertFalse(g.canReveal)
+        assertEquals(g, g.reveal())
+        val short = OrdleState("hus").reveal().reveal()
+        assertEquals(listOf(0, 1), short.revealed)
+        assertFalse(short.canReveal)
+    }
+
+    @Test
     fun answersLeaveOutOtherWords() {
         val words = listOf(
             Word("hotel", "готель", "T", Article.ET, level = 1),

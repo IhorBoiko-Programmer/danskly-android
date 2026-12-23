@@ -75,8 +75,11 @@ object Ordle {
     }
 }
 
-/** A day's game of Ordle: the hidden [answer], the [guesses] made and the letters being [typed]. */
-data class OrdleState(val answer: String, val guesses: List<String> = emptyList(), val typed: String = "") {
+/**
+ * A game of Ordle: the hidden [answer], the [guesses] made, the letters being [typed] and the places whose letter
+ * was opened as a hint ([revealed]).
+ */
+data class OrdleState(val answer: String, val guesses: List<String> = emptyList(), val typed: String = "", val revealed: List<Int> = emptyList()) {
     val isWon: Boolean get() = answer in guesses
     val isOver: Boolean get() = isWon || guesses.size >= Ordle.TRIES
 
@@ -90,6 +93,15 @@ data class OrdleState(val answer: String, val guesses: List<String> = emptyList(
         typed != answer && typed !in dictionary -> GuessProblem.UNKNOWN
         else -> null
     }
+
+    /** Places whose letter is already known: guessed in the right place or opened. */
+    private val known: Set<Int> get() = guesses.flatMap { g -> Ordle.marks(g, answer).withIndex().filter { it.value == LetterMark.RIGHT }.map { it.index } }.toSet() + revealed
+
+    /** A letter can be opened while the game goes on, some place is still unknown, and not the whole word would be given. */
+    val canReveal: Boolean get() = !isOver && revealed.size < answer.length - 1 && answer.indices.any { it !in known }
+
+    /** Opens the letter of the first place not known yet. */
+    fun reveal(): OrdleState = if (!canReveal) this else copy(revealed = revealed + answer.indices.first { it !in known })
 
     /** The typed word as a guess; call only when [problem] is null. */
     fun submit(): OrdleState = copy(guesses = guesses + typed, typed = "")

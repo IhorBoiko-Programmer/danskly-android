@@ -263,6 +263,11 @@ class GamesScreenTest : UiTest() {
         clickTag("ordle-show-hint")
         assertTrue(exists("💡 ${word.ukrainian}"))
         assertTrue(repo.ordleToday()!!.hint)
+        // One letter: shown faintly in the row being typed, kept for the day.
+        clickTag("ordle-letter")
+        assertEquals(1, repo.ordleToday()!!.letters.size)
+        val place = repo.ordleToday()!!.letters.single()
+        compose.onNode(androidx.compose.ui.test.hasTestTag("cell:1:$place")).assert(androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText(answer[place].uppercase())))
         // The word itself: won in two, said aloud, a record.
         typeWord(answer)
         assertTrue(exists("Вгадано за 2 спроби!"))
