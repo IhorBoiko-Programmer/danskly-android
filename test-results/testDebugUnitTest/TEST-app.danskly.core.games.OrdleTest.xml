@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.games.OrdleTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:35:51.803Z" hostname="runnervmee2he" time="0.15">
+  <properties/>
+  <testcase name="hiddenWordsAreNounsOrVerbsOfThreeToSixLetters" classname="app.danskly.core.games.OrdleTest" time="0.143"/>
+  <testcase name="marksCountEachLetterOnce" classname="app.danskly.core.games.OrdleTest" time="0.0"/>
+  <testcase name="answersLeaveOutOtherWords" classname="app.danskly.core.games.OrdleTest" time="0.001"/>
+  <testcase name="aLetterCanBeOpenedAtATime" classname="app.danskly.core.games.OrdleTest" time="0.004"/>
+  <testcase name="aGameIsTypedGuessedWonOrLost" classname="app.danskly.core.games.OrdleTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

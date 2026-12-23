@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.QuizScreenTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:37:08.584Z" hostname="runnervmee2he" time="2.693">
+  <properties/>
+  <testcase name="setupExplainsHowToPass" classname="app.danskly.ui.QuizScreenTest" time="0.047"/>
+  <testcase name="belowEightyPercentTheTopicStaysOpen" classname="app.danskly.ui.QuizScreenTest" time="0.344"/>
+  <testcase name="listeningHidesTheWordUntilAnswered" classname="app.danskly.ui.QuizScreenTest" time="0.099"/>
+  <testcase name="passingTheTestAloneLeavesWordsToLearn" classname="app.danskly.ui.QuizScreenTest" time="0.38"/>
+  <testcase name="everyWordOfTheTopicIsAsked" classname="app.danskly.ui.QuizScreenTest" time="0.077"/>
+  <testcase name="theRingShowsThePercent" classname="app.danskly.ui.QuizScreenTest" time="0.38"/>
+  <testcase name="zeroScore" classname="app.danskly.ui.QuizScreenTest" time="0.443"/>
+  <testcase name="tinyTopicExplainsWhyThereIsNoQuiz" classname="app.danskly.ui.QuizScreenTest" time="0.062"/>
+  <testcase name="oneTestAsksEveryWay" classname="app.danskly.ui.QuizScreenTest" time="0.059"/>
+  <testcase name="passingWithAllWordsLearnedMarksTheTopicDone" classname="app.danskly.ui.QuizScreenTest" time="0.362"/>
+  <testcase name="articleQuestionsAskEnOrEt" classname="app.danskly.ui.QuizScreenTest" time="0.088"/>
+  <testcase name="withoutSpeechNothingIsAskedByEar" classname="app.danskly.ui.QuizScreenTest" time="0.349"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

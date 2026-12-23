@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.TopicScreenTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:37:59.559Z" hostname="runnervmee2he" time="1.266">
+  <properties/>
+  <testcase name="myWordsTileSaysHowManyAreLearned" classname="app.danskly.ui.TopicScreenTest" time="0.153"/>
+  <testcase name="showsWordsAndActions" classname="app.danskly.ui.TopicScreenTest" time="0.245"/>
+  <testcase name="speaksWordsAndMarksKnownOnes" classname="app.danskly.ui.TopicScreenTest" time="0.067"/>
+  <testcase name="allWordsHasNoAiButtonAndNoServerHidesIt" classname="app.danskly.ui.TopicScreenTest" time="0.097"/>
+  <testcase name="wordsCanBeDeletedFromTheListAfterAsking" classname="app.danskly.ui.TopicScreenTest" time="0.141"/>
+  <testcase name="cardsWithNoWordsLeftSaySoInsteadOfCrashing" classname="app.danskly.ui.TopicScreenTest" time="0.056"/>
+  <testcase name="noAiButtonWithoutServer" classname="app.danskly.ui.TopicScreenTest" time="0.065"/>
+  <testcase name="partsOfSpeechLinkToTheirGrammarRules" classname="app.danskly.ui.TopicScreenTest" time="0.088"/>
+  <testcase name="otherTopicsHaveNoRulesButton" classname="app.danskly.ui.TopicScreenTest" time="0.062"/>
+  <testcase name="addsWordsWithAi" classname="app.danskly.ui.TopicScreenTest" time="0.195"/>
+  <testcase name="aiErrorsAreShown" classname="app.danskly.ui.TopicScreenTest" time="0.072"/>
+  <testcase name="countsAgreeWithTheNumber" classname="app.danskly.ui.TopicScreenTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

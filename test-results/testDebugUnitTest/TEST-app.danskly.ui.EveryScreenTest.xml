@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.EveryScreenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:36:05.946Z" hostname="runnervmee2he" time="28.772">
+  <properties/>
+  <testcase name="intermediate" classname="app.danskly.ui.EveryScreenTest" time="9.928"/>
+  <testcase name="advanced" classname="app.danskly.ui.EveryScreenTest" time="6.704"/>
+  <testcase name="advancedForWorkStudyAndTravel" classname="app.danskly.ui.EveryScreenTest" time="6.212"/>
+  <testcase name="beginner" classname="app.danskly.ui.EveryScreenTest" time="5.924"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

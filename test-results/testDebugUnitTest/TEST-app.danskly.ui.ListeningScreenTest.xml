@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.ListeningScreenTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:36:52.560Z" hostname="runnervmee2he" time="1.185">
+  <properties/>
+  <testcase name="hearTenWordsRightAndWrong" classname="app.danskly.ui.ListeningScreenTest" time="0.217"/>
+  <testcase name="shadowFeedbackLines" classname="app.danskly.ui.ListeningScreenTest" time="0.023"/>
+  <testcase name="shadowEightSentences" classname="app.danskly.ui.ListeningScreenTest" time="0.211"/>
+  <testcase name="aDialogueOpensItsTextAfterTheAnswers" classname="app.danskly.ui.ListeningScreenTest" time="0.093"/>
+  <testcase name="opensFromExercises" classname="app.danskly.ui.ListeningScreenTest" time="0.108"/>
+  <testcase name="shadowMistakesCancelAndNoRecognizer" classname="app.danskly.ui.ListeningScreenTest" time="0.186"/>
+  <testcase name="anUnknownDialogue" classname="app.danskly.ui.ListeningScreenTest" time="0.057"/>
+  <testcase name="hearAWeakRound" classname="app.danskly.ui.ListeningScreenTest" time="0.2"/>
+  <testcase name="theLastDialogueWithMistakesGoesBackToTheList" classname="app.danskly.ui.ListeningScreenTest" time="0.087"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

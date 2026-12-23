@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.ReviewScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:37:13.797Z" hostname="runnervmee2he" time="0.572">
+  <properties/>
+  <testcase name="goesThroughNewWordsUntilDone" classname="app.danskly.ui.ReviewScreenTest" time="0.286"/>
+  <testcase name="nothingToReview" classname="app.danskly.ui.ReviewScreenTest" time="0.05"/>
+  <testcase name="autoSpeaksAndShowsDueWords" classname="app.danskly.ui.ReviewScreenTest" time="0.046"/>
+  <testcase name="comingBackGoesOnWithTheSameList" classname="app.danskly.ui.ReviewScreenTest" time="0.123"/>
+  <testcase name="opensWordDetailsFromTheBackOfTheCard" classname="app.danskly.ui.ReviewScreenTest" time="0.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

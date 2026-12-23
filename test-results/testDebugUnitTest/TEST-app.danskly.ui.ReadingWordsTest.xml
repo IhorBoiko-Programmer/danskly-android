@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.ReadingWordsTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:37:12.117Z" hostname="runnervmee2he" time="1.211">
+  <properties/>
+  <testcase name="theTranslationHidesTheTappableText" classname="app.danskly.ui.ReadingWordsTest" time="0.052"/>
+  <testcase name="theAiNamesTheTopicForANewWord" classname="app.danskly.ui.ReadingWordsTest" time="0.091"/>
+  <testcase name="aFittingWordCanStillGoToMyWords" classname="app.danskly.ui.ReadingWordsTest" time="0.088"/>
+  <testcase name="withoutAServerUnknownWordsSayWhereToSetIt" classname="app.danskly.ui.ReadingWordsTest" time="0.077"/>
+  <testcase name="aKnownWordCardShowsTheDictionaryFormAndCloses" classname="app.danskly.ui.ReadingWordsTest" time="0.083"/>
+  <testcase name="dialogueSpeakersAreNotTappable" classname="app.danskly.ui.ReadingWordsTest" time="0.06"/>
+  <testcase name="anUnknownWordIsTranslatedByTheAiAndAddedToMyWords" classname="app.danskly.ui.ReadingWordsTest" time="0.129"/>
+  <testcase name="aWordThatFitsATopicIsOfferedThere" classname="app.danskly.ui.ReadingWordsTest" time="0.134"/>
+  <testcase name="aGuessFromTheEndingSaysItMayBeWrong" classname="app.danskly.ui.ReadingWordsTest" time="0.096"/>
+  <testcase name="aWordAlreadyInTheDictionaryIsNotAddedTwice" classname="app.danskly.ui.ReadingWordsTest" time="0.167"/>
+  <testcase name="aiErrorsCanBeRetriedAndEmptyAnswersAreShown" classname="app.danskly.ui.ReadingWordsTest" time="0.083"/>
+  <testcase name="tappingTheSameWordAgainClosesTheCard" classname="app.danskly.ui.ReadingWordsTest" time="0.075"/>
+  <testcase name="aKnownWordShowsItsTranslationAndOpensItsPage" classname="app.danskly.ui.ReadingWordsTest" time="0.07"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.GamesScreenTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:36:37.414Z" hostname="runnervmee2he" time="1.943">
+  <properties/>
+  <testcase name="lettersMakeWordsAgainstTheClock" classname="app.danskly.ui.GamesScreenTest" time="0.296"/>
+  <testcase name="enOrEtUntilTheLivesAreGone" classname="app.danskly.ui.GamesScreenTest" time="0.142"/>
+  <testcase name="ordleCanBeLost" classname="app.danskly.ui.GamesScreenTest" time="0.228"/>
+  <testcase name="recordsShowInTheList" classname="app.danskly.ui.GamesScreenTest" time="0.071"/>
+  <testcase name="theTabListsBlitzAndTheGames" classname="app.danskly.ui.GamesScreenTest" time="0.084"/>
+  <testcase name="aGameWithoutARecordEndsQuietly" classname="app.danskly.ui.GamesScreenTest" time="0.098"/>
+  <testcase name="trueOrFalseForAMinute" classname="app.danskly.ui.GamesScreenTest" time="0.347"/>
+  <testcase name="pairsAreFoundAgainstTheClock" classname="app.danskly.ui.GamesScreenTest" time="0.186"/>
+  <testcase name="ordleIsGuessedOnceADay" classname="app.danskly.ui.GamesScreenTest" time="0.486"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

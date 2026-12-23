@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.exercise.QuizGeneratorTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:35:51.570Z" hostname="runnervmee2he" time="0.129">
+  <properties/>
+  <testcase name="anEmptyTopicTestIsRejected" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.002"/>
+  <testcase name="roundCountsAnswersAndMistakes" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.008"/>
+  <testcase name="needsTwoWords" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="roundHasTheChosenLengthWithoutRepeats" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.039"/>
+  <testcase name="passingNeedsEightyPercent" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <testcase name="everyModeGivesSolvableQuestions" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.042"/>
+  <testcase name="articleModeNeedsNouns" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="needsAtLeastOneQuestion" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <testcase name="blitzAsksBothWaysAndCountsLives" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.003"/>
+  <testcase name="reverseShowsUkrainianAndAsksDanish" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.0"/>
+  <testcase name="heartsShowTheLifeJustLostAsBroken" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="theTopicTestDoesNotAskByEarWithoutSpeechOrEnEtWithoutNouns" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.017"/>
+  <testcase name="articleRoundsAskOnlyNouns" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="smallTopicsRepeatOnlyAfterEveryWordWasAsked" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.001"/>
+  <testcase name="theTopicTestMixesEveryWayOfAsking" classname="app.danskly.core.exercise.QuizGeneratorTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

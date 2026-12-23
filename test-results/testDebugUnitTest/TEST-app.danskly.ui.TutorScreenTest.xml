@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.TutorScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:38:02.881Z" hostname="runnervmee2he" time="0.568">
+  <properties/>
+  <testcase name="earlierChatsCanBeContinuedAndDeleted" classname="app.danskly.ui.TutorScreenTest" time="0.187"/>
+  <testcase name="manyChatsShowTheLatestFirst" classname="app.danskly.ui.TutorScreenTest" time="0.061"/>
+  <testcase name="startersAndMessagesStream" classname="app.danskly.ui.TutorScreenTest" time="0.097"/>
+  <testcase name="unconfiguredServerExplains" classname="app.danskly.ui.TutorScreenTest" time="0.05"/>
+  <testcase name="errorsAppearAsAMessage" classname="app.danskly.ui.TutorScreenTest" time="0.105"/>
+  <testcase name="nonAiErrorsAreShownToo" classname="app.danskly.ui.TutorScreenTest" time="0.066"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

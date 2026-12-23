@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.CitizenScreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:36:02.485Z" hostname="runnervmee2he" time="2.369">
+  <properties/>
+  <testcase name="aPassedMockTest" classname="app.danskly.ui.CitizenScreenTest" time="0.308"/>
+  <testcase name="practiceATopic" classname="app.danskly.ui.CitizenScreenTest" time="0.837"/>
+  <testcase name="opensFromExercisesWithTopics" classname="app.danskly.ui.CitizenScreenTest" time="0.19"/>
+  <testcase name="anUnknownTopicStillWorks" classname="app.danskly.ui.CitizenScreenTest" time="0.078"/>
+  <testcase name="theTimeRunsOut" classname="app.danskly.ui.CitizenScreenTest" time="0.952"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

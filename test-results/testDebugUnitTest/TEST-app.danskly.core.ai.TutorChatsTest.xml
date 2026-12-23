@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.ai.TutorChatsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:35:47.544Z" hostname="runnervmee2he" time="0.008">
+  <properties/>
+  <testcase name="titleIsTheFirstQuestion" classname="app.danskly.core.ai.TutorChatsTest" time="0.002"/>
+  <testcase name="theNewestComesFirstAndTheSameIdIsReplaced" classname="app.danskly.core.ai.TutorChatsTest" time="0.001"/>
+  <testcase name="chatsAreKeptWithTheProgress" classname="app.danskly.core.ai.TutorChatsTest" time="0.004"/>
+  <testcase name="limitsKeepTheProgressSmall" classname="app.danskly.core.ai.TutorChatsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

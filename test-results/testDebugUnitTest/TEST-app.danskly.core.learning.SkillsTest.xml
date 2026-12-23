@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.SkillsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T11:35:52.759Z" hostname="runnervmee2he" time="0.014">
+  <properties/>
+  <testcase name="scoresOverallAndWeakest" classname="app.danskly.core.learning.SkillsTest" time="0.007"/>
+  <testcase name="testsAlwaysCountAndOtherSkillsNever" classname="app.danskly.core.learning.SkillsTest" time="0.005"/>
+  <testcase name="questionsMapToSkills" classname="app.danskly.core.learning.SkillsTest" time="0.0"/>
+  <testcase name="onlyRecentAnswersCount" classname="app.danskly.core.learning.SkillsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
