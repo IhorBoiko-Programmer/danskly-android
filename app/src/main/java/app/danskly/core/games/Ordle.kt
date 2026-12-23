@@ -9,34 +9,42 @@ import kotlin.random.Random
 enum class LetterMark { RIGHT, PLACE, NONE }
 
 /** Why a guess was not taken. */
-enum class GuessProblem(val message: String) { SHORT("Потрібно 5 літер"), UNKNOWN("Такого слова немає в словнику") }
+enum class GuessProblem { SHORT, UNKNOWN }
 
 /**
- * Ordle — Wordle in Danish: one hidden word of five letters a day, six guesses. Every guess must be a real
+ * Ordle — Wordle in Danish: a hidden word of three to six letters (the length changes from game to game), six guesses. Every guess must be a real
  * word; each of its letters is marked: in the right place, in the word but elsewhere, or not in it.
  */
 object Ordle {
-    const val LENGTH = 5
+    /** Words of these lengths can be hidden; each game picks one at random. */
+    val LENGTHS = 3..6
     const val TRIES = 6
     private const val MAX_LEVEL = 2
     private const val ORDER_SEED = 2026
 
-    private fun fits(text: String) = text.length == LENGTH && text.all { it.isLetter() } && text == text.lowercase()
+    private fun fits(text: String) = text.length in LENGTHS && text.all { it.isLetter() } && text == text.lowercase()
 
     /** The word to guess for [word]: a noun without its article, a verb without «at». */
     fun answerOf(word: Word): String = word.verbBase
 
-    /** Words that can be the word of the day: nouns and verbs of five letters, not the hardest ones. */
+    /** Words that can be hidden: nouns and verbs of three to six letters, not the hardest ones. */
     fun answers(words: List<Word>): List<Word> =
         words.filter { (it.article != null || it.isVerb) && it.level <= MAX_LEVEL && fits(answerOf(it)) }.distinctBy { answerOf(it) }
 
-    /** The word of [day]: the same for everyone, a different one each day, in a mixed but fixed order. */
+    /** The word of [day]: the same for everyone, a different one (and often a different length) each day. */
     fun wordOfDay(answers: List<Word>, day: LocalDate): Word {
         val order = answers.sortedBy { answerOf(it) }.shuffled(Random(ORDER_SEED))
         return order[Math.floorMod(day.toEpochDay(), order.size.toLong()).toInt()]
     }
 
-    /** Every five-letter word the app knows: the dictionary, its forms, and the words of its texts and examples. */
+    /** Another word to play: first a random length, then a random word of it, so short and long words come alike. */
+    fun another(answers: List<Word>, not: Word, random: Random): Word {
+        val pool = answers.filter { it != not }
+        val length = pool.map { answerOf(it).length }.distinct().sorted().random(random)
+        return pool.filter { answerOf(it).length == length }.random(random)
+    }
+
+    /** Every word of three to six letters the app knows: the dictionary, its forms, and the words of its texts and examples. */
     fun dictionary(content: Content): Set<String> {
         val texts = content.words.map { it.verbBase } +
             content.verbs.values.flatMap { listOf(it.present, it.past, it.participle) } +
@@ -46,7 +54,7 @@ object Ordle {
             content.reading.map { it.danish } +
             content.details.values.flatMap { d -> d.examples.map { it.danish } } +
             content.grammar.flatMap { s -> s.rules.flatMap { r -> r.examples.map { it.danish } } }
-        return texts.flatMap { WORD.findAll(it.lowercase()).map { m -> m.value } }.filter { it.length == LENGTH }.toSet()
+        return texts.flatMap { WORD.findAll(it.lowercase()).map { m -> m.value } }.filter { it.length in LENGTHS }.toSet()
     }
 
     private val WORD = Regex("\\p{L}+")
@@ -72,13 +80,13 @@ data class OrdleState(val answer: String, val guesses: List<String> = emptyList(
     val isWon: Boolean get() = answer in guesses
     val isOver: Boolean get() = isWon || guesses.size >= Ordle.TRIES
 
-    fun type(letter: Char): OrdleState = if (isOver || typed.length >= Ordle.LENGTH) this else copy(typed = typed + letter.lowercaseChar())
+    fun type(letter: Char): OrdleState = if (isOver || typed.length >= answer.length) this else copy(typed = typed + letter.lowercaseChar())
 
     fun back(): OrdleState = copy(typed = typed.dropLast(1))
 
     /** What is wrong with the typed word, or null when it can be guessed. */
     fun problem(dictionary: Set<String>): GuessProblem? = when {
-        typed.length < Ordle.LENGTH -> GuessProblem.SHORT
+        typed.length < answer.length -> GuessProblem.SHORT
         typed != answer && typed !in dictionary -> GuessProblem.UNKNOWN
         else -> null
     }

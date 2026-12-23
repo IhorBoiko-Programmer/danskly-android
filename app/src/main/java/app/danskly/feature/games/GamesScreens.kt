@@ -453,7 +453,7 @@ private fun OrdleGame(graph: AppGraph) {
     }
     ScreenColumn {
         LargeTitle(GameKind.ORDLE.title, danish = GameKind.ORDLE.danish, center = true)
-        Subtitle("Вгадай данське слово з 5 літер за 6 спроб", center = true)
+        Subtitle("Вгадай данське слово з ${lettersText(game.answer.length)} за ${Ordle.TRIES} спроб", center = true)
         // The board: six rows of five; a row's colours spring in when it is guessed.
         Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             repeat(Ordle.TRIES) { row ->
@@ -464,12 +464,14 @@ private fun OrdleGame(graph: AppGraph) {
                     Modifier.padding(bottom = 6.dp).shakeOn(if (row == game.guesses.size) shakes else 0),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    repeat(Ordle.LENGTH) { col ->
+                    // Six letters get a little narrower cells, so the row still fits.
+                    val cell = if (game.answer.length > Ordle.LENGTHS.last - 1) CELL_NARROW else CELL
+                    repeat(game.answer.length) { col ->
                         val letter = letters.getOrNull(col)
                         val mark = marks?.get(col)
                         Box(
                             Modifier
-                                .size(CELL.dp)
+                                .size(cell.dp)
                                 .popIn(mark ?: letter)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(mark?.let { markColor(it) } ?: p.glass)
@@ -481,10 +483,10 @@ private fun OrdleGame(graph: AppGraph) {
                 }
             }
         }
-        problem?.let { Text(it.message, color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("ordle-problem")) }
+        problem?.let { Text(problemText(it, game.answer.length), color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("ordle-problem")) }
         if (game.isOver) {
             OrdleEnd(word, game, record, daily) {
-                word = answers.filter { it != word }.random(graph.random)
+                word = Ordle.another(answers, word, graph.random)
                 daily = false
                 game = OrdleState(Ordle.answerOf(word))
                 hint = false
@@ -512,6 +514,12 @@ private fun OrdleGame(graph: AppGraph) {
         }
     }
 }
+
+/** «3 літери», «5 літер». */
+private fun lettersText(n: Int) = plural(n, "літера", "літери", "літер")
+
+private fun problemText(problem: GuessProblem, length: Int) =
+    if (problem == GuessProblem.SHORT) "Потрібно ${lettersText(length)}" else "Такого слова немає в словнику"
 
 /** Green: right place; amber: in the word elsewhere; grey: not in it. */
 private val MARK_COLORS = mapOf(
@@ -819,6 +827,7 @@ private const val HURRY = 10
 private const val HURRY_SHARE = 0.3f
 private const val MADE_MS = 700L
 private const val CELL = 54
+private const val CELL_NARROW = 46
 private const val KEY_HEIGHT = 48
 private const val WIDE_KEY = 1.6f
 

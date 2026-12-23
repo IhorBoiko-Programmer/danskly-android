@@ -6,7 +6,7 @@ import kotlin.random.Random
 
 /** The games of the «Ігри» tab. [key] names the game's record; [lowerIsBetter] for a record kept as a time. */
 enum class GameKind(val emoji: String, val title: String, val danish: String, val about: String, val key: String, val lowerIsBetter: Boolean = false) {
-    ORDLE("🟩", "Ordle", "Dagens ord", "Слово дня з 5 літер · 6 спроб", "ordle", lowerIsBetter = true),
+    ORDLE("🟩", "Ordle", "Dagens ord", "Слово з 3–6 літер · 6 спроб", "ordle", lowerIsBetter = true),
     PAIRS("🧩", "Знайди пару", "Find parret", "Шість слів і переклади — на швидкість", "pairs", lowerIsBetter = true),
     LETTERS("🔡", "Склади слово", "Byg ordet", "Склади слово з літер · 90 с", "letters"),
     TRUE_FALSE("✅", "Правда чи ні", "Sandt eller falsk", "Правильний переклад? · 60 с", "truefalse"),

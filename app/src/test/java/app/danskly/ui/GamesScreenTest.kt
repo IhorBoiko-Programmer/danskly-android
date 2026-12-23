@@ -245,16 +245,16 @@ class GamesScreenTest : UiTest() {
         val repo = graph.repository
         val word = Ordle.wordOfDay(Ordle.answers(repo.words), repo.today())
         val answer = Ordle.answerOf(word)
-        val other = Ordle.dictionary(repo.content).first { it != answer && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
+        val other = Ordle.dictionary(repo.content).first { it != answer && it.length == answer.length && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
         // Too short, then not a word: shaken, not counted.
-        typeWord("abc")
-        assertTrue(exists("Потрібно 5 літер"))
+        assertTrue(exists("Вгадай данське слово з ${answer.length} ${if (answer.length < 5) "літери" else "літер"} за 6 спроб"))
+        typeWord("ab")
+        assertTrue(exists("Потрібно ${answer.length} ${if (answer.length < 5) "літери" else "літер"}"))
         clickTag("key-back")
         clickTag("key-back")
-        clickTag("key-back")
-        typeWord("qqqqq")
+        typeWord("q".repeat(answer.length))
         assertTrue(exists("Такого слова немає в словнику"))
-        repeat(5) { clickTag("key-back") }
+        repeat(answer.length) { clickTag("key-back") }
         assertFalse(has("ordle-problem"))
         // A real word: its letters are coloured; the translation can be shown.
         typeWord(other)
@@ -297,7 +297,7 @@ class GamesScreenTest : UiTest() {
         launch(Route.Game(GameKind.ORDLE))
         val repo = graph.repository
         val answer = Ordle.answerOf(Ordle.wordOfDay(Ordle.answers(repo.words), repo.today()))
-        val other = Ordle.dictionary(repo.content).first { it != answer && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
+        val other = Ordle.dictionary(repo.content).first { it != answer && it.length == answer.length && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
         repeat(Ordle.TRIES) { typeWord(other) }
         assertTrue(exists("Цього разу ні"))
         assertTrue(exists("Нове слово дня — завтра"))

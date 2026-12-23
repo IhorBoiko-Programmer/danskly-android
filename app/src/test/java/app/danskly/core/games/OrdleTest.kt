@@ -28,10 +28,10 @@ class OrdleTest {
     }
 
     @Test
-    fun theWordOfTheDayIsANounOrVerbOfFiveLetters() {
+    fun hiddenWordsAreNounsOrVerbsOfThreeToSixLetters() {
         val answers = Ordle.answers(content.words)
         assertTrue(answers.size >= 60)
-        assertTrue(answers.all { Ordle.answerOf(it).length == 5 && (it.article != null || it.isVerb) && it.level <= 2 })
+        assertTrue(answers.all { Ordle.answerOf(it).length in 3..6 && (it.article != null || it.isVerb) && it.level <= 2 })
         val day = LocalDate.of(2026, 12, 21)
         assertEquals(Ordle.wordOfDay(answers, day), Ordle.wordOfDay(answers.reversed(), day))
         assertTrue((0L..6).map { Ordle.wordOfDay(answers, day.plusDays(it)) }.toSet().size == 7)
@@ -40,7 +40,14 @@ class OrdleTest {
         assertTrue(dictionary.size >= 500)
         assertTrue(answers.all { Ordle.answerOf(it) in dictionary })
         assertTrue("huset" in dictionary)
-        assertTrue(dictionary.all { it.length == 5 && it == it.lowercase() })
+        assertTrue(dictionary.all { it.length in 3..6 && it == it.lowercase() })
+        // Every length can be hidden; another word picks the length first, so each comes up.
+        assertEquals(setOf(3, 4, 5, 6), answers.map { Ordle.answerOf(it).length }.toSet())
+        val random = kotlin.random.Random(5)
+        val first = answers.first()
+        val more = (1..200).map { Ordle.another(answers, first, random) }
+        assertTrue(first !in more)
+        assertEquals(setOf(3, 4, 5, 6), more.map { Ordle.answerOf(it).length }.toSet())
     }
 
     @Test
@@ -85,6 +92,6 @@ class OrdleTest {
             Word("ansvar", "відповідальність", "T", Article.ET, level = 3),
             Word("kunst", "мистецтво", "T", Article.EN, level = 3),
         )
-        assertEquals(listOf("hotel", "rejse"), Ordle.answers(words).map { Ordle.answerOf(it) })
+        assertEquals(listOf("hotel", "rejse", "sygdom"), Ordle.answers(words).map { Ordle.answerOf(it) })
     }
 }
