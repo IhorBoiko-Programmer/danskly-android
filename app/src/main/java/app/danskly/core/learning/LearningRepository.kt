@@ -137,7 +137,7 @@ class LearningRepository(
     fun ordleToday(): OrdleDay? = current.ordle?.takeIf { it.day == clock.today().toString() }
 
     /** Keeps today's Ordle, so it goes on where it stopped and can be played once a day. */
-    fun saveOrdle(guesses: List<String>, hint: Boolean, letters: List<Int> = emptyList()) =
+    fun saveOrdle(guesses: List<String>, hint: Boolean, letters: List<Int>) =
         update { it.copy(ordle = OrdleDay(clock.today().toString(), guesses, hint, letters)) }
 
     fun saveBlitz(score: Int): Boolean {
