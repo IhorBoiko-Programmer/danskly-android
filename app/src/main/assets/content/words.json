@@ -235,6 +235,12 @@
    "da": "Liv og følelser"
   },
   {
+   "name": "Сталі вирази",
+   "icon": "🔑",
+   "group": "Дієслова",
+   "da": "Faste vendinger"
+  },
+  {
    "name": "Розмір і форма",
    "icon": "📏",
    "group": "Прикметники",
@@ -15831,7 +15837,7 @@
   {
    "da": "at have travlt",
    "uk": "поспішати, бути зайнятим",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
@@ -15861,43 +15867,43 @@
   {
    "da": "at have det godt",
    "uk": "почуватися добре",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at have lyst til",
    "uk": "мати бажання, хотіти",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at have brug for",
    "uk": "потребувати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at holde af",
    "uk": "любити, бути прив’язаним до",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at kunne lide",
    "uk": "подобатися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at gå i seng",
    "uk": "лягати спати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at tage med",
    "uk": "брати з собою",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
@@ -15981,349 +15987,349 @@
   {
    "da": "at tage sig sammen",
    "uk": "зібратися, взяти себе в руки",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at slå op med",
    "uk": "розійтися з",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at få øje på",
    "uk": "помітити",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at gå glip af",
    "uk": "пропустити, проґавити",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at holde øje med",
    "uk": "стежити за",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at gøre sig umage",
    "uk": "старатися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at have ret",
    "uk": "мати рацію",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at tage fejl",
    "uk": "помилятися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at få fri",
    "uk": "закінчити роботу, звільнитися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at holde fri",
    "uk": "брати вихідний",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at tage en beslutning",
    "uk": "ухвалити рішення",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at have fødselsdag",
    "uk": "мати день народження",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at holde ferie",
    "uk": "бути у відпустці",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være træt af",
    "uk": "набриднути, бути втомленим від",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være glad for",
    "uk": "радіти, бути задоволеним",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være bange for",
    "uk": "боятися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være vant til",
    "uk": "бути звиклим до",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være enig med",
    "uk": "погоджуватися з",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være god til",
    "uk": "добре вміти",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være dårlig til",
    "uk": "погано вміти",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være interesseret i",
    "uk": "цікавитися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være forelsket i",
    "uk": "бути закоханим у",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være sur på",
    "uk": "сердитися на",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være stolt af",
    "uk": "пишатися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være ked af det",
    "uk": "засмучуватися, сумувати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være på vej",
    "uk": "бути в дорозі",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at være i gang med",
    "uk": "займатися, бути в процесі",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at gå i gang med",
    "uk": "братися за",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at komme i gang",
    "uk": "розпочати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at give op",
    "uk": "здаватися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at finde ud af",
    "uk": "з’ясувати, розібратися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at komme overens",
    "uk": "ладнати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at komme sig",
    "uk": "одужувати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at se frem til",
    "uk": "чекати з нетерпінням",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at se ud",
    "uk": "виглядати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at lægge mærke til",
    "uk": "помічати",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at tage hensyn til",
    "uk": "зважати на",
-   "topic": "Сталі фрази",
-   "level": 2
+   "topic": "Сталі вирази",
+   "level": 3
   },
   {
    "da": "at gøre en forskel",
    "uk": "мати значення, щось змінити",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at holde op med",
    "uk": "припиняти",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at få styr på",
    "uk": "навести лад у",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at have styr på",
    "uk": "тримати під контролем",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at tage det roligt",
    "uk": "не поспішати, розслабитися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at tale om",
    "uk": "говорити про",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at tænke på",
    "uk": "думати про",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at drømme om",
    "uk": "мріяти про",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at vente på",
    "uk": "чекати на",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at glæde sig til",
    "uk": "чекати з радістю",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at føle sig hjemme",
    "uk": "почуватися як удома",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at have hjemve",
    "uk": "сумувати за домом",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at falde i søvn",
    "uk": "заснути",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at blive gift",
    "uk": "одружитися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at blive færdig",
    "uk": "закінчити",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at gå i stå",
    "uk": "застопоритися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at holde sig i form",
    "uk": "підтримувати форму",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at stå i kø",
    "uk": "стояти в черзі",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at have tid",
    "uk": "мати час",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
    "da": "at bruge tid på",
    "uk": "витрачати час на",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at spare penge",
    "uk": "заощаджувати гроші",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 1
   },
   {
@@ -16335,55 +16341,55 @@
   {
    "da": "at slå to fluer med ét smæk",
    "uk": "убити двох зайців одним пострілом",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at have en finger med i spillet",
    "uk": "бути причетним",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at tale over sig",
    "uk": "проговоритися",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at stikke en finger i jorden",
    "uk": "зважити ситуацію",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at være på bar bund",
    "uk": "бути в розгубленості",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at gå som varmt brød",
    "uk": "розходитися як гарячі пиріжки",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at få kolde fødder",
    "uk": "злякатися в останню мить",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at være oppe at køre",
    "uk": "бути роздратованим, на нервах",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at tage tyren ved hornene",
    "uk": "брати бика за роги",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
@@ -16713,84 +16719,120 @@
   {
    "da": "at stå på egne ben",
    "uk": "стати на власні ноги",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at have ben i næsen",
    "uk": "мати характер, бути рішучим",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at tage noget med et gran salt",
    "uk": "сприймати з пересторогою",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at gå over gevind",
    "uk": "перегнути палицю",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at være i samme båd",
    "uk": "бути в одному човні",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at koste en bondegård",
    "uk": "коштувати цілий статок",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at sove på det",
    "uk": "переспати з думкою",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at have noget på hjerte",
    "uk": "мати щось на душі",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at lægge kortene på bordet",
    "uk": "розкрити карти",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at have is i maven",
    "uk": "зберігати холоднокровність",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 3
   },
   {
    "da": "at have sommerfugle i maven",
    "uk": "хвилюватися, метелики в животі",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være i godt humør",
    "uk": "бути в гарному настрої",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at være i dårligt humør",
    "uk": "бути в поганому настрої",
-   "topic": "Сталі фрази",
+   "topic": "Сталі вирази",
    "level": 2
   },
   {
    "da": "at få en lang næse",
    "uk": "залишитися ні з чим",
+   "topic": "Сталі вирази",
+   "level": 3
+  },
+  {
+   "da": "Det er så som så",
+   "uk": "Так собі",
+   "topic": "Сталі фрази",
+   "level": 3
+  },
+  {
+   "da": "Det må guderne vide",
+   "uk": "Бог його знає",
+   "topic": "Сталі фрази",
+   "level": 3
+  },
+  {
+   "da": "Det er ingen sag",
+   "uk": "Це дрібниця",
+   "topic": "Сталі фрази",
+   "level": 3
+  },
+  {
+   "da": "Hånden på hjertet",
+   "uk": "Чесно кажучи",
+   "topic": "Сталі фрази",
+   "level": 3
+  },
+  {
+   "da": "Ikke alt, der glimrer, er guld",
+   "uk": "Не все те золото, що блищить",
+   "topic": "Сталі фрази",
+   "level": 3
+  },
+  {
+   "da": "Man skal ikke skue hunden på hårene",
+   "uk": "Не суди за зовнішністю",
    "topic": "Сталі фрази",
    "level": 3
   }

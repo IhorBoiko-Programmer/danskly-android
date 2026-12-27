@@ -251,7 +251,7 @@ class LearningRepositoryTest {
     fun topicsSplitIntoTopListAndGroups() {
         assertEquals(emptyList<String>(), repo.topTopics.map { it.name })
         assertEquals(listOf("Корисні вирази", "Люди й спілкування"), repo.topicGroups.take(2).map { it.name })
-        assertEquals(listOf("Щоденні дії", "Мова й думки", "Рух і дозвілля", "Справи й рішення", "Життя й почуття"),
+        assertEquals(listOf("Щоденні дії", "Мова й думки", "Рух і дозвілля", "Справи й рішення", "Життя й почуття", "Сталі вирази"),
             repo.topicGroups.first { it.name == "Дієслова" }.topics.map { it.name })
         repo.addCustomWord(Word("skraldespand", "смітник", LearningRepository.MY_WORDS, Article.EN))
         assertEquals(listOf(LearningRepository.MY_WORDS), repo.topTopics.map { it.name })
