@@ -54,6 +54,8 @@ data class Settings(
     val haptics: Boolean = true,
     /** Text size of reading texts: one of [READING_SIZES], 1 = normal. */
     val readingSize: Float = 1f,
+    /** How many new words a day's plan brings (see [app.danskly.core.learning.LearningRepository.NEW_WORDS_CHOICES]). */
+    val newWordsPerDay: Int = 10,
     /** Cards ask for the word (typed or said) instead of being turned over and rated «Знаю» / «Не знаю». */
     val recallCards: Boolean = true,
     /** Cards in a random order (still each word once per round) instead of the list's order. */

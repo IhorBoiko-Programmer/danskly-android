@@ -26,6 +26,14 @@ class SettingsScreenTest : UiTest() {
     }
 
     @Test
+    fun theNumberOfNewWordsADayIsChosenHere() {
+        launch(Route.Settings)
+        clickTag("new-words:15")
+        assertEquals(15, graph.repository.progress.value.settings.newWordsPerDay)
+        assertEquals(15, graph.repository.newWordsToday().size)
+    }
+
+    @Test
     fun voiceRowOpensAListOfVoices() {
         launch(Route.Settings, testGraph(speaker = FakeSpeaker(voices)))
         assertFalse(exists("Жіночий"))

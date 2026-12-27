@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.finishDay
 import app.danskly.core.learning.learnTopic
@@ -267,6 +268,24 @@ class TodayScreenTest : UiTest() {
 }
 
 class ReviewScreenTest : UiTest() {
+
+    @Test
+    fun withRecallCardsTheReviewAsksForEachWord() {
+        val g = app.danskly.support.testGraph(recallCards = true)
+        g.repository.setNewWordsPerDay(5)
+        launch(Route.Review, g)
+        val words = g.repository.todaysReview()
+        assertEquals(5, words.size)
+        tag("recall-input").performTextInput(words[0].display)
+        clickTag("recall-check")
+        clickTag("recall:EASY")
+        assertTrue(exists("1 з 5", substring = true))
+        repeat(4) {
+            clickTag("recall-reveal")
+            clickTag("recall-next")
+        }
+        assertTrue(exists("Готово!"))
+    }
 
     @Test
     fun goesThroughNewWordsUntilDone() {

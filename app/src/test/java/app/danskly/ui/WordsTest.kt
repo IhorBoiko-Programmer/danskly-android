@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
@@ -535,7 +536,7 @@ class WordDetailsScreenTest : UiTest() {
         assertTrue(exists("Завершена дія з точним часом (i går, sidste år)."))
         assertTrue(exists("Вживається в подорожах."))
         assertTrue(exists("Приклади з граматики"))
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: er gået, var gået")).performClick()
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: er gået, var gået")).performScrollTo().performClick()
         assertEquals("er gået, var gået", speaker.last)
         val before = ai.requests.size
         click("Інші приклади")

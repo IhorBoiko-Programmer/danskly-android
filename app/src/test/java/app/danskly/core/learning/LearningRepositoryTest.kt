@@ -69,6 +69,23 @@ class LearningRepositoryTest {
     }
 
     @Test
+    fun theNumberOfNewWordsADayCanBeChangedAndTodaysPlanFollows() {
+        val first = repo.newWordsToday()
+        assertEquals(10, first.size)
+        repo.setNewWordsPerDay(5)
+        assertEquals(first.take(5), repo.newWordsToday())
+        repo.grade(first[0], true)
+        repo.setNewWordsPerDay(20)
+        // The words already in today's plan stay first; more come after them.
+        assertEquals(first.drop(1), repo.newWordsToday().take(9))
+        assertEquals(19, repo.newWordsToday().size)
+        assertEquals(20, LearningRepository(TestContent.content, store, clock).progress.value.settings.newWordsPerDay)
+        // The next day's plan has 20 new words.
+        clock.advanceDays(1)
+        assertEquals(20, repo.newWordsToday().size)
+    }
+
+    @Test
     fun dueWordsAreThoseWhoseTimeHasCome() {
         repo.grade(bog, true)
         assertTrue(repo.dueWords().isEmpty())

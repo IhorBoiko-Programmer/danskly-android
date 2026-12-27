@@ -41,6 +41,7 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.feature.words.RecallCard
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Flame
@@ -50,13 +51,13 @@ import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.HighlightedText
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.ListRow
-import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakPair
+import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
@@ -141,7 +142,8 @@ fun ReviewScreen(graph: AppGraph) {
     val repo = graph.repository
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
-    val autoSpeak = repo.progress.collectAsState().value.settings.autoSpeak
+    val settings = repo.progress.collectAsState().value.settings
+    val autoSpeak = settings.autoSpeak && !settings.recallCards
     // Today's list stays the same all day: coming back goes on from the next word, not from a new list.
     val queue = remember { repo.reviewLeft().toMutableList() }
     val total = remember { repo.todaysReview().size }
@@ -172,7 +174,18 @@ fun ReviewScreen(graph: AppGraph) {
         if (autoSpeak && !flipped) LaunchedEffect(word, done) { speaker.speak(word.display) }
         ProgressLine(done / total.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
         Subtitle("$done з $total" + if (word.danish !in repo.progress.value.cards) " · нове слово" else "", Modifier.padding(top = 6.dp), center = true)
-        FlipCard(word, flipped, repo.content.details[word.danish]?.examples?.firstOrNull()) { flipped = !flipped }
+        val example = repo.content.details[word.danish]?.examples?.firstOrNull()
+        // Recall: the learner says or types the word first, as in the cards.
+        if (settings.recallCards) {
+            RecallCard(graph, word, example) { answer ->
+                repo.grade(word, answer)
+                queue.removeAt(0)
+                done++
+                current = queue.firstOrNull()
+            }
+            return@ScreenColumn
+        }
+        FlipCard(word, flipped, example) { flipped = !flipped }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
         if (flipped) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }

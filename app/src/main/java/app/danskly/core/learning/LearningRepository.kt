@@ -398,21 +398,24 @@ class LearningRepository(
     fun setGoal(goal: LearningGoal) = update { it.copy(settings = it.settings.copy(goal = goal), plan = null) }
 
     /**
-     * Today's plan, made once a day: up to [NEW_WORDS_PER_DAY] unseen words (topics of the learner's goal first,
+     * Today's plan, made once a day: up to the learner's number of new words a day (topics of the learner's goal first,
      * then the usual topic order) and the words due today, the longest waiting first, at most [MAX_REVIEW].
      */
     private fun todaysPlan(): DailyPlan {
         val today = clock.today().toString()
         current.plan?.takeIf { it.date == today }?.let { return it }
-        val order = (recommendedTopics + topics).map { it.name }.distinct()
-        val unseen = order.flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }.sortedBy { byLevel(it) }
+        val unseen = unseenWords()
         // Due now or later today (a word answered yesterday evening is due this evening), the longest waiting first.
         val soon = clock.nowMillis() + FixedClock.DAY_MILLIS / 2
         val due = activeWords.mapNotNull { w -> current.cards[w.danish]?.takeIf { it.dueAt <= soon }?.let { w to it.dueAt } }
             .sortedBy { it.second }.take(MAX_REVIEW).map { it.first }
-        return DailyPlan(today, unseen.take(NEW_WORDS_PER_DAY).map { it.danish }, due.map { it.danish })
+        return DailyPlan(today, unseen.take(current.settings.newWordsPerDay).map { it.danish }, due.map { it.danish })
             .also { p -> update { it.copy(plan = p) } }
     }
+
+    /** Words never answered, in the order new words come in. */
+    private fun unseenWords(): List<Word> =
+        (recommendedTopics + topics).map { it.name }.distinct().flatMap { t -> wordsIn(t) }.filter { it.danish !in current.cards }.sortedBy { byLevel(it) }
 
     /**
      * The order new words come in: the learner's own words and their level first, then easier levels (closest first),
@@ -425,6 +428,17 @@ class LearningRepository(
             diff < 0 -> -diff
             else -> HARDER + diff
         }
+    }
+
+    /**
+     * How many new words a day: today's plan follows at once, keeping the words already in it (fewer: the first
+     * [count]; more: the next unseen ones after them).
+     */
+    fun setNewWordsPerDay(count: Int) {
+        val plan = todaysPlan()
+        updateSettings { it.copy(newWordsPerDay = count) }
+        val more = unseenWords().map { it.danish }.filter { it !in plan.newWords }
+        update { it.copy(plan = plan.copy(newWords = (plan.newWords + more).take(count))) }
     }
 
     /** Today's new words not seen yet, fixed for the whole day. */
@@ -548,6 +562,8 @@ class LearningRepository(
         const val MAX_LEVEL_CHECK = 40
         const val MY_WORDS_ICON = "⭐"
         const val NEW_WORDS_PER_DAY = 10
+        /** The numbers of new words a day the learner can pick in Settings. */
+        val NEW_WORDS_CHOICES = listOf(5, 10, 15, 20)
         /** At most this many due words in one day's review; the rest wait for the next days. */
         const val MAX_REVIEW = 30
         private const val HARDER = 10

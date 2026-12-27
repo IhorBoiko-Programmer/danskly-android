@@ -8,8 +8,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +19,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import app.danskly.AppGraph
+import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.AccentColor
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
@@ -215,6 +216,15 @@ fun SettingsScreen(graph: AppGraph) {
         SectionTitle("Навчання")
         // Android's own backup already carries the progress (see backup_rules.xml); saying so saves worry.
         Note("☁️ Прогрес сам зберігається в Google-акаунті телефона й повертається на новому телефоні, якщо в Android увімкнено резервне копіювання.", Modifier.padding(bottom = 8.dp).testTag("auto-backup"))
+        // How many new words each day's plan brings; the rest wait, so reviews never pile up.
+        Glass(Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("new-words-per-day"), padding = 16.dp) {
+            Text("Нових слів на день", color = p.ink, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LearningRepository.NEW_WORDS_CHOICES.forEach { n ->
+                    Chip("$n", selected = s.newWordsPerDay == n, modifier = Modifier.testTag("new-words:$n")) { repo.setNewWordsPerDay(n) }
+                }
+            }
+        }
         val removed = progress.removedWords.size
         GroupedList(listOfNotNull(0, 3, 4, 1, 5.takeIf { removed > 0 }, 2)) { row ->
             when (row) {
