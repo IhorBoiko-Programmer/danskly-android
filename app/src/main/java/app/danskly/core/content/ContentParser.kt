@@ -204,7 +204,7 @@ object ContentParser {
     )
 
     private fun JsonValue.Obj.toWord() =
-        Word(danish = str("da"), ukrainian = TextTools.meanings(str("uk")), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number))
+        Word(danish = str("da"), ukrainian = TextTools.meanings(str("uk")), topic = str("topic"), article = Article.fromText(strOrNull("article")), level = int("level", Level.DEFAULT.number), rank = int("rank", 0))
 
     private fun JsonValue.Obj.pairs(name: String) = list(name).map { it.obj().let { o -> Example(o.str("da"), o.str("uk")) } }
 

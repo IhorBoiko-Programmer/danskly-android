@@ -360,9 +360,9 @@ class RuleScreenTest : UiTest() {
 
     @Test
     fun aRulesLevelGrowsWithPracticeAndWeakRulesShowInProgress() {
+        launch(Route.Rule(0, 1))
         val grammar = graph.repository.content.grammar
         val key = grammar[0].keyOf(grammar[0].rules[1])
-        launch(Route.Rule(0, 1))
         assertTrue(exists("Рівень правила 0 з 4"))
         graph.repository.recordRule(key, true)
         assertTrue(exists("Рівень правила 1 з 4"))

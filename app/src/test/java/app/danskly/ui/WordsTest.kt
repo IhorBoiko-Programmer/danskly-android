@@ -234,6 +234,24 @@ class TopicScreenTest : UiTest() {
     }
 
     @Test
+    fun allWordsCanGoByHowOftenTheyAreUsed() {
+        launch(Route.Topic(null))
+        // By topics: no frequency tags.
+        assertFalse(has("freq:ТОП-100"))
+        clickTag("order:FREQUENT")
+        tag("word-list").performScrollToIndex(1)
+        tag("word:at være").assertExists()
+        assertTrue(has("freq:ТОП-100"))
+        clickTag("order:LEVEL")
+        tag("word-list").performScrollToIndex(1)
+        assertTrue(has("level:1"))
+        clickTag("order:PD3")
+        clickTag("order:TOPICS")
+        tag("word-list").performScrollToIndex(1)
+        assertFalse(has("freq:ТОП-100"))
+    }
+
+    @Test
     fun noAiButtonWithoutServer() {
         launch(Route.Topic("Подорожі"), testGraph(serverUrl = ""))
         assertFalse(exists("Підібрати слова й вирази"))

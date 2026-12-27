@@ -19,6 +19,8 @@ data class Word(
     val isCustom: Boolean = false,
     /** 1 = A1–A2, 2 = A2–B1, 3 = B2+ (see [Level]). */
     val level: Int = Level.DEFAULT.number,
+    /** Its place by how often it is used (see [app.danskly.core.learning.WordFrequency]); 0 when not known. */
+    val rank: Int = 0,
 ) {
     /** How the word is shown and spoken, e.g. "en bog" or "at gå". */
     val display: String get() = article?.let { "${it.text} $danish" } ?: danish

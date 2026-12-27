@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -26,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
@@ -46,6 +46,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,18 +79,19 @@ import app.danskly.core.learning.AddWordResult
 import app.danskly.core.learning.CustomWordFactory
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.NewWordResult
+import app.danskly.core.learning.WordFrequency
 import app.danskly.core.learning.WordKind
 import app.danskly.core.learning.WordLevels
+import app.danskly.core.learning.WordOrder
 import app.danskly.core.learning.WordSearch
+import app.danskly.core.model.LabeledExample
+import app.danskly.core.model.Level
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Topic
-import app.danskly.core.model.Level
-import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.feature.today.FlipCard
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.EmptyState
@@ -111,6 +113,7 @@ import app.danskly.ui.components.TrackTitle
 import app.danskly.ui.components.WholeWordsText
 import app.danskly.ui.components.iconBrush
 import app.danskly.ui.components.rememberKeptList
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
@@ -209,6 +212,24 @@ internal fun LevelPill(level: Int) {
     )
 }
 
+/** «ТОП-100» / «ТОП-1000» as a quiet pill in the theme's colour, beside the level. */
+@Composable
+private fun FrequencyPill(text: String) {
+    val p = LocalPalette.current
+    Text(
+        text,
+        Modifier
+            .padding(end = 6.dp)
+            .clip(RoundedCornerShape(50))
+            .background(p.accent.copy(alpha = PILL_FILL))
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .testTag("freq:$text"),
+        color = p.accent,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+    )
+}
+
 @Composable
 private fun levelColor(level: Int): Color = when (level) {
     1 -> LocalPalette.current.ok
@@ -217,6 +238,7 @@ private fun levelColor(level: Int): Color = when (level) {
 }
 
 private const val PILL_EDGE = 0.6f
+private const val PILL_FILL = 0.14f
 
 /** A glass pill that opens the search, like the search field of a store app. */
 @Composable
@@ -367,6 +389,7 @@ private const val TOPICS_PER_ROW = 3
 private const val OUTLINE_MS = 700
 private const val MAX_NAME_SCALE = 1.1f
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TopicScreen(graph: AppGraph, topic: String?) {
     val repo = graph.repository
@@ -378,6 +401,8 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     // Read here, not only inside the list, so words added or deleted show up at once.
     val words = remember(progress) { repo.wordsIn(topic) }
     var toDelete by remember { mutableStateOf<Word?>(null) }
+    var order by rememberSaveable { mutableStateOf(WordOrder.TOPICS) }
+    val shown = remember(words, order) { WordFrequency.order(words, order) }
     // The learner's own words get their level from the AI, a batch at a time; without a server they simply have none.
     val unleveled = remember(progress) { repo.wordsWithoutLevel().map { it.danish } }
     if (unleveled.isNotEmpty() && graph.isAiConfigured) {
@@ -465,10 +490,21 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             }
             if (loading) Thinking("Підбираю слова й вирази", Modifier.padding(bottom = 10.dp))
             message?.let { Note(it) }
+            // All the words can also go by how often they are used.
+            if (topic == null) {
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("word-order"),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    WordOrder.entries.forEach { o -> Chip(o.title, selected = order == o, modifier = Modifier.testTag("order:${o.name}")) { order = o } }
+                }
+            }
         }
         if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
-        items(words, key = { it.danish }) { word ->
-            WordRow(word, progress, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
+        items(shown, key = { it.danish }) { word ->
+            val tag = if (order == WordOrder.TOPICS) null else WordFrequency.tag(word)
+            WordRow(word, progress, tag, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
         }
     }
@@ -502,7 +538,7 @@ internal fun DeleteWordDialog(word: Word, onDismiss: () -> Unit, onConfirm: () -
 }
 
 @Composable
-private fun WordRow(word: Word, progress: Progress, onDelete: (() -> Unit)? = null, onOpen: () -> Unit) {
+private fun WordRow(word: Word, progress: Progress, tag: String?, onDelete: (() -> Unit)? = null, onOpen: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -526,7 +562,8 @@ private fun WordRow(word: Word, progress: Progress, onDelete: (() -> Unit)? = nu
                 Text(word.ukrainian, color = p.muted, fontSize = 14.sp, lineHeight = 18.sp)
             }
         }
-        // The level of a built-in word; the learner's own words have none.
+        // How often it is used, when the list goes by that; then the level of a built-in word (own words have none).
+        tag?.let { FrequencyPill(it) }
         if (word.hasLevel) LevelPill(word.level)
         Spacer(Modifier.width(6.dp))
         SpeakButton(word.display)
@@ -895,7 +932,7 @@ fun SearchScreen(graph: AppGraph) {
             }
         }
         items(results, key = { it.danish }) { word ->
-            WordRow(word, progress) { graph.navigator.open(Route.WordDetails(word.danish)) }
+            WordRow(word, progress, tag = null) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }
     }
 }
