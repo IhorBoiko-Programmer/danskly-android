@@ -55,6 +55,16 @@ class ScreenshotTest : UiTest() {
     }
 
     @Test fun mineCards() = mine("06_cards", Route.Cards("Подорожі"))
+    @Test fun mineRecall() = mine("06c_recall_ask", Route.Cards("Подорожі")) {
+        graph.repository.updateSettings { it.copy(recallCards = true) }
+    }
+    @Test fun mineRecallRight() = mine("06d_recall_right", Route.Cards("Подорожі")) {
+        graph.repository.updateSettings { it.copy(recallCards = true) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("recall-input").performTextInput(graph.repository.wordsIn("Подорожі")[0].display)
+        compose.onNodeWithTag("recall-check").performScrollTo().performClick()
+        compose.onNodeWithTag("recall-card").performScrollTo()
+    }
     @Test fun mineGrammar() = mine("17_grammar", Route.Grammar)
     @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)

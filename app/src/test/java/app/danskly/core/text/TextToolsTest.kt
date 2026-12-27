@@ -6,6 +6,12 @@ import org.junit.Test
 class TextToolsTest {
 
     @Test
+    fun datesReadAsDayAndMonth() {
+        assertEquals("24 грудня", TextTools.dayAndMonth(java.time.LocalDate.of(2026, 12, 24)))
+        assertEquals("1 січня", TextTools.dayAndMonth(java.time.LocalDate.of(2027, 1, 1)))
+    }
+
+    @Test
     fun meaningsAreListedWithCommas() {
         assertEquals("тонути, ковтати", TextTools.meanings("тонути; ковтати"))
         assertEquals("a, b, c", TextTools.meanings("a ;b;  c"))

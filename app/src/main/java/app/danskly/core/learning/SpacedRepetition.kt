@@ -3,6 +3,14 @@ package app.danskly.core.learning
 import app.danskly.core.model.CardState
 import app.danskly.core.time.FixedClock
 
+/** Where a word stands (see [LearningRepository.levelPlan]). */
+data class LevelPlan(val box: Int, val nextDay: java.time.LocalDate?, val countedToday: Boolean, val today: java.time.LocalDate) {
+    companion object {
+        /** Days between one level and the next: level 2 a day after level 1, then 3, 7 and 21 days. */
+        val GAPS = listOf(0, 1, 3, 7)
+    }
+}
+
 /** How an answer went: wrong, or right and how easily it came. */
 enum class Recall { WRONG, HARD, GOOD, EASY }
 

@@ -1,9 +1,14 @@
 package app.danskly.feature.words
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,6 +20,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -25,8 +33,11 @@ import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role
 import app.danskly.core.learning.FormRow
 import app.danskly.core.learning.FormsKind
+import app.danskly.core.learning.LevelPlan
 import app.danskly.core.learning.WordFormsBuilder
+import app.danskly.core.learning.WordLevels
 import app.danskly.core.model.WordDetails
+import app.danskly.core.text.TextTools
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
@@ -39,6 +50,7 @@ import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 
 /**
@@ -81,6 +93,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
             Text("${word.ukrainian} · ${word.topic}", Modifier.weight(1f).padding(end = 8.dp), color = LocalPalette.current.muted)
             SpeakPair(word.display)
         }
+        WordLevelPlan(remember(progress) { repo.levelPlan(word) })
         when {
             forms != null -> {
                 SectionTitle(if (forms.kind == FormsKind.VERB) "Часи" else "Форми")
@@ -117,6 +130,56 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
             graph.navigator.back()
         }
     }
+}
+
+/** The word's four levels: the ones it has, when the next can come, and how long the later ones take. */
+@Composable
+private fun WordLevelPlan(plan: LevelPlan) {
+    val p = LocalPalette.current
+    Glass(Modifier.padding(bottom = 4.dp).testTag("level-plan"), padding = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Рівень слова", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text("${plan.box} з ${WordLevels.MAX}", color = p.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        }
+        (1..WordLevels.MAX).forEach { level ->
+            val has = level <= plan.box
+            val next = level == plan.box + 1
+            val line = when {
+                has -> "Отримано"
+                next && plan.nextDay == null -> "Після першої правильної відповіді"
+                next -> "Можна отримати: ${dayText(plan.nextDay!!, plan.today)}"
+                else -> "Ще через " + plural(LevelPlan.GAPS[level - 1], "день", "дні", "днів") + " після попередньої"
+            }
+            Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .size(14.dp)
+                        .clip(CircleShape)
+                        .background(if (has) p.accent else Color.Transparent)
+                        .border(2.dp, if (has || next) p.accent else p.line, CircleShape),
+                )
+                Column(Modifier.padding(start = 12.dp)) {
+                    Text(plural(level, "крапка", "крапки", "крапок"), color = if (has || next) p.ink else p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(line, color = p.muted, fontSize = 13.sp)
+                }
+            }
+        }
+        if (plan.countedToday) {
+            Text(
+                "Сьогодні вже зараховано. Повторювати можна, але нова крапка з’явиться не раніше, ніж ${dayText(plan.nextDay!!, plan.today)}.",
+                color = p.muted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(top = 14.dp).testTag("counted-today"),
+            )
+        }
+    }
+}
+
+/** «сьогодні», «завтра» or «24 грудня». */
+private fun dayText(day: LocalDate, today: LocalDate): String = when {
+    !day.isAfter(today) -> "сьогодні"
+    day == today.plusDays(1) -> "завтра"
+    else -> TextTools.dayAndMonth(day)
 }
 
 @Composable

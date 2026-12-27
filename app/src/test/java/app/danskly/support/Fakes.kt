@@ -130,9 +130,11 @@ fun testGraph(
     content: app.danskly.core.model.Content = TestContent.content,
     textReader: FakeTextReader = FakeTextReader(),
     reminders: app.danskly.core.reminder.ReminderAlarm = FakeReminderAlarm(),
+    // Most tests turn cards over; [RecallCardTest] and the screenshots of it ask for the word.
+    recallCards: Boolean = false,
 ): AppGraph = AppGraph(
     repository = LearningRepository(content, store, clock).apply {
-        if (onboarded) updateSettings { it.copy(onboarded = true, level = level) }
+        if (onboarded) updateSettings { it.copy(onboarded = true, level = level, recallCards = recallCards) }
     },
     speaker = speaker,
     ai = ai,

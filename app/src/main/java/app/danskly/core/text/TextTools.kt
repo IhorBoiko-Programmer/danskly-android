@@ -5,6 +5,11 @@ data class TextSegment(val text: String, val highlighted: Boolean)
 
 object TextTools {
 
+    private val MONTHS = listOf("січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня")
+
+    /** «24 грудня». */
+    fun dayAndMonth(date: java.time.LocalDate): String = "${date.dayOfMonth} ${MONTHS[date.monthValue - 1]}"
+
     /** A word's meanings are listed with commas: «тонути, ковтати», never «тонути; ковтати». */
     fun meanings(text: String): String = text.replace(Regex("\\s*;\\s*"), ", ")
 

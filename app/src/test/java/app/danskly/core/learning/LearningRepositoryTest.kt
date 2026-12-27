@@ -55,6 +55,20 @@ class LearningRepositoryTest {
     }
 
     @Test
+    fun aWordsPlanSaysWhenItsNextLevelCanCome() {
+        val today = clock.today()
+        assertEquals(LevelPlan(0, null, false, today), repo.levelPlan(bog))
+        assertEquals(listOf(0, 1, 1, 2), Recall.entries.map { repo.daysUntilNext(bog, it) })
+        repo.grade(bog, true)
+        assertEquals(LevelPlan(1, today.plusDays(1), true, today), repo.levelPlan(bog))
+        // Not due yet: whatever the answer, it comes back when it was due.
+        assertEquals(listOf(0, 1, 1, 1), Recall.entries.map { repo.daysUntilNext(bog, it) })
+        clock.advanceDays(1)
+        assertEquals(LevelPlan(1, today.plusDays(1), true, today.plusDays(1)).copy(countedToday = false), repo.levelPlan(bog))
+        assertEquals(listOf(0, 1, 3, 6), Recall.entries.map { repo.daysUntilNext(bog, it) })
+    }
+
+    @Test
     fun dueWordsAreThoseWhoseTimeHasCome() {
         repo.grade(bog, true)
         assertTrue(repo.dueWords().isEmpty())

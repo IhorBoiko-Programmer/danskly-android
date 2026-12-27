@@ -241,6 +241,21 @@ class LearningRepository(
      */
     fun grade(word: Word, correct: Boolean, skill: WordsSkill = WordsSkill.IF_SEEN) = grade(word, if (correct) Recall.GOOD else Recall.WRONG, skill)
 
+    /** Where [word] stands: its level, the day the next level can come (null: never answered) and whether today already counted. */
+    fun levelPlan(word: Word): LevelPlan {
+        val today = clock.today()
+        val card = current.cards[word.danish] ?: return LevelPlan(0, null, false, today)
+        val days = maxOf(0L, (card.dueAt - clock.nowMillis() + FixedClock.DAY_MILLIS - 1) / FixedClock.DAY_MILLIS)
+        return LevelPlan(card.box, today.plusDays(days), card.stepDay == today.toEpochDay(), today)
+    }
+
+    /** In how many days [word] comes back if answered with [recall] now (0: still today). */
+    fun daysUntilNext(word: Word, recall: Recall): Int {
+        val now = clock.nowMillis()
+        val card = srs.grade(current.cards[word.danish], recall, now, clock.today().toEpochDay())
+        return ((card.dueAt - now + FixedClock.DAY_MILLIS - 1) / FixedClock.DAY_MILLIS).toInt()
+    }
+
     /** One answer about a word with how easily it came (see [SpacedRepetition]). */
     fun grade(word: Word, recall: Recall, skill: WordsSkill = WordsSkill.IF_SEEN) {
         val seen = word.danish in progress.value.cards

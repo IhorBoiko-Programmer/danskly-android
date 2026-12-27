@@ -10,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -551,6 +553,7 @@ private fun DeleteButton(word: Word, onClick: () -> Unit) {
 }
 
 /** Flash cards: words the learner knows less often come up more often. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CardsScreen(graph: AppGraph, topic: String?) {
     val repo = graph.repository
@@ -574,7 +577,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     var loadingExample by remember { mutableStateOf(false) }
     val auto = progress.settings.autoSpeak
 
-    if (auto && !flipped) LaunchedEffect(word) { speaker.speak(word.display) }
+    // Said aloud when a card shows, unless the card asks for the word: then only after the answer.
+    if (auto && !flipped && !progress.settings.recallCards) LaunchedEffect(word) { speaker.speak(word.display) }
 
     // Every word here learned: a small note pops up at the bottom, like the one for the daily goal — on opening
     // such a topic and the moment the last word is learned.
@@ -587,24 +591,41 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             val cardExample = repo.content.details[word.danish]?.examples?.firstOrNull()
                 ?: progress.wordDetails[word.danish]?.examples?.firstOrNull()
                 ?: progress.exampleSentences[word.danish]?.let { LabeledExample("", it.danish, it.ukrainian) }
-            // A word with no example yet (one added from a text, say) gets one made when its card is turned — no button.
-            if (flipped && cardExample == null && graph.isAiConfigured) {
-                LaunchedEffect(word) {
-                    loadingExample = true
-                    exampleError = null
-                    try {
-                        val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.examplePrompt(word))), json = true)
-                        repo.cacheExample(word, AiTasks.parseExample(reply.text))
-                    } catch (e: AiException) {
-                        exampleError = e.message
-                    } finally {
-                        loadingExample = false
+            val recall = progress.settings.recallCards
+            if (recall) {
+                // The card asks for the word; once answered, it moves on to the next one.
+                RecallCard(graph, word, cardExample) { answer ->
+                    repo.grade(word, answer)
+                    word = pick(word)
+                }
+            } else {
+                // A word with no example yet (one added from a text, say) gets one made when its card is turned — no button.
+                if (flipped && cardExample == null && graph.isAiConfigured) {
+                    LaunchedEffect(word) {
+                        loadingExample = true
+                        exampleError = null
+                        try {
+                            val reply = graph.ai.complete(listOf(ChatMessage(ChatRole.USER, AiTasks.examplePrompt(word))), json = true)
+                            repo.cacheExample(word, AiTasks.parseExample(reply.text))
+                        } catch (e: AiException) {
+                            exampleError = e.message
+                        } finally {
+                            loadingExample = false
+                        }
                     }
                 }
+                FlipCard(word, flipped, cardExample) { flipped = !flipped }
+                Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
             }
-            FlipCard(word, flipped, cardExample) { flipped = !flipped }
-            Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
-            Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(
+                Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Chip("Писати відповідь", selected = recall, modifier = Modifier.testTag("recall-mode")) {
+                    repo.updateSettings { it.copy(recallCards = !it.recallCards) }
+                    flipped = false
+                }
                 Chip("🔊 Автоозвучення", selected = auto) {
                     repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                     if (!auto) speaker.speak(word.display)
@@ -613,20 +634,22 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                     repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) }
                 }
             }
-            if (flipped) {
-                if (loadingExample) Thinking("Складаю приклад")
-                exampleError?.let { Note(it) }
-                SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(vertical = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 4.dp)) {
-                val next = { correct: Boolean ->
-                    repo.grade(word, correct)
-                    word = pick(word)
-                    flipped = false
-                    exampleError = null
+            if (!recall) {
+                if (flipped) {
+                    if (loadingExample) Thinking("Складаю приклад")
+                    exampleError?.let { Note(it) }
+                    SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(vertical = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
                 }
-                SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = p.bad) { next(false) }
-                SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) { next(true) }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    val next = { correct: Boolean ->
+                        repo.grade(word, correct)
+                        word = pick(word)
+                        flipped = false
+                        exampleError = null
+                    }
+                    SecondaryButton("✗ Не знаю", Modifier.weight(1f), enabled = flipped, tint = p.bad) { next(false) }
+                    SecondaryButton("✓ Знаю", Modifier.weight(1f), enabled = flipped, tint = p.ok) { next(true) }
+                }
             }
             // Dots in the theme's colour, like the card's outline.
             WordLevel(progress.boxOf(word), p.accent)

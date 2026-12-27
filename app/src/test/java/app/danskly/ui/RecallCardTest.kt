@@ -1,0 +1,108 @@
+package app.danskly.ui
+
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.result.ActivityResult
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.performTextInput
+import app.danskly.core.learning.know
+import app.danskly.core.navigation.Route
+import app.danskly.support.UiTest
+import app.danskly.support.testGraph
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class RecallCardTest : UiTest() {
+    private fun texts(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
+        .flatMap { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() } }.map { it.text }
+
+    private fun heard(text: String) = ActivityResult(Activity.RESULT_OK, Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf(text)))
+
+    @Test
+    fun aCardAsksForTheWordAndRightAnswersSayHowEasily() {
+        val g = testGraph(recallCards = true)
+        val pool = g.repository.wordsIn("Подорожі")
+        launch(Route.Cards("Подорожі"), g)
+        val first = pool[0]
+        assertEquals(listOf(first.ukrainian), texts("recall-prompt"))
+        assertTrue(exists("Як це данською?"))
+        // Nothing typed: nothing to check; then the right word, with æ ø å buttons there to help.
+        tag("recall-check").assertIsNotEnabled()
+        tag("recall-input").performTextInput(first.display)
+        clickTag("recall-check")
+        assertEquals(listOf("Правильно"), texts("recall-verdict"))
+        assertEquals(first.display, speaker.last)
+        // Each button says when the word comes back.
+        assertTrue(exists("Важко"))
+        assertTrue(exists("завтра"))
+        clickTag("recall:GOOD")
+        assertEquals(1, g.repository.progress.value.boxOf(first))
+        // The next card: a wrong answer shows the right one and keeps the word unlearned.
+        val second = pool[1]
+        assertEquals(listOf(second.ukrainian), texts("recall-prompt"))
+        tag("recall-input").performTextInput("noget andet")
+        clickTag("recall-check")
+        assertEquals(listOf("Правильна відповідь"), texts("recall-verdict"))
+        clickTag("recall-next")
+        assertEquals(1, g.repository.progress.value.mistakes[second.danish])
+        // «Не пам'ятаю» does the same.
+        clickTag("recall-reveal")
+        assertTrue(exists(pool[2].display))
+        clickTag("recall-next")
+        assertEquals(0, g.repository.progress.value.boxOf(pool[2]))
+    }
+
+    @Test
+    fun theWordCanBeSaidOrTypedWithDanishLettersAndAForgottenArticleIsForgiven() {
+        val g = testGraph(recallCards = true)
+        val word = g.repository.wordsIn("Подорожі")[0]
+        launch(Route.Cards("Подорожі"), g)
+        activityResults.result = heard(word.verbBase)
+        clickTag("recall-speak")
+        assertEquals(listOf("Правильно"), texts("recall-verdict"))
+        clickTag("recall:EASY")
+        // No speech recognition on the phone: a note, and typing still works.
+        activityResults.noApp = true
+        clickTag("recall-speak")
+        assertTrue(exists("На телефоні немає розпізнавання", substring = true))
+        click("æ")
+        assertTrue(tag("recall-input").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text == "æ")
+    }
+
+    @Test
+    fun cardsCanBeTurnedOverInstead() {
+        val g = testGraph(recallCards = true)
+        launch(Route.Cards("Подорожі"), g)
+        clickTag("recall-mode")
+        assertFalse(g.repository.progress.value.settings.recallCards)
+        assertTrue(has("flip-card"))
+        assertFalse(has("recall-card"))
+        clickTag("recall-mode")
+        assertTrue(has("recall-card"))
+    }
+
+    @Test
+    fun aWordsPageShowsItsLevelsAndWhenTheNextCanCome() {
+        val g = testGraph()
+        val bog = g.repository.findWord("bog")!!
+        launch(Route.WordDetails("bog"), g)
+        assertTrue(exists("0 з 4"))
+        assertTrue(exists("Після першої правильної відповіді"))
+        assertTrue(exists("Ще через 3 дні після попередньої"))
+        compose.runOnUiThread { g.repository.grade(bog, true) }
+        compose.waitForIdle()
+        // Counted today: the next level tomorrow at the earliest.
+        assertTrue(exists("1 з 4"))
+        assertTrue(exists("Отримано"))
+        assertTrue(exists("Можна отримати: завтра"))
+        assertTrue(has("counted-today"))
+        compose.runOnUiThread { g.repository.know(listOf(bog), box = 3, dueAt = g.repository.progress.value.cards.getValue("bog").dueAt + 2 * app.danskly.core.time.FixedClock.DAY_MILLIS) }
+        compose.waitForIdle()
+        assertTrue(exists("Можна отримати:", substring = true))
+        assertFalse(exists("Можна отримати: завтра"))
+        assertFalse(has("counted-today"))
+    }
+}
