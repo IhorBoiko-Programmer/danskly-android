@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.WordLevels
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
@@ -291,9 +293,12 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
     LaunchedEffect(section, rule) {
         if (repo.ruleOfDay() == section to rule && DailyTask.RULE !in repo.todayLog().done) repo.recordAction(DailyTask.RULE)
     }
+    val progress by repo.progress.collectAsState()
+    val level = remember(progress) { repo.ruleLevel(section, rule) }
     ScreenColumn {
         Subtitle(s.title, Modifier.padding(bottom = 0.dp))
         LargeTitle(r.title)
+        RuleLevel(level)
         Glass(padding = 16.dp) {
             HighlightedText(r.body, modifier = Modifier.padding(bottom = 8.dp))
             r.examples.forEach { ExampleRow(it.danish, it.ukrainian) }
@@ -304,6 +309,24 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
     }
 }
 
+
+/** The rule's level as four dots, like a word's: it grows with practice spread over days. */
+@Composable
+private fun RuleLevel(level: Int) {
+    val p = LocalPalette.current
+    Row(Modifier.padding(bottom = 12.dp).testTag("rule-level"), verticalAlignment = Alignment.CenterVertically) {
+        (1..WordLevels.MAX).forEach { n ->
+            Box(
+                Modifier
+                    .padding(end = 5.dp)
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(if (n <= level) p.accent else p.line),
+            )
+        }
+        Text("Рівень правила $level з ${WordLevels.MAX}", Modifier.padding(start = 6.dp), color = p.muted, fontSize = 13.sp)
+    }
+}
 
 private const val HALF_TURN = 180f
 private const val LIFT = 0.06f

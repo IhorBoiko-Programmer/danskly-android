@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.exercise.ExerciseType
@@ -356,6 +357,23 @@ class ReviewScreenTest : UiTest() {
 }
 
 class RuleScreenTest : UiTest() {
+
+    @Test
+    fun aRulesLevelGrowsWithPracticeAndWeakRulesShowInProgress() {
+        val grammar = graph.repository.content.grammar
+        val key = grammar[0].keyOf(grammar[0].rules[1])
+        launch(Route.Rule(0, 1))
+        assertTrue(exists("Рівень правила 0 з 4"))
+        graph.repository.recordRule(key, true)
+        assertTrue(exists("Рівень правила 1 з 4"))
+        // Mostly wrong lately: a weak spot in «Мій прогрес», one tap from its practice.
+        repeat(3) { graph.repository.recordRule(key, false) }
+        graph.navigator.open(Route.Stats)
+        assertTrue(exists("Слабкі місця"))
+        assertTrue(exists("25%"))
+        compose.onNodeWithTag("weak-rule:0").performScrollTo().performClick()
+        assertEquals(Route.RulePractice(0, 1), graph.navigator.current)
+    }
 
     @Test
     fun showsRuleWithExamplesAndLinks() {

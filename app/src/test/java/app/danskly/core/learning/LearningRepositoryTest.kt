@@ -2,10 +2,11 @@ package app.danskly.core.learning
 
 import app.danskly.core.TestContent
 import app.danskly.core.model.Article
-import app.danskly.core.model.KeyWord
 import app.danskly.core.model.CardState
+import app.danskly.core.model.DailyPlan
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Example
+import app.danskly.core.model.KeyWord
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.LearningGoal
 import app.danskly.core.model.Level
@@ -160,6 +161,52 @@ class LearningRepositoryTest {
         assertNotEquals(rule, repo.ruleOfDay())
         assertNotEquals(text, repo.textOfDay())
         assertTrue(repo.textOfDay() in TestContent.content.reading.indices)
+    }
+
+    @Test
+    fun rulesGetLevelsAndComeBackAsTheRuleOfTheDayWhenDue() {
+        val content = TestContent.content
+        val (s, r) = repo.ruleOfDay()
+        val key = content.grammar[s].keyOf(content.grammar[s].rules[r])
+        // Practised today: one level, and today's rule stays the same all day.
+        repeat(3) { repo.recordRule(key, true) }
+        assertEquals(1, repo.ruleLevel(s, r))
+        assertEquals(s to r, repo.ruleOfDay())
+        // Tomorrow it is due again, so it is the rule of the day once more.
+        clock.advanceDays(1)
+        assertEquals(s to r, repo.ruleOfDay())
+        repo.recordRule(key, true)
+        assertEquals(2, repo.ruleLevel(s, r))
+        // The next day a new rule, not one started already.
+        clock.advanceDays(1)
+        assertNotEquals(s to r, repo.ruleOfDay())
+        // A mistake takes a level, and the rule comes back the next day.
+        repo.recordRule(key, false)
+        assertEquals(1, repo.ruleLevel(s, r))
+        clock.advanceDays(1)
+        assertEquals(s to r, repo.ruleOfDay())
+        // A plan saved before rules were planned, or naming a rule no longer there, still has a rule.
+        val today = clock.today().toString()
+        repo.restore(ProgressCodec.encode(repo.progress.value.copy(plan = DailyPlan(today, emptyList(), rule = "Немає › Такого"))))
+        assertTrue(repo.ruleOfDay().first in content.grammar.indices)
+    }
+
+    @Test
+    fun rulesThatOftenGoWrongAreWeakSpots() {
+        val content = TestContent.content
+        val keys = content.grammar[0].rules.take(4).map { content.grammar[0].keyOf(it) }
+        assertEquals(emptyList<WeakRule>(), repo.weakRules())
+        // Two answers are too few to say; three with one right is weak; all right is not.
+        repeat(2) { repo.recordRule(keys[0], false) }
+        assertEquals(emptyList<WeakRule>(), repo.weakRules())
+        repo.recordRule(keys[0], true)
+        listOf(true, true, false).forEach { repo.recordRule(keys[1], it) }
+        repeat(3) { repo.recordRule(keys[2], true) }
+        repeat(3) { repo.recordRule(keys[3], false) }
+        assertEquals(listOf(WeakRule(0, 3, 0), WeakRule(0, 0, 33), WeakRule(0, 1, 66)), repo.weakRules())
+        // A rule no longer in the content is left out.
+        repo.restore(ProgressCodec.encode(repo.progress.value.copy(ruleLog = mapOf("Немає › Такого" to "000"))))
+        assertEquals(emptyList<WeakRule>(), repo.weakRules())
     }
 
     @Test

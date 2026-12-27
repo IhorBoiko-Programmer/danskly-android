@@ -304,5 +304,21 @@ class ExerciseSessionTest {
         // A rule of tables only has nothing of its own.
         assertTrue(content.grammar.flatMap { it.rules }.any { g.forRule(it).isEmpty() })
         assertTrue(questions.any { it is ChoiceQuestion } || questions.any { it is TilesQuestion })
+        // Each question names its rule, so answers count for the rule's level and weak spots.
+        assertTrue(questions.all { it.rule == "Іменники › ${rule.title}" })
+    }
+
+    @Test
+    fun verbAndNounQuestionsNameTheirRules() {
+        val g = ExerciseGenerator(content, { content.words }, { false }, Random(5))
+        val verbs = (1..40).map { g.next(ExerciseType.VERB).rule }.toSet()
+        assertEquals(setOf("Дієслова › Теперішній час", "Дієслова › Минулий час", "Дієслова › Перфект: har/er + дієприкметник"), verbs)
+        val nouns = (1..40).map { g.next(ExerciseType.NOUN).rule }.toSet()
+        assertEquals(setOf("Іменники › Рід: en чи et", "Іменники › Множина"), nouns)
+        // Writing a word practises no rule.
+        assertEquals(null, g.next(ExerciseType.WRITE).rule)
+        // Content without those rules: no rule named.
+        val bare = ExerciseGenerator(content.copy(grammar = emptyList()), { content.words }, { false }, Random(5))
+        assertEquals(setOf(null), (1..10).map { bare.next(ExerciseType.NOUN).rule }.toSet())
     }
 }

@@ -18,8 +18,8 @@ class ExerciseGenerator(
     private val random: Random = Random.Default,
     private val speechAvailable: Boolean = true,
 ) : QuestionSource {
-    private data class GapItem(val sentence: String, val answer: String, val translation: String, val wrong: List<String>, val rule: GrammarRule, val full: String)
-    private data class Sentence(val danish: String, val ukrainian: String, val rule: GrammarRule)
+    private data class GapItem(val sentence: String, val answer: String, val translation: String, val wrong: List<String>, val rule: GrammarRule, val full: String, val key: String)
+    private data class Sentence(val danish: String, val ukrainian: String, val rule: GrammarRule, val key: String)
 
     private val forms = WordFormsBuilder(content)
     private val structural = Regex("[→–=/()…]")
@@ -36,14 +36,14 @@ class ExerciseGenerator(
             if (structural.containsMatchIn(ex.danish)) continue
             val plain = ex.danish.replace("*", "").trim()
             val wordCount = plain.split(Regex("\\s+")).size
-            if (wordCount in 3..10 && sentenceEnd.containsMatchIn(plain)) s += Sentence(plain, ex.ukrainian, rule)
+            if (wordCount in 3..10 && sentenceEnd.containsMatchIn(plain)) s += Sentence(plain, ex.ukrainian, rule, section.keyOf(rule))
             val m = marked.find(ex.danish) ?: continue
             val answer = m.groupValues[2]
             // Only sentences with hand-picked wrong words: words that would also fit must never be offered.
             if (wordCount < 3 || answer.split(" ").size > 3 || ex.wrong.size < WRONG_OPTIONS) continue
             val start = m.range.first + m.groupValues[1].length
             val withGap = ex.danish.substring(0, start) + GAP + ex.danish.substring(start + answer.length + 2)
-            g += GapItem(withGap.replace("*", ""), answer, ex.ukrainian, ex.wrong, rule, plain)
+            g += GapItem(withGap.replace("*", ""), answer, ex.ukrainian, ex.wrong, rule, plain, section.keyOf(rule))
         }
         gaps = g
         sentences = s
@@ -75,6 +75,12 @@ class ExerciseGenerator(
         return (own.map { gapOf(it) } + built.map { buildOf(it) }).shuffled(random)
     }
 
+    private data class Ask(val name: String, val answer: String, val wrong: List<String>, val rule: String)
+
+    /** The key of the rule titled [rule] in section [section], when the content has it. */
+    private fun ruleNamed(section: String, rule: String): String? =
+        content.grammar.firstOrNull { it.title == section }?.let { s -> s.rules.firstOrNull { it.title == rule }?.let { s.keyOf(it) } }
+
     private fun gap(): ChoiceQuestion = gapOf(gaps.random(random))
 
     private fun gapOf(item: GapItem): ChoiceQuestion {
@@ -87,6 +93,7 @@ class ExerciseGenerator(
             speak = item.full,
             // After the answer, the rule the sentence practises, so a mistake explains itself.
             explanation = "${item.translation}\n\nПравило «${item.rule.title}»: ${item.rule.body}",
+            rule = item.key,
         )
     }
 
@@ -106,6 +113,7 @@ class ExerciseGenerator(
             answer = tokens,
             ending = ending,
             speak = item.danish,
+            rule = item.key,
         )
     }
 
@@ -140,14 +148,14 @@ class ExerciseGenerator(
         val fakePast1 = (if (endsE) inf else inf + "e") + "de"
         val fakePast2 = stem + "te"
         val asks = mutableListOf(
-            Triple("теперішній час", v.present, listOf(inf, v.past, stem + "er", inf + "r")),
-            Triple("минулий час", v.past, listOf(fakePast1, fakePast2, v.present, v.participle)),
+            Ask("теперішній час", v.present, listOf(inf, v.past, stem + "er", inf + "r"), "Теперішній час"),
+            Ask("минулий час", v.past, listOf(fakePast1, fakePast2, v.present, v.participle), "Минулий час"),
         )
         if (v.auxiliary != "har/er") {
             val other = if (v.auxiliary == "har") "er" else "har"
-            asks += Triple("перфект", "${v.auxiliary} ${v.participle}", listOf("$other ${v.participle}", "${v.auxiliary} ${v.past}", "${v.auxiliary} ${stem}et"))
+            asks += Ask("перфект", "${v.auxiliary} ${v.participle}", listOf("$other ${v.participle}", "${v.auxiliary} ${v.past}", "${v.auxiliary} ${stem}et"), "Перфект: har/er + дієприкметник")
         }
-        val (name, answer, wrong) = asks.random(random)
+        val (name, answer, wrong, rule) = asks.random(random)
         val options = (wrong.distinct().filter { it != answer }.take(3) + answer).shuffled(random)
         return ChoiceQuestion(
             tag = ExerciseType.VERB.title,
@@ -157,6 +165,7 @@ class ExerciseGenerator(
             answer = answer,
             speak = answer,
             explanation = "at $inf – ${v.present} – ${v.past} – ${v.auxiliary} ${v.participle}",
+            rule = ruleNamed(VERBS, rule),
         )
     }
 
@@ -173,6 +182,7 @@ class ExerciseGenerator(
                 answer = w.article!!.text,
                 speak = w.display,
                 explanation = w.display,
+                rule = ruleNamed(NOUNS, "Рід: en чи et"),
             )
         }
         val w = withPlural.random(random)
@@ -187,6 +197,7 @@ class ExerciseGenerator(
             answer = n.plural,
             speak = n.plural,
             explanation = "${w.display} – ${n.definite} – ${n.plural} – ${n.pluralDefinite}",
+            rule = ruleNamed(NOUNS, "Множина"),
         )
     }
 
@@ -226,6 +237,8 @@ class ExerciseGenerator(
         const val GAP = "_____"
         private const val WRONG_OPTIONS = 3
         private const val MIN_DICTATION_LETTERS = 3
+        private const val VERBS = "Дієслова"
+        private const val NOUNS = "Іменники"
 
         /** The prompt of a dictation of one word. */
         const val WORD_DICTATION = "Послухай і запиши слово"

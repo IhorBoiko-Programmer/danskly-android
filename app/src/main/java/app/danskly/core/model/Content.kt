@@ -46,7 +46,10 @@ data class Example(val danish: String, val ukrainian: String, val wrong: List<St
 /** A grammar rule; [level] is the level it belongs to (1 = A1–A2, 2 = A2–B1, 3 = B2+, see [Level]). */
 data class GrammarRule(val title: String, val body: String, val examples: List<Example>, val danish: String = "", val level: Int = Level.DEFAULT.number)
 
-data class GrammarSection(val title: String, val icon: String, val rules: List<GrammarRule>, val danish: String = "")
+data class GrammarSection(val title: String, val icon: String, val rules: List<GrammarRule>, val danish: String = "") {
+    /** How progress names a rule of this section: «Іменники › Множина» (titles repeat across sections). */
+    fun keyOf(rule: GrammarRule): String = "$title › ${rule.title}"
+}
 
 data class WritingTask(
     val title: String,
@@ -187,6 +190,15 @@ data class MockExam(val key: String, val title: String, val about: List<Example>
 data class PairTask(val icon: String, val title: String, val ukrainian: String, val situation: Example)
 
 /** Everything the app teaches. Loaded once from the bundled JSON files. */
+/** The name progress keeps for rule [rule] of section [section]. */
+fun Content.ruleKey(section: Int, rule: Int): String = grammar[section].keyOf(grammar[section].rules[rule])
+
+/** The section and rule named [key] (see [GrammarSection.keyOf]), or null for a rule that is no longer there. */
+fun Content.findRule(key: String): Pair<Int, Int>? {
+    grammar.forEachIndexed { s, section -> section.rules.forEachIndexed { r, rule -> if (section.keyOf(rule) == key) return s to r } }
+    return null
+}
+
 data class Content(
     val topics: List<Topic>,
     val words: List<Word>,

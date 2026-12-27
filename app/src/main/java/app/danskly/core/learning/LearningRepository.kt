@@ -24,6 +24,8 @@ import app.danskly.core.model.Topic
 import app.danskly.core.model.TopicGroup
 import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
+import app.danskly.core.model.findRule
+import app.danskly.core.model.ruleKey
 import app.danskly.core.progress.ProgressCodec
 import app.danskly.core.progress.ProgressStore
 import app.danskly.core.text.TextTools
@@ -45,6 +47,9 @@ sealed interface AddWordResult {
  * The single source of truth for the learner's progress. Every change goes through here,
  * is published to [progress] and saved to the [store] straight away.
  */
+/** A rule that goes wrong often: section and rule, and how many recent answers were right. */
+data class WeakRule(val section: Int, val rule: Int, val percent: Int)
+
 class LearningRepository(
     val content: Content,
     private val store: ProgressStore,
@@ -409,7 +414,7 @@ class LearningRepository(
         val soon = clock.nowMillis() + FixedClock.DAY_MILLIS / 2
         val due = activeWords.mapNotNull { w -> current.cards[w.danish]?.takeIf { it.dueAt <= soon }?.let { w to it.dueAt } }
             .sortedBy { it.second }.take(MAX_REVIEW).map { it.first }
-        return DailyPlan(today, unseen.take(current.settings.newWordsPerDay).map { it.danish }, due.map { it.danish })
+        return DailyPlan(today, unseen.take(current.settings.newWordsPerDay).map { it.danish }, due.map { it.danish }, rule = pickRule())
             .also { p -> update { it.copy(plan = p) } }
     }
 
@@ -471,11 +476,44 @@ class LearningRepository(
     }
 
     /** Index (section, rule) of today's grammar rule, one of the learner's level or easier; changes every day. */
-    fun ruleOfDay(): Pair<Int, Int> {
+    fun ruleOfDay(): Pair<Int, Int> = todaysPlan().rule?.let { content.findRule(it) } ?: newRule()
+
+    /**
+     * Today's rule: one due again (the one with the most recent mistakes first), so a rule comes back after
+     * 1, 3, 7 and 21 days like a word; otherwise a rule not started yet, a different one each day.
+     */
+    private fun pickRule(): String {
+        val soon = clock.nowMillis() + FixedClock.DAY_MILLIS / 2
+        val due = current.rules.filter { (k, c) -> c.dueAt <= soon && content.findRule(k) != null }.keys
+            .sortedByDescending { k -> current.ruleLog[k].orEmpty().count { it == '0' } }
+        return due.firstOrNull() ?: newRule().let { (s, r) -> content.ruleKey(s, r) }
+    }
+
+    /** A rule of the learner's level not started yet (any rule once all are), a different one each day. */
+    private fun newRule(): Pair<Int, Int> {
         val all = content.grammar.flatMapIndexed { s, section -> section.rules.indices.map { s to it } }
         val fit = all.filter { (s, r) -> content.grammar[s].rules[r].level <= level.number }.ifEmpty { all }
-        return fit[Math.floorMod(clock.today().toEpochDay(), fit.size.toLong()).toInt()]
+        val fresh = fit.filter { (s, r) -> content.ruleKey(s, r) !in current.rules }.ifEmpty { fit }
+        return fresh[Math.floorMod(clock.today().toEpochDay(), fresh.size.toLong()).toInt()]
     }
+
+    // ---------- rules ----------
+
+    /** One answer about rule [key]: kept for weak spots; the rule's level moves like a word's, one level a day when due. */
+    fun recordRule(key: String, correct: Boolean) = update { p ->
+        val card = srs.grade(p.rules[key], if (correct) Recall.GOOD else Recall.WRONG, clock.nowMillis(), clock.today().toEpochDay())
+        p.copy(rules = p.rules + (key to card), ruleLog = p.ruleLog + (key to Skills.add(p.ruleLog[key].orEmpty(), correct)))
+    }
+
+    /** The level of a rule, 0 to [WordLevels.MAX]. */
+    fun ruleLevel(section: Int, rule: Int): Int = current.rules[content.ruleKey(section, rule)]?.box ?: 0
+
+    /** Rules answered at least [MIN_RULE_ANSWERS] times with under [WEAK_PERCENT]% right lately, the weakest first. */
+    fun weakRules(): List<WeakRule> = current.ruleLog.mapNotNull { (key, log) ->
+        val (s, r) = content.findRule(key) ?: return@mapNotNull null
+        val percent = log.count { it == '1' } * PERCENT / log.length
+        WeakRule(s, r, percent).takeIf { log.length >= MIN_RULE_ANSWERS && percent < WEAK_PERCENT }
+    }.sortedBy { it.percent }.take(MAX_WEAK_RULES)
 
     /** Today's text: one at the learner's level, a different one each day (any level if none fits). */
     fun textOfDay(): Int {
@@ -566,6 +604,10 @@ class LearningRepository(
         val NEW_WORDS_CHOICES = listOf(5, 10, 15, 20)
         /** At most this many due words in one day's review; the rest wait for the next days. */
         const val MAX_REVIEW = 30
+        const val MIN_RULE_ANSWERS = 3
+        const val WEAK_PERCENT = 80
+        const val MAX_WEAK_RULES = 3
+        private const val PERCENT = 100
         private const val HARDER = 10
         /** A virtual topic: the learner's hard words (see [hardWords]). */
         const val HARD_WORDS = "Важкі слова"

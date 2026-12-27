@@ -1,6 +1,10 @@
 package app.danskly.ui
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import app.danskly.core.navigation.Route
@@ -137,7 +141,8 @@ class SettingsScreenTest : UiTest() {
         clickTag("reminder-minute-down")
         clickTag("reminder-minute-down")
         assertEquals(19 * 60 + 5, graph.repository.progress.value.settings.reminderMinutes)
-        click("10")
+        // The small value under the big one moves it on too («10» is also a chip of new words a day, so by place).
+        compose.onAllNodesWithText("10").filterToOne(androidx.compose.ui.test.hasClickAction() and !androidx.compose.ui.test.hasTestTag("new-words:10")).performScrollTo().performClick()
         assertTrue(exists("Щодня о 19:10"))
         click("18")
         click("05")

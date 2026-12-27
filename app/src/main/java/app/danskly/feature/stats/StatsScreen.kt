@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,6 +90,7 @@ fun StatsScreen(graph: AppGraph) {
         }
 
         SkillsCard(graph, progress)
+        WeakRules(graph, remember(progress) { repo.weakRules() })
 
         SectionTitle("Останні 7 днів")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
@@ -183,6 +185,40 @@ private fun SkillsCard(graph: AppGraph, progress: app.danskly.core.model.Progres
             if (s.percent == null) "Ще не пробував" else "${s.percent}% правильно останнім часом",
             TileColors.stats.first,
         ) { graph.navigator.open(s.skill.route) }
+    }
+}
+
+/** Rules that often go wrong lately, each with its bar and one tap to its practice. Not shown until there are some. */
+@Composable
+private fun WeakRules(graph: AppGraph, weak: List<app.danskly.core.learning.WeakRule>) {
+    if (weak.isEmpty()) return
+    val p = LocalPalette.current
+    SectionTitle("Слабкі місця")
+    Glass(Modifier.fillMaxWidth().testTag("weak-rules"), radius = 24.dp, padding = 18.dp) {
+        weak.forEachIndexed { i, w ->
+            val rule = graph.repository.content.grammar[w.section].rules[w.rule]
+            Column(Modifier.padding(top = if (i == 0) 0.dp else 16.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(rule.title, Modifier.weight(1f), color = p.ink, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${w.percent}%", color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                }
+                Box(Modifier.padding(top = 5.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(p.line)) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(w.percent / PERCENT.toFloat()).clip(RoundedCornerShape(50)).background(skillColor(w.percent, p)))
+                }
+                Text(
+                    "Потренувати",
+                    Modifier
+                        .padding(top = 8.dp)
+                        .clip(RoundedCornerShape(50))
+                        .clickable { graph.navigator.open(Route.RulePractice(w.section, w.rule)) }
+                        .padding(vertical = 2.dp)
+                        .testTag("weak-rule:$i"),
+                    color = p.accent,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
     }
 }
 

@@ -207,7 +207,8 @@ fun RulePracticeScreen(graph: AppGraph, section: Int, rule: Int) {
         if (extra == null) {
             extra = try {
                 val prompt = AiTasks.rulePracticePrompt(r, graph.repository.level.cefr)
-                AiTasks.parseRulePractice(graph.ai.complete(listOf(ChatMessage(ChatRole.USER, prompt)), json = true).text, r)
+                val key = graph.repository.content.grammar[section].keyOf(r)
+                AiTasks.parseRulePractice(graph.ai.complete(listOf(ChatMessage(ChatRole.USER, prompt)), json = true).text, r).map { it.copy(rule = key) }
             } catch (e: AiException) {
                 emptyList()
             }
@@ -276,6 +277,7 @@ fun ExerciseRun(graph: AppGraph, start: () -> ExerciseSession, review: Boolean, 
             val q = state.question
             if (q is TypingQuestion && q.word != null) repo.grade(q.word, v.correct, WordsSkill.NO) else repo.recordAction()
             repo.recordSkill(Skills.of(q), v.correct)
+            q.rule?.let { repo.recordRule(it, v.correct) }
             if (review) repo.reviewMistake(q, v.correct) else if (!v.correct) repo.recordMistake(q)
             state = session.state()
         }

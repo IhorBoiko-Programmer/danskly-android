@@ -48,11 +48,13 @@ object ProgressCodec {
     fun encode(p: Progress): String = Json.write(
         json(
             "version" to VERSION,
-            "cards" to p.cards.mapValues { (_, c) -> json("box" to c.box, "due" to c.dueAt, "step" to c.stepDay) },
+            "cards" to p.cards.mapValues { (_, c) -> card(c) },
+            "rules" to p.rules.mapValues { (_, c) -> card(c) },
+            "ruleLog" to p.ruleLog,
             "streak" to p.streak,
             "lastActive" to p.lastActiveDate,
             "day" to p.day?.let { json("date" to it.date, "actions" to it.actions, "done" to it.done.map { t -> t.name }) },
-            "plan" to p.plan?.let { json("date" to it.date, "words" to it.newWords, "review" to it.review, "reviewed" to it.reviewed) },
+            "plan" to p.plan?.let { json("date" to it.date, "words" to it.newWords, "review" to it.review, "reviewed" to it.reviewed, "rule" to it.rule) },
             "quizCorrect" to p.quizCorrect,
             "quizTotal" to p.quizTotal,
             "reading" to p.readingScores.mapKeys { it.key.toString() },
@@ -122,13 +124,15 @@ object ProgressCodec {
 
     private fun decodeObject(o: JsonValue.Obj): Progress {
         return Progress(
-            cards = o.child("cards")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { CardState(it.int("box"), it.long("due"), it.long("step", CardState.NEVER)) } },
+            cards = cards(o.child("cards")),
+            rules = cards(o.child("rules")),
+            ruleLog = strings(o.child("ruleLog")),
             streak = o.int("streak"),
             lastActiveDate = o.strOrNull("lastActive"),
             day = o.child("day")?.let { d ->
                 DayLog(d.str("date"), d.int("actions"), d.strings("done").mapNotNull { name -> DailyTask.entries.firstOrNull { it.name == name } }.toSet())
             },
-            plan = o.child("plan")?.let { DailyPlan(it.str("date"), it.strings("words"), it.strings("review"), it.strings("reviewed")) },
+            plan = o.child("plan")?.let { DailyPlan(it.str("date"), it.strings("words"), it.strings("review"), it.strings("reviewed"), it.strOrNull("rule")) },
             quizCorrect = o.int("quizCorrect"),
             quizTotal = o.int("quizTotal"),
             readingScores = scores(o.child("reading")),
@@ -158,7 +162,7 @@ object ProgressCodec {
             examBest = counts(o.child("exam")).mapKeys { (k, _) -> LEGACY_EXAM_KEYS[k] ?: k },
             goalDays = o.strings("goalDays").toSet(),
             removedWords = o.strings("removed").toSet(),
-            skillLog = o.child("skills")?.fields.orEmpty().mapNotNull { (k, v) -> (v as? JsonValue.Str)?.let { k to it.value } }.toMap(),
+            skillLog = strings(o.child("skills")),
             chats = o.list("chats").mapNotNull { c ->
                 val x = c as? JsonValue.Obj ?: return@mapNotNull null
                 SavedChat(
@@ -198,6 +202,13 @@ object ProgressCodec {
     private fun counts(o: JsonValue.Obj?): Map<String, Int> =
         o?.fields.orEmpty().mapValues { (_, v) -> (v as? JsonValue.Num)?.value?.toInt() ?: 0 }
 
+    private fun card(c: CardState) = json("box" to c.box, "due" to c.dueAt, "step" to c.stepDay)
+
+    private fun cards(o: JsonValue.Obj?): Map<String, CardState> =
+        o?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { CardState(it.int("box"), it.long("due"), it.long("step", CardState.NEVER)) } }
+
+    private fun strings(o: JsonValue.Obj?): Map<String, String> = o?.fields.orEmpty().mapNotNull { (k, v) -> (v as? JsonValue.Str)?.let { k to it.value } }.toMap()
+
     private fun scores(o: JsonValue.Obj?): Map<Int, Int> = o?.fields.orEmpty().mapNotNull { (k, v) ->
         val index = k.toIntOrNull() ?: return@mapNotNull null
         index to ((v as? JsonValue.Num)?.value?.toInt() ?: 0)
@@ -205,8 +216,8 @@ object ProgressCodec {
 
     /** A question as saved in the mistake log. The word a typing question practises is not kept. */
     fun encodeQuestion(q: Question): JsonValue.Obj = when (q) {
-        is ChoiceQuestion -> json("type" to "choice", "tag" to q.tag, "prompt" to q.prompt, "hint" to q.hint, "options" to q.options, "answer" to q.answer, "speak" to q.speak, "explanation" to q.explanation)
-        is TilesQuestion -> json("type" to "tiles", "tag" to q.tag, "prompt" to q.prompt, "tiles" to q.tiles, "answer" to q.answer, "ending" to q.ending, "speak" to q.speak)
+        is ChoiceQuestion -> json("type" to "choice", "tag" to q.tag, "prompt" to q.prompt, "hint" to q.hint, "options" to q.options, "answer" to q.answer, "speak" to q.speak, "explanation" to q.explanation, "rule" to q.rule)
+        is TilesQuestion -> json("type" to "tiles", "tag" to q.tag, "prompt" to q.prompt, "tiles" to q.tiles, "answer" to q.answer, "ending" to q.ending, "speak" to q.speak, "rule" to q.rule)
         is TypingQuestion -> json(
             "type" to "typing", "tag" to q.tag, "prompt" to q.prompt, "hint" to q.hint, "accepted" to q.accepted,
             "alternatives" to q.alternatives, "speak" to q.speak, "audio" to q.audio, "explanation" to q.explanation,
@@ -216,8 +227,8 @@ object ProgressCodec {
     /** The question saved by [encodeQuestion]; null when it is damaged or of an unknown kind. */
     fun decodeQuestion(o: JsonValue.Obj): Question? = try {
         when (o.strOrNull("type")) {
-            "choice" -> ChoiceQuestion(o.str("tag"), o.str("prompt"), o.strOrNull("hint"), o.strings("options"), o.str("answer"), o.str("speak"), o.strOrNull("explanation"))
-            "tiles" -> TilesQuestion(o.str("tag"), o.str("prompt"), o.strings("tiles"), o.strings("answer"), o.str("ending"), o.str("speak"))
+            "choice" -> ChoiceQuestion(o.str("tag"), o.str("prompt"), o.strOrNull("hint"), o.strings("options"), o.str("answer"), o.str("speak"), o.strOrNull("explanation"), o.strOrNull("rule"))
+            "tiles" -> TilesQuestion(o.str("tag"), o.str("prompt"), o.strings("tiles"), o.strings("answer"), o.str("ending"), o.str("speak"), o.strOrNull("rule"))
             "typing" -> TypingQuestion(
                 o.str("tag"), o.str("prompt"), o.strOrNull("hint"), o.strings("accepted"), o.strings("alternatives"), o.str("speak"),
                 audio = o.strOrNull("audio"), explanation = o.strOrNull("explanation"),

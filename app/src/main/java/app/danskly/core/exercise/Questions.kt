@@ -20,6 +20,8 @@ sealed interface Question {
     val speak: String
     /** Shown under the answer: full forms or the sentence translation. */
     val explanation: String?
+    /** The grammar rule the question practises (see [app.danskly.core.model.GrammarSection.keyOf]), if any. */
+    val rule: String? get() = null
 }
 
 /** Pick one of several options. */
@@ -31,6 +33,7 @@ data class ChoiceQuestion(
     val answer: String,
     override val speak: String,
     override val explanation: String? = null,
+    override val rule: String? = null,
 ) : Question
 
 /** Build a Danish sentence from shuffled word tiles. */
@@ -41,6 +44,7 @@ data class TilesQuestion(
     val answer: List<String>,
     val ending: String,
     override val speak: String,
+    override val rule: String? = null,
 ) : Question {
     override val explanation: String get() = prompt
     val answerText: String get() = answer.joinToString(" ") + ending

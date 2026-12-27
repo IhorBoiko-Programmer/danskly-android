@@ -24,6 +24,8 @@ data class DailyPlan(
     val review: List<String> = emptyList(),
     /** Words of today's review already answered: coming back goes on from the next one. */
     val reviewed: List<String> = emptyList(),
+    /** Today's rule (see [app.danskly.core.model.GrammarSection.keyOf]), chosen with the plan so it stays all day. */
+    val rule: String? = null,
 )
 
 /** Whether a voice sounds female or male, as far as its name or features tell. Shown next to the voice name. */
@@ -151,6 +153,10 @@ data class Progress(
     val removedWords: Set<String> = emptySet(),
     /** The last answers per skill (Skill name → "1101…", right = '1'), for «Мої навички». */
     val skillLog: Map<String, String> = emptyMap(),
+    /** Rule levels, kept like a word's (rule key → state). */
+    val rules: Map<String, CardState> = emptyMap(),
+    /** The last answers per rule (rule key → "1101…"), for weak spots. */
+    val ruleLog: Map<String, String> = emptyMap(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX
