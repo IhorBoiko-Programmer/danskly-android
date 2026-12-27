@@ -65,6 +65,30 @@ class ScreenshotTest : UiTest() {
         compose.onNodeWithTag("recall-check").performScrollTo().performClick()
         compose.onNodeWithTag("recall-card").performScrollTo()
     }
+    @Test fun mineRecallCloze() = mine("06e_recall_cloze", Route.Cards("Подорожі")) {
+        graph.repository.saveContext(graph.repository.wordsIn("Подорожі")[0], "Vi kom for sent, fordi *toget* var forsinket.")
+        graph.repository.updateSettings { it.copy(recallCards = true) }
+    }
+    @Test fun mineWordLevel() = mine("08b_word_level", Route.WordDetails("at gå"))
+    @Test fun minePhrases() = mine("05b_phrases", Route.Topic("Сталі фрази"))
+    @Test fun mineAllWordsFrequent() = mine("05c_all_words_frequent", Route.Topic(null)) {
+        compose.onNodeWithTag("order:FREQUENT").performScrollTo().performClick()
+        compose.onNodeWithTag("word-order").performScrollTo()
+    }
+    @Test fun mineRuleLevel() = mine("17d_rule_level", Route.Rule(0, 1)) {
+        val grammar = graph.repository.content.grammar
+        graph.repository.recordRule(grammar[0].keyOf(grammar[0].rules[1]), true)
+    }
+    @Test fun mineWeakSpots() = mine("40b_weak_spots", Route.Stats) {
+        val grammar = graph.repository.content.grammar
+        listOf(0 to "0001", 1 to "0101", 2 to "1101").forEach { (r, log) ->
+            log.forEach { graph.repository.recordRule(grammar[2].keyOf(grammar[2].rules[r]), it == '1') }
+        }
+        compose.onNodeWithTag("weak-rules").performScrollTo()
+    }
+    @Test fun mineNewWordsADay() = mine("50b_settings_new_words", Route.Settings) {
+        compose.onNodeWithTag("new-words-per-day").performScrollTo()
+    }
     @Test fun mineGrammar() = mine("17_grammar", Route.Grammar)
     @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)
