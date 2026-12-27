@@ -1,5 +1,6 @@
 package app.danskly.ui
 
+import app.danskly.core.learning.know
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performClick
@@ -109,7 +110,7 @@ class QuizScreenTest : UiTest() {
     @Test
     fun passingWithAllWordsLearnedMarksTheTopicDone() {
         val g = testGraph()
-        g.repository.wordsIn("Тіло").forEach { w -> repeat(3) { g.repository.grade(w, true) } }
+        g.repository.know(g.repository.wordsIn("Тіло"))
         val round = start("Тіло", g = g)
         play(round, right = round.size)
         assertTrue(exists("✓ Тему пройдено!"))

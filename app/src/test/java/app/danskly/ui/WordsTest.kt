@@ -1,5 +1,6 @@
 package app.danskly.ui
 
+import app.danskly.core.learning.know
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -49,9 +50,7 @@ class TopicsScreenTest : UiTest() {
     @Test
     fun topicsAreGroupedIntoTilesWithProgress() {
         val g = testGraph(level = Level.BEGINNER)
-        g.repository.grade(g.repository.findWord("at gå")!!, true)
-        g.repository.grade(g.repository.findWord("at gå")!!, true)
-        g.repository.grade(g.repository.findWord("at gå")!!, true)
+        g.repository.know(listOf(g.repository.findWord("at gå")!!))
         launch(Route.Topics, g)
         assertTrue(exists("Дієслова"))
         assertTrue(exists("Службові слова"))
@@ -96,7 +95,7 @@ class TopicsScreenTest : UiTest() {
         compose.waitForIdle()
         assertTrue(exists("Тест складено ✓ Залишилось вивчити в картках: ${repo.wordsIn("Тіло").size} — і тему пройдено"))
         repo.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
-        repo.wordsIn("Тіло").forEach { w -> repeat(3) { repo.grade(w, true) } }
+        repo.know(repo.wordsIn("Тіло"))
         compose.waitForIdle()
         assertTrue(exists("Усі слова вивчено ✓ Склади тест на 80% — і тему пройдено"))
         repo.passTopic("Тіло")
@@ -198,7 +197,7 @@ class TopicScreenTest : UiTest() {
     fun speaksWordsAndMarksKnownOnes() {
         val g = testGraph(level = Level.BEGINNER)
         val w = g.repository.findWord("tog")!!
-        repeat(3) { g.repository.grade(w, true) }
+        g.repository.know(listOf(w))
         launch(Route.Topic("Подорожі"), g)
         compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:tog"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Прослухати: et tog")).performClick()
@@ -365,8 +364,8 @@ class CardsScreenTest : UiTest() {
     fun allLearnedPopsUpASmallNote() {
         val g = testGraph()
         val words = g.repository.wordsIn("Подорожі")
-        words.drop(1).forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { g.repository.grade(w, true) } }
-        repeat(app.danskly.core.model.Progress.KNOWN_BOX - 1) { g.repository.grade(words[0], true) }
+        g.repository.know(words.drop(1))
+        g.repository.know(listOf(words[0]), box = app.danskly.core.model.Progress.KNOWN_BOX - 1, dueAt = 0)
         launch(Route.Cards("Подорожі"), g)
         // One word is still to learn (the first card): no note yet.
         assertEquals(words[0].danish, graph.openCards.getValue("Подорожі").first)
@@ -386,7 +385,7 @@ class CardsScreenTest : UiTest() {
     @Test
     fun aLearnedTopicSaysSoOnOpening() {
         val g = testGraph()
-        g.repository.wordsIn("Подорожі").forEach { w -> repeat(app.danskly.core.model.Progress.KNOWN_BOX) { g.repository.grade(w, true) } }
+        g.repository.know(g.repository.wordsIn("Подорожі"))
         compose.mainClock.autoAdvance = false
         launch(Route.Cards("Подорожі"), g)
         compose.mainClock.advanceTimeBy(500)

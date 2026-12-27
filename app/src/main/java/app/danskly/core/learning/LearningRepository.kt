@@ -239,11 +239,16 @@ class LearningRepository(
      * One answer about a word: moves its card a level up or back to the start. For «Слова» in «Мої навички»
      * see [WordsSkill]: by default only words seen before count, so meeting a new word is not a mistake.
      */
-    fun grade(word: Word, correct: Boolean, skill: WordsSkill = WordsSkill.IF_SEEN) {
+    fun grade(word: Word, correct: Boolean, skill: WordsSkill = WordsSkill.IF_SEEN) = grade(word, if (correct) Recall.GOOD else Recall.WRONG, skill)
+
+    /** One answer about a word with how easily it came (see [SpacedRepetition]). */
+    fun grade(word: Word, recall: Recall, skill: WordsSkill = WordsSkill.IF_SEEN) {
         val seen = word.danish in progress.value.cards
+        val correct = recall != Recall.WRONG
         update { p ->
             val mistakes = if (correct) p.mistakes else p.mistakes + (word.danish to (p.mistakes[word.danish] ?: 0) + 1)
-            p.copy(cards = p.cards + (word.danish to srs.grade(p.cards[word.danish], correct, clock.nowMillis())), mistakes = mistakes)
+            val card = srs.grade(p.cards[word.danish], recall, clock.nowMillis(), clock.today().toEpochDay())
+            p.copy(cards = p.cards + (word.danish to card), mistakes = mistakes)
         }
         if (skill == WordsSkill.ALWAYS || (skill == WordsSkill.IF_SEEN && seen)) recordSkill(Skill.WORDS, correct)
         markReviewed(word)

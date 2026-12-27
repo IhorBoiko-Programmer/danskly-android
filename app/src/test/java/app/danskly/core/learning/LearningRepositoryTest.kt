@@ -33,13 +33,24 @@ class LearningRepositoryTest {
 
     @Test
     fun gradingMovesWordsThroughBoxesAndSaves() {
+        val today = clock.today().toEpochDay()
         repo.grade(bog, correct = true)
-        assertEquals(CardState(1, clock.millis + day), repo.progress.value.cards["bog"])
+        assertEquals(CardState(1, clock.millis + day, today), repo.progress.value.cards["bog"])
+        // Answering again the same day doesn't move the level: it climbs only when due.
         repo.grade(bog, correct = true)
-        repo.grade(bog, correct = true)
+        assertEquals(1, repo.progress.value.boxOf(bog))
+        clock.advanceDays(1)
+        repo.grade(bog, Recall.GOOD)
+        clock.advanceDays(3)
+        repo.grade(bog, Recall.EASY)
         assertTrue(repo.progress.value.isKnown(bog))
+        assertEquals(clock.millis + 14 * day, repo.progress.value.cards.getValue("bog").dueAt)
+        // A mistake takes one level, and right the same day doesn't give it back.
         repo.grade(bog, correct = false)
-        assertEquals(0, repo.progress.value.boxOf(bog))
+        assertEquals(2, repo.progress.value.boxOf(bog))
+        repo.grade(bog, Recall.GOOD)
+        assertEquals(2, repo.progress.value.boxOf(bog))
+        assertTrue(repo.dueWords().isEmpty())
         assertEquals(repo.progress.value, ProgressCodec.decode(store.load()))
     }
 
@@ -394,7 +405,7 @@ class LearningRepositoryTest {
 
     @Test
     fun backupMovesAllProgressToAnotherPhone() {
-        repeat(3) { repo.grade(bog, true) }
+        repo.know(listOf(bog))
         repo.updateSettings { it.copy(reminderMinutes = 420, level = app.danskly.core.model.Level.ADVANCED) }
         val other = LearningRepository(TestContent.content, InMemoryProgressStore(), clock)
         assertTrue(other.restore(repo.backup()))
@@ -525,7 +536,7 @@ class LearningRepositoryTest {
         val pool = repo.wordsIn("Подорожі")
         // In order: the list's first word, then the next one, skipping words already known.
         assertEquals(pool[0], repo.nextCard("Подорожі", pool, null))
-        repeat(Progress.KNOWN_BOX) { repo.grade(pool[1], true) }
+        repo.know(listOf(pool[1]))
         assertEquals(pool[2], repo.nextCard("Подорожі", pool, pool[0]))
         // Next time the cards open where they stopped, also after a restart.
         val again = LearningRepository(TestContent.content, store, clock)
@@ -541,7 +552,7 @@ class LearningRepositoryTest {
         val pool = repo.wordsIn("Подорожі")
         repo.updateSettings { it.copy(shuffleCards = true) }
         assertTrue(LearningRepository(TestContent.content, store, clock).progress.value.settings.shuffleCards)
-        repeat(Progress.KNOWN_BOX) { repo.grade(pool[1], true) }
+        repo.know(listOf(pool[1]))
         val round = (1 until pool.size - 1).runningFold(repo.nextCard("Подорожі", pool, null)) { prev, _ -> repo.nextCard("Подорожі", pool, prev) }
         // Every word not known comes exactly once, in a random order; the known word never.
         assertEquals((pool - pool[1]).toSet(), round.toSet())

@@ -48,7 +48,7 @@ object ProgressCodec {
     fun encode(p: Progress): String = Json.write(
         json(
             "version" to VERSION,
-            "cards" to p.cards.mapValues { (_, c) -> json("box" to c.box, "due" to c.dueAt) },
+            "cards" to p.cards.mapValues { (_, c) -> json("box" to c.box, "due" to c.dueAt, "step" to c.stepDay) },
             "streak" to p.streak,
             "lastActive" to p.lastActiveDate,
             "day" to p.day?.let { json("date" to it.date, "actions" to it.actions, "done" to it.done.map { t -> t.name }) },
@@ -120,7 +120,7 @@ object ProgressCodec {
 
     private fun decodeObject(o: JsonValue.Obj): Progress {
         return Progress(
-            cards = o.child("cards")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { CardState(it.int("box"), it.long("due")) } },
+            cards = o.child("cards")?.fields.orEmpty().mapValues { (_, v) -> v.obj().let { CardState(it.int("box"), it.long("due"), it.long("step", CardState.NEVER)) } },
             streak = o.int("streak"),
             lastActiveDate = o.strOrNull("lastActive"),
             day = o.child("day")?.let { d ->

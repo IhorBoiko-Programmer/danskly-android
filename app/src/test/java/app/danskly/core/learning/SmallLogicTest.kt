@@ -18,21 +18,39 @@ class SpacedRepetitionTest {
     private val day = FixedClock.DAY_MILLIS
 
     @Test
-    fun climbsBoxesAndCapsAtTheTop() {
+    fun climbsOneLevelADayWhenDueAndCapsAtTheTop() {
         var s: CardState? = null
+        var now = 0L
         val expectedDays = listOf(1, 3, 7, 21, 21)
-        for (d in expectedDays) {
-            s = srs.grade(s, true, 0)
-            assertEquals(d * day, s.dueAt)
+        for ((i, d) in expectedDays.withIndex()) {
+            s = srs.grade(s, Recall.GOOD, now, i.toLong())
+            assertEquals(now + d * day, s.dueAt)
+            // Not due yet: the same again changes nothing.
+            assertEquals(s, srs.grade(s, Recall.EASY, now, i.toLong()))
+            now = s.dueAt
         }
         assertEquals(srs.maxBox, s!!.box)
     }
 
     @Test
-    fun wrongAnswerResetsAndIsDueNow() {
-        val s = srs.grade(CardState(3, 999), false, 100)
-        assertEquals(CardState(0, 100), s)
+    fun hardKeepsTheLevelAndEasyWaitsTwiceAsLong() {
+        assertEquals(CardState(2, day, 5), srs.grade(CardState(2, 0), Recall.HARD, 0, 5))
+        assertEquals(CardState(3, 14 * day, 5), srs.grade(CardState(2, 0), Recall.EASY, 0, 5))
+        assertEquals(CardState(0, day, 5), srs.grade(null, Recall.HARD, 0, 5))
+        assertEquals(listOf(0, 1, 7, 14), Recall.entries.map { srs.daysAfter(2, it) })
+        assertEquals(42, srs.daysAfter(4, Recall.EASY))
+    }
+
+    @Test
+    fun aMistakeTakesOneLevelAndItCannotComeBackTheSameDay() {
+        val s = srs.grade(CardState(3, 999), Recall.WRONG, 100, 7)
+        assertEquals(CardState(2, 100, 7), s)
         assertTrue(srs.isDue(s, 100))
+        assertEquals(CardState(0, 100, 7), srs.grade(CardState(0, 0), Recall.WRONG, 100, 7))
+        // Right the same day: still level 2, out of today's review until tomorrow.
+        assertEquals(CardState(2, 100 + day, 7), srs.grade(s, Recall.GOOD, 100, 7))
+        // The next day it climbs again.
+        assertEquals(3, srs.grade(s, Recall.GOOD, 100 + day, 8).box)
         assertFalse(srs.isDue(CardState(1, 101), 100))
     }
 

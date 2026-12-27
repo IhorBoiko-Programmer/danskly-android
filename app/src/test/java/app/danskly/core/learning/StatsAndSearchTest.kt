@@ -47,7 +47,7 @@ class StatsAndSearchTest {
         repo.grade(bog, true)
         assertEquals(listOf(hus, bog), repo.hardWords())
         assertEquals(repo.hardWords(), repo.wordsIn(LearningRepository.HARD_WORDS))
-        repeat(3) { repo.grade(hus, true) }
+        repo.know(listOf(hus))
         assertEquals(listOf(bog), repo.hardWords())
         assertEquals(mapOf("bog" to 1, "hus" to 2), ProgressCodec.decode(ProgressCodec.encode(repo.progress.value)).mistakes)
     }

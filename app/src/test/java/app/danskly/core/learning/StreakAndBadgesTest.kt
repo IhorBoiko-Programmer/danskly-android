@@ -99,7 +99,7 @@ class StreakAndBadgesTest {
         assertEquals(14, badge("exam:pd2:0").target)
         repeat(5) { repo.saveReadingScore(it, 3) }
         assertTrue(badge("reading5").earned)
-        repo.words.take(50).forEach { w -> repeat(3) { repo.grade(w, true) } }
+        repo.know(repo.words.take(50))
         assertTrue(badge("words50").earned)
     }
 

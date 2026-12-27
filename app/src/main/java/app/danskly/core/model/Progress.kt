@@ -3,7 +3,12 @@ package app.danskly.core.model
 import app.danskly.core.exercise.Question
 
 /** Spaced-repetition state of one word: its box (0–4) and when it is due again. */
-data class CardState(val box: Int, val dueAt: Long)
+/** A word's level ([box]), when it is due next, and the day (epoch day) its level last moved, if ever. */
+data class CardState(val box: Int, val dueAt: Long, val stepDay: Long = NEVER) {
+    companion object {
+        const val NEVER = -1L
+    }
+}
 
 /** The four things the "Today" screen asks the learner to do every day. */
 enum class DailyTask { REVIEW, RULE, EXERCISE, READING }
