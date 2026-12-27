@@ -30,8 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -48,6 +48,7 @@ import app.danskly.core.exercise.Verdict
 import app.danskly.core.learning.Recall
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
+import app.danskly.core.text.TextTools
 import app.danskly.feature.speaking.NO_RECOGNIZER
 import app.danskly.feature.speaking.recognizeIntent
 import app.danskly.ui.components.Chip
@@ -59,12 +60,13 @@ import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.theme.LocalPalette
 
 /** What a card asks: the word itself, with or without its article or «at». */
-private fun recallQuestion(word: Word) = TypingQuestion(
+private fun recallQuestion(word: Word, form: String?) = TypingQuestion(
     tag = "",
     prompt = word.ukrainian,
     hint = null,
     accepted = listOf(word.display),
-    alternatives = listOf(word.verbBase),
+    // The form the text had counts as well as the dictionary one.
+    alternatives = listOfNotNull(word.verbBase, form),
     speak = word.display,
     word = word,
 )
@@ -95,7 +97,10 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
     val repo = graph.repository
-    val question = remember(word) { recallQuestion(word) }
+    // A word added from a text is asked in its sentence there, with a gap.
+    val context = remember(word) { repo.progress.value.contexts[word.danish] }
+    val cloze = remember(context) { context?.let { TextTools.gap(it) } }
+    val question = remember(word) { recallQuestion(word, cloze?.second) }
     var typed by remember(word) { mutableStateOf(TextFieldValue("")) }
     var verdict by remember(word) { mutableStateOf<Verdict?>(null) }
     var listening by remember(word) { mutableStateOf(false) }
@@ -144,6 +149,9 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
                 modifier = Modifier.padding(top = 6.dp).testTag("recall-prompt"),
             )
             recallHint(word)?.let { Text(it, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp)) }
+            cloze?.let { (sentence, _) ->
+                Text(sentence, color = p.ink, fontSize = 16.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("recall-cloze"))
+            }
         } else {
             Text(
                 if (shown.correct) "Правильно" else "Правильна відповідь",
@@ -155,9 +163,14 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
             Text(word.display, fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
             Text(word.ukrainian, color = p.muted, fontSize = 15.sp, textAlign = TextAlign.Center)
             shown.note?.let { Text(it, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp)) }
-            example?.let {
-                Text(it.danish, color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
-                Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
+            // The sentence from the text, whole again; otherwise the word's example.
+            if (context != null) {
+                Text(context.replace("*", ""), color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
+            } else {
+                example?.let {
+                    Text(it.danish, color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
+                    Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
+                }
             }
             Row(Modifier.padding(top = 14.dp)) { SpeakPair(word.display) }
         }

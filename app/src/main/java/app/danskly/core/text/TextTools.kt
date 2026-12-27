@@ -11,6 +11,23 @@ object TextTools {
     fun dayAndMonth(date: java.time.LocalDate): String = "${date.dayOfMonth} ${MONTHS[date.monthValue - 1]}"
 
     /** A word's meanings are listed with commas: «тонути, ковтати», never «тонути; ковтати». */
+    /** The sentence of [text] with [word] in it, the word marked like «Jeg *går* hjem.»; null when it is not there. */
+    fun sentenceWith(text: String, word: String): String? {
+        val w = Regex("(?<!\\p{L})" + Regex.escape(word) + "(?!\\p{L})", RegexOption.IGNORE_CASE)
+        val sentence = text.split(Regex("(?<=[.!?])\\s+|\n")).map { it.trim() }.firstOrNull { w.containsMatchIn(it) } ?: return null
+        val m = w.find(sentence)!!
+        return sentence.replaceRange(m.range, "*${m.value}*")
+    }
+
+    /** A sentence marked by [sentenceWith] as a gap and its word: «Jeg _____ hjem.» and «går». */
+    fun gap(marked: String): Pair<String, String> {
+        val start = marked.indexOf('*')
+        val end = marked.indexOf('*', start + 1)
+        return (marked.substring(0, start) + GAP + marked.substring(end + 1)) to marked.substring(start + 1, end)
+    }
+
+    const val GAP = "_____"
+
     fun meanings(text: String): String = text.replace(Regex("\\s*;\\s*"), ", ")
 
     private val punctuation = Regex("[.,!?;:«»\"“”]")

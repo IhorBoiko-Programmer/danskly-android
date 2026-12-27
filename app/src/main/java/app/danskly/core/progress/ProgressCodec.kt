@@ -51,6 +51,7 @@ object ProgressCodec {
             "cards" to p.cards.mapValues { (_, c) -> card(c) },
             "rules" to p.rules.mapValues { (_, c) -> card(c) },
             "ruleLog" to p.ruleLog,
+            "contexts" to p.contexts,
             "streak" to p.streak,
             "lastActive" to p.lastActiveDate,
             "day" to p.day?.let { json("date" to it.date, "actions" to it.actions, "done" to it.done.map { t -> t.name }) },
@@ -127,6 +128,7 @@ object ProgressCodec {
             cards = cards(o.child("cards")),
             rules = cards(o.child("rules")),
             ruleLog = strings(o.child("ruleLog")),
+            contexts = strings(o.child("contexts")),
             streak = o.int("streak"),
             lastActiveDate = o.strOrNull("lastActive"),
             day = o.child("day")?.let { d ->

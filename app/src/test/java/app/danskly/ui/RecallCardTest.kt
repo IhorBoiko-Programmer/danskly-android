@@ -56,6 +56,30 @@ class RecallCardTest : UiTest() {
     }
 
     @Test
+    fun whenAWordComesBackIsSaidInWords() {
+        assertEquals(listOf("сьогодні", "завтра", "через 3 дні", "через 7 днів", "через 21 день"), listOf(0, 1, 3, 7, 21).map { app.danskly.feature.words.whenBack(it) })
+    }
+
+    @Test
+    fun aWordFromATextIsAskedInItsSentence() {
+        val g = testGraph(recallCards = true)
+        val first = g.repository.wordsIn("Подорожі")[0]
+        g.repository.saveContext(first, "I går så vi *formen* på stationen.")
+        launch(Route.Cards("Подорожі"), g)
+        assertEquals(listOf("I går så vi _____ på stationen."), texts("recall-cloze"))
+        // The form the text had is right too; then the whole sentence again.
+        tag("recall-input").performTextInput("formen")
+        clickTag("recall-check")
+        assertEquals(listOf("Правильно"), texts("recall-verdict"))
+        assertEquals(listOf("I går så vi formen på stationen."), texts("card-example"))
+        // Deleting a word of one's own forgets its sentence.
+        val own = (g.repository.addCustomWord(app.danskly.core.model.Word("skraldespand", "смітник", "Мої слова")) as app.danskly.core.learning.AddWordResult.Added).word
+        g.repository.saveContext(own, "Hvor er *skraldespanden*?")
+        g.repository.deleteCustomWord(own)
+        assertFalse("skraldespand" in g.repository.progress.value.contexts)
+    }
+
+    @Test
     fun theWordCanBeSaidOrTypedWithDanishLettersAndAForgottenArticleIsForgiven() {
         val g = testGraph(recallCards = true)
         val word = g.repository.wordsIn("Подорожі")[0]

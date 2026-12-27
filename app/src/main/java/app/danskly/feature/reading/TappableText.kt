@@ -42,6 +42,7 @@ import app.danskly.core.learning.TextPiece
 import app.danskly.core.learning.WordLookup
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.core.text.TextTools
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakButton
@@ -156,7 +157,10 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
                 val add = { topicName: String ->
                     added = true
                     message = when (val r = repo.addCustomWord(found.copy(topic = topicName))) {
-                        is AddWordResult.Added -> "Додано в «$topicName» ✓"
+                        is AddWordResult.Added -> {
+                            TextTools.sentenceWith(context, tapped.word)?.let { repo.saveContext(r.word, it) }
+                            "Додано в «$topicName» ✓"
+                        }
                         is AddWordResult.Duplicate -> "Це слово вже є в словнику: ${r.existing.display}"
                     }
                     proposal = null

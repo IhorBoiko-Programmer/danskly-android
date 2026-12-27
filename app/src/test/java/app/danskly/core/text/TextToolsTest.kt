@@ -12,6 +12,16 @@ class TextToolsTest {
     }
 
     @Test
+    fun theSentenceAWordWasMetInIsFoundAndCanBeAskedWithAGap() {
+        val text = "Hej Anna.\nVi bor i Aarhus. Min nabo er en god beboer! Han går hjem."
+        assertEquals("Min nabo er en god *beboer*!", TextTools.sentenceWith(text, "beboer"))
+        // Any case, but only the whole word.
+        assertEquals("*Vi* bor i Aarhus.", TextTools.sentenceWith(text, "vi"))
+        assertEquals(null, TextTools.sentenceWith(text, "bo"))
+        assertEquals("Han _____ hjem." to "går", TextTools.gap("Han *går* hjem."))
+    }
+
+    @Test
     fun meaningsAreListedWithCommas() {
         assertEquals("тонути, ковтати", TextTools.meanings("тонути; ковтати"))
         assertEquals("a, b, c", TextTools.meanings("a ;b;  c"))

@@ -188,8 +188,12 @@ class LearningRepository(
             cards = it.cards - word.danish,
             wordDetails = it.wordDetails - word.danish,
             exampleSentences = it.exampleSentences - word.danish,
+            contexts = it.contexts - word.danish,
         )
     }
+
+    /** Keeps the sentence of a text [word] was added from, so its card can ask for it in that sentence. */
+    fun saveContext(word: Word, sentence: String) = update { it.copy(contexts = it.contexts + (word.danish to sentence)) }
 
     private val topicGuess = TopicGuess({ content.topics }, { activeWords })
 

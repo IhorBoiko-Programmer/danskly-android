@@ -13,7 +13,7 @@ class ContentParserTest {
 
     @Test
     fun loadsEverything() {
-        assertEquals(50, content.topics.size)
+        assertEquals(51, content.topics.size)
         assertTrue(content.words.size >= 1100)
         assertEquals(12, content.grammar.size)
         assertTrue(content.ruleCount >= 150)
@@ -76,7 +76,7 @@ class ContentParserTest {
     @Test
     fun usefulPhrasesHaveAtLeastTenAtEveryLevel() {
         val phrases = content.topics.filter { it.group == "Корисні вирази" }
-        assertEquals(listOf("Листи й повідомлення", "Щоденні розмови", "Телефон і запис", "Думка й аргументи", "Прохання й проблеми"), phrases.map { it.name })
+        assertEquals(listOf("Листи й повідомлення", "Щоденні розмови", "Телефон і запис", "Думка й аргументи", "Прохання й проблеми", "Сталі фрази"), phrases.map { it.name })
         for (t in phrases) for (level in 1..3) {
             assertTrue("${t.name} $level", content.words.count { it.topic == t.name && it.level == level } >= 10)
         }

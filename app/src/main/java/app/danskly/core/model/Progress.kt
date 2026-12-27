@@ -157,6 +157,8 @@ data class Progress(
     val rules: Map<String, CardState> = emptyMap(),
     /** The last answers per rule (rule key → "1101…"), for weak spots. */
     val ruleLog: Map<String, String> = emptyMap(),
+    /** The sentence of a text each word was added from, its form marked (see [app.danskly.core.text.TextTools.sentenceWith]). */
+    val contexts: Map<String, String> = emptyMap(),
 ) {
     /** A word counts as learned once it reaches box 3. */
     fun isKnown(word: Word): Boolean = (cards[word.danish]?.box ?: 0) >= KNOWN_BOX

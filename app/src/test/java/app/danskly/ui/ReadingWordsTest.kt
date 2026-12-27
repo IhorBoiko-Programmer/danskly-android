@@ -104,6 +104,8 @@ class ReadingWordsTest : UiTest() {
         assertTrue(exists("Додано в «${LearningRepository.MY_WORDS}» ✓"))
         assertNotNull(graph.repository.findWord("beboer"))
         assertFalse(exists("➕ Додати в «${LearningRepository.MY_WORDS}»"))
+        // The sentence it was met in is kept for its card, the word marked.
+        assertTrue(graph.repository.progress.value.contexts.getValue("beboer").lowercase().contains("*${word.lowercase()}*"))
     }
 
     @Test

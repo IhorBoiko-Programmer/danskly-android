@@ -31,6 +31,7 @@ class ProgressCodecTest {
         plan = DailyPlan("2026-11-22", listOf("bog", "hus"), review = listOf("kat"), reviewed = listOf("kat"), rule = "Іменники › Множина"),
         rules = mapOf("Іменники › Множина" to CardState(1, 5L, 3L)),
         ruleLog = mapOf("Іменники › Множина" to "101"),
+        contexts = mapOf("bog" to "Jeg læser en *bog*."),
         quizCorrect = 3,
         quizTotal = 5,
         readingScores = mapOf(1 to 3, 4 to 0),
