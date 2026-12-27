@@ -21,7 +21,7 @@ sealed interface Question {
     /** Shown under the answer: full forms or the sentence translation. */
     val explanation: String?
     /** The grammar rule the question practises (see [app.danskly.core.model.GrammarSection.keyOf]), if any. */
-    val rule: String? get() = null
+    val rule: String?
 }
 
 /** Pick one of several options. */
@@ -61,7 +61,10 @@ data class TypingQuestion(
     val audio: String? = null,
     val word: Word? = null,
     override val explanation: String? = null,
-) : Question
+) : Question {
+    /** Typing a word practises no grammar rule. */
+    override val rule: String? get() = null
+}
 
 /** The question as kept for «Мої помилки»: without the dictionary word, which only a lesson grades. */
 fun Question.forReview(): Question = if (this is TypingQuestion) copy(word = null) else this
