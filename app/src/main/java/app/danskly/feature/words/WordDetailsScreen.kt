@@ -139,16 +139,16 @@ private fun WordLevelPlan(plan: LevelPlan) {
     Glass(Modifier.padding(bottom = 4.dp).testTag("level-plan"), padding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Рівень слова", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text("${plan.box} з ${WordLevels.MAX}", color = p.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text(WordLevels.NAMES[plan.box], color = p.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.testTag("level-name"))
         }
         (1..WordLevels.MAX).forEach { level ->
             val has = level <= plan.box
             val next = level == plan.box + 1
             val line = when {
-                has -> "Отримано"
+                has -> "Досягнуто"
                 next && plan.nextDay == null -> "Після першої правильної відповіді"
-                next -> "Можна отримати: ${dayText(plan.nextDay!!, plan.today)}"
-                else -> "Ще через " + plural(LevelPlan.GAPS[level - 1], "день", "дні", "днів") + " після попередньої"
+                next -> "Відкриється ${dayText(plan.nextDay!!, plan.today)}"
+                else -> "Ще через " + plural(LevelPlan.GAPS[level - 1], "день", "дні", "днів") + " після попереднього"
             }
             Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -159,14 +159,14 @@ private fun WordLevelPlan(plan: LevelPlan) {
                         .border(2.dp, if (has || next) p.accent else p.line, CircleShape),
                 )
                 Column(Modifier.padding(start = 12.dp)) {
-                    Text(plural(level, "крапка", "крапки", "крапок"), color = if (has || next) p.ink else p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(WordLevels.NAMES[level], color = if (has || next) p.ink else p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Text(line, color = p.muted, fontSize = 13.sp)
                 }
             }
         }
         if (plan.countedToday) {
             Text(
-                "Сьогодні вже зараховано. Повторювати можна, але нова крапка з’явиться не раніше, ніж ${dayText(plan.nextDay!!, plan.today)}.",
+                "Сьогодні вже зараховано. Наступний етап відкриється ${dayText(plan.nextDay!!, plan.today)}.",
                 color = p.muted,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(top = 14.dp).testTag("counted-today"),

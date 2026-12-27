@@ -53,11 +53,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
@@ -210,6 +213,44 @@ internal fun LevelPill(level: Int) {
         fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
     )
+}
+
+/** Two ways to learn with cards, side by side: «Писати» or «Відкривати». */
+@Composable
+private fun CardMode(write: Boolean, onChange: (Boolean) -> Unit) {
+    val p = LocalPalette.current
+    val haptic = LocalHapticFeedback.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = 14.dp)
+            .clip(RoundedCornerShape(50))
+            .background(p.glass)
+            .border(1.dp, p.line, RoundedCornerShape(50))
+            .padding(4.dp),
+    ) {
+        listOf(true to "Писати", false to "Відкривати").forEach { (mode, label) ->
+            val on = mode == write
+            Text(
+                label,
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (on) p.accent else Color.Transparent)
+                    .clickable(role = Role.Tab) {
+                        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onChange(mode)
+                    }
+                    .semantics { selected = on }
+                    .padding(vertical = 10.dp)
+                    .testTag(if (mode) "mode:write" else "mode:flip"),
+                color = if (on) Color.White else p.muted,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
 }
 
 /** «ТОП-100» / «ТОП-1000» as a quiet pill in the theme's colour, beside the level. */
@@ -629,6 +670,11 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 ?: progress.wordDetails[word.danish]?.examples?.firstOrNull()
                 ?: progress.exampleSentences[word.danish]?.let { LabeledExample("", it.danish, it.ukrainian) }
             val recall = progress.settings.recallCards
+            // How to learn: write the word, or turn the card over and say whether it was known.
+            CardMode(recall) { write ->
+                repo.updateSettings { it.copy(recallCards = write) }
+                flipped = false
+            }
             if (recall) {
                 // The card asks for the word; once answered, it moves on to the next one.
                 RecallCard(graph, word, cardExample) { answer ->
@@ -659,15 +705,14 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Chip("Писати відповідь", selected = recall, modifier = Modifier.testTag("recall-mode")) {
-                    repo.updateSettings { it.copy(recallCards = !it.recallCards) }
-                    flipped = false
+                // Speaking the word first only makes sense when the card is turned over, not when it is asked.
+                if (!recall) {
+                    Chip("Автоозвучення", selected = auto) {
+                        repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
+                        if (!auto) speaker.speak(word.display)
+                    }
                 }
-                Chip("🔊 Автоозвучення", selected = auto) {
-                    repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
-                    if (!auto) speaker.speak(word.display)
-                }
-                Chip("🔀 Вперемішку", selected = progress.settings.shuffleCards, modifier = Modifier.testTag("shuffle")) {
+                Chip("Вперемішку", selected = progress.settings.shuffleCards, modifier = Modifier.testTag("shuffle")) {
                     repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) }
                 }
             }

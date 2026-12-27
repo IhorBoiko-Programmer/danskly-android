@@ -6,4 +6,7 @@ package app.danskly.core.learning
  */
 object WordLevels {
     const val MAX = 4
+
+    /** What each level is called, from a new word (0) to a learned one ([MAX]). */
+    val NAMES = listOf("Нове", "Знайоме", "Запам’ятовується", "Засвоєне", "Вивчене")
 }

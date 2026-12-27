@@ -92,20 +92,22 @@ class RecallCardTest : UiTest() {
         activityResults.noApp = true
         clickTag("recall-speak")
         assertTrue(exists("На телефоні немає розпізнавання", substring = true))
-        click("æ")
-        assertTrue(tag("recall-input").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text == "æ")
+        // «Не пам’ятаю» shows the word.
+        clickTag("recall-reveal")
+        assertEquals(listOf("Правильна відповідь"), texts("recall-verdict"))
     }
 
     @Test
     fun cardsCanBeTurnedOverInstead() {
         val g = testGraph(recallCards = true)
         launch(Route.Cards("Подорожі"), g)
-        clickTag("recall-mode")
+        clickTag("mode:flip")
         assertFalse(g.repository.progress.value.settings.recallCards)
         assertTrue(has("flip-card"))
         assertFalse(has("recall-card"))
-        clickTag("recall-mode")
+        clickTag("mode:write")
         assertTrue(has("recall-card"))
+        assertTrue(g.repository.progress.value.settings.recallCards)
     }
 
     @Test
@@ -113,20 +115,20 @@ class RecallCardTest : UiTest() {
         val g = testGraph()
         val bog = g.repository.findWord("bog")!!
         launch(Route.WordDetails("bog"), g)
-        assertTrue(exists("0 з 4"))
+        assertEquals(listOf("Нове"), texts("level-name"))
         assertTrue(exists("Після першої правильної відповіді"))
-        assertTrue(exists("Ще через 3 дні після попередньої"))
+        assertTrue(exists("Ще через 3 дні після попереднього"))
         compose.runOnUiThread { g.repository.grade(bog, true) }
         compose.waitForIdle()
         // Counted today: the next level tomorrow at the earliest.
-        assertTrue(exists("1 з 4"))
-        assertTrue(exists("Отримано"))
-        assertTrue(exists("Можна отримати: завтра"))
+        assertEquals(listOf("Знайоме"), texts("level-name"))
+        assertTrue(exists("Досягнуто"))
+        assertTrue(exists("Відкриється завтра"))
         assertTrue(has("counted-today"))
         compose.runOnUiThread { g.repository.know(listOf(bog), box = 3, dueAt = g.repository.progress.value.cards.getValue("bog").dueAt + 2 * app.danskly.core.time.FixedClock.DAY_MILLIS) }
         compose.waitForIdle()
-        assertTrue(exists("Можна отримати:", substring = true))
-        assertFalse(exists("Можна отримати: завтра"))
+        assertTrue(exists("Відкриється", substring = true))
+        assertFalse(exists("Відкриється завтра"))
         assertFalse(has("counted-today"))
     }
 }

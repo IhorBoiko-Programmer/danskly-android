@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,12 +13,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,9 +31,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -51,11 +60,9 @@ import app.danskly.core.model.Word
 import app.danskly.core.text.TextTools
 import app.danskly.feature.speaking.NO_RECOGNIZER
 import app.danskly.feature.speaking.recognizeIntent
-import app.danskly.ui.components.Chip
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
-import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.theme.LocalPalette
 
@@ -138,7 +145,6 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
     ) {
         if (shown == null) {
             if (word.hasLevel) Box(Modifier.padding(bottom = 12.dp)) { LevelPill(word.level) }
-            Text("Як це данською?", color = p.muted, fontSize = 14.sp)
             Text(
                 word.ukrainian,
                 fontSize = 32.sp,
@@ -182,34 +188,43 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
                 value = typed,
                 onValueChange = { typed = it },
                 singleLine = true,
-                label = { Text("Твоя відповідь") },
+                placeholder = { Text("Напиши данською", color = p.muted) },
+                trailingIcon = {
+                    // Or say it: the phone's speech recognition fills the answer in.
+                    IconButton(
+                        onClick = {
+                            note = null
+                            listening = true
+                            try {
+                                listen.launch(recognizeIntent("Скажи слово данською"))
+                            } catch (e: ActivityNotFoundException) {
+                                listening = false
+                                note = NO_RECOGNIZER
+                            }
+                        },
+                        modifier = Modifier.testTag("recall-speak").semantics { contentDescription = "Сказати" },
+                    ) { MicIcon(p.accent) }
+                },
+                shape = RoundedCornerShape(16.dp),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { check(typed.text) }),
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag("recall-input"),
             )
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                listOf("æ", "ø", "å").forEach { letter ->
-                    Chip(letter) {
-                        val t = typed.text
-                        typed = TextFieldValue(t.substring(0, typed.selection.min) + letter + t.substring(typed.selection.max), TextRange(typed.selection.min + 1))
-                    }
-                }
-                Spacer(Modifier.weight(1f))
-                Chip("Сказати", modifier = Modifier.testTag("recall-speak")) {
-                    note = null
-                    listening = true
-                    try {
-                        listen.launch(recognizeIntent("Скажи слово данською"))
-                    } catch (e: ActivityNotFoundException) {
-                        listening = false
-                        note = NO_RECOGNIZER
-                    }
-                }
-            }
             note?.let { Note(it, Modifier.padding(top = 8.dp)) }
             PrimaryButton("Перевірити", Modifier.fillMaxWidth().padding(top = 12.dp).testTag("recall-check"), enabled = typed.text.isNotBlank() && !listening) { check(typed.text) }
-            SecondaryButton("Не пам'ятаю — показати", Modifier.fillMaxWidth().padding(top = 8.dp).testTag("recall-reveal")) {
-                verdict = Verdict(false, word.display)
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text(
+                    "Не пам’ятаю",
+                    Modifier
+                        .padding(top = 14.dp)
+                        .clip(RoundedCornerShape(50))
+                        .clickable(role = Role.Button) { verdict = Verdict(false, word.display) }
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
+                        .testTag("recall-reveal"),
+                    color = p.muted,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
         }
         shown.correct -> {
@@ -234,6 +249,20 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
         else -> PrimaryButton("Далі", Modifier.fillMaxWidth().padding(top = 18.dp).testTag("recall-next")) { onAnswer(Recall.WRONG) }
     }
 }
+
+/** A small microphone, drawn so the field needs no icon set. */
+@Composable
+private fun MicIcon(color: Color) {
+    Canvas(Modifier.size(22.dp)) {
+        val w = size.width
+        val stroke = Stroke(width = w * MIC_STROKE, cap = StrokeCap.Round)
+        drawRoundRect(color, topLeft = Offset(w * 0.34f, w * 0.06f), size = Size(w * 0.32f, w * 0.52f), cornerRadius = CornerRadius(w * 0.16f))
+        drawArc(color, startAngle = 0f, sweepAngle = 180f, useCenter = false, topLeft = Offset(w * 0.2f, w * 0.2f), size = Size(w * 0.6f, w * 0.56f), style = stroke)
+        drawLine(color, Offset(w / 2, w * 0.76f), Offset(w / 2, w * 0.92f), strokeWidth = w * MIC_STROKE, cap = StrokeCap.Round)
+    }
+}
+
+private const val MIC_STROKE = 0.09f
 
 /** One of «Важко / Добре / Легко», with when the word comes back under it. */
 @Composable
