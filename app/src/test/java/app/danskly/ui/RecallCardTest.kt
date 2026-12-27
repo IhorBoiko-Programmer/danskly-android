@@ -28,8 +28,8 @@ class RecallCardTest : UiTest() {
         launch(Route.Cards("Подорожі"), g)
         val first = pool[0]
         assertEquals(listOf(first.ukrainian), texts("recall-prompt"))
-        assertTrue(exists("Як це данською?"))
-        // Nothing typed: nothing to check; then the right word, with æ ø å buttons there to help.
+        assertTrue(exists("Напиши данською"))
+        // Nothing typed: nothing to check; then the right word.
         tag("recall-check").assertIsNotEnabled()
         tag("recall-input").performTextInput(first.display)
         clickTag("recall-check")
