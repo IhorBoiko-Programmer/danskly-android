@@ -166,12 +166,8 @@ private fun WordLevelPlan(plan: LevelPlan) {
     }
 }
 
-/** «сьогодні», «завтра» or «24 грудня». */
-private fun dayText(day: LocalDate, today: LocalDate): String = when {
-    !day.isAfter(today) -> "сьогодні"
-    day == today.plusDays(1) -> "завтра"
-    else -> TextTools.dayAndMonth(day)
-}
+/** «завтра» or «24 грудня» (a level counted today comes no sooner than tomorrow). */
+private fun dayText(day: LocalDate, today: LocalDate): String = if (day == today.plusDays(1)) "завтра" else TextTools.dayAndMonth(day)
 
 @Composable
 private fun FormTable(rows: List<FormRow>) {

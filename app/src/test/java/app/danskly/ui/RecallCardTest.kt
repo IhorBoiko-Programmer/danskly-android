@@ -131,4 +131,18 @@ class RecallCardTest : UiTest() {
         assertFalse(exists("відкриється завтра", substring = true))
         assertFalse(has("counted-today"))
     }
+
+    @Test
+    fun aLevelCountedTodayAfterAWaitSaysTheDateOfTheNext() {
+        val clock = app.danskly.core.time.FixedClock(20_000 * app.danskly.core.time.FixedClock.DAY_MILLIS)
+        val g = testGraph(clock = clock)
+        val hus = g.repository.findWord("hus")!!
+        g.repository.grade(hus, true)
+        clock.advanceDays(1)
+        g.repository.grade(hus, true)
+        launch(Route.WordDetails("hus"), g)
+        assertEquals(listOf("Запам’ятовується"), texts("level-name"))
+        val date = app.danskly.core.text.TextTools.dayAndMonth(clock.today().plusDays(3))
+        assertEquals(listOf("Сьогодні вже зараховано. Наступний етап відкриється $date."), texts("counted-today"))
+    }
 }
