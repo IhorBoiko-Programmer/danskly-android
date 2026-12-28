@@ -281,6 +281,8 @@ class CardsScreenTest : UiTest() {
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
         // The Danish word can't be heard before the card is turned.
         assertTrue(has("speak-hidden"))
+        tag("speak-hidden").performClick()
+        assertTrue(speaker.spoken.isEmpty())
         clickTag("flip-card")
         assertTrue(has("speak-shown"))
         // The own word has no example yet: one is made at once, with no button, and shown on the card.
