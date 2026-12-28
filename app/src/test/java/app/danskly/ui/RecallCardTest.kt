@@ -101,8 +101,18 @@ class RecallCardTest : UiTest() {
     fun cardsCanBeTurnedOverInstead() {
         val g = testGraph(recallCards = true)
         launch(Route.Cards("Подорожі"), g)
+        compose.waitForIdle()
+        val asked = g.openCards.getValue("Подорожі").first
         clickTag("mode:flip")
+        compose.waitForIdle()
+        // Another word the other way, so the one just seen cannot be peeked at.
+        assertTrue(g.openCards.getValue("Подорожі").first != asked)
         assertFalse(g.repository.progress.value.settings.recallCards)
+        // The same way again changes nothing.
+        val shown = g.openCards.getValue("Подорожі").first
+        clickTag("mode:flip")
+        compose.waitForIdle()
+        assertEquals(shown, g.openCards.getValue("Подорожі").first)
         assertTrue(has("flip-card"))
         assertFalse(has("recall-card"))
         clickTag("mode:write")

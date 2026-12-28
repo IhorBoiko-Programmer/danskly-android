@@ -324,7 +324,7 @@ class ReviewScreenTest : UiTest() {
         // Not «0 з …» with other words: the 4th word of the same list is next.
         assertTrue(exists("3 з 10", substring = true))
         assertEquals(first, graph.repository.todaysReview())
-        assertTrue(exists(first[3].display))
+        assertTrue(exists(first[3].ukrainian))
     }
 
     @Test
@@ -342,6 +342,8 @@ class ReviewScreenTest : UiTest() {
         val w = g.repository.findWord("bog")!!
         g.repository.grade(w, false)
         launch(Route.Review, g)
+        assertTrue(speaker.spoken.isEmpty())
+        clickTag("flip-card")
         assertTrue(speaker.spoken.isNotEmpty())
         assertFalse(exists("0 з 11 · нове слово"))
     }

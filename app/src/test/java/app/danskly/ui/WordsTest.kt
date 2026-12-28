@@ -275,11 +275,14 @@ class CardsScreenTest : UiTest() {
     @Test
     fun flipGradeSpeakAndExample() {
         launch(own, ownWord())
-        assertTrue(exists("торкнись, щоб побачити переклад"))
+        assertTrue(exists("торкнись, щоб побачити данською"))
         // The learner's own word has no level pill.
         assertFalse(has("level:1") || has("level:2") || has("level:3"))
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
+        // The Danish word can't be heard before the card is turned.
+        assertTrue(has("speak-hidden"))
         clickTag("flip-card")
+        assertTrue(has("speak-shown"))
         // The own word has no example yet: one is made at once, with no button, and shown on the card.
         assertFalse(exists("Показати приклад"))
         assertTrue(exists("Jeg læser en bog."))
@@ -325,8 +328,8 @@ class CardsScreenTest : UiTest() {
         compose.mainClock.advanceTimeByFrame()
         // On the very first frame of the new word: its front, never a glimpse of its back.
         val next = graph.repository.wordsIn("Подорожі").first { it.danish == graph.openCards.getValue("Подорожі").first }
-        assertTrue(exists("торкнись, щоб побачити переклад"))
-        assertFalse(exists(next.ukrainian))
+        assertTrue(exists("торкнись, щоб побачити данською"))
+        assertFalse(exists(next.display))
         compose.mainClock.autoAdvance = true
     }
 
@@ -414,6 +417,11 @@ class CardsScreenTest : UiTest() {
     @Test
     fun autoSpeakToggle() {
         launch(Route.Cards(null))
+        // The front asks in Ukrainian: nothing is said until the card is turned.
+        click("Автоозвучення", substring = true)
+        assertTrue(speaker.spoken.isEmpty())
+        click("Автоозвучення", substring = true)
+        clickTag("flip-card")
         click("Автоозвучення", substring = true)
         assertTrue(graph.repository.progress.value.settings.autoSpeak)
         assertTrue(speaker.spoken.isNotEmpty())

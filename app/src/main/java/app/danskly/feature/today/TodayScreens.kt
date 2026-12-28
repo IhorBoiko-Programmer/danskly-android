@@ -26,8 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontStyle
@@ -173,7 +177,8 @@ fun ReviewScreen(graph: AppGraph) {
             PrimaryButton("Зробити вправу дня", Modifier.fillMaxWidth()) { graph.navigator.open(Route.Exercise(ExerciseType.MIX)) }
             return@ScreenColumn
         }
-        if (autoSpeak && !flipped) LaunchedEffect(word, done) { speaker.speak(word.display) }
+        // The card asks in Ukrainian, so the Danish word is said only once it is turned over.
+        if (autoSpeak && flipped) LaunchedEffect(word, done) { speaker.speak(word.display) }
         ProgressLine(done / total.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
         Subtitle("$done з $total" + if (word.danish !in repo.progress.value.cards) " · нове слово" else "", Modifier.padding(top = 6.dp), center = true)
         val example = repo.content.details[word.danish]?.examples?.firstOrNull()
@@ -188,7 +193,7 @@ fun ReviewScreen(graph: AppGraph) {
             return@ScreenColumn
         }
         FlipCard(word, flipped, example) { flipped = !flipped }
-        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
+        HiddenUntil(flipped, Modifier.padding(vertical = 12.dp)) { SpeakPair(word.display, big = true) }
         if (flipped) {
             SecondaryButton("Усі форми й приклади ›", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }
@@ -213,7 +218,28 @@ fun ReviewScreen(graph: AppGraph) {
 }
 
 /**
- * Danish on the front, translation on the back; it turns over like a real card.
+ * Keeps its place but shows (and can be pressed or read out) only once [shown]: the buttons that say the Danish
+ * word wait until the card is turned, so nothing below the card moves.
+ */
+@Composable
+fun HiddenUntil(shown: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+    Box(
+        modifier
+            .testTag(if (shown) "speak-shown" else "speak-hidden")
+            .fillMaxWidth()
+            .alpha(if (shown) 1f else 0f)
+            .then(if (shown) Modifier else Modifier.clearAndSetSemantics {}.pointerInput(Unit) { blockTouches() }),
+        contentAlignment = Alignment.Center,
+    ) { content() }
+}
+
+private suspend fun PointerInputScope.blockTouches() = awaitPointerEventScope {
+    while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+}
+
+/**
+ * Ukrainian on the front, the Danish word on the back (the same way round as writing it, so neither way
+ * gives the answer away); it turns over like a real card.
  * The card has the colour of the word's topic group: lighter on the front, deeper on the back.
  */
 @Composable
@@ -252,9 +278,9 @@ fun FlipCard(word: Word, flipped: Boolean, example: LabeledExample? = null, onFl
             // The word's level (A1–A2, A2–B1, B2+) above it; the learner's own words once it is known.
             if (word.hasLevel) Box(Modifier.padding(bottom = 12.dp)) { app.danskly.feature.words.LevelPill(word.level) }
             // A long phrase gets a smaller size, so it fits on two lines instead of four.
-            val size = if (word.display.length > LONG_PHRASE) 28 else 36
-            Text(word.display, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
-            Text("торкнись, щоб побачити переклад", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+            val size = if (word.ukrainian.length > LONG_PHRASE) 28 else 34
+            Text(word.ukrainian, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
+            Text("торкнись, щоб побачити данською", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         }
         // The back is mirrored once more, so its text reads normally.
         CardSide(
@@ -264,8 +290,9 @@ fun FlipCard(word: Word, flipped: Boolean, example: LabeledExample? = null, onFl
                 alpha = if (turn.value > HALF_TURN / 2) 1f else 0f
             },
         ) {
-            Text(word.ukrainian, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, color = p.ink, textAlign = TextAlign.Center)
-            Text(word.topic, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+            val size = if (word.display.length > LONG_PHRASE) 28 else 34
+            Text(word.display, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, color = p.ink, textAlign = TextAlign.Center)
+            Text(word.ukrainian, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
             example?.let {
                 Text(it.danish, color = p.ink, fontSize = 15.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("card-example"))
                 Text(it.ukrainian, color = p.muted, fontSize = 13.sp, textAlign = TextAlign.Center)

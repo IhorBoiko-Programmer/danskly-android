@@ -97,6 +97,7 @@ import app.danskly.core.model.Topic
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
 import app.danskly.feature.today.FlipCard
+import app.danskly.feature.today.HiddenUntil
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Chip
 import app.danskly.ui.components.DanishLine
@@ -695,8 +696,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     var loadingExample by remember { mutableStateOf(false) }
     val auto = progress.settings.autoSpeak
 
-    // Said aloud when a card shows, unless the card asks for the word: then only after the answer.
-    if (auto && !flipped && !progress.settings.recallCards) LaunchedEffect(word) { speaker.speak(word.display) }
+    // Said aloud once the card is turned over (its front asks in Ukrainian); when writing, after the answer.
+    if (auto && flipped && !progress.settings.recallCards) LaunchedEffect(word) { speaker.speak(word.display) }
 
     // Every word here learned: a small note pops up at the bottom, like the one for the daily goal — on opening
     // such a topic and the moment the last word is learned.
@@ -714,8 +715,12 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             // Beside it, a small button deals the cards in a random order.
             Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 CardMode(recall, Modifier.weight(1f)) { write ->
-                    repo.updateSettings { it.copy(recallCards = write) }
-                    flipped = false
+                    // A new word with the new way, so the answer seen the other way cannot be used.
+                    if (write != recall) {
+                        repo.updateSettings { it.copy(recallCards = write) }
+                        word = pick(word)
+                        flipped = false
+                    }
                 }
                 ShuffleButton(progress.settings.shuffleCards) { repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) } }
             }
@@ -742,14 +747,14 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                     }
                 }
                 FlipCard(word, flipped, cardExample) { flipped = !flipped }
-                Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
+                HiddenUntil(flipped, Modifier.padding(top = 12.dp)) { SpeakPair(word.display, big = true) }
             }
             if (!recall) {
                 // Speaking the word first only makes sense when the card is turned over, not when it is asked.
                 Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
                     Chip("Автоозвучення", selected = auto) {
                         repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
-                        if (!auto) speaker.speak(word.display)
+                        if (!auto && flipped) speaker.speak(word.display)
                     }
                 }
                 if (flipped) {
