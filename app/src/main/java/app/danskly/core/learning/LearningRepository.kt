@@ -153,7 +153,9 @@ class LearningRepository(
 
     /** A word of the learner's level for today; a different one every day. */
     fun wordOfDay(): Word {
-        val pool = content.words.filter { it.level == level.number && it.danish !in current.removedWords }.ifEmpty { content.words }
+        // A word worth a day: not a pronoun, preposition, particle or interjection like «hov».
+        val little = content.topics.filter { it.group == LITTLE_WORDS }.map { it.name }.toSet()
+        val pool = content.words.filter { it.level == level.number && it.danish !in current.removedWords && it.topic !in little }.ifEmpty { content.words }
         return pool[Math.floorMod(clock.today().toEpochDay() * WORD_OF_DAY_STEP, pool.size.toLong()).toInt()]
     }
 
@@ -618,6 +620,8 @@ class LearningRepository(
         const val WEEK = 7
         /** Jumps through the list, so consecutive days show words from different topics. */
         private const val WORD_OF_DAY_STEP = 37L
+        /** The group of little words, never a word of the day. */
+        const val LITTLE_WORDS = "Службові слова"
         const val DAY_MILLIS = 86_400_000L
         /** After how many days a kept mistake comes back: first, after one right answer, after two. */
         val REVIEW_DAYS = listOf(1L, 3L, 7L)

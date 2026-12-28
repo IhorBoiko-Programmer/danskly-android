@@ -6,6 +6,7 @@ import app.danskly.core.progress.InMemoryProgressStore
 import app.danskly.core.progress.ProgressCodec
 import app.danskly.core.time.FixedClock
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -80,6 +81,13 @@ class StatsAndSearchTest {
         assertEquals(repo.level.number, first.level)
         clock.advanceDays(1)
         assertTrue(repo.wordOfDay() != first)
+        // Never a little word like «hov», «her» or «jeg», whatever the day.
+        val little = repo.content.topics.filter { it.group == LearningRepository.LITTLE_WORDS }.map { it.name }.toSet()
+        assertTrue(little.contains("Частки й вигуки"))
+        repeat(60) {
+            clock.advanceDays(1)
+            assertFalse(repo.wordOfDay().topic in little)
+        }
         val onlyTwo = TestContent.content.copy(words = TestContent.content.words.filter { it.level == 2 })
         val other = LearningRepository(onlyTwo, InMemoryProgressStore(), clock)
         other.updateSettings { it.copy(level = app.danskly.core.model.Level.BEGINNER) }
