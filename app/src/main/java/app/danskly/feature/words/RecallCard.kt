@@ -59,6 +59,7 @@ import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.text.TextTools
 import app.danskly.feature.speaking.NO_RECOGNIZER
+import app.danskly.feature.speaking.UKRAINIAN
 import app.danskly.feature.speaking.recognizeIntent
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.Note
@@ -76,6 +77,17 @@ private fun recallQuestion(word: Word, form: String?) = TypingQuestion(
     alternatives = listOfNotNull(word.verbBase, form),
     speak = word.display,
     word = word,
+)
+
+/** The other way round: the Danish word is shown, any of its meanings is right. */
+private fun meaningQuestion(word: Word) = TypingQuestion(
+    tag = "",
+    prompt = word.display,
+    hint = null,
+    accepted = listOf(word.ukrainian) + TextTools.meaningList(word.ukrainian),
+    alternatives = emptyList(),
+    speak = word.display,
+    word = null,
 )
 
 /** The small line under the translation: what kind of word to give. */
@@ -100,14 +112,14 @@ private val RECALLS = listOf(Recall.HARD to "Важко", Recall.GOOD to "Доб
  * answer is shown and the word stays in today's cards. [onAnswer] gets the result once the learner moves on.
  */
 @Composable
-internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, onAnswer: (Recall) -> Unit) {
+internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, fromDanish: Boolean, onAnswer: (Recall) -> Unit) {
     val p = LocalPalette.current
     val speaker = LocalSpeaker.current
     val repo = graph.repository
     // A word added from a text is asked in its sentence there, with a gap.
     val context = remember(word) { repo.progress.value.contexts[word.danish] }
-    val cloze = remember(context) { context?.let { TextTools.gap(it) } }
-    val question = remember(word) { recallQuestion(word, cloze?.second) }
+    val cloze = remember(context, fromDanish) { context?.takeIf { !fromDanish }?.let { TextTools.gap(it) } }
+    val question = remember(word, fromDanish) { if (fromDanish) meaningQuestion(word) else recallQuestion(word, cloze?.second) }
     var typed by remember(word) { mutableStateOf(TextFieldValue("")) }
     var verdict by remember(word) { mutableStateOf<Verdict?>(null) }
     var listening by remember(word) { mutableStateOf(false) }
@@ -146,7 +158,7 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
         if (shown == null) {
             if (word.hasLevel) Box(Modifier.padding(bottom = 12.dp)) { LevelPill(word.level) }
             Text(
-                word.ukrainian,
+                question.prompt,
                 fontSize = 32.sp,
                 lineHeight = 40.sp,
                 fontWeight = FontWeight.Bold,
@@ -154,7 +166,12 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 6.dp).testTag("recall-prompt"),
             )
-            recallHint(word)?.let { Text(it, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp)) }
+            // Danish shown: it can be heard at once; Ukrainian shown: what kind of Danish word to give.
+            if (fromDanish) {
+                Row(Modifier.padding(top = 12.dp)) { SpeakPair(word.display) }
+            } else {
+                recallHint(word)?.let { Text(it, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp)) }
+            }
             cloze?.let { (sentence, _) ->
                 Text(sentence, color = p.ink, fontSize = 16.sp, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp).testTag("recall-cloze"))
             }
@@ -188,7 +205,7 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
                 value = typed,
                 onValueChange = { typed = it },
                 singleLine = true,
-                placeholder = { Text("Напиши данською", color = p.muted) },
+                placeholder = { Text(if (fromDanish) "Напиши українською" else "Напиши данською", color = p.muted) },
                 trailingIcon = {
                     // Or say it: the phone's speech recognition fills the answer in.
                     IconButton(
@@ -196,7 +213,7 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
                             note = null
                             listening = true
                             try {
-                                listen.launch(recognizeIntent("Скажи слово данською"))
+                                listen.launch(if (fromDanish) recognizeIntent("Скажи українською", UKRAINIAN) else recognizeIntent("Скажи слово данською"))
                             } catch (e: ActivityNotFoundException) {
                                 listening = false
                                 note = NO_RECOGNIZER
@@ -218,7 +235,7 @@ internal fun RecallCard(graph: AppGraph, word: Word, example: LabeledExample?, o
                     Modifier
                         .padding(top = 14.dp)
                         .clip(RoundedCornerShape(50))
-                        .clickable(role = Role.Button) { verdict = Verdict(false, word.display) }
+                        .clickable(role = Role.Button) { verdict = Verdict(false, question.accepted.first()) }
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                         .testTag("recall-reveal"),
                     color = p.muted,

@@ -12,6 +12,13 @@ class TextToolsTest {
     }
 
     @Test
+    fun meaningsComeApartAndApostrophesMatch() {
+        assertEquals(listOf("ой", "гей"), TextTools.meaningList("ой, гей (вигук)"))
+        assertEquals(TextTools.normalize("пам'ять"), TextTools.normalize("пам’ять"))
+        assertEquals(TextTools.normalize("пам'ять"), TextTools.normalize("памʼять"))
+    }
+
+    @Test
     fun theSentenceAWordWasMetInIsFoundAndCanBeAskedWithAGap() {
         val text = "Hej Anna.\nVi bor i Aarhus. Min nabo er en god beboer! Han går hjem."
         assertEquals("Min nabo er en god *beboer*!", TextTools.sentenceWith(text, "beboer"))

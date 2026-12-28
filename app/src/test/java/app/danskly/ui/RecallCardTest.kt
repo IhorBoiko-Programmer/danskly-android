@@ -155,4 +155,58 @@ class RecallCardTest : UiTest() {
         val date = app.danskly.core.text.TextTools.dayAndMonth(clock.today().plusDays(3))
         assertEquals(listOf("Сьогодні вже зараховано. Наступний етап відкриється $date."), texts("counted-today"))
     }
+
+    @Test
+    fun cardsCanAskTheOtherWayFromDanish() {
+        val g = testGraph(recallCards = true)
+        launch(Route.Cards("Подорожі"), g)
+        compose.waitForIdle()
+        val asked = g.openCards.getValue("Подорожі").first
+        assertTrue(exists("Українська"))
+        clickTag("direction")
+        compose.waitForIdle()
+        assertTrue(g.repository.progress.value.settings.cardsFromDanish)
+        // A new word, shown in Danish (and it can be heard); any one of its meanings is right.
+        val word = g.repository.wordsIn("Подорожі").first { it.danish == g.openCards.getValue("Подорожі").first }
+        assertTrue(word.danish != asked)
+        assertEquals(listOf(word.display), texts("recall-prompt"))
+        assertTrue(exists("Напиши українською"))
+        tag("recall-input").performTextInput(app.danskly.core.text.TextTools.meaningList(word.ukrainian).last())
+        clickTag("recall-check")
+        assertEquals(listOf("Правильно"), texts("recall-verdict"))
+        clickTag("recall:GOOD")
+        // Said in Ukrainian; «Не пам’ятаю» shows the whole translation.
+        activityResults.result = heard("щось зовсім інше")
+        clickTag("recall-speak")
+        assertEquals(listOf("Правильна відповідь"), texts("recall-verdict"))
+        clickTag("recall-next")
+        clickTag("recall-reveal")
+        assertEquals(listOf("Правильна відповідь"), texts("recall-verdict"))
+        // Turned cards go the same way: Danish on the front, heard at once.
+        clickTag("mode:flip")
+        val shown = g.repository.wordsIn("Подорожі").first { it.danish == g.openCards.getValue("Подорожі").first }
+        assertTrue(exists(shown.display))
+        assertTrue(exists("торкнись, щоб побачити переклад"))
+        assertTrue(has("speak-shown"))
+        click("Автоозвучення")
+        assertTrue(speaker.spoken.isNotEmpty())
+        clickTag("flip-card")
+        assertTrue(exists(shown.ukrainian))
+        // And back to Ukrainian first.
+        clickTag("direction")
+        assertFalse(g.repository.progress.value.settings.cardsFromDanish)
+        assertTrue(exists("торкнись, щоб побачити данською"))
+    }
+
+    @Test
+    fun theDailyReviewAsksTheChosenWayToo() {
+        val g = testGraph()
+        g.repository.updateSettings { it.copy(cardsFromDanish = true, autoSpeak = true) }
+        launch(Route.Review, g)
+        val first = g.repository.todaysReview().first()
+        assertTrue(exists(first.display))
+        assertTrue(speaker.spoken.isNotEmpty())
+        clickTag("flip-card")
+        assertTrue(exists(first.ukrainian))
+    }
 }

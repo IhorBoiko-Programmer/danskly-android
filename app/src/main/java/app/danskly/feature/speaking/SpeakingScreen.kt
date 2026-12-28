@@ -118,10 +118,10 @@ fun SpeakingScreen(graph: AppGraph) {
 }
 
 /** Asks the phone's speech recognition to listen for Danish. */
-fun recognizeIntent(prompt: String): Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+fun recognizeIntent(prompt: String, language: String = DANISH): Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
     .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-    .putExtra(RecognizerIntent.EXTRA_LANGUAGE, DANISH)
-    .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, DANISH)
+    .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+    .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
     .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, MAX_GUESSES)
     .putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
 
@@ -133,5 +133,6 @@ fun feedback(c: SpeakingCheck): String = when {
 }
 
 const val DANISH = "da-DK"
+const val UKRAINIAN = "uk-UA"
 private const val MAX_GUESSES = 5
 const val NO_RECOGNIZER = "На телефоні немає розпізнавання мовлення. Встанови або увімкни застосунок Google, щоб тренувати вимову вголос."

@@ -60,6 +60,8 @@ data class Settings(
     val newWordsPerDay: Int = 10,
     /** Cards ask for the word (typed or said) instead of being turned over and rated «Знаю» / «Не знаю». */
     val recallCards: Boolean = true,
+    /** Cards show the Danish word and ask for its meaning, instead of the other way round. */
+    val cardsFromDanish: Boolean = false,
     /** Cards in a random order (still each word once per round) instead of the list's order. */
     val shuffleCards: Boolean = false,
 ) {

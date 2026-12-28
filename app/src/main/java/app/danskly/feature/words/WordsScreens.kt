@@ -255,6 +255,27 @@ private fun CardMode(write: Boolean, modifier: Modifier, onChange: (Boolean) -> 
     }
 }
 
+/** «Українська → Данська» under the mode switch; a tap turns the cards the other way. */
+@Composable
+private fun Direction(fromDanish: Boolean, onSwap: () -> Unit) {
+    val p = LocalPalette.current
+    val (from, to) = if (fromDanish) "Данська" to "Українська" else "Українська" to "Данська"
+    Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(50))
+                .clickable(onClickLabel = "Змінити напрямок", role = Role.Button, onClick = onSwap)
+                .padding(horizontal = 14.dp, vertical = 6.dp)
+                .testTag("direction"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(from, color = p.ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text("  ⇄  ", color = p.accent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(to, color = p.ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
 /** A round button with two crossing arrows: cards in a random order, lit while on. */
 @Composable
 private fun ShuffleButton(on: Boolean, onClick: () -> Unit) {
@@ -697,7 +718,8 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val auto = progress.settings.autoSpeak
 
     // Said aloud once the card is turned over (its front asks in Ukrainian); when writing, after the answer.
-    if (auto && flipped && !progress.settings.recallCards) LaunchedEffect(word) { speaker.speak(word.display) }
+    val fromDanish = progress.settings.cardsFromDanish
+    if (auto && (flipped || fromDanish) && !progress.settings.recallCards) LaunchedEffect(word) { speaker.speak(word.display) }
 
     // Every word here learned: a small note pops up at the bottom, like the one for the daily goal — on opening
     // such a topic and the moment the last word is learned.
@@ -713,7 +735,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             val recall = progress.settings.recallCards
             // How to learn: write the word, or turn the card over and say whether it was known.
             // Beside it, a small button deals the cards in a random order.
-            Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 CardMode(recall, Modifier.weight(1f)) { write ->
                     // A new word with the new way, so the answer seen the other way cannot be used.
                     if (write != recall) {
@@ -724,9 +746,15 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 }
                 ShuffleButton(progress.settings.shuffleCards) { repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) } }
             }
+            // Which way the cards ask; a new word with the new way, as with the mode.
+            Direction(fromDanish) {
+                repo.updateSettings { it.copy(cardsFromDanish = !it.cardsFromDanish) }
+                word = pick(word)
+                flipped = false
+            }
             if (recall) {
                 // The card asks for the word; once answered, it moves on to the next one.
-                RecallCard(graph, word, cardExample) { answer ->
+                RecallCard(graph, word, cardExample, fromDanish) { answer ->
                     repo.grade(word, answer)
                     word = pick(word)
                 }
@@ -746,15 +774,15 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                         }
                     }
                 }
-                FlipCard(word, flipped, cardExample) { flipped = !flipped }
-                HiddenUntil(flipped, Modifier.padding(top = 12.dp)) { SpeakPair(word.display, big = true) }
+                FlipCard(word, flipped, cardExample, fromDanish) { flipped = !flipped }
+                HiddenUntil(flipped || fromDanish, Modifier.padding(top = 12.dp)) { SpeakPair(word.display, big = true) }
             }
             if (!recall) {
                 // Speaking the word first only makes sense when the card is turned over, not when it is asked.
                 Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
                     Chip("Автоозвучення", selected = auto) {
                         repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
-                        if (!auto && flipped) speaker.speak(word.display)
+                        if (!auto && (flipped || fromDanish)) speaker.speak(word.display)
                     }
                 }
                 if (flipped) {

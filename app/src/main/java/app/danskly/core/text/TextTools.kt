@@ -39,7 +39,11 @@ object TextTools {
 
     /** Lower-cases and removes punctuation and extra spaces, for comparing typed answers. */
     fun normalize(text: String): String =
-        text.lowercase().replace(punctuation, "").replace(spaces, " ").trim()
+        text.lowercase().replace('’', '\'').replace('ʼ', '\'').replace(punctuation, "").replace(spaces, " ").trim()
+
+    /** Each meaning of a translation on its own, for an answer in Ukrainian: «ой, гей (вигук)» → «ой», «гей». */
+    fun meaningList(ukrainian: String): List<String> =
+        ukrainian.split(',', ';').map { it.replace(Regex("\\(.*?\\)"), "").trim() }.filter { it.isNotEmpty() }
 
     /** Edit distance between two strings (insertions, deletions and substitutions all cost 1). */
     fun levenshtein(a: String, b: String): Int {
