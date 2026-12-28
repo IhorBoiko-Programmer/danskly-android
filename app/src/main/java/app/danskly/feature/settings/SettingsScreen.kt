@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.Role as SemanticsRole
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -218,10 +219,34 @@ fun SettingsScreen(graph: AppGraph) {
         Note("☁️ Прогрес сам зберігається в Google-акаунті телефона й повертається на новому телефоні, якщо в Android увімкнено резервне копіювання.", Modifier.padding(bottom = 8.dp).testTag("auto-backup"))
         // How many new words each day's plan brings; the rest wait, so reviews never pile up.
         Glass(Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("new-words-per-day"), padding = 16.dp) {
-            Text("Нових слів на день", color = p.ink, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Нових слів на день", Modifier.fillMaxWidth(), color = p.ink, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, textAlign = TextAlign.Center)
+            // Four equal parts of one track, the chosen one filled with the accent.
+            Row(
+                Modifier
+                    .padding(top = 14.dp)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(50))
+                    .background(p.glass)
+                    .border(1.dp, p.line, RoundedCornerShape(50))
+                    .padding(4.dp),
+            ) {
                 LearningRepository.NEW_WORDS_CHOICES.forEach { n ->
-                    Chip("$n", selected = s.newWordsPerDay == n, modifier = Modifier.testTag("new-words:$n")) { repo.setNewWordsPerDay(n) }
+                    val on = s.newWordsPerDay == n
+                    Text(
+                        "$n",
+                        Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(50))
+                            .background(if (on) p.accent else Color.Transparent)
+                            .clickable(role = SemanticsRole.Tab) { repo.setNewWordsPerDay(n) }
+                            .semantics { selected = on }
+                            .padding(vertical = 10.dp)
+                            .testTag("new-words:$n"),
+                        color = if (on) Color.White else p.muted,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
         }
