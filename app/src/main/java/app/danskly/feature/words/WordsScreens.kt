@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,7 +52,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -217,13 +220,11 @@ internal fun LevelPill(level: Int) {
 
 /** Two ways to learn with cards, side by side: «Писати» or «Відкривати». */
 @Composable
-private fun CardMode(write: Boolean, onChange: (Boolean) -> Unit) {
+private fun CardMode(write: Boolean, modifier: Modifier, onChange: (Boolean) -> Unit) {
     val p = LocalPalette.current
     val haptic = LocalHapticFeedback.current
     Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(bottom = 14.dp)
+        modifier
             .clip(RoundedCornerShape(50))
             .background(p.glass)
             .border(1.dp, p.line, RoundedCornerShape(50))
@@ -252,6 +253,46 @@ private fun CardMode(write: Boolean, onChange: (Boolean) -> Unit) {
         }
     }
 }
+
+/** A round button with two crossing arrows: cards in a random order, lit while on. */
+@Composable
+private fun ShuffleButton(on: Boolean, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    val haptic = LocalHapticFeedback.current
+    val tint = if (on) p.accent else p.muted
+    Box(
+        Modifier
+            .padding(start = 10.dp)
+            .size(48.dp)
+            .clip(CircleShape)
+            .background(if (on) p.accent.copy(alpha = PILL_FILL) else p.glass)
+            .border(1.dp, if (on) p.accent else p.line, CircleShape)
+            .clickable(role = Role.Switch) {
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                onClick()
+            }
+            .semantics {
+                contentDescription = "Вперемішку"
+                selected = on
+            }
+            .testTag("shuffle"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.size(20.dp)) {
+            val w = size.width
+            val sw = w * SHUFFLE_STROKE
+            fun arrow(from: Offset, to: Offset) {
+                drawLine(tint, from, to, strokeWidth = sw, cap = StrokeCap.Round)
+                drawLine(tint, to, Offset(to.x - w * 0.2f, to.y), strokeWidth = sw, cap = StrokeCap.Round)
+                drawLine(tint, to, Offset(to.x, to.y + if (to.y < from.y) w * 0.2f else -w * 0.2f), strokeWidth = sw, cap = StrokeCap.Round)
+            }
+            arrow(Offset(w * 0.1f, w * 0.85f), Offset(w * 0.88f, w * 0.12f))
+            arrow(Offset(w * 0.1f, w * 0.15f), Offset(w * 0.88f, w * 0.88f))
+        }
+    }
+}
+
+private const val SHUFFLE_STROKE = 0.1f
 
 /** «ТОП-100» / «ТОП-1000» as a quiet pill in the theme's colour, beside the level. */
 @Composable
@@ -631,7 +672,6 @@ private fun DeleteButton(word: Word, onClick: () -> Unit) {
 }
 
 /** Flash cards: words the learner knows less often come up more often. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CardsScreen(graph: AppGraph, topic: String?) {
     val repo = graph.repository
@@ -671,9 +711,13 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 ?: progress.exampleSentences[word.danish]?.let { LabeledExample("", it.danish, it.ukrainian) }
             val recall = progress.settings.recallCards
             // How to learn: write the word, or turn the card over and say whether it was known.
-            CardMode(recall) { write ->
-                repo.updateSettings { it.copy(recallCards = write) }
-                flipped = false
+            // Beside it, a small button deals the cards in a random order.
+            Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                CardMode(recall, Modifier.weight(1f)) { write ->
+                    repo.updateSettings { it.copy(recallCards = write) }
+                    flipped = false
+                }
+                ShuffleButton(progress.settings.shuffleCards) { repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) } }
             }
             if (recall) {
                 // The card asks for the word; once answered, it moves on to the next one.
@@ -700,23 +744,14 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 FlipCard(word, flipped, cardExample) { flipped = !flipped }
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.Center) { SpeakPair(word.display, big = true) }
             }
-            FlowRow(
-                Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            if (!recall) {
                 // Speaking the word first only makes sense when the card is turned over, not when it is asked.
-                if (!recall) {
+                Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
                     Chip("Автоозвучення", selected = auto) {
                         repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                         if (!auto) speaker.speak(word.display)
                     }
                 }
-                Chip("Вперемішку", selected = progress.settings.shuffleCards, modifier = Modifier.testTag("shuffle")) {
-                    repo.updateSettings { it.copy(shuffleCards = !it.shuffleCards) }
-                }
-            }
-            if (!recall) {
                 if (flipped) {
                     if (loadingExample) Thinking("Складаю приклад")
                     exampleError?.let { Note(it) }
