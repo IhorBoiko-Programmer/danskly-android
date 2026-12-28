@@ -144,12 +144,6 @@ private fun WordLevelPlan(plan: LevelPlan) {
         (1..WordLevels.MAX).forEach { level ->
             val has = level <= plan.box
             val next = level == plan.box + 1
-            val line = when {
-                has -> "Досягнуто"
-                next && plan.nextDay == null -> "Після першої правильної відповіді"
-                next -> "Відкриється ${dayText(plan.nextDay!!, plan.today)}"
-                else -> "Ще через " + plural(LevelPlan.GAPS[level - 1], "день", "дні", "днів") + " після попереднього"
-            }
             Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier
@@ -158,10 +152,7 @@ private fun WordLevelPlan(plan: LevelPlan) {
                         .background(if (has) p.accent else Color.Transparent)
                         .border(2.dp, if (has || next) p.accent else p.line, CircleShape),
                 )
-                Column(Modifier.padding(start = 12.dp)) {
-                    Text(WordLevels.NAMES[level], color = if (has || next) p.ink else p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Text(line, color = p.muted, fontSize = 13.sp)
-                }
+                Text(WordLevels.NAMES[level], Modifier.padding(start = 12.dp), color = if (has || next) p.ink else p.muted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         if (plan.countedToday) {

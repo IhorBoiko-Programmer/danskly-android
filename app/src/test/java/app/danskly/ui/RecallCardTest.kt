@@ -116,19 +116,19 @@ class RecallCardTest : UiTest() {
         val bog = g.repository.findWord("bog")!!
         launch(Route.WordDetails("bog"), g)
         assertEquals(listOf("Нове"), texts("level-name"))
-        assertTrue(exists("Після першої правильної відповіді"))
-        assertTrue(exists("Ще через 3 дні після попереднього"))
+        // Just the names of the stages.
+        assertTrue(exists("Знайоме"))
+        assertTrue(exists("Вивчене"))
+        assertFalse(exists("після попереднього", substring = true))
         compose.runOnUiThread { g.repository.grade(bog, true) }
         compose.waitForIdle()
         // Counted today: the next level tomorrow at the earliest.
         assertEquals(listOf("Знайоме"), texts("level-name"))
-        assertTrue(exists("Досягнуто"))
-        assertTrue(exists("Відкриється завтра"))
+        assertTrue(exists("відкриється завтра", substring = true))
         assertTrue(has("counted-today"))
         compose.runOnUiThread { g.repository.know(listOf(bog), box = 3, dueAt = g.repository.progress.value.cards.getValue("bog").dueAt + 2 * app.danskly.core.time.FixedClock.DAY_MILLIS) }
         compose.waitForIdle()
-        assertTrue(exists("Відкриється", substring = true))
-        assertFalse(exists("Відкриється завтра"))
+        assertFalse(exists("відкриється завтра", substring = true))
         assertFalse(has("counted-today"))
     }
 }
