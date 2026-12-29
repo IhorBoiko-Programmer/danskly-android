@@ -149,7 +149,8 @@ fun StatsScreen(graph: AppGraph) {
 
 /** True before the first card, answer, test or text. */
 private fun app.danskly.core.model.Progress.isFresh(): Boolean =
-    history.isEmpty() && cards.isEmpty() && quizTotal == 0 && skillLog.isEmpty() && readingScores.isEmpty()
+    listOf(cards, rules, ruleLog, skillLog, readingScores, history, mistakes, examBest, gameBest).all { it.isEmpty() } &&
+        quizTotal == 0 && blitzBest == 0 && bestStreak == 0
 
 /**
  * «Мої навички»: the six skills as bars from the recent answers in cards, exercises, tests and texts, an overall

@@ -287,7 +287,7 @@ class WritingScreensTest : UiTest() {
         launch(Route.Writing(1), testGraph(serverUrl = ""))
         click("Приклад відповіді")
         assertFalse(exists("Переклад"))
-        assertTrue(exists("Перевірка тексту запрацює", substring = true))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
     }
 
     @Test
@@ -364,7 +364,7 @@ class TutorScreenTest : UiTest() {
     @Test
     fun unconfiguredServerExplains() {
         launch(Route.Tutor, testGraph(serverUrl = ""))
-        assertTrue(exists("ШІ-тренер запрацює", substring = true))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
     }
 
     @Test
