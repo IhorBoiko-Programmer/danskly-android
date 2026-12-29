@@ -27,29 +27,29 @@ class StreakFreezeScreenTest : UiTest() {
     @Test
     fun aFreezeWillSaveTheStreakAndThenSaysItDid() {
         launch(Route.Today, weekThenSkip(1))
-        assertTrue(exists("🧊 Ти пропустив 1 дн. Виконай сьогодні всі завдання дня — і заморозка збереже серію."))
-        assertTrue(exists(" серія 7 дн. · 🧊 1"))
+        assertTrue(exists("Пропущено: 1 день. Виконай сьогодні всі завдання, і заморозка збереже серію."))
+        assertTrue(exists(" серія: 7 днів · заморозки: 1"))
         graph.repository.finishDay()
         compose.waitForIdle()
-        assertTrue(exists("🧊 Заморозка врятувала твою серію! Нова — за кожні 7 днів поспіль."))
-        assertTrue(exists(" серія 8 дн."))
+        assertTrue(exists("Заморозка зберегла твою серію. Нова з’являється за кожні 7 днів поспіль."))
+        assertTrue(exists(" серія: 8 днів"))
     }
 
     @Test
     fun aLostStreakIsNotShown() {
         launch(Route.Today, weekThenSkip(3))
         assertFalse(has("freeze-note"))
-        assertFalse(exists(" серія 7 дн.", substring = true))
+        assertFalse(exists(" серія: 7 днів", substring = true))
         graph.navigator.back()
         compose.waitForIdle()
-        assertFalse(exists(" серія 7 дн.", substring = true))
+        assertFalse(exists(" серія: 7 днів", substring = true))
     }
 
     @Test
     fun statsShowFreezesAndBadges() {
         launch(Route.Stats, weekThenSkip(0))
-        assertTrue(exists("🧊 Заморозки 1 з ${LearningRepository.MAX_FREEZES}", substring = true))
-        assertTrue(exists("🏆 рекорд 7 дн.", substring = true))
+        assertTrue(exists("Заморозки: 1 з ${LearningRepository.MAX_FREEZES}", substring = true))
+        assertTrue(exists("рекорд: 7 днів", substring = true))
         assertTrue(exists("Нагороди · 2 з 24"))
         assertTrue(has("badge:streak7"))
         assertTrue(exists("Тиждень поспіль"))

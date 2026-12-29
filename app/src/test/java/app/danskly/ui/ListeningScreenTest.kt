@@ -85,12 +85,12 @@ class ListeningScreenTest : UiTest() {
         activityResults.answer = { input -> heard((input as Intent).getStringExtra(RecognizerIntent.EXTRA_PROMPT)!!) }
         repeat(8) { i ->
             assertTrue(exists("${i + 1} з 8"))
-            click("🎤 Повторити")
+            click("Повторити")
             assertTrue(has("shadow-words"))
             assertTrue(exists("✓ Чудово! Зрозуміло все речення."))
             if (i == 0) {
                 // Trying again is practice: it does not count twice.
-                click("🎤 Ще раз")
+                click("Ще раз")
                 assertEquals(1, graph.repository.todayLog().actions)
             }
             click(if (i < 7) "Далі ›" else "Підсумок ›")
@@ -105,20 +105,20 @@ class ListeningScreenTest : UiTest() {
     fun shadowMistakesCancelAndNoRecognizer() {
         launch(Route.Shadow)
         activityResults.result = heard("noget helt andet")
-        click("🎤 Повторити")
+        click("Повторити")
         assertTrue(exists("Зрозуміло", substring = true))
         click("Далі ›")
         activityResults.result = heard("hej", code = Activity.RESULT_CANCELED)
-        click("🎤 Повторити")
+        click("Повторити")
         assertFalse(has("shadow-result"))
         activityResults.noApp = true
-        click("🎤 Повторити")
+        click("Повторити")
         assertTrue(exists(NO_RECOGNIZER))
         // While the recognizer is open, the screen shows that it listens.
         activityResults.noApp = false
         activityResults.hold = true
         activityResults.result = heard("x", code = Activity.RESULT_CANCELED)
-        click("🎤 Повторити")
+        click("Повторити")
         assertTrue(exists("Слухаю… повторюй данською"))
         activityResults.finish()
         compose.waitForIdle()
@@ -126,10 +126,10 @@ class ListeningScreenTest : UiTest() {
         repeat(6) {
             activityResults.noApp = false
             activityResults.result = heard("x")
-            click("🎤 Повторити")
+            click("Повторити")
             click(if (it < 6) "Далі ›" else "Підсумок ›")
         }
-        click("🎤 Повторити")
+        click("Повторити")
         click("Підсумок ›")
         assertTrue(exists("0 з 8"))
         assertTrue(exists("Слухай речення кілька разів", substring = true))

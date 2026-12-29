@@ -19,6 +19,7 @@ import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.exercise.ListSource
 import app.danskly.core.exercise.Question
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.text.TextTools
 import app.danskly.feature.exercises.ExerciseRun
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.EmptyState
@@ -79,7 +80,7 @@ fun MistakesScreen(graph: AppGraph) {
             // A row opens just that question; the dots show how far it has come (●●○ = two right answers).
             GroupedList(all.sortedBy { it.due }.take(SHOWN)) { m ->
                 val days = repo.daysUntil(m)
-                val whenText = if (days == 0L) "сьогодні" else "через $days дн."
+                val whenText = if (days == 0L) "сьогодні" else "через ${TextTools.days(days.toInt())}"
                 val dots = "●".repeat(m.step) + "○".repeat(LearningRepository.REVIEW_DAYS.size - m.step)
                 ListRow(R.drawable.ic_repeat, ExerciseSession.titleOf(m.question), "${m.question.tag} · $whenText · $dots", color) {
                     open = ExerciseSession(ExerciseType.MIX, ListSource(listOf(m.question)), 1)

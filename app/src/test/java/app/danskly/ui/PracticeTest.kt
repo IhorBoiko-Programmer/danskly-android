@@ -66,7 +66,7 @@ class QuizScreenTest : UiTest() {
         launch(Route.Quiz("Тіло"))
         val n = graph.repository.wordsIn("Тіло").size
         assertTrue(exists(if (n >= 20) "Тіло · 20 випадкових слів теми" else "Тіло · $n питань, по одному на кожне слово"))
-        assertTrue(exists("Тест складено, якщо правильно 80%"))
+        assertTrue(exists("Потрібно 80% правильних відповідей"))
         assertFalse(exists("Питання бувають різні"))
     }
 
@@ -217,7 +217,7 @@ class BlitzScreenTest : UiTest() {
         launch()
         clickTag("tile:Бліц")
         assertEquals(Route.Quiz(null), graph.navigator.current)
-        assertTrue(exists("Рекорду ще немає — постав перший!"))
+        assertTrue(exists("Рекорду поки немає"))
     }
 
     @Test

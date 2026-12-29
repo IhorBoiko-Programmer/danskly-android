@@ -515,9 +515,9 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 Text(
                     when {
                         done -> "Тему пройдено"
-                        progress.hasPassed(topic, words) -> "Тест складено · залишилось вивчити: $left"
-                        left == 0 -> "Слова вивчено · залишився тест"
-                        else -> "Щоб пройти тему: усі слова й тест на $PASS_PERCENT%"
+                        progress.hasPassed(topic, words) -> "Тест складено · слів до вивчення: $left"
+                        left == 0 -> "Усі слова вивчено · залишився тест"
+                        else -> "Вивчи всі слова й склади тест на $PASS_PERCENT%"
                     },
                     Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("topic-test-status"),
                     color = if (done) p.ok else p.muted,

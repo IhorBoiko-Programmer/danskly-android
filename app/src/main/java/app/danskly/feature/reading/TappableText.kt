@@ -173,7 +173,7 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
             }
             added -> Unit
             !graph.isAiConfigured -> Text("Щоб перекласти незнайоме слово, вкажи сервер ШІ в Налаштуваннях.", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
-            else -> SecondaryButton(if (message == null) "✨ Перекласти з ШІ" else "✨ Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            else -> SecondaryButton(if (message == null) "Перекласти з ШІ" else "Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 busy = true
                 message = null
                 scope.launch {

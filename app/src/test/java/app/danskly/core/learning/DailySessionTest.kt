@@ -60,7 +60,7 @@ class DailySessionTest {
         val mistakes = session.steps().last()
         assertEquals(5, session.steps().size)
         assertEquals("Мої помилки", mistakes.title)
-        assertEquals("Сьогодні повертається: 1", mistakes.subtitle)
+        assertEquals("На сьогодні: 1", mistakes.subtitle)
         assertEquals(Route.Mistakes, mistakes.route)
     }
 }

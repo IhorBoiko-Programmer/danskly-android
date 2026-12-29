@@ -67,22 +67,23 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Progress
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.core.text.TextTools
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.Flame
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.PrimaryButton
-import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.ProgressLine
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SettingsButton
 import app.danskly.ui.components.SpeakButton
+import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.appear
 import app.danskly.ui.components.logo
 import app.danskly.ui.components.logoScale
 import app.danskly.ui.components.playIntro
 import app.danskly.ui.components.popIn
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 import java.io.IOException
@@ -250,7 +251,7 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
             fontWeight = FontWeight.Bold,
         )
         Text(
-            if (left == 0) "Усі завдання зроблено — день іде в серію" else "Крок за кроком — близько 15 хвилин",
+            if (left == 0) "Усі завдання виконано, день зараховано" else "Крок за кроком — близько 15 хвилин",
             Modifier.padding(top = 2.dp, bottom = 10.dp).testTag("session-note"),
             color = p.muted,
             fontSize = 14.sp,
@@ -266,7 +267,7 @@ private fun SessionCard(graph: AppGraph, progress: Progress, streak: Int, modifi
             Text("Завдання дня: ${tasks - left} з $tasks", Modifier.weight(1f).testTag("tasks-done"), color = p.muted, fontSize = 13.sp)
             if (streak > 0) {
                 Flame(streak, 14.sp)
-                Text(" серія $streak дн.", color = p.muted, fontSize = 13.sp, maxLines = 1)
+                Text(" серія: ${TextTools.days(streak)}", color = p.muted, fontSize = 13.sp, maxLines = 1)
             }
         }
         if (next != null) {

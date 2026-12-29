@@ -41,7 +41,7 @@ class DansklyWidgetTest {
         g.repository.recordAction()
         g.repository.finishDay()
         DansklyWidget.refresh(app)
-        assertEquals("🔥 1 дн.", line(id, R.id.widget_streak))
+        assertEquals("🔥 1 день", line(id, R.id.widget_streak))
         assertEquals("Мету дня виконано ✓", line(id, R.id.widget_goal))
     }
 }

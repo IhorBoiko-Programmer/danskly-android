@@ -119,7 +119,7 @@ private fun QuizSetup(topic: String, questions: Int, onStart: () -> Unit) {
     ScreenColumn {
         LargeTitle("Тест теми", danish = "Emnetest")
         Subtitle("$topic · $questions ${if (questions == QUIZ_LENGTH) "випадкових слів теми" else "питань, по одному на кожне слово"}")
-        Text("Тест складено, якщо правильно $PASS_PERCENT%", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
+        Text("Потрібно $PASS_PERCENT% правильних відповідей", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
         PrimaryButton("Почати тест", Modifier.fillMaxWidth().padding(top = 20.dp).testTag("start-test"), onClick = onStart)
     }
 }

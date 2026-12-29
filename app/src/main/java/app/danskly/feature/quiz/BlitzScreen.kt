@@ -81,7 +81,7 @@ fun BlitzScreen(graph: AppGraph) {
             LargeTitle("Бліц", danish = "Lynquiz")
             Subtitle("Хвилина і три життя. Помилка забирає одне.")
             Text(
-                if (repo.progress.value.blitzBest > 0) "Твій рекорд: ${repo.progress.value.blitzBest}" else "Рекорду ще немає — постав перший!",
+                if (repo.progress.value.blitzBest > 0) "Твій рекорд: ${repo.progress.value.blitzBest}" else "Рекорду поки немає",
                 Modifier.padding(top = 12.dp),
                 color = p.ink,
                 fontWeight = FontWeight.SemiBold,

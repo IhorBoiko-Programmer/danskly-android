@@ -28,6 +28,16 @@ object TextTools {
 
     const val GAP = "_____"
 
+    /** «1 день», «3 дні», «7 днів». */
+    fun days(n: Int): String {
+        val word = when {
+            n % 10 == 1 && n % 100 != 11 -> "день"
+            n % 10 in 2..4 && n % 100 !in 12..14 -> "дні"
+            else -> "днів"
+        }
+        return "$n $word"
+    }
+
     fun meanings(text: String): String = text.replace(Regex("\\s*;\\s*"), ", ")
 
     private val punctuation = Regex("[.,!?;:«»\"“”]")

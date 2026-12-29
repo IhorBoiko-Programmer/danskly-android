@@ -139,7 +139,7 @@ class WidgetTextTest {
             clock.advanceDays(1)
         }
         val week = WidgetText.of(repo)
-        assertEquals("🔥 7 дн.  🧊 1", week.streak)
+        assertEquals("🔥 7 днів  🧊 1", week.streak)
         assertTrue(week.next.startsWith("Повторити слів: "))
         assertEquals("Завдання дня: 0 з 4", WidgetText.of(repo).goal)
         repo.finishDay()

@@ -186,7 +186,7 @@ fun ShadowScreen(graph: AppGraph) {
                 Text("Слухаю… повторюй данською", color = p.muted, fontSize = 14.sp)
             }
         } else {
-            val say = if (check == null) "🎤 Повторити" else "🎤 Ще раз"
+            val say = if (check == null) "Повторити" else "Ще раз"
             PrimaryButton(say, Modifier.fillMaxWidth().padding(top = 14.dp)) {
                 note = null
                 listening = true

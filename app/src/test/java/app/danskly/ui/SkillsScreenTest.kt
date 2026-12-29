@@ -29,7 +29,7 @@ class SkillsScreenTest : UiTest() {
         assertTrue(exists("100%"))
         assertTrue(exists("50%"))
         assertTrue(exists("З останніх відповідей у картках, вправах, тестах і текстах"))
-        assertTrue(exists("Ще не пробував"))
+        assertTrue(exists("Ще без результатів"))
         click("Письмо · Напиши слова данською")
         assertEquals(Route.Exercise(ExerciseType.WRITE), g.navigator.current)
     }

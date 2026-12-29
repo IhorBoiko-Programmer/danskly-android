@@ -99,7 +99,7 @@ private fun recallHint(word: Word): String? = when {
 
 /** «завтра», «через 3 дні» — when the word comes back after an answer. */
 internal fun whenBack(days: Int): String = when (days) {
-    0 -> "ще сьогодні"
+    0 -> "сьогодні"
     1 -> "завтра"
     else -> "через " + plural(days, "день", "дні", "днів")
 }

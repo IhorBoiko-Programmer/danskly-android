@@ -424,7 +424,7 @@ private fun Grade(graph: AppGraph, level: ExamLevel, name: String, task: ExamWri
     var done by remember(task) { mutableStateOf(false) }
     var error by remember(task) { mutableStateOf<String?>(null) }
     SecondaryButton(
-        if (feedback == null) "✨ Оцінити з ШІ" else "✨ Оцінити ще раз",
+        if (feedback == null) "Оцінити з ШІ" else "Оцінити ще раз",
         Modifier.fillMaxWidth().padding(top = 8.dp).testTag("grade:$name"),
         enabled = text.isNotBlank() && !busy && graph.isAiConfigured,
     ) {

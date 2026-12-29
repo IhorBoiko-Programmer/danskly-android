@@ -213,7 +213,7 @@ class ScreenshotTest : UiTest() {
         activityResults.result = true
         clickTag("source:camera")
         clickTag("pick:beboere")
-        click("✨ Перекласти вибрані (1)")
+        click("Перекласти вибрані (1)")
     }
     @Test fun quiz() = shoot("09_quiz", Route.Quiz("Подорожі"))
     @Test fun quizQuestion() = shoot("09b_quiz_question", Route.Quiz("Подорожі")) { clickTag("start-test") }
@@ -239,7 +239,7 @@ class ScreenshotTest : UiTest() {
             val said = (input as android.content.Intent).getStringExtra(android.speech.RecognizerIntent.EXTRA_PROMPT)!!
             androidx.activity.result.ActivityResult(android.app.Activity.RESULT_OK, android.content.Intent().putStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS, arrayListOf(said.substringBeforeLast(" "))))
         }
-        click("🎤 Повторити")
+        click("Повторити")
     }
     @Test fun dialogues() = shoot("10j_dialogues", Route.Dialogues)
     @Test fun dialogue() = shoot("10k_dialogue", Route.Dialogue(0)) {

@@ -74,7 +74,7 @@ class MotionTest : UiTest() {
         g.repository.finishDay()
         compose.waitForIdle()
         assertTrue(has("flame"))
-        assertTrue(exists(" серія 1 дн."))
+        assertTrue(exists(" серія: 1 день"))
         graph.navigator.open(Route.Stats)
         compose.waitForIdle()
         assertTrue(has("flame"))
@@ -190,7 +190,7 @@ class MotionTest : UiTest() {
 
         slow.gate = CompletableDeferred()
         clickTag("pick:beboere")
-        click("✨ Перекласти вибрані (1)")
+        click("Перекласти вибрані (1)")
         assertTrue(exists("Перекладаю слова"))
         release()
         assertFalse(exists("Перекладаю слова"))

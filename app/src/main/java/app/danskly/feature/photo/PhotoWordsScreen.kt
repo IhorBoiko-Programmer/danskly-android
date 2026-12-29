@@ -192,7 +192,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
             val chosen = found.filter { it.known == null && it.text in selected }.map { it.text }
             if (!graph.isAiConfigured) Note("Щоб перекласти слова, вкажи сервер ШІ в Налаштуваннях.")
             PrimaryButton(
-                if (chosen.isEmpty()) "Вибери слова, щоб перекласти" else "✨ Перекласти вибрані (${chosen.size})",
+                if (chosen.isEmpty()) "Вибери слова, щоб перекласти" else "Перекласти вибрані (${chosen.size})",
                 Modifier.fillMaxWidth(),
                 enabled = chosen.isNotEmpty() && !busy && graph.isAiConfigured,
             ) {

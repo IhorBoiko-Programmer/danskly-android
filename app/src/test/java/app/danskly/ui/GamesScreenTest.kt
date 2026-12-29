@@ -100,7 +100,7 @@ class GamesScreenTest : UiTest() {
         val mirror = Random(7)
         val pool = pool()
         TrueFalseState.claim(pool, mirror)
-        assertTrue(exists("Рекорду ще немає — постав перший!"))
+        assertTrue(exists("Рекорду поки немає"))
         compose.mainClock.autoAdvance = false
         clickTag("game-start")
         var claim = TrueFalseState.claim(pool, mirror)
@@ -186,7 +186,7 @@ class GamesScreenTest : UiTest() {
         val repo = graph.repository
         val words = LettersState.words(pool(), repo.words)
         val mirror = Random(7)
-        assertTrue(exists("Рекорду ще немає — постав перший!"))
+        assertTrue(exists("Рекорду поки немає"))
         compose.mainClock.autoAdvance = false
         clickTag("game-start")
         var game = LettersState.start(words.random(mirror), mirror)

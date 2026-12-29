@@ -235,7 +235,7 @@ class MockExamScreenTest : UiTest() {
         val prompt = ai.requests.last().single().content
         assertTrue(prompt.contains("Prøve i Dansk 3"))
         assertTrue(prompt.endsWith("Текст кандидата:\nHej Karin! Tak for invitationen."))
-        assertTrue(exists("✨ Оцінити ще раз"))
+        assertTrue(exists("Оцінити ще раз"))
         assertTrue(has("report"))
         assertEquals(1, graph.repository.progress.value.history.values.sum())
 

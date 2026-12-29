@@ -12,6 +12,11 @@ class TextToolsTest {
     }
 
     @Test
+    fun daysAreCountedInWords() {
+        assertEquals(listOf("1 день", "3 дні", "5 днів", "11 днів", "12 днів", "21 день", "22 дні", "114 днів"), listOf(1, 3, 5, 11, 12, 21, 22, 114).map { TextTools.days(it) })
+    }
+
+    @Test
     fun meaningsComeApartAndApostrophesMatch() {
         assertEquals(listOf("ой", "гей"), TextTools.meaningList("ой, гей (вигук)"))
         assertEquals(TextTools.normalize("пам'ять"), TextTools.normalize("пам’ять"))

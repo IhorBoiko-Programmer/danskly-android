@@ -58,7 +58,7 @@ class MistakesScreenTest : UiTest() {
         text("На сьогодні все повторено ✓").assertIsNotEnabled()
         // The dictation is listed by its task, not by the sentence it asks for.
         assertTrue(exists("Послухай і запиши"))
-        assertTrue(exists("Встав слово · через 1 дн. · ○○○"))
+        assertTrue(exists("Встав слово · через 1 день · ○○○"))
 
         click("Повторити всі зараз (2)")
         clickTag("option:kan")
@@ -73,8 +73,8 @@ class MistakesScreenTest : UiTest() {
         assertFalse(app.danskly.core.model.DailyTask.EXERCISE in g.repository.todayLog().done)
         click("До списку")
         // Back to the list: the right one moved on, the wrong one starts again.
-        assertTrue(exists("Встав слово · через 3 дн. · ●○○"))
-        assertTrue(exists("Диктант · через 1 дн. · ○○○"))
+        assertTrue(exists("Встав слово · через 3 дні · ●○○"))
+        assertTrue(exists("Диктант · через 1 день · ○○○"))
     }
 
     @Test
@@ -100,7 +100,7 @@ class MistakesScreenTest : UiTest() {
         g.repository.recordMistake(gap)
         clock.advanceDays(1)
         launch(Route.Today, g)
-        assertTrue(exists("Сьогодні повертається: 1"))
+        assertTrue(exists("На сьогодні: 1"))
         click("Мої помилки")
         assertEquals(Route.Mistakes, graph.navigator.current)
     }

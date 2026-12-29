@@ -1,7 +1,8 @@
 package app.danskly.core.reminder
 
-import app.danskly.core.model.DailyTask
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.model.DailyTask
+import app.danskly.core.text.TextTools
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
@@ -57,7 +58,7 @@ object Reminders {
         val left = repo.tasksLeft().size
         val word = repo.wordOfDay()
         val title = if (streak > 1) {
-            "🔥 Серія $streak дн. — не дай їй згаснути"
+            "🔥 Серія: ${TextTools.days(streak)}. Продовж її сьогодні"
         } else {
             when (Math.floorMod(repo.today().toEpochDay(), TITLES)) {
                 0L -> "Hej! 👋 Час для данської"
@@ -72,7 +73,7 @@ object Reminders {
             else -> "Кілька хвилин практики"
         }
         // «4 завдання на сьогодні» before starting, then how far it is to the day's goal.
-        val tasks = if (left == DailyTask.entries.size) "$left завдання на сьогодні" else "до мети дня: ще $left завдання"
+        val tasks = if (left == DailyTask.entries.size) "$left завдання на сьогодні" else "до мети дня: $left завдання"
         val text = "$what · $tasks"
         return ReminderMessage(title, text, "$text\n\n🇩🇰 ${word.display} — ${word.ukrainian}")
     }

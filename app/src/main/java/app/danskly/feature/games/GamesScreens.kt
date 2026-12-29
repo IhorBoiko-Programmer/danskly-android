@@ -85,7 +85,7 @@ fun GamesScreen(graph: AppGraph) {
     val progress by graph.repository.progress.collectAsState()
     ScreenColumn {
         LargeTitle("Ігри", danish = "Spil")
-        Subtitle("Слова твого рівня — граючись. Кожна відповідь іде в денну мету.")
+        Subtitle("Слова твого рівня в ігровій формі.")
         GroupedList(listOf<GameKind?>(null) + GameKind.entries) { kind ->
             if (kind == null) {
                 val best = progress.blitzBest
@@ -756,7 +756,7 @@ private fun Rules(kind: GameKind, text: String, best: Int?, onStart: () -> Unit)
     }
     Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.Center) {
         Text(
-            best?.let { "Твій рекорд: ${recordText(kind, it).removePrefix("Рекорд: ")}" } ?: "Рекорду ще немає — постав перший!",
+            best?.let { "Твій рекорд: ${recordText(kind, it).removePrefix("Рекорд: ")}" } ?: "Рекорду поки немає",
             Modifier.clip(RoundedCornerShape(50)).background(kind.colors.first.copy(alpha = CHOSEN)).padding(horizontal = 16.dp, vertical = 8.dp),
             color = p.ink,
             fontWeight = FontWeight.SemiBold,

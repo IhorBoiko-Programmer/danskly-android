@@ -47,6 +47,7 @@ import app.danskly.core.model.DailyTask
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.core.text.TextTools
 import app.danskly.feature.words.CardMode
 import app.danskly.feature.words.Direction
 import app.danskly.feature.words.RecallCard
@@ -113,7 +114,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        if (left.isEmpty()) "День зараховано в серію" else "Залишилось: ${left.size} · тоді день піде в серію",
+                        if (left.isEmpty()) "День зараховано в серію" else "Залишилось завдань: ${left.size}",
                         color = if (left.isEmpty()) p.ok else p.muted,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(top = 2.dp).testTag("streak-rule"),
@@ -122,7 +123,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                     if (streak > 0) {
                         Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Flame(streak, 15.sp)
-                            Text(" серія $streak дн.${if (progress.freezes > 0) " · 🧊 ${progress.freezes}" else ""}", color = p.muted, maxLines = 1)
+                            Text(" серія: ${TextTools.days(streak)}${if (progress.freezes > 0) " · заморозки: ${progress.freezes}" else ""}", color = p.muted, maxLines = 1)
                         }
                     }
                 }
@@ -138,9 +139,9 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         // Yesterday's mistakes, when there are some to go over today.
         val mistakes = remember(progress) { repo.dueMistakes().size }
         if (mistakes > 0) {
-            SectionTitle("Ще на сьогодні")
+            SectionTitle("Додатково")
             GroupedList(listOf(mistakes)) { n ->
-                ListRow(R.drawable.ic_repeat, "Мої помилки", "Сьогодні повертається: $n", lead = { StepMark("+", done = false, current = false, size = 36.dp) }) { graph.navigator.open(Route.Mistakes) }
+                ListRow(R.drawable.ic_repeat, "Мої помилки", "На сьогодні: $n", lead = { StepMark("+", done = false, current = false, size = 36.dp) }) { graph.navigator.open(Route.Mistakes) }
             }
         }
     }
@@ -380,8 +381,8 @@ private const val LONG_PHRASE = 16
 private fun FreezeNote(repo: app.danskly.core.learning.LearningRepository, progress: app.danskly.core.model.Progress) {
     val (saved, risk) = remember(progress) { repo.freezeSavedToday() to repo.daysToFreeze() }
     val text = when {
-        saved -> "🧊 Заморозка врятувала твою серію! Нова — за кожні 7 днів поспіль."
-        risk > 0 -> "🧊 Ти пропустив $risk дн. Виконай сьогодні всі завдання дня — і заморозка збереже серію."
+        saved -> "Заморозка зберегла твою серію. Нова з’являється за кожні 7 днів поспіль."
+        risk > 0 -> "Пропущено: ${TextTools.days(risk)}. Виконай сьогодні всі завдання, і заморозка збереже серію."
         else -> null
     }
     text?.let { app.danskly.ui.components.Note(it, Modifier.padding(bottom = 12.dp).testTag("freeze-note")) }

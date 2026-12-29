@@ -47,6 +47,7 @@ import app.danskly.core.learning.Badges
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.Skills
 import app.danskly.core.navigation.Route
+import app.danskly.core.text.TextTools
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.EmptyState
 import app.danskly.ui.components.Flame
@@ -85,7 +86,7 @@ fun StatsScreen(graph: AppGraph) {
         Subtitle(repo.level.label)
         // The three tiles are one height; in each the icon, the number and its label stand centred, one above the other.
         Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatBox({ Flame(streak, 20.sp) }, streak, "", "дн. поспіль")
+            StatBox({ Flame(streak, 20.sp) }, streak, "", "днів поспіль")
             StatBox({ Text("📚", fontSize = 20.sp, lineHeight = 24.sp) }, known, "", "слів вивчено")
             StatBox({ Text("🎯", fontSize = 20.sp, lineHeight = 24.sp) }, quiz, "%", "правильно в тестах")
         }
@@ -105,7 +106,7 @@ fun StatsScreen(graph: AppGraph) {
         }
 
         Text(
-            "🧊 Заморозки ${progress.freezes} з ${LearningRepository.MAX_FREEZES} — врятують серію в пропущений день · 🏆 рекорд ${progress.bestStreak} дн.",
+            "Заморозки: ${progress.freezes} з ${LearningRepository.MAX_FREEZES} · рекорд: ${TextTools.days(progress.bestStreak)}",
             Modifier.padding(top = 10.dp).testTag("freezes"),
             color = p.muted,
             fontSize = 13.sp,
@@ -183,7 +184,7 @@ private fun SkillsCard(graph: AppGraph, progress: app.danskly.core.model.Progres
         ListRow(
             R.drawable.ic_target,
             "${s.skill.title} · ${s.skill.practice}",
-            if (s.percent == null) "Ще не пробував" else "${s.percent}% правильно останнім часом",
+            if (s.percent == null) "Ще без результатів" else "${s.percent}% правильно останнім часом",
             TileColors.stats.first,
         ) { graph.navigator.open(s.skill.route) }
     }

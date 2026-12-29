@@ -96,7 +96,7 @@ class ReadingWordsTest : UiTest() {
         val (tag, word) = wordTag(0, known = false)
         tapWord(tag)
         assertTrue(exists("Цього слова немає в словнику"))
-        click("✨ Перекласти з ШІ")
+        click("Перекласти з ШІ")
         val prompt = ai.requests.last().last().content
         assertTrue(prompt.contains(word))
         assertTrue(exists("мешканець"))
@@ -113,7 +113,7 @@ class ReadingWordsTest : UiTest() {
         launch(Route.Reading(0), testGraph(ai = FakeAiClient(reply = { """["en hospitalsseng|лікарняне ліжко"]""" })))
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
-        click("✨ Перекласти з ШІ")
+        click("Перекласти з ШІ")
         assertTrue(exists("Або в «${LearningRepository.MY_WORDS}»"))
         click("➕ Додати в «Здоров’я»")
         assertTrue(exists("Додано в «Здоров’я» ✓"))
@@ -126,7 +126,7 @@ class ReadingWordsTest : UiTest() {
         launch(Route.Reading(0), testGraph(ai = fake))
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
-        click("✨ Перекласти з ШІ")
+        click("Перекласти з ШІ")
         assertTrue(fake.requests.last().last().content.contains("Дім і побут"))
         click("➕ Додати в «Дім і побут»")
         assertEquals("Дім і побут", graph.repository.findWord("plast")!!.topic)
@@ -137,7 +137,7 @@ class ReadingWordsTest : UiTest() {
         launch(Route.Reading(0), testGraph(ai = FakeAiClient(reply = { """["en hospitalsseng|лікарняне ліжко"]""" })))
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
-        click("✨ Перекласти з ШІ")
+        click("Перекласти з ШІ")
         click("Або в «${LearningRepository.MY_WORDS}»")
         assertEquals(LearningRepository.MY_WORDS, graph.repository.findWord("hospitalsseng")!!.topic)
     }
@@ -147,7 +147,7 @@ class ReadingWordsTest : UiTest() {
         launch(Route.Reading(0), testGraph(ai = FakeAiClient(reply = { """["en bog|книга"]""" })))
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
-        click("✨ Перекласти з ШІ")
+        click("Перекласти з ШІ")
         click("➕ Додати в «${LearningRepository.MY_WORDS}»")
         assertTrue(exists("Це слово вже є в словнику: en bog"))
     }
@@ -158,11 +158,11 @@ class ReadingWordsTest : UiTest() {
         launch(Route.Reading(0), testGraph(ai = fake))
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
-        click("✨ Перекласти з ШІ")
+        click("Перекласти з ШІ")
         assertTrue(exists(AiErrorKind.UNAVAILABLE.message))
         fake.error = null
         fake.reply = { "[]" }
-        click("✨ Спробувати ще раз")
+        click("Спробувати ще раз")
         assertTrue(exists(app.danskly.feature.reading.NOTHING_FOUND))
     }
 

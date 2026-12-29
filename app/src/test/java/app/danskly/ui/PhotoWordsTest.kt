@@ -70,7 +70,7 @@ class PhotoWordsTest : UiTest() {
         clickTag("pick:beklager")
         assertTrue(exists("✓ beboere"))
         assertTrue(exists("Уже в словнику", substring = true))
-        click("✨ Перекласти вибрані (3)")
+        click("Перекласти вибрані (3)")
         val prompt = ai.requests.last().last().content
         assertTrue(prompt.contains("beboere, beklager, ulejligheden"))
         assertTrue(exists("мешканець"))
@@ -90,7 +90,7 @@ class PhotoWordsTest : UiTest() {
         launch(Route.PhotoWords)
         tag("photo-text").performTextInput("Jeg elsker kanelsnegle")
         clickTag("pick:kanelsnegle")
-        assertTrue(exists("✨ Перекласти вибрані (1)"))
+        assertTrue(exists("Перекласти вибрані (1)"))
         clickTag("pick:kanelsnegle")
         text("Вибери слова, щоб перекласти").assertIsNotEnabled()
     }
@@ -149,7 +149,7 @@ class PhotoWordsTest : UiTest() {
         tag("photo-text").performTextInput("kanelsnegle")
         clickTag("pick:kanelsnegle")
         assertTrue(exists("Щоб перекласти слова, вкажи сервер ШІ в Налаштуваннях."))
-        text("✨ Перекласти вибрані (1)").assertIsNotEnabled()
+        text("Перекласти вибрані (1)").assertIsNotEnabled()
     }
 
     @Test
@@ -158,11 +158,11 @@ class PhotoWordsTest : UiTest() {
         launch(Route.PhotoWords, testGraph(ai = fake))
         tag("photo-text").performTextInput("kanelsnegle")
         clickTag("pick:kanelsnegle")
-        click("✨ Перекласти вибрані (1)")
+        click("Перекласти вибрані (1)")
         assertTrue(exists(AiErrorKind.UNAVAILABLE.message))
         fake.error = null
         fake.reply = { "[]" }
-        click("✨ Перекласти вибрані (1)")
+        click("Перекласти вибрані (1)")
         assertTrue(exists(NOTHING_BACK))
     }
 

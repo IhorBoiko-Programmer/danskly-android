@@ -126,14 +126,14 @@ class HomeScreenTest : UiTest() {
         repeat(25) { g.repository.recordAction() }
         launch(g = g)
         assertFalse(exists("Мету дня виконано"))
-        assertFalse(exists(" серія 1 дн."))
+        assertFalse(exists(" серія: 1 день"))
         assertTrue(exists("Завдання дня: 0 з 4"))
         assertTrue(exists("Крок за кроком — близько 15 хвилин"))
         g.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("Мету дня виконано"))
-        assertTrue(exists("Усі завдання зроблено — день іде в серію"))
-        assertTrue(exists(" серія 1 дн."))
+        assertTrue(exists("Усі завдання виконано, день зараховано"))
+        assertTrue(exists(" серія: 1 день"))
     }
 
 
@@ -169,7 +169,7 @@ class HomeScreenTest : UiTest() {
         graph.repository.grade(graph.repository.findWord("bog")!!, true)
         graph.repository.finishDay()
         compose.waitForIdle()
-        assertTrue(exists("серія 1 дн.", substring = true))
+        assertTrue(exists("серія: 1 день", substring = true))
         // Слова, Завдання and Прогрес live in the tab bar, not as tiles.
         assertFalse(has("tile:Слова"))
         assertTrue(has("tab:Слова"))
@@ -242,7 +242,7 @@ class TodayScreenTest : UiTest() {
     fun noStreakYetShowsNoStreakLine() {
         launch(Route.Today)
         assertTrue(exists("Мета дня: усі 4 завдання"))
-        assertTrue(exists("Залишилось: 4 · тоді день піде в серію"))
+        assertTrue(exists("Залишилось завдань: 4"))
         assertFalse(exists(" дн.", substring = true))
     }
 
@@ -255,15 +255,15 @@ class TodayScreenTest : UiTest() {
         // Practice alone is not the goal. Nothing to review counts as done; three tasks are still to go.
         assertFalse(exists("Мету дня виконано"))
         assertTrue(exists("1/4"))
-        assertTrue(exists("Залишилось: 3 · тоді день піде в серію"))
-        assertFalse(exists(" серія 1 дн."))
+        assertTrue(exists("Залишилось завдань: 3"))
+        assertFalse(exists(" серія: 1 день"))
         g.repository.markDone(app.danskly.core.model.DailyTask.RULE)
         g.repository.markDone(app.danskly.core.model.DailyTask.EXERCISE)
         g.repository.markDone(app.danskly.core.model.DailyTask.READING)
         compose.waitForIdle()
         assertTrue(exists("Мету дня виконано"))
         assertTrue(exists("День зараховано в серію"))
-        assertTrue(exists(" серія 1 дн."))
+        assertTrue(exists(" серія: 1 день"))
         assertTrue(exists("На сьогодні все повторено"))
     }
 }
