@@ -455,7 +455,7 @@ class ScreenshotTest : UiTest() {
     @Test fun addWordSuggested() = shoot("32_add_word_topic", Route.AddWord(null)) {
         compose.onNodeWithTag("field-danish").performTextInput("sundhed")
     }
-    @Test fun deleteWord() = shoot("33_delete_word", Route.Topic("Подорожі")) { clickTag("delete:tog") }
+    @Test fun deleteWord() = shoot("33_delete_word", Route.WordDetails("tog")) { compose.onNodeWithText("Видалити це слово").performScrollTo().performClick() }
     @Test fun mix() = shoot("34_ex_mix", Route.Exercise(ExerciseType.MIX))
     @Test fun verbForms() = shoot("35_ex_verbs", Route.Exercise(ExerciseType.VERB))
 
@@ -498,7 +498,7 @@ class ScreenshotTest : UiTest() {
     @Test fun addWordSuggestedDark() = shoot("32_add_word_topic", Route.AddWord(null), dark = true) {
         compose.onNodeWithTag("field-danish").performTextInput("sundhed")
     }
-    @Test fun deleteWordDark() = shoot("33_delete_word", Route.Topic("Подорожі"), dark = true) { clickTag("delete:tog") }
+    @Test fun deleteWordDark() = shoot("33_delete_word", Route.WordDetails("tog"), dark = true) { compose.onNodeWithText("Видалити це слово").performScrollTo().performClick() }
     @Test fun mixDark() = shoot("34_ex_mix", Route.Exercise(ExerciseType.MIX), dark = true)
 
     // ---------- the background follows the chosen accent colour ----------

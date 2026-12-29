@@ -1,5 +1,6 @@
 package app.danskly.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -114,9 +117,9 @@ fun Snowfall(modifier: Modifier = Modifier, color: Color = Color.White) {
     }
 }
 
-/** A friendly empty screen: a big gently floating picture, a title and what to do next. */
+/** A friendly empty screen: a big gently floating line icon, a title and what to do next. */
 @Composable
-fun EmptyState(emoji: String, title: String, text: String, modifier: Modifier = Modifier) {
+fun EmptyState(@DrawableRes icon: Int, title: String, text: String, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val moving = animationsOn()
     val float = rememberInfiniteTransition(label = "float")
@@ -131,7 +134,7 @@ fun EmptyState(emoji: String, title: String, text: String, modifier: Modifier = 
                 .background(p.accent.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(emoji, fontSize = 56.sp)
+            Icon(painterResource(icon), contentDescription = null, tint = p.accent, modifier = Modifier.size(48.dp))
         }
         Text(title, color = p.ink, fontSize = 19.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 16.dp))
         Text(text, color = p.muted, fontSize = 15.sp, lineHeight = 21.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp, start = 12.dp, end = 12.dp))

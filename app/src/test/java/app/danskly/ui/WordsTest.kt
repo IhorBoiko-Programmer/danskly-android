@@ -1,9 +1,9 @@
 package app.danskly.ui
 
-import app.danskly.core.learning.know
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performTextReplacement
 import app.danskly.core.TestContent
 import app.danskly.core.ai.AiErrorKind
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.know
 import app.danskly.core.learning.learnTopic
 import app.danskly.core.model.Article
 import app.danskly.core.model.Level
@@ -146,16 +147,19 @@ class TopicScreenTest : UiTest() {
     }
 
     @Test
-    fun wordsCanBeDeletedFromTheListAfterAsking() {
+    fun wordsAreDeletedOnTheirOwnPageAfterAsking() {
         launch(Route.Topic("Подорожі"), testGraph(level = Level.BEGINNER))
-        compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("delete:tog"))
-        clickTag("delete:tog")
+        // No bins in the list, where a tap could hit one by chance.
+        compose.onNodeWithTag("word-list").performScrollToNode(hasTestTag("word:tog"))
+        assertFalse(has("delete:tog"))
+        click("et tog")
+        compose.onNodeWithText("Видалити це слово").performScrollTo().performClick()
         assertTrue(exists("Видалити «et tog»?"))
         assertTrue(exists("Повернути його можна в Налаштуваннях", substring = true))
         click("Скасувати")
-        assertTrue(has("word:tog"))
-        clickTag("delete:tog")
+        compose.onNodeWithText("Видалити це слово").performScrollTo().performClick()
         clickTag("confirm-delete")
+        assertEquals(Route.Topic("Подорожі"), graph.navigator.current)
         assertFalse(has("word:tog"))
         assertEquals(setOf("tog"), graph.repository.progress.value.removedWords)
     }

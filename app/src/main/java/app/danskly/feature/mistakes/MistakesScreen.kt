@@ -55,7 +55,7 @@ fun MistakesScreen(graph: AppGraph) {
         LargeTitle("Мої помилки", danish = "Mine fejl")
         Subtitle("Помилки повертаються через 1, 3 і 7 днів.")
         if (all.isEmpty()) {
-            EmptyState("🎯", "Поки що помилок немає", "Вони з’являться тут після вправ і тестів тем.")
+            EmptyState(R.drawable.ic_target, "Поки що помилок немає", "Вони з’являться тут після вправ і тестів тем.")
         } else {
             // A review left in the middle goes on from the same question.
             val saved = graph.mistakeRun?.takeIf { !it.session.isFinished }

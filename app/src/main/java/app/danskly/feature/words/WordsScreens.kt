@@ -472,7 +472,6 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
     var loading by remember { mutableStateOf(false) }
     // Read here, not only inside the list, so words added or deleted show up at once.
     val words = remember(progress) { repo.wordsIn(topic) }
-    var toDelete by remember { mutableStateOf<Word?>(null) }
     var order by rememberSaveable { mutableStateOf(WordOrder.TOPICS) }
     val shown = remember(words, order) { WordFrequency.order(words, order) }
     // The learner's own words get their level from the AI, a batch at a time; without a server they simply have none.
@@ -567,17 +566,11 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 Segmented(WordOrder.entries.map { it to it.title }, order, Modifier.padding(bottom = 12.dp).testTag("word-order"), { "order:${it.name}" }) { order = it }
             }
         }
-        if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
+        if (words.isEmpty()) item { EmptyState(R.drawable.ic_section_writing, "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
         items(shown, key = { it.danish }) { word ->
             val tag = if (order == WordOrder.TOPICS) null else WordFrequency.tag(word)
-            WordRow(word, progress, tag, onDelete = { toDelete = word }) { graph.navigator.open(Route.WordDetails(word.danish)) }
+            WordRow(word, progress, tag) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
-        }
-    }
-    toDelete?.let { word ->
-        DeleteWordDialog(word, onDismiss = { toDelete = null }) {
-            repo.deleteWord(word)
-            toDelete = null
         }
     }
 }
@@ -604,7 +597,7 @@ internal fun DeleteWordDialog(word: Word, onDismiss: () -> Unit, onConfirm: () -
 }
 
 @Composable
-private fun WordRow(word: Word, progress: Progress, tag: String?, onDelete: (() -> Unit)? = null, onOpen: () -> Unit) {
+private fun WordRow(word: Word, progress: Progress, tag: String?, onOpen: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -633,25 +626,6 @@ private fun WordRow(word: Word, progress: Progress, tag: String?, onDelete: (() 
         if (word.hasLevel) LevelPill(word.level)
         Spacer(Modifier.width(6.dp))
         SpeakButton(word.display)
-        onDelete?.let { DeleteButton(word, it) }
-    }
-}
-
-/** A quiet bin next to the listen button: deleting is there when needed but does not draw the eye. */
-@Composable
-private fun DeleteButton(word: Word, onClick: () -> Unit) {
-    val p = LocalPalette.current
-    Box(
-        Modifier
-            .padding(start = 4.dp)
-            .size(36.dp)
-            .clip(CircleShape)
-            .clickable(onClickLabel = "Видалити", role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = "Видалити: ${word.display}" }
-            .testTag("delete:${word.danish}"),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(painterResource(R.drawable.ic_delete), contentDescription = null, tint = p.muted, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -665,7 +639,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
     val pool = remember { repo.wordsIn(topic) }
     // No words to show (every hard word learned meanwhile, or all of a topic's words deleted): say so instead of crashing.
     if (pool.isEmpty()) {
-        ScreenColumn { EmptyState("🌱", "Тут поки немає слів", "Усі слова звідси вже вивчено або видалено.") }
+        ScreenColumn { EmptyState(R.drawable.ic_section_words, "Тут поки немає слів", "Усі слова звідси вже вивчено або видалено.") }
         return
     }
     fun pick(previous: Word?): Word = repo.nextCard(topic, pool, previous)
@@ -984,7 +958,7 @@ fun SearchScreen(graph: AppGraph) {
             when {
                 query.trim().length < WordSearch.MIN_LENGTH -> Note(SEARCH_HELP)
                 results.isEmpty() -> {
-                    EmptyState("🔍", "Нічого не знайдено", "Це слово можна додати самому: «Слова» → «Додати своє слово».")
+                    EmptyState(R.drawable.ic_search, "Нічого не знайдено", "Це слово можна додати самому: «Слова» → «Додати своє слово».")
                     SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.AddWord(null)) }
                 }
             }

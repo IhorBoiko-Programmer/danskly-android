@@ -123,7 +123,7 @@ fun StatsScreen(graph: AppGraph) {
 
         SectionTitle("Важкі слова")
         if (hard.isEmpty()) {
-            EmptyState("🌱", "Поки що важких слів немає", "Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
+            EmptyState(R.drawable.ic_section_words, "Поки що важких слів немає", "Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
         } else {
             PrimaryButton("Повторити важкі слова (${hard.size})", Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                 graph.navigator.open(Route.Cards(LearningRepository.HARD_WORDS))
