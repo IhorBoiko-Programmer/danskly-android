@@ -89,6 +89,15 @@ class ScreenshotTest : UiTest() {
     @Test fun mineNewWordsADay() = mine("50b_settings_new_words", Route.Settings) {
         compose.onNodeWithTag("new-words-per-day").performScrollTo()
     }
+    @Test fun mineReview() = mine("03_review", Route.Review)
+    @Test fun mineTopic() = mine("05_topic", Route.Topic("Подорожі"))
+    @Test fun mineQuiz() = mine("09_quiz", Route.Quiz("Подорожі"))
+    @Test fun mineBlitz() = mine("09d_blitz", Route.Quiz(null))
+    @Test fun mineNumbers() = mine("10c_numbers", Route.Numbers)
+    @Test fun mineExam() = mine("10e_exam", Route.Exam(app.danskly.core.exam.ExamLevel.PD3))
+    @Test fun mineWrite() = mine("13_ex_write", Route.Exercise(ExerciseType.WRITE))
+    @Test fun mineMistakes() = mine("27_mistakes", Route.Mistakes)
+    @Test fun mineSettings() = mine("23_settings", Route.Settings)
     @Test fun mineGrammar() = mine("17_grammar", Route.Grammar)
     @Test fun mineVerbTable() = mine("17b_verb_table", Route.VerbTable)
     @Test fun mineComparison() = mine("17c_comparison_table", Route.ComparisonTable)
