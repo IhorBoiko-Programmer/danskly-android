@@ -54,6 +54,18 @@ class ScreenshotTest : UiTest() {
         compose.mainClock.advanceTimeBy(1_500)
     }
 
+    @Test fun mineHomeTiles() = mine("01c_home_tiles", Route.Home) {
+        graph.repository.updateSettings { it.copy(tipsSeen = true) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("tile:Ігри").performScrollTo()
+    }
+    @Test fun mineFreshStats() = mine("24c_stats_fresh", Route.Stats)
+    @Test fun homeTilesLight() = shoot("01c_home_tiles", Route.Home) {
+        graph.repository.updateSettings { it.copy(tipsSeen = true) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("tile:Ігри").performScrollTo()
+    }
+    @Test fun freshStatsLight() = shoot("24c_stats_fresh", Route.Stats)
     @Test fun mineCards() = mine("06_cards", Route.Cards("Подорожі"))
     @Test fun mineRecall() = mine("06c_recall_ask", Route.Cards("Подорожі")) {
         graph.repository.updateSettings { it.copy(recallCards = true) }
