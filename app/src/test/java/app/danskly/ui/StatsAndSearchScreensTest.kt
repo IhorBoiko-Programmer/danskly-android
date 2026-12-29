@@ -10,6 +10,7 @@ import app.danskly.feature.words.SEARCH_HELP
 import app.danskly.support.UiTest
 import app.danskly.support.testGraph
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -51,8 +52,19 @@ class StatsAndSearchScreensTest : UiTest() {
         launch()
         clickTag("tab:Прогрес")
         assertEquals(Route.Stats, graph.navigator.current)
+        // Nothing done yet: one message and a way to start, no zeros.
+        assertTrue(exists("Тут з’явиться твій прогрес"))
+        assertFalse(exists("Разом 0 дій", substring = true))
+        click("Почати заняття")
+        assertEquals(Route.Today, graph.navigator.current)
+    }
+
+    @Test
+    fun theFirstAnswerShowsTheWholePage() {
+        val g = testGraph()
+        g.repository.recordQuizAnswer(true)
+        launch(Route.Stats, g)
         assertTrue(exists("Поки що важких слів немає", substring = true))
-        assertTrue(exists("—"))
         assertTrue(exists("Разом 0 дій", substring = true))
     }
 

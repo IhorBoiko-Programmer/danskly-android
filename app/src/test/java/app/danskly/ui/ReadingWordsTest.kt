@@ -171,7 +171,7 @@ class ReadingWordsTest : UiTest() {
         launch(Route.Reading(0), testGraph(serverUrl = ""))
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
-        assertTrue(exists("Щоб перекласти незнайоме слово, вкажи сервер ШІ в Налаштуваннях."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
     }
 
     @Test

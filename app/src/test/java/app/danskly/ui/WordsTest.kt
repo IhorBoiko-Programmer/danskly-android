@@ -282,7 +282,7 @@ class CardsScreenTest : UiTest() {
         assertTrue(exists("торкнись, щоб побачити данською"))
         // The learner's own word has no level pill.
         assertFalse(has("level:1") || has("level:2") || has("level:3"))
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень слова: 0 з 4")).assertExists()
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Етап вивчення: 0 з 4")).assertExists()
         // The Danish word can't be heard before the card is turned.
         assertTrue(has("speak-hidden"))
         tag("speak-hidden").performClick()
@@ -609,7 +609,7 @@ class WordDetailsScreenTest : UiTest() {
     @Test
     fun withoutServerExplainsWhereExamplesComeFrom() {
         launch(Route.WordDetails("senere"), aiGraph(serverUrl = ""))
-        assertTrue(exists("Приклади від ШІ з’являться, коли в Налаштуваннях буде вказано сервер ШІ."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
     }
 
     @Test

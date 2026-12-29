@@ -315,7 +315,7 @@ private fun ExamWritingScreen(graph: AppGraph, level: ExamLevel, writing: Writin
             PrimaryButton("Почати · ${minutesText(writing.minutes)}", Modifier.fillMaxWidth().padding(top = 16.dp)) { started = true }
         } else {
             ClockBar(left, if (left == 0) "час вийшов" else "на всі частини")
-            if (!graph.isAiConfigured) Note("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 8.dp))
+            if (!graph.isAiConfigured) Note("ШІ зараз недоступний, спробуй пізніше.", Modifier.padding(top = 8.dp))
             writing.slots.forEachIndexed { i, slot ->
                 Slot(graph, level, i, slot, chosen[i].intValue, texts[i], left == 0, onChoose = { chosen[i].intValue = it }, onText = { texts[i] = it })
             }

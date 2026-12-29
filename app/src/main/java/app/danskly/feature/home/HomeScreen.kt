@@ -184,7 +184,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
                 5,
                 intro,
                 Tile(R.drawable.ic_section_writing, "Письмо", TileColors.writing) { open(Route.WritingList) },
-                Tile(R.drawable.ic_section_blitz, "Бліц", TileColors.quiz) { open(Route.Quiz(null)) },
+                Tile(R.drawable.ic_section_games, "Ігри", TileColors.quiz) { open(Route.Games) },
                 Tile(R.drawable.ic_section_tutor, "ШІ-тренер", TileColors.tutor) { open(Route.Tutor) },
             )
         }
@@ -350,7 +350,7 @@ private fun WordOfDay(word: Word, modifier: Modifier, onOpen: (Word) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("СЛОВО ДНЯ", color = colors.first, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("СЛОВО ДНЯ", color = p.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             Text(word.display, color = p.ink, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
             Text(word.ukrainian, color = p.ink, fontSize = 15.sp)
             Text("${word.topic} · натисни, щоб побачити приклади", color = p.muted, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 4.dp))

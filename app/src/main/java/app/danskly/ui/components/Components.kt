@@ -367,8 +367,8 @@ private fun AppButton(
             // A tinted button is glass with only an edge of its colour, like the tiles: no coloured fill.
             // A button that cannot be pressed yet is plain glass with grey text, not a faded colour.
             .heightIn(min = BUTTON_HEIGHT.dp)
-            .background(if (enabled && primary) p.accent else p.glass)
-            .border(1.dp, if (!enabled) p.line else if (primary) p.accent else tint?.copy(alpha = TINT_EDGE) ?: p.line, shape)
+            .background(if (enabled && primary) p.fill else p.glass)
+            .border(1.dp, if (!enabled) p.line else if (primary) p.fill else tint?.copy(alpha = TINT_EDGE) ?: p.line, shape)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                 // A light tick under the finger (quiet when haptics are off in Settings).
                 haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
@@ -393,8 +393,8 @@ fun Chip(text: String, selected: Boolean = false, modifier: Modifier = Modifier,
         text,
         modifier
             .clip(shape)
-            .background(if (selected) p.accent else p.glass)
-            .border(1.dp, if (selected) p.accent else p.line, shape)
+            .background(if (selected) p.fill else p.glass)
+            .border(1.dp, if (selected) p.fill else p.line, shape)
             .clickable(role = Role.Button) {
                 haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
                 onClick()
@@ -431,7 +431,7 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T?, modifier: Modifi
                 Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(50))
-                    .background(if (on) p.accent else Color.Transparent)
+                    .background(if (on) p.fill else Color.Transparent)
                     .clickable(role = Role.Tab) {
                         haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
                         onSelect(value)
@@ -469,11 +469,13 @@ fun SpeakButton(text: String, big: Boolean = false, slow: Boolean = false) {
             .semantics { contentDescription = (if (slow) "Повільно: " else "Прослухати: ") + clean },
         contentAlignment = Alignment.Center,
     ) {
-        if (slow) {
-            Text("🐢", fontSize = if (big) 22.sp else 16.sp)
-        } else {
-            Icon(painterResource(R.drawable.ic_speaker), contentDescription = null, tint = p.accent, modifier = Modifier.size(if (big) 30.dp else 20.dp))
+        val icon = if (slow) R.drawable.ic_turtle else R.drawable.ic_speaker
+        val iconSize = when {
+            big && !slow -> 30.dp
+            big -> 26.dp
+            else -> 20.dp
         }
+        Icon(painterResource(icon), contentDescription = null, tint = p.accent, modifier = Modifier.size(iconSize))
     }
 }
 
@@ -532,7 +534,7 @@ fun ExampleRow(danish: String, ukrainian: String, tag: String? = null, slowButto
 }
 
 /**
- * A word's or a rule's level the same way everywhere: «Рівень слова» and the stage's name in a soft accent pill
+ * A word's or a rule's level the same way everywhere: «Етап вивчення» and the stage's name in a soft accent pill
  * («Нове», «Знайоме», «Запам’ятовується», «Засвоєне», «Вивчене»), as on a word's page.
  */
 @Composable
@@ -559,7 +561,7 @@ fun ResultMark(@DrawableRes icon: Int, modifier: Modifier) {
     val p = LocalPalette.current
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Box(
-            Modifier.size(88.dp).popIn().clip(CircleShape).background(Brush.linearGradient(listOf(p.accent, p.accent.copy(alpha = 0.6f)))),
+            Modifier.size(88.dp).popIn().clip(CircleShape).background(Brush.linearGradient(listOf(p.fill, p.fill.copy(alpha = 0.7f)))),
             contentAlignment = Alignment.Center,
         ) { Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp)) }
     }
@@ -675,7 +677,6 @@ private val TAB_ITEMS = listOf(
     Triple(Route.Home, R.drawable.ic_section_home, "Головна"),
     Triple(Route.Topics, R.drawable.ic_section_words, "Слова"),
     Triple(Route.Exercises, R.drawable.ic_section_tasks, "Завдання"),
-    Triple(Route.Games, R.drawable.ic_section_games, "Ігри"),
     Triple(Route.Stats, R.drawable.ic_section_progress, "Прогрес"),
 )
 private const val TAB_PILL = 0.16f

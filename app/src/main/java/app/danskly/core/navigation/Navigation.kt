@@ -75,7 +75,7 @@ sealed interface Route {
 }
 
 /** The sections in the bottom tab bar, in order. */
-val TABS: List<Route> = listOf(Route.Home, Route.Topics, Route.Exercises, Route.Games, Route.Stats)
+val TABS: List<Route> = listOf(Route.Home, Route.Topics, Route.Exercises, Route.Stats)
 
 /** A simple back stack. The UI shows whatever is on top. */
 class Navigator(start: Route = Route.Home) {

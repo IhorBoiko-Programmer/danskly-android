@@ -348,7 +348,7 @@ private const val EDGE = 0.5f
 /** What the examiner says at the start of the conversation; the AI also gets what the pictures show. */
 private const val PICTURES_TASK = "Se på billederne, og fortæl, hvad du ser."
 
-private const val NO_AI = "Щоб говорити з ШІ й перевіряти відповіді, вкажи сервер ШІ в Налаштуваннях."
+private const val NO_AI = "ШІ зараз недоступний, спробуй пізніше."
 
 /** How to describe the exam's pictures. */
 private val PICTURE_PHRASES = listOf(

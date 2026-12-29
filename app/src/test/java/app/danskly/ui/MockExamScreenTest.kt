@@ -300,7 +300,7 @@ class MockExamScreenTest : UiTest() {
     @Test
     fun writingWithoutAServer() {
         start(Route.MockExam(ExamLevel.PD3, 2), "Почати · 2,5 год", testGraph(serverUrl = ""))
-        assertTrue(exists("Щоб отримати оцінку від ШІ, вкажи сервер ШІ в Налаштуваннях."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
         type("exam-text:0", "Hej Karin.")
         tag("grade:0").assertIsNotEnabled()
     }

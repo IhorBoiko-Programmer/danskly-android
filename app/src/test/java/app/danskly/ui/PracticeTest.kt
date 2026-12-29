@@ -213,9 +213,10 @@ class BlitzScreenTest : UiTest() {
     }
 
     @Test
-    fun homeTileOpensBlitz() {
+    fun theGamesTileOpensBlitz() {
         launch()
-        clickTag("tile:Бліц")
+        clickTag("tile:Ігри")
+        click("Бліц")
         assertEquals(Route.Quiz(null), graph.navigator.current)
         assertTrue(exists("Рекорду поки немає"))
     }

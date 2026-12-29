@@ -108,7 +108,7 @@ fun WordDetailsScreen(graph: AppGraph, danish: String) {
             details != null -> AiDetails(details)
             loading -> Thinking("Готую пояснення й приклади", lines = 5)
             error != null -> Note(error.orEmpty())
-            !graph.isAiConfigured -> Note("Приклади від ШІ з’являться, коли в Налаштуваннях буде вказано сервер ШІ.")
+            !graph.isAiConfigured -> Note("ШІ зараз недоступний, спробуй пізніше.")
         }
         if (graph.isAiConfigured && !loading) {
             SecondaryButton(if (details != null) "Інші приклади" else "Спробувати ще раз", Modifier.fillMaxWidth().padding(top = 10.dp)) { load() }
@@ -138,7 +138,7 @@ private fun WordLevelPlan(plan: LevelPlan) {
     val p = LocalPalette.current
     Glass(Modifier.padding(bottom = 4.dp).testTag("level-plan"), padding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Рівень слова", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text("Етап вивчення", color = p.ink, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Text(WordLevels.NAMES[plan.box], color = p.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.testTag("level-name"))
         }
         (1..WordLevels.MAX).forEach { level ->

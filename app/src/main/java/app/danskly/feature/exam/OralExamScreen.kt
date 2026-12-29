@@ -91,7 +91,7 @@ private fun OralMenu(graph: AppGraph, level: ExamLevel, onStart: (OralExam, Pict
     ScreenColumn {
         LargeTitle("Усна частина · ${level.short}", danish = "Mundtlig prøve")
         Subtitle("Екзаменатор — ШІ. Говори в мікрофон або пиши, а наприкінці отримаєш відгук і орієнтовну оцінку.")
-        if (!graph.isAiConfigured) Note("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 10.dp))
+        if (!graph.isAiConfigured) Note("ШІ зараз недоступний, спробуй пізніше.", Modifier.padding(top = 10.dp))
         PartTitle(OralPart.PRESENTATION, level)
         GroupedList(if (pd2) content.pd2Topics else content.oralTopics) { t ->
             ListRow(R.drawable.ic_mic, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.presentation(t, level), null) }

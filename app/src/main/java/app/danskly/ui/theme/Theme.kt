@@ -20,6 +20,8 @@ data class Palette(
     val muted: Color,
     val line: Color,
     val accent: Color,
+    /** The accent behind white text: buttons, chosen chips and segments, my messages. */
+    val fill: Color,
     val ok: Color,
     val bad: Color,
 )
@@ -32,6 +34,7 @@ val LightPalette = Palette(
     muted = Color(0xFF5A5D7C),
     line = Color(0x1F14152A),
     accent = Color(0xFFC8102E),
+    fill = Color(0xFFC8102E),
     ok = Color(0xFF1F7A36),
     bad = Color(0xFFC40012),
 )
@@ -44,6 +47,7 @@ val DarkPalette = Palette(
     muted = Color(0xFFA2A5C0),
     line = Color(0x1FFFFFFF),
     accent = Color(0xFFFF6B81),
+    fill = Color(0xFFDF3250),
     ok = Color(0xFF30D158),
     bad = Color(0xFFFF6961),
 )
@@ -77,7 +81,7 @@ object TileColors {
 @Composable
 fun DansklyTheme(dark: Boolean = isSystemInDarkTheme(), accent: AccentColor = AccentColor.RED, content: @Composable () -> Unit) {
     val base = if (dark) DarkPalette else LightPalette
-    val palette = base.copy(accent = Color(if (dark) accent.dark else accent.light))
+    val palette = base.copy(accent = Color(if (dark) accent.dark else accent.light), fill = Color(if (dark) accent.darkFill else accent.light))
     val scheme = if (dark) {
         darkColorScheme(primary = palette.accent, background = palette.background, surface = palette.background, onSurface = palette.ink, onBackground = palette.ink)
     } else {

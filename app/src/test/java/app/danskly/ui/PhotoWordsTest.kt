@@ -148,7 +148,7 @@ class PhotoWordsTest : UiTest() {
         launch(Route.PhotoWords, testGraph(serverUrl = ""))
         tag("photo-text").performTextInput("kanelsnegle")
         clickTag("pick:kanelsnegle")
-        assertTrue(exists("Щоб перекласти слова, вкажи сервер ШІ в Налаштуваннях."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
         text("Перекласти вибрані (1)").assertIsNotEnabled()
     }
 

@@ -12,12 +12,12 @@ data class AiReply(val text: String, val model: String?)
 data class ServerHealth(val keys: Int, val models: List<String>, val accessCodeRequired: Boolean)
 
 enum class AiErrorKind(val message: String) {
-    ACCESS_CODE("Потрібен код доступу. Введи його в Налаштуваннях (шестерня вгорі праворуч)."),
+    ACCESS_CODE("ШІ зараз недоступний, спробуй пізніше."),
     RATE_LIMITED("Забагато запитів. Зачекай кілька хвилин."),
-    UNAVAILABLE("Усі ключі й моделі зараз недоступні. Спробуй за хвилину."),
-    NETWORK("Немає з’єднання з сервером. Перевір інтернет."),
+    UNAVAILABLE("ШІ зараз перевантажений. Спробуй за хвилину."),
+    NETWORK("Немає інтернету. Перевір з’єднання."),
     BAD_RESPONSE("ШІ відповів незрозуміло. Спробуй ще раз."),
-    NOT_CONFIGURED("ШІ ще не налаштований: адреса сервера не вказана."),
+    NOT_CONFIGURED("ШІ зараз недоступний, спробуй пізніше."),
 }
 
 class AiException(val kind: AiErrorKind, cause: Throwable? = null) : Exception(kind.message, cause)

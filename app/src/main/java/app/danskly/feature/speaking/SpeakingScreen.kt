@@ -81,7 +81,7 @@ fun SpeakingScreen(graph: AppGraph) {
             return@ScreenColumn
         }
         Subtitle("${index + 1} з ${words.size} · послухай і скажи данською")
-        ProgressLine(index / words.size.toFloat(), TileColors.pronunciation.first, TileColors.pronunciation.second, Modifier.padding(vertical = 8.dp))
+        ProgressLine(index / words.size.toFloat(), p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(vertical = 8.dp))
         Glass(Modifier.fillMaxWidth().padding(top = 8.dp), padding = 20.dp) {
             Text(word.display, Modifier.fillMaxWidth(), color = p.ink, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             Text(word.ukrainian, Modifier.fillMaxWidth().padding(top = 4.dp), color = p.muted, fontSize = 16.sp, textAlign = TextAlign.Center)

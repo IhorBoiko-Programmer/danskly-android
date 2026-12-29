@@ -30,9 +30,9 @@ class GamesScreenTest : UiTest() {
     private fun pool() = graph.repository.let { gameWords(it.words, it.level.number) }
 
     @Test
-    fun theTabListsBlitzAndTheGames() {
+    fun theHomeTileListsBlitzAndTheGames() {
         launch()
-        clickTag("tab:Ігри")
+        clickTag("tile:Ігри")
         assertEquals(Route.Games, graph.navigator.current)
         assertTrue(exists("Бліц"))
         GameKind.entries.forEach { assertTrue(it.title, exists(it.title)) }

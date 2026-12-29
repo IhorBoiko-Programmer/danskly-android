@@ -86,6 +86,12 @@ fun StatsScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Мій прогрес", danish = "Mine fremskridt")
         Subtitle(repo.level.label)
+        if (progress.isFresh()) {
+            // Nothing done yet: one calm message instead of zeros and dashes.
+            EmptyState(R.drawable.ic_section_progress, "Тут з’явиться твій прогрес", "Після перших карток, вправ чи тестів.", Modifier.padding(top = 24.dp))
+            PrimaryButton("Почати заняття", Modifier.fillMaxWidth().padding(top = 8.dp)) { graph.navigator.open(Route.Today) }
+            return@ScreenColumn
+        }
         // The three tiles are one height; in each the icon, the number and its label stand centred, one above the other.
         Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatBox({ Flame(streak, 20.sp) }, streak, "", "днів поспіль")
@@ -119,7 +125,7 @@ fun StatsScreen(graph: AppGraph) {
 
         SectionTitle("Слова")
         Glass(Modifier.fillMaxWidth(), padding = 16.dp) {
-            ProgressLine(if (words.isEmpty()) 0f else known / words.size.toFloat(), TileColors.words.first, TileColors.words.second)
+            ProgressLine(if (words.isEmpty()) 0f else known / words.size.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
             Text("Вивчено $known з ${words.size} · почато $started", Modifier.padding(top = 8.dp), color = p.ink)
             Text("Тексти: прочитано ${progress.readingScores.size} з ${repo.content.reading.size}", Modifier.padding(top = 4.dp), color = p.muted, fontSize = 13.sp)
         }
@@ -140,6 +146,10 @@ fun StatsScreen(graph: AppGraph) {
         }
     }
 }
+
+/** True before the first card, answer, test or text. */
+private fun app.danskly.core.model.Progress.isFresh(): Boolean =
+    history.isEmpty() && cards.isEmpty() && quizTotal == 0 && skillLog.isEmpty() && readingScores.isEmpty()
 
 /**
  * «Мої навички»: the six skills as bars from the recent answers in cards, exercises, tests and texts, an overall

@@ -143,7 +143,7 @@ class HomeScreenTest : UiTest() {
         val expected = listOf(
             "Сьогодні" to Route.Today,
             "Читання" to Route.ReadingList, "Граматика" to Route.Grammar, "Вимова" to Route.Pronunciation,
-            "Письмо" to Route.WritingList, "Бліц" to Route.Quiz(null), "ШІ-тренер" to Route.Tutor,
+            "Письмо" to Route.WritingList, "Ігри" to Route.Games, "ШІ-тренер" to Route.Tutor,
         )
         for ((title, route) in expected) {
             clickTag("tile:$title")
@@ -392,9 +392,9 @@ class RuleScreenTest : UiTest() {
         launch(Route.Rule(0, 1))
         val grammar = graph.repository.content.grammar
         val key = grammar[0].keyOf(grammar[0].rules[1])
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень правила: 0 з 4")).assertExists()
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Етап вивчення: 0 з 4")).assertExists()
         graph.repository.recordRule(key, true)
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("Рівень правила: 1 з 4")).assertExists()
+        compose.onNode(androidx.compose.ui.test.hasContentDescription("Етап вивчення: 1 з 4")).assertExists()
         // Mostly wrong lately: a weak spot in «Мій прогрес», one tap from its practice.
         repeat(3) { graph.repository.recordRule(key, false) }
         graph.navigator.open(Route.Stats)

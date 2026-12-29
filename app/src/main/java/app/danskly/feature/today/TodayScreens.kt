@@ -123,7 +123,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
                     if (streak > 0) {
                         Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Flame(streak, 15.sp)
-                            Text(" серія: ${TextTools.days(streak)}${if (progress.freezes > 0) " · заморозки: ${progress.freezes}" else ""}", color = p.muted, maxLines = 1)
+                            Text(" серія: ${TextTools.days(streak)}", color = p.muted, maxLines = 1)
                         }
                     }
                 }
@@ -366,7 +366,7 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
 /** The rule's level, named like a word's: it grows with practice spread over days. */
 @Composable
 private fun RuleLevel(level: Int) {
-    StageLine("Рівень правила", level, Modifier.padding(bottom = 12.dp).testTag("rule-level"))
+    StageLine("Етап вивчення", level, Modifier.padding(bottom = 12.dp).testTag("rule-level"))
 }
 
 private const val HALF_TURN = 180f

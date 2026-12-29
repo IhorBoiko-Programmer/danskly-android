@@ -14,7 +14,9 @@ class SkillsScreenTest : UiTest() {
 
     @Test
     fun beforeAnyAnswerItSaysWhatToDo() {
-        launch(Route.Stats)
+        val g = testGraph()
+        g.repository.recordQuizAnswer(true)
+        launch(Route.Stats, g)
         assertTrue(exists("Картина з’явиться після карток чи вправ"))
         assertTrue(has("skill:WORDS"))
     }

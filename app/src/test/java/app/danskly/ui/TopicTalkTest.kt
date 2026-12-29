@@ -155,11 +155,11 @@ class TopicTalkTest : UiTest() {
     fun withoutAnAiServerTheTalkExplainsWhatToSetUp() {
         openTalk(testGraph(serverUrl = ""))
         clickTag("mine:0")
-        assertTrue(exists("Щоб говорити з ШІ й перевіряти відповіді, вкажи сервер ШІ в Налаштуваннях."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
         assertFalse(has("my-answer:0"))
         clickTag("talk-with-ai")
         assertEquals(Route.TopicTalk(index), graph.navigator.current)
-        assertTrue(exists("Щоб говорити з ШІ й перевіряти відповіді, вкажи сервер ШІ в Налаштуваннях."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
     }
 
     @Test

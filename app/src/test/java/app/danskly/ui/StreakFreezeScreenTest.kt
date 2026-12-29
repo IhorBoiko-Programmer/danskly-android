@@ -28,7 +28,7 @@ class StreakFreezeScreenTest : UiTest() {
     fun aFreezeWillSaveTheStreakAndThenSaysItDid() {
         launch(Route.Today, weekThenSkip(1))
         assertTrue(exists("Пропущено: 1 день. Виконай сьогодні всі завдання, і заморозка збереже серію."))
-        assertTrue(exists(" серія: 7 днів · заморозки: 1"))
+        assertTrue(exists(" серія: 7 днів"))
         graph.repository.finishDay()
         compose.waitForIdle()
         assertTrue(exists("Заморозка зберегла твою серію. Нова з’являється за кожні 7 днів поспіль."))

@@ -71,7 +71,6 @@ fun HearScreen(graph: AppGraph) {
     var right by remember(round) { mutableIntStateOf(0) }
     var picked by remember(round) { mutableStateOf<String?>(null) }
     val item = rounds.getOrNull(index)
-    val colors = TileColors.exercises
 
     // Every new word is said straight away.
     LaunchedEffect(round, index) { item?.let { speaker.speak(it.said.danish) } }
@@ -84,7 +83,7 @@ fun HearScreen(graph: AppGraph) {
             return@ScreenColumn
         }
         Subtitle("Ці слова звучать схоже. Послухай і вибери те, що прозвучало.")
-        ProgressLine(index / rounds.size.toFloat(), colors.first, colors.second, Modifier.padding(top = 10.dp))
+        ProgressLine(index / rounds.size.toFloat(), p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(top = 10.dp))
         Text("${index + 1} з ${rounds.size}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
         Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 20.dp) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { SpeakPair(item.said.danish, big = true) }
@@ -164,7 +163,7 @@ fun ShadowScreen(graph: AppGraph) {
             return@ScreenColumn
         }
         Subtitle("Послухай речення і скажи його так само. Зелені слова телефон зрозумів.")
-        ProgressLine(index / sentences.size.toFloat(), TileColors.pronunciation.first, TileColors.pronunciation.second, Modifier.padding(top = 10.dp))
+        ProgressLine(index / sentences.size.toFloat(), p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(top = 10.dp))
         Text("${index + 1} з ${sentences.size}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
         Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 20.dp) {
             val c = check

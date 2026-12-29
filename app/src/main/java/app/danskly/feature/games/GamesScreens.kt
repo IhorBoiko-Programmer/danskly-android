@@ -108,7 +108,7 @@ fun GamesScreen(graph: AppGraph) {
  */
 @Suppress("UnusedReceiverParameter")
 private val GameKind.colors: Pair<Color, Color>
-    @Composable get() = LocalPalette.current.accent.let { it to it.copy(alpha = GRADIENT_END) }
+    @Composable get() = LocalPalette.current.let { it.accent to it.fill }
 
 /** Each game's line icon. */
 @DrawableRes
@@ -563,7 +563,7 @@ private fun OrdleKeyboard(marks: Map<Char, LetterMark>, onKey: (Char) -> Unit, o
     val p = LocalPalette.current
     KEY_ROWS.forEachIndexed { i, row ->
         Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
-            if (i == KEY_ROWS.lastIndex) Key("✓", Modifier.weight(WIDE_KEY).testTag("key-enter"), p.accent, onEnter)
+            if (i == KEY_ROWS.lastIndex) Key("✓", Modifier.weight(WIDE_KEY).testTag("key-enter"), p.fill, onEnter)
             row.forEach { c -> Key(c.toString(), Modifier.weight(1f).testTag("key:$c"), marks[c]?.let { markColor(it) } ?: p.glass) { onKey(c) } }
             if (i == KEY_ROWS.lastIndex) Key("⌫", Modifier.weight(WIDE_KEY).testTag("key-back"), p.glass, onBack)
         }
@@ -865,7 +865,6 @@ private const val USED_SCALE = 0.85f
 private const val POP_FROM = 0.7f
 private const val HERO = 96
 private const val HERO_ICON = 44
-private const val GRADIENT_END = 0.6f
 private const val TINT = 0.16f
 private const val FLOAT_MS = 600
 private const val FLOAT_UP = 26

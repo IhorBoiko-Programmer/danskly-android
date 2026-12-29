@@ -77,12 +77,16 @@ enum class ThemeMode(val title: String) {
 }
 
 /** Accent colours to choose from, as 0xAARRGGBB for the light and the dark look. */
-enum class AccentColor(val title: String, val light: Long, val dark: Long) {
-    RED("Червоний", 0xFFC8102E, 0xFFFF6B81),
-    BLUE("Синій", 0xFF0A63D6, 0xFF64A8FF),
-    GREEN("Зелений", 0xFF1E8E3E, 0xFF4CD97B),
-    PURPLE("Фіолетовий", 0xFF7B3FE4, 0xFFB78CFF),
-    ORANGE("Помаранчевий", 0xFFC2510A, 0xFFFF9F43),
+/**
+ * An accent colour: [light] for the light theme, [dark] for text and icons on the dark theme, and [darkFill]
+ * for filled buttons and chips there, deep enough for white text to read.
+ */
+enum class AccentColor(val title: String, val light: Long, val dark: Long, val darkFill: Long) {
+    RED("Червоний", 0xFFC8102E, 0xFFFF6B81, 0xFFDF3250),
+    BLUE("Синій", 0xFF0A63D6, 0xFF64A8FF, 0xFF2F7BEA),
+    GREEN("Зелений", 0xFF1E8E3E, 0xFF4CD97B, 0xFF1C914B),
+    PURPLE("Фіолетовий", 0xFF7B3FE4, 0xFFB78CFF, 0xFF8656EE),
+    ORANGE("Помаранчевий", 0xFFC2510A, 0xFFFF9F43, 0xFFD2650F),
 }
 
 data class LabeledExample(val label: String, val danish: String, val ukrainian: String)

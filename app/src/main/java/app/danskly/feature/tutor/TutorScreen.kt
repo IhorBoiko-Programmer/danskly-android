@@ -101,7 +101,7 @@ fun TutorScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("ШІ-тренер", danish = "AI-træner")
         if (!graph.isAiConfigured) {
-            Note("ШІ-тренер запрацює, коли в Налаштуваннях буде вказано сервер ШІ.")
+            Note("ШІ зараз недоступний, спробуй пізніше.")
             return@ScreenColumn
         }
         if (messages.isEmpty()) {
@@ -192,7 +192,7 @@ fun TutorScreen(graph: AppGraph) {
                 val bubble = Modifier
                     .widthIn(max = 300.dp)
                     .clip(shape)
-                    .background(if (mine) p.accent else p.glass)
+                    .background(if (mine) p.fill else p.glass)
                     .border(1.dp, if (mine) p.accent else p.line, shape)
                     .padding(horizontal = 14.dp, vertical = 10.dp)
                     .testTag("message:$i")
@@ -221,7 +221,7 @@ fun TutorScreen(graph: AppGraph) {
                     .padding(start = 8.dp)
                     .size(52.dp)
                     .clip(CircleShape)
-                    .background(if (canSend) p.accent else p.line)
+                    .background(if (canSend) p.fill else p.line)
                     .clickable(enabled = canSend, onClickLabel = "Надіслати", role = androidx.compose.ui.semantics.Role.Button) {
                         send(input)
                         input = ""

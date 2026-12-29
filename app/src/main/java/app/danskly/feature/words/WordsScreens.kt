@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -567,9 +568,11 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             }
         }
         if (words.isEmpty()) item { EmptyState(R.drawable.ic_section_writing, "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
-        items(shown, key = { it.danish }) { word ->
+        itemsIndexed(shown, key = { _, it -> it.danish }) { i, word ->
             val tag = if (order == WordOrder.TOPICS) null else WordFrequency.tag(word)
-            WordRow(word, progress, tag) { graph.navigator.open(Route.WordDetails(word.danish)) }
+            // The level only where it changes, so a run of A1 words carries one pill, not one each.
+            val newLevel = i == 0 || shown[i - 1].level != word.level
+            WordRow(word, progress, tag, showLevel = newLevel) { graph.navigator.open(Route.WordDetails(word.danish)) }
             RowDivider()
         }
     }
@@ -597,7 +600,7 @@ internal fun DeleteWordDialog(word: Word, onDismiss: () -> Unit, onConfirm: () -
 }
 
 @Composable
-private fun WordRow(word: Word, progress: Progress, tag: String?, onOpen: () -> Unit) {
+private fun WordRow(word: Word, progress: Progress, tag: String?, showLevel: Boolean, onOpen: () -> Unit) {
     val p = LocalPalette.current
     Row(
         Modifier
@@ -623,7 +626,7 @@ private fun WordRow(word: Word, progress: Progress, tag: String?, onOpen: () -> 
         }
         // How often it is used, when the list goes by that; then the level of a built-in word (own words have none).
         tag?.let { FrequencyPill(it) }
-        if (word.hasLevel) LevelPill(word.level)
+        if (word.hasLevel && showLevel) LevelPill(word.level)
         Spacer(Modifier.width(6.dp))
         SpeakButton(word.display)
     }
@@ -747,7 +750,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
 /** How well the word is known: four dots in the theme's colour. */
 @Composable
 private fun WordLevel(box: Int) {
-    Box(Modifier.fillMaxWidth().padding(top = 14.dp), contentAlignment = Alignment.Center) { StageLine("Рівень слова", box, Modifier) }
+    Box(Modifier.fillMaxWidth().padding(top = 14.dp), contentAlignment = Alignment.Center) { StageLine("Етап вивчення", box, Modifier) }
 }
 
 
@@ -964,7 +967,7 @@ fun SearchScreen(graph: AppGraph) {
             }
         }
         items(results, key = { it.danish }) { word ->
-            WordRow(word, progress, tag = null) { graph.navigator.open(Route.WordDetails(word.danish)) }
+            WordRow(word, progress, tag = null, showLevel = true) { graph.navigator.open(Route.WordDetails(word.danish)) }
         }
     }
 }

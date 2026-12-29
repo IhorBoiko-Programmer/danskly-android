@@ -125,7 +125,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
             modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp).testTag("draft"),
         )
         when {
-            !graph.isAiConfigured -> Note("Перевірка тексту запрацює, коли в Налаштуваннях буде вказано сервер ШІ.")
+            !graph.isAiConfigured -> Note("ШІ зараз недоступний, спробуй пізніше.")
             else -> PrimaryButton("Перевірити мій текст", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = !busy) {
                 if (draft.trim().length < MIN_TEXT) {
                     review = "Спочатку напиши текст."

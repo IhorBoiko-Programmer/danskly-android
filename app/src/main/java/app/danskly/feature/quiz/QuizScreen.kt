@@ -65,7 +65,6 @@ import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 
 /** How many words a topic test asks at most: a big topic gets 20 random ones, not all 80. */
 const val QUIZ_LENGTH = 20
@@ -151,7 +150,7 @@ private fun QuizQuestionView(round: QuizRound, onAnswer: (String) -> Unit, onNex
             Text("Питання ${round.index + 1} з ${round.size}", color = p.muted, modifier = Modifier.weight(1f).testTag("quiz-counter"))
             Text("✓ ${round.correct}", color = p.ok, fontWeight = FontWeight.SemiBold)
         }
-        ProgressLine((round.index + 1f) / round.size, TileColors.quiz.first, TileColors.quiz.second, Modifier.padding(top = 6.dp, bottom = 16.dp))
+        ProgressLine((round.index + 1f) / round.size, p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(top = 6.dp, bottom = 16.dp))
         if (question.mode == QuizMode.LISTEN) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 14.dp)) {
                 SpeakPair(question.word.display, big = true)

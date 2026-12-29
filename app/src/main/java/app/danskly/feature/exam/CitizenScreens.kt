@@ -117,7 +117,7 @@ private fun CitizenPractice(graph: AppGraph, topic: String) {
             PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { round++ }
             return@ScreenColumn
         }
-        ProgressLine(index / questions.size.toFloat(), TileColors.exam.first, TileColors.exam.second, Modifier.padding(top = 8.dp))
+        ProgressLine(index / questions.size.toFloat(), p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(top = 8.dp))
         Text("${index + 1} з ${questions.size}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
         Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 16.dp) {
             Text(q.danish, color = p.ink, fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.SemiBold)

@@ -153,7 +153,7 @@ class OralExamScreenTest : UiTest() {
     @Test
     fun withoutARecognizerOrAServer() {
         launch(Route.Oral(ExamLevel.PD3), testGraph(serverUrl = ""))
-        assertTrue(exists("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях."))
+        assertTrue(exists("ШІ зараз недоступний, спробуй пізніше."))
         click("Sundhed og motion")
         assertEquals(Route.Oral(ExamLevel.PD3), graph.navigator.current)
         assertTrue(!exists("Відповісти"))
