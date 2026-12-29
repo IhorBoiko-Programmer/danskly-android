@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exam.minutesText
 import app.danskly.core.navigation.Route
@@ -38,8 +39,8 @@ fun ExamScreen(graph: AppGraph, level: ExamLevel) {
         }
         SectionTitle("Пробний іспит")
         // The reading parts by their index, then the writing part after them.
-        val parts = exam.reading.map { r -> Triple("📖", r.title, "${r.summary} · ${minutesText(r.minutes)}") } +
-            Triple("✍️", "Письмо", "${exam.writing.summary} · ${minutesText(exam.writing.minutes)}")
+        val parts = exam.reading.map { r -> Triple(R.drawable.ic_section_words, r.title, "${r.summary} · ${minutesText(r.minutes)}") } +
+            Triple(R.drawable.ic_section_writing, "Письмо", "${exam.writing.summary} · ${minutesText(exam.writing.minutes)}")
         GroupedList(parts.withIndex().toList()) { (i, row) ->
             val (icon, title, text) = row
             ListRow(icon, title, text, color) { graph.navigator.open(Route.MockExam(level, i)) }
@@ -47,7 +48,7 @@ fun ExamScreen(graph: AppGraph, level: ExamLevel) {
         SectionTitle("Усна частина")
         GroupedList(listOf(0)) {
             val text = if (level == ExamLevel.PD2) "Презентація, розмова за картинкою й розмова в парі" else "Презентація теми й розмова за картинками"
-            ListRow("🎤", "Усна частина з ШІ", text, color) { graph.navigator.open(Route.Oral(level)) }
+            ListRow(R.drawable.ic_mic, "Усна частина з ШІ", text, color) { graph.navigator.open(Route.Oral(level)) }
         }
     }
 }

@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.learning.Badge
 import app.danskly.core.learning.Badges
 import app.danskly.core.learning.LearningRepository
@@ -129,7 +130,7 @@ fun StatsScreen(graph: AppGraph) {
             }
             GroupedList(hard.take(MAX_HARD_SHOWN).withIndex().toList()) { (i, w) ->
                 val misses = progress.mistakes[w.danish] ?: 0
-                ListRow("❗", w.display, "${w.ukrainian} · помилок: $misses", TileColors.quiz.first) {
+                ListRow(R.drawable.ic_repeat, w.display, "${w.ukrainian} · помилок: $misses", TileColors.quiz.first) {
                     graph.navigator.open(Route.WordDetails(w.danish))
                 }
             }
@@ -180,7 +181,7 @@ private fun SkillsCard(graph: AppGraph, progress: app.danskly.core.model.Progres
     SectionTitle("Чого бракує найбільше")
     GroupedList(Skills.weakest(scores)) { s ->
         ListRow(
-            "🎯",
+            R.drawable.ic_target,
             "${s.skill.title} · ${s.skill.practice}",
             if (s.percent == null) "Ще не пробував" else "${s.percent}% правильно останнім часом",
             TileColors.stats.first,

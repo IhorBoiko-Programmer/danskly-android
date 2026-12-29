@@ -122,12 +122,12 @@ class MotionTest : UiTest() {
         val wrong = options.first { o -> words.none { (it.display == prompt && it.ukrainian == o) || (it.ukrainian == prompt && it.display == o) } }
         clickTag("option:$wrong")
         compose.mainClock.advanceTimeBy(100)
-        assertEquals(listOf("❤️❤️💔"), texts("blitz-lives"))
+        assertEquals(listOf("♥♥♡"), texts("blitz-lives"))
         compose.mainClock.advanceTimeBy(600)
-        assertEquals(listOf("❤️❤️🤍"), texts("blitz-lives"))
+        assertEquals(listOf("♥♥♡"), texts("blitz-lives"))
         // 50.8 s after the start: ten seconds left, the clock is in a hurry now.
         compose.mainClock.advanceTimeBy(50_000)
-        assertEquals(listOf("⏱ 10 с"), texts("blitz-time"))
+        assertEquals(listOf("10 с"), texts("blitz-time"))
     }
 
     @Test

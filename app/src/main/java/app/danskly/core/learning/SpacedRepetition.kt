@@ -26,14 +26,12 @@ class SpacedRepetition(private val intervalsDays: List<Int> = DEFAULT_INTERVALS)
     fun grade(current: CardState?, recall: Recall, nowMillis: Long, today: Long): CardState {
         val box = current?.box ?: 0
         if (recall == Recall.WRONG) return CardState(maxOf(0, box - 1), nowMillis, today)
+        // Hard: the level stays and the word comes again later today.
+        if (recall == Recall.HARD) return CardState(box, nowMillis, current?.stepDay ?: CardState.NEVER)
         if (current != null && current.dueAt > nowMillis) return current
         // Already moved today (a mistake, then right): no level back until tomorrow, and out of today's review.
         if (current?.stepDay == today) return current.copy(dueAt = nowMillis + FixedClock.DAY_MILLIS)
-        return when (recall) {
-            Recall.HARD -> CardState(box, nowMillis + FixedClock.DAY_MILLIS, today)
-            Recall.EASY -> up(box, nowMillis, today, EASY_FACTOR)
-            else -> up(box, nowMillis, today, 1)
-        }
+        return up(box, nowMillis, today, if (recall == Recall.EASY) EASY_FACTOR else 1)
     }
 
     private fun up(box: Int, nowMillis: Long, today: Long, factor: Int): CardState {
@@ -43,8 +41,7 @@ class SpacedRepetition(private val intervalsDays: List<Int> = DEFAULT_INTERVALS)
 
     /** Days until the word comes back after [recall] from [box] (for the buttons' hints). */
     fun daysAfter(box: Int, recall: Recall): Int = when (recall) {
-        Recall.WRONG -> 0
-        Recall.HARD -> 1
+        Recall.WRONG, Recall.HARD -> 0
         Recall.EASY -> intervalsDays[minOf(maxBox, box + 1)] * EASY_FACTOR
         else -> intervalsDays[minOf(maxBox, box + 1)]
     }

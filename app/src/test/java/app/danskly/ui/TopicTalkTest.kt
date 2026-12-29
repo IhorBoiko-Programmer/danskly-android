@@ -92,7 +92,7 @@ class TopicTalkTest : UiTest() {
         tag("sample-answer:0").assertExists()
         assertTrue(exists(topic.talk[0].answer.danish))
         assertTrue(exists(topic.talk[0].answer.ukrainian))
-        assertTrue(exists("💡 Приклад відповіді ▴"))
+        assertTrue(exists("Приклад відповіді ▴"))
         clickTag("sample:0")
         assertFalse(has("sample-answer:0"))
     }

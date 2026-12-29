@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,13 +39,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.learning.LearningRepository
-import app.danskly.core.learning.WordLevels
+import app.danskly.core.learning.Recall
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.LabeledExample
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
+import app.danskly.feature.words.CardMode
+import app.danskly.feature.words.Direction
 import app.danskly.feature.words.RecallCard
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.ExampleRow
@@ -60,9 +62,11 @@ import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
+import app.danskly.ui.components.ResultMark
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakPair
+import app.danskly.ui.components.StageLine
 import app.danskly.ui.components.StepMark
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -129,14 +133,14 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
         val next = items.firstOrNull { it.task in left }
         GroupedList(items.withIndex().toList()) { (i, item) ->
             val done = item.task !in left
-            ListRow(item.icon, item.title, item.subtitle, lead = { StepMark("${i + 1}", done, current = item == next, size = 36.dp) }) { graph.navigator.open(item.route) }
+            ListRow(R.drawable.ic_section_sun, item.title, item.subtitle, lead = { StepMark("${i + 1}", done, current = item == next, size = 36.dp) }) { graph.navigator.open(item.route) }
         }
         // Yesterday's mistakes, when there are some to go over today.
         val mistakes = remember(progress) { repo.dueMistakes().size }
         if (mistakes > 0) {
             SectionTitle("Ще на сьогодні")
             GroupedList(listOf(mistakes)) { n ->
-                ListRow("🔁", "Мої помилки", "Сьогодні повертається: $n", lead = { StepMark("+", done = false, current = false, size = 36.dp) }) { graph.navigator.open(Route.Mistakes) }
+                ListRow(R.drawable.ic_repeat, "Мої помилки", "Сьогодні повертається: $n", lead = { StepMark("+", done = false, current = false, size = 36.dp) }) { graph.navigator.open(Route.Mistakes) }
             }
         }
     }
@@ -163,7 +167,7 @@ fun ReviewScreen(graph: AppGraph) {
         val word = current
         if (word == null) {
             if (toGo > 0) LaunchedEffect(Unit) { repo.markDone(DailyTask.REVIEW) }
-            Text("✅", Modifier.fillMaxWidth().padding(top = 24.dp), fontSize = 64.sp, textAlign = TextAlign.Center)
+            ResultMark(R.drawable.ic_check, Modifier.padding(top = 24.dp, bottom = 8.dp))
             Text(
                 if (toGo > 0) "Готово!" else "Усе повторено",
                 Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
@@ -180,6 +184,23 @@ fun ReviewScreen(graph: AppGraph) {
         // The card asks in Ukrainian, so the Danish word is said only once it is turned over.
         val fromDanish = settings.cardsFromDanish
         if (autoSpeak && (flipped || fromDanish)) LaunchedEffect(word, done) { speaker.speak(word.display) }
+        // The same choice as in the cards; a changed way puts this word at the end, so it can't be peeked at.
+        fun later() {
+            queue.removeAt(0)
+            queue.add(word)
+            current = queue.first()
+            flipped = false
+        }
+        CardMode(settings.recallCards, Modifier.padding(bottom = 6.dp)) { write ->
+            if (write != settings.recallCards) {
+                repo.updateSettings { it.copy(recallCards = write) }
+                later()
+            }
+        }
+        Direction(fromDanish) {
+            repo.updateSettings { it.copy(cardsFromDanish = !it.cardsFromDanish) }
+            later()
+        }
         ProgressLine(done / total.toFloat(), p.accent, p.accent.copy(alpha = 0.6f))
         Subtitle("$done з $total" + if (word.danish !in repo.progress.value.cards) " · нове слово" else "", Modifier.padding(top = 6.dp), center = true)
         val example = repo.content.details[word.danish]?.examples?.firstOrNull()
@@ -188,7 +209,8 @@ fun ReviewScreen(graph: AppGraph) {
             RecallCard(graph, word, example, fromDanish) { answer ->
                 repo.grade(word, answer)
                 queue.removeAt(0)
-                done++
+                // «Важко»: once more at the end of today's review.
+                if (answer == Recall.HARD) queue.add(word) else done++
                 current = queue.firstOrNull()
             }
             return@ScreenColumn
@@ -340,22 +362,10 @@ fun RuleScreen(graph: AppGraph, section: Int, rule: Int) {
 }
 
 
-/** The rule's level as four dots, like a word's: it grows with practice spread over days. */
+/** The rule's level, named like a word's: it grows with practice spread over days. */
 @Composable
 private fun RuleLevel(level: Int) {
-    val p = LocalPalette.current
-    Row(Modifier.padding(bottom = 12.dp).testTag("rule-level"), verticalAlignment = Alignment.CenterVertically) {
-        (1..WordLevels.MAX).forEach { n ->
-            Box(
-                Modifier
-                    .padding(end = 5.dp)
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(if (n <= level) p.accent else p.line),
-            )
-        }
-        Text("Рівень правила $level з ${WordLevels.MAX}", Modifier.padding(start = 6.dp), color = p.muted, fontSize = 13.sp)
-    }
+    StageLine("Рівень правила", level, Modifier.padding(bottom = 12.dp).testTag("rule-level"))
 }
 
 private const val HALF_TURN = 180f

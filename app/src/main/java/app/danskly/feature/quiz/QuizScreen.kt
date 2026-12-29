@@ -119,38 +119,11 @@ private fun QuizSetup(topic: String, questions: Int, onStart: () -> Unit) {
     ScreenColumn {
         LargeTitle("Тест теми", danish = "Emnetest")
         Subtitle("$topic · $questions ${if (questions == QUIZ_LENGTH) "випадкових слів теми" else "питань, по одному на кожне слово"}")
-        Text(
-            "Склади тест на $PASS_PERCENT% і вивчи всі слова в картках — і тему буде пройдено ✓",
-            color = p.ok,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(top = 4.dp),
-        )
-        Glass(Modifier.fillMaxWidth().padding(top = 16.dp), padding = 16.dp) {
-            Text("Питання бувають різні", color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            listOf(QuizMode.TRANSLATE, QuizMode.REVERSE, QuizMode.LISTEN, QuizMode.ARTICLE).forEach { m ->
-                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(m.icon, fontSize = 18.sp, modifier = Modifier.padding(end = 10.dp))
-                    Text(m.hint, color = p.muted, fontSize = 14.sp)
-                }
-            }
-        }
+        Text("Тест складено, якщо правильно $PASS_PERCENT%", color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
         PrimaryButton("Почати тест", Modifier.fillMaxWidth().padding(top = 20.dp).testTag("start-test"), onClick = onStart)
     }
 }
 
-private val QuizMode.icon get() = when (this) {
-    QuizMode.TRANSLATE -> "📖"
-    QuizMode.REVERSE -> "✍️"
-    QuizMode.LISTEN -> "🎧"
-    QuizMode.ARTICLE -> "🔤"
-}
-
-private val QuizMode.hint get() = when (this) {
-    QuizMode.TRANSLATE -> "Бачиш данське слово — обираєш переклад"
-    QuizMode.REVERSE -> "Бачиш українське — згадуєш данське"
-    QuizMode.LISTEN -> "Чуєш слово — обираєш переклад"
-    QuizMode.ARTICLE -> "Вгадуєш рід іменника: en чи et"
-}
 
 private const val FULL_TURN = 360f
 private const val START_ANGLE = -90f

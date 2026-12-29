@@ -152,6 +152,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
         // While the phone or the AI is still working: the step and typing dots.
         status?.let { if (it == READING || it == FIXING) Thinking(it.removeSuffix("…"), Modifier.padding(top = 10.dp)) else Note(it, Modifier.padding(top = 10.dp)) }
         OutlinedTextField(
+            shape = RoundedCornerShape(16.dp),
             value = text,
             onValueChange = { text = it },
             label = { Text("Текст") },

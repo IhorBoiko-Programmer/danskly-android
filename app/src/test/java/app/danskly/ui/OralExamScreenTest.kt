@@ -42,7 +42,7 @@ class OralExamScreenTest : UiTest() {
         assertEquals(Route.Exercises, graph.navigator.current)
         click("Іспит PD3")
         assertEquals(Route.Exam(ExamLevel.PD3), graph.navigator.current)
-        assertTrue(exists("📖 Читання 1 · 25 хв"))
+        assertTrue(exists("Читання 1 · 25 хв"))
         click("Усна частина з ШІ")
         assertEquals(Route.Oral(ExamLevel.PD3), graph.navigator.current)
         assertTrue(exists("Sundhed og motion"))

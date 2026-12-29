@@ -1,6 +1,6 @@
 package app.danskly.ui.components
 
-import androidx.compose.ui.graphics.luminance
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -32,11 +32,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -58,6 +59,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -87,6 +89,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.R
+import app.danskly.core.learning.WordLevels
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.Speaker
 import app.danskly.core.text.TextTools
@@ -245,15 +248,16 @@ fun Note(text: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** A row in a grouped list: coloured icon, title, optional subtitle and a chevron. */
+/** A row in a grouped list: a line icon on a soft tile of its colour, title, optional subtitle and a chevron. */
 @Composable
 fun ListRow(
-    icon: String,
+    @DrawableRes icon: Int,
     title: String,
     subtitle: String? = null,
     color: Color = Color(0xFF5E5CE6),
     trailing: String = "›",
     lead: (@Composable () -> Unit)? = null,
+    switch: Boolean? = null,
     onClick: () -> Unit,
 ) {
     val p = LocalPalette.current
@@ -270,14 +274,23 @@ fun ListRow(
             lead()
         } else {
             Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(iconBrush(color)), contentAlignment = Alignment.Center) {
-                Text(icon, fontSize = 22.sp)
+                Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
             }
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, color = p.ink)
             if (subtitle != null) Text(subtitle, color = p.muted, fontSize = 13.sp)
         }
-        Text(trailing, color = p.muted, fontSize = 22.sp)
+        // An on/off setting shows a switch in the accent; the whole row turns it.
+        if (switch != null) {
+            Switch(
+                checked = switch,
+                onCheckedChange = null,
+                colors = SwitchDefaults.colors(checkedTrackColor = p.accent, checkedThumbColor = Color.White, uncheckedTrackColor = p.glass, uncheckedBorderColor = p.line),
+            )
+        } else {
+            Text(trailing, color = p.muted, fontSize = 22.sp)
+        }
     }
 }
 
@@ -380,26 +393,36 @@ fun Chip(text: String, selected: Boolean = false, modifier: Modifier = Modifier,
         text,
         modifier
             .clip(shape)
-            .background(if (selected) p.ink else p.glass)
-            .border(1.dp, if (selected) p.ink else p.line, shape)
+            .background(if (selected) p.accent else p.glass)
+            .border(1.dp, if (selected) p.accent else p.line, shape)
             .clickable(role = Role.Button) {
                 haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
                 onClick()
             }
             .semantics { this.selected = selected }
             .padding(horizontal = 14.dp, vertical = 8.dp),
-        color = if (selected) p.background else p.muted,
+        color = if (selected) Color.White else p.muted,
         fontSize = 14.sp,
+        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
     )
 }
 
-/** Segmented control with equal-width options. */
+/**
+ * The app's one way to pick one of a few options: a round track with equal parts, the chosen one filled with the
+ * accent. Cards, new words a day, speech speed, the theme and the order of words all use it. [selected] may be
+ * none of them (a speed set by the slider).
+ */
 @Composable
-fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+fun <T> Segmented(options: List<Pair<T, String>>, selected: T?, modifier: Modifier, tagOf: (T) -> String, onSelect: (T) -> Unit) {
     val p = LocalPalette.current
+    val haptic = LocalHapticFeedback.current
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(12.dp)).background(p.line).padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(50))
+            .background(p.glass)
+            .border(1.dp, p.line, RoundedCornerShape(50))
+            .padding(4.dp),
     ) {
         options.forEach { (value, label) ->
             val on = value == selected
@@ -407,15 +430,20 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
                 label,
                 Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(if (on) p.ink else Color.Transparent)
-                    .clickable(role = Role.Tab) { onSelect(value) }
+                    .clip(RoundedCornerShape(50))
+                    .background(if (on) p.accent else Color.Transparent)
+                    .clickable(role = Role.Tab) {
+                        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onSelect(value)
+                    }
                     .semantics { this.selected = on }
-                    .padding(vertical = 10.dp),
-                color = if (on) p.background else p.ink,
+                    .padding(vertical = 10.dp)
+                    .testTag(tagOf(value)),
+                color = if (on) Color.White else p.muted,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
+                maxLines = 1,
             )
         }
     }
@@ -503,15 +531,41 @@ fun ExampleRow(danish: String, ukrainian: String, tag: String? = null, slowButto
     }
 }
 
-/** Buttons that type æ, ø and å, which are missing on Ukrainian keyboards. */
+/**
+ * A word's or a rule's level the same way everywhere: «Рівень слова» and the stage's name in a soft accent pill
+ * («Нове», «Знайоме», «Запам’ятовується», «Засвоєне», «Вивчене»), as on a word's page.
+ */
 @Composable
-fun DanishLetters(onLetter: (String) -> Unit) {
-    Row(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("æ", "ø", "å").forEach { letter -> Chip(letter, modifier = Modifier.widthIn(min = 48.dp)) { onLetter(letter) } }
+fun StageLine(label: String, box: Int, modifier: Modifier) {
+    val p = LocalPalette.current
+    Row(
+        modifier.semantics(mergeDescendants = true) { contentDescription = "$label: $box з ${WordLevels.MAX}" },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(end = 8.dp))
+        Text(
+            WordLevels.NAMES[box],
+            Modifier.clip(RoundedCornerShape(50)).background(p.accent.copy(alpha = 0.14f)).padding(horizontal = 10.dp, vertical = 3.dp).testTag("stage"),
+            color = p.accent,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
     }
 }
 
-/** The soft tint behind a list or topic icon: [color] at low strength, so the emoji stands out on glass. */
+/** A result's mark: a line icon, white in a round of the accent, springing in (exercises, Blitz, games). */
+@Composable
+fun ResultMark(@DrawableRes icon: Int, modifier: Modifier) {
+    val p = LocalPalette.current
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(88.dp).popIn().clip(CircleShape).background(Brush.linearGradient(listOf(p.accent, p.accent.copy(alpha = 0.6f)))),
+            contentAlignment = Alignment.Center,
+        ) { Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp)) }
+    }
+}
+
+/** The soft tint behind a list or topic icon: [color] at low strength, so the icon stands out on glass. */
 fun iconBrush(color: Color): Brush = SolidColor(color.copy(alpha = ICON_TINT))
 
 private const val PROGRESS_MS = 700

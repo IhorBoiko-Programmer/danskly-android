@@ -57,7 +57,7 @@ class RecallCardTest : UiTest() {
 
     @Test
     fun whenAWordComesBackIsSaidInWords() {
-        assertEquals(listOf("сьогодні", "завтра", "через 3 дні", "через 7 днів", "через 21 день"), listOf(0, 1, 3, 7, 21).map { app.danskly.feature.words.whenBack(it) })
+        assertEquals(listOf("ще сьогодні", "завтра", "через 3 дні", "через 7 днів", "через 21 день"), listOf(0, 1, 3, 7, 21).map { app.danskly.feature.words.whenBack(it) })
     }
 
     @Test

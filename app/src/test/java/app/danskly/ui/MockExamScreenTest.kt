@@ -84,7 +84,7 @@ class MockExamScreenTest : UiTest() {
         launch(Route.Exercises)
         click("Іспит PD2")
         assertEquals(Route.Exam(ExamLevel.PD2), graph.navigator.current)
-        assertTrue(exists("📖 Читання 1 · 30 хв"))
+        assertTrue(exists("Читання 1 · 30 хв"))
         assertTrue(exists("Збірка текстів і оголошення з пропущеними словами · 30 хв"))
         assertTrue(exists("Презентація, розмова за картинкою й розмова в парі"))
         graph.navigator.back()
@@ -121,7 +121,7 @@ class MockExamScreenTest : UiTest() {
     fun readingOneAllRight() {
         start(Route.MockExam(ExamLevel.PD3, 0), "Почати · 25 хв")
         val booklet = pd3.questions(0, 0)
-        assertTrue(exists("⏱ 25:00"))
+        assertTrue(exists("25:00"))
         assertTrue(exists("відповіді: 0 з 15"))
         assertTrue(exists("A · Genbrugsstationen"))
         assertFalse(exists(booklet.texts.first().ukrainian))
@@ -152,7 +152,7 @@ class MockExamScreenTest : UiTest() {
         val wrong = (booklet.questions.first().answer + 1) % booklet.texts.size
         tap("opt:t0:0:$wrong")
         compose.mainClock.advanceTimeBy(61_000)
-        assertTrue(exists("⏱ 23:59"))
+        assertTrue(exists("23:59"))
         compose.mainClock.advanceTimeBy(24 * 60_000L + 3_500)
         assertTrue(exists("⏰ Час вийшов — роботу здано автоматично."))
         assertTrue(exists("Результат: 0 з 15 (0 %)"))
@@ -163,7 +163,7 @@ class MockExamScreenTest : UiTest() {
     @Test
     fun readingTwoWithParagraphsAndWords() {
         start(Route.MockExam(ExamLevel.PD3, 1), "Почати · 65 хв")
-        assertTrue(exists("⏱ 1:05:00"))
+        assertTrue(exists("1:05:00"))
         assertTrue(exists("Opgave 2 · Manglende afsnit"))
         val paragraphs = pd3.gaps(1, 1)
         // A picked paragraph is shown in its gap.
@@ -190,7 +190,7 @@ class MockExamScreenTest : UiTest() {
     @Test
     fun pd2ReadingOneWithAdsAndWordLists() {
         start(Route.MockExam(ExamLevel.PD2, 0), "Почати · 30 хв")
-        assertTrue(exists("⏱ 30:00"))
+        assertTrue(exists("30:00"))
         assertTrue(exists("відповіді: 0 з 14"))
         // Questions with their own answers, then word lists matched to ads by letter.
         assertTrue(exists("A) Kl. 17"))
@@ -207,7 +207,7 @@ class MockExamScreenTest : UiTest() {
     @Test
     fun pd2ReadingTwoWithAWordBankSentencesAndPeople() {
         start(Route.MockExam(ExamLevel.PD2, 1), "Почати · 60 хв")
-        assertTrue(exists("⏱ 1:00:00"))
+        assertTrue(exists("1:00:00"))
         val words = pd2.gaps(1, 0)
         assertTrue(exists("Ord: ${words.bank.joinToString(" · ") { it.danish }}"))
         assertTrue(exists("Hul 1"))
@@ -222,7 +222,7 @@ class MockExamScreenTest : UiTest() {
     @Test
     fun writingIsGradedByTheAi() {
         start(Route.MockExam(ExamLevel.PD3, 2), "Почати · 2,5 год")
-        assertTrue(exists("⏱ 2:30:00"))
+        assertTrue(exists("2:30:00"))
         assertTrue(exists("на всі частини"))
         tag("grade:0").assertIsNotEnabled()
         type("exam-text:0", "Hej Karin! Tak for invitationen.")
@@ -263,7 +263,7 @@ class MockExamScreenTest : UiTest() {
     @Test
     fun pd2WritingHasAChoiceFirstAndAnEmailOfAHundredWords() {
         start(Route.MockExam(ExamLevel.PD2, 2), "Почати · 1,5 год")
-        assertTrue(exists("⏱ 1:30:00"))
+        assertTrue(exists("1:30:00"))
         tag("task:0:A").assertIsSelected()
         assertTrue(exists("0 слів · мінімум 100"))
         // The e-mail first, then task B instead of A.

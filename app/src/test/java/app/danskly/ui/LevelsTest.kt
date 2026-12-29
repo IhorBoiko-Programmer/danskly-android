@@ -112,7 +112,7 @@ class LevelsScreensTest : UiTest() {
     fun wordsScreenRecommendsTopicsForTheGoal() {
         val g = testGraph().apply { repository.setGoal(LearningGoal.TRAVEL) }
         launch(Route.Topics, g)
-        assertTrue(exists("Для тебе · ✈️ Подорожі й відпочинок"))
+        assertTrue(exists("Для тебе · Подорожі й відпочинок"))
     }
 
     @Test

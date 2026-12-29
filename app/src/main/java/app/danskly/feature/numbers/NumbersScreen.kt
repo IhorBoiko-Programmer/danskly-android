@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -93,7 +94,7 @@ fun NumbersScreen(graph: AppGraph) {
         if (done == ROUND && v == null) {
             Glass(Modifier.fillMaxWidth().testTag("numbers-result"), padding = 16.dp) {
                 Text("Результат: $right з $ROUND", color = if (right == ROUND) p.ok else p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                Text(if (right >= GOOD) "Чудово! Данські числа тобі вже не страшні." else "Тренуйся ще: послухай повільно 🐢 і зверни увагу на кінець слова.", color = p.muted)
+                Text(if (right >= GOOD) "Чудово! Данські числа тобі вже не страшні." else "Тренуйся ще: послухай повільно й зверни увагу на кінець слова.", color = p.muted)
             }
             PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { newRound(kind) }
         } else {
@@ -103,9 +104,10 @@ fun NumbersScreen(graph: AppGraph) {
                 SpeakPair(item.spoken, big = true)
                 Text(item.kind.hint, color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(top = 10.dp))
                 OutlinedTextField(
+                    shape = RoundedCornerShape(16.dp),
                     value = typed,
                     onValueChange = { typed = it },
-                    label = { Text("Відповідь") },
+                    placeholder = { Text("Відповідь", color = p.muted) },
                     singleLine = true,
                     enabled = v == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),

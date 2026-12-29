@@ -34,10 +34,11 @@ class SpacedRepetitionTest {
 
     @Test
     fun hardKeepsTheLevelAndEasyWaitsTwiceAsLong() {
-        assertEquals(CardState(2, day, 5), srs.grade(CardState(2, 0), Recall.HARD, 0, 5))
+        // Hard: the same level, again later today.
+        assertEquals(CardState(2, 0, 4), srs.grade(CardState(2, 999, 4), Recall.HARD, 0, 5))
         assertEquals(CardState(3, 14 * day, 5), srs.grade(CardState(2, 0), Recall.EASY, 0, 5))
-        assertEquals(CardState(0, day, 5), srs.grade(null, Recall.HARD, 0, 5))
-        assertEquals(listOf(0, 1, 7, 14), Recall.entries.map { srs.daysAfter(2, it) })
+        assertEquals(CardState(0, 0), srs.grade(null, Recall.HARD, 0, 5))
+        assertEquals(listOf(0, 0, 7, 14), Recall.entries.map { srs.daysAfter(2, it) })
         assertEquals(42, srs.daysAfter(4, Recall.EASY))
     }
 

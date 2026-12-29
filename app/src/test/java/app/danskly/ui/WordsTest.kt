@@ -91,17 +91,17 @@ class TopicsScreenTest : UiTest() {
         val g = testGraph()
         val repo = g.repository
         launch(Route.Topic("Тіло"), g)
-        assertTrue(exists("Вивчи всі слова в картках і склади тест на 80% — і тему буде пройдено ✓"))
+        assertTrue(exists("Щоб пройти тему: усі слова й тест на 80%"))
         repo.passTopic("Тіло")
         compose.waitForIdle()
-        assertTrue(exists("Тест складено ✓ Залишилось вивчити в картках: ${repo.wordsIn("Тіло").size} — і тему пройдено"))
+        assertTrue(exists("Тест складено · залишилось вивчити: ${repo.wordsIn("Тіло").size}"))
         repo.addCustomWord(Word("øjenvippe", "вія", "Тіло", null))
         repo.know(repo.wordsIn("Тіло"))
         compose.waitForIdle()
-        assertTrue(exists("Усі слова вивчено ✓ Склади тест на 80% — і тему пройдено"))
+        assertTrue(exists("Слова вивчено · залишився тест"))
         repo.passTopic("Тіло")
         compose.waitForIdle()
-        assertTrue(exists("✓ Тему пройдено: усі слова вивчено, тест складено"))
+        assertTrue(exists("Тему пройдено"))
     }
 
     @Test

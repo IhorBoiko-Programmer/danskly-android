@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.exam.OralExam
@@ -89,7 +90,7 @@ fun TopicPicturesScreen(graph: AppGraph, index: Int) {
     val p = LocalPalette.current
     ScreenColumn {
         LargeTitle("Опиши картинки")
-        Subtitle("${text.icon} ${text.title}", Modifier.padding(top = 4.dp))
+        Subtitle(text.title, Modifier.padding(top = 4.dp))
         Pictures(text.pictureTalk(), danish = false, peek = true)
         Glass(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("describe"), padding = 14.dp) {
             Text("Твій опис", color = p.ink, fontWeight = FontWeight.Bold)
@@ -167,7 +168,7 @@ fun TopicSpeakScreen(graph: AppGraph, index: Int) {
     val text = graph.repository.content.reading[index]
     ScreenColumn {
         LargeTitle("Поговоримо", danish = "Lad os tale")
-        Subtitle("${text.icon} ${text.title}", Modifier.padding(top = 4.dp))
+        Subtitle(text.title, Modifier.padding(top = 4.dp))
         TalkAbout(graph, index, text)
     }
 }
@@ -183,7 +184,7 @@ private fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
     )
     // Describing the pictures is an exercise of its own, on its own screen.
     Glass(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp), padding = 4.dp) {
-        ListRow("🖼", "Опиши картинки", "Дві картинки до теми — опиши їх данською", TileColors.reading.first) {
+        ListRow(R.drawable.ic_image, "Опиши картинки", "Дві картинки до теми — опиши їх данською", TileColors.reading.first) {
             graph.navigator.open(Route.TopicPictures(index))
         }
     }
@@ -227,7 +228,7 @@ private fun TalkCard(graph: AppGraph, i: Int, q: TalkQuestion) {
             SpeakPair(q.danish)
         }
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            LinkText("💡 Приклад відповіді ${if (sample) "▴" else "▾"}", "sample:$i") { sample = !sample }
+            LinkText("Приклад відповіді ${if (sample) "▴" else "▾"}", "sample:$i") { sample = !sample }
             LinkText("🎤 Моя відповідь ${if (mine) "▴" else "▾"}", "mine:$i") { mine = !mine }
         }
         if (sample) {
@@ -292,6 +293,7 @@ private fun AnswerCheck(graph: AppGraph, i: String, question: String) {
                 }
             }
             OutlinedTextField(
+                shape = RoundedCornerShape(16.dp),
                 value = draft,
                 onValueChange = { draft = it },
                 label = { Text("Твоя відповідь") },

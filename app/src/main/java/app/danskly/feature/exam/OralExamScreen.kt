@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exam.OralExam
@@ -93,18 +94,18 @@ private fun OralMenu(graph: AppGraph, level: ExamLevel, onStart: (OralExam, Pict
         if (!graph.isAiConfigured) Note("Щоб скласти усну частину з ШІ, вкажи сервер ШІ в Налаштуваннях.", Modifier.padding(top = 10.dp))
         PartTitle(OralPart.PRESENTATION, level)
         GroupedList(if (pd2) content.pd2Topics else content.oralTopics) { t ->
-            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.presentation(t, level), null) }
+            ListRow(R.drawable.ic_mic, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.presentation(t, level), null) }
         }
         PartTitle(OralPart.PICTURES, level)
         GroupedList(content.pictureTalks) { t ->
             // In PD2 the learner talks about one picture.
             val shown = if (pd2) t.copy(pictures = t.pictures.take(1)) else t
-            ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pictures(t, level), shown) }
+            ListRow(R.drawable.ic_image, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pictures(t, level), shown) }
         }
         if (pd2) {
             PartTitle(OralPart.PAIR, level)
             GroupedList(content.pairTasks) { t ->
-                ListRow(t.icon, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pair(t), null) }
+                ListRow(R.drawable.ic_chat, t.title, t.ukrainian, color) { if (graph.isAiConfigured) onStart(OralExam.pair(t), null) }
             }
         }
     }
@@ -244,7 +245,7 @@ internal fun Pictures(talk: PictureTalk, danish: Boolean, peek: Boolean = false)
                 if (peek && !danish) {
                     Spacer(Modifier.weight(1f))
                     Text(
-                        if (shown) "Сховати ▴" else "💡 Як данською ▾",
+                        if (shown) "Сховати ▴" else "Як данською ▾",
                         color = p.accent,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -294,6 +295,7 @@ private fun Answer(
             }
         }
         OutlinedTextField(
+            shape = RoundedCornerShape(16.dp),
             value = draft,
             onValueChange = onDraft,
             label = { Text("Твоя відповідь") },

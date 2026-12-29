@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import app.danskly.AppGraph
 import app.danskly.MistakeRun
+import app.danskly.R
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.ExerciseType
 import app.danskly.core.exercise.ListSource
@@ -52,7 +53,7 @@ fun MistakesScreen(graph: AppGraph) {
     val color = TileColors.exercises.first
     ScreenColumn {
         LargeTitle("Мої помилки", danish = "Mine fejl")
-        Subtitle("Неправильні відповіді з вправ і тестів повертаються через 1, 3 і 7 днів. Три правильні відповіді поспіль — і помилка зникає.")
+        Subtitle("Помилки повертаються через 1, 3 і 7 днів.")
         if (all.isEmpty()) {
             EmptyState("🎯", "Поки що помилок немає", "Вони з’являться тут після вправ і тестів тем.")
         } else {
@@ -80,7 +81,7 @@ fun MistakesScreen(graph: AppGraph) {
                 val days = repo.daysUntil(m)
                 val whenText = if (days == 0L) "сьогодні" else "через $days дн."
                 val dots = "●".repeat(m.step) + "○".repeat(LearningRepository.REVIEW_DAYS.size - m.step)
-                ListRow("🔁", ExerciseSession.titleOf(m.question), "${m.question.tag} · $whenText · $dots", color) {
+                ListRow(R.drawable.ic_repeat, ExerciseSession.titleOf(m.question), "${m.question.tag} · $whenText · $dots", color) {
                     open = ExerciseSession(ExerciseType.MIX, ListSource(listOf(m.question)), 1)
                 }
             }

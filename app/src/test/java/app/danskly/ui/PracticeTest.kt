@@ -1,6 +1,5 @@
 package app.danskly.ui
 
-import app.danskly.core.learning.know
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performClick
@@ -17,6 +16,7 @@ import app.danskly.core.exercise.QuizRound
 import app.danskly.core.exercise.TilesQuestion
 import app.danskly.core.exercise.TypingQuestion
 import app.danskly.core.learning.LearningRepository
+import app.danskly.core.learning.know
 import app.danskly.core.model.DailyTask
 import app.danskly.core.model.Word
 import app.danskly.core.navigation.Route
@@ -66,10 +66,8 @@ class QuizScreenTest : UiTest() {
         launch(Route.Quiz("Тіло"))
         val n = graph.repository.wordsIn("Тіло").size
         assertTrue(exists(if (n >= 20) "Тіло · 20 випадкових слів теми" else "Тіло · $n питань, по одному на кожне слово"))
-        assertTrue(exists("Склади тест на 80% і вивчи всі слова в картках — і тему буде пройдено ✓"))
-        assertTrue(exists("Питання бувають різні"))
-        assertFalse(exists("Формат тесту"))
-        assertTrue(exists("Чуєш слово — обираєш переклад"))
+        assertTrue(exists("Тест складено, якщо правильно 80%"))
+        assertFalse(exists("Питання бувають різні"))
     }
 
     @Test
@@ -229,15 +227,15 @@ class BlitzScreenTest : UiTest() {
         click("Старт")
         compose.mainClock.advanceTimeBy(100)
         answer(right = true)
-        assertEquals(listOf("⚡ 1"), texts("blitz-score"))
+        assertEquals(listOf("✓ 1"), texts("blitz-score"))
         repeat(3) { answer(right = false) }
         assertTrue(exists("Життя закінчились"))
         assertEquals(listOf("1"), texts("blitz-result"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         assertEquals(1, graph.repository.progress.value.blitzBest)
         click("Ще раз")
         compose.mainClock.advanceTimeBy(100)
-        assertTrue(exists("🏆 Твій рекорд: 1"))
+        assertTrue(exists("Твій рекорд: 1"))
     }
 
     @Test
@@ -246,7 +244,7 @@ class BlitzScreenTest : UiTest() {
         compose.mainClock.autoAdvance = false
         click("Старт")
         compose.mainClock.advanceTimeBy(100)
-        assertEquals(listOf("⏱ 60 с"), texts("blitz-time"))
+        assertEquals(listOf("60 с"), texts("blitz-time"))
         compose.mainClock.advanceTimeBy(61_000)
         assertTrue(exists("Час вийшов!"))
         assertTrue(exists("Рекорд: 0"))
@@ -332,7 +330,7 @@ class ExerciseSessionScreenTest : UiTest() {
         }
         tag("score").assertExists()
         assertTrue(exists("9/10"))
-        assertTrue(exists("🏆"))
+        assertTrue(exists("Чудовий результат!"))
         assertTrue(exists("Помилки"))
         assertTrue(DailyTask.EXERCISE in graph.repository.todayLog().done)
         click("Ще раз")
@@ -394,10 +392,11 @@ class ExerciseSessionScreenTest : UiTest() {
     }
 
     @Test
-    fun typingWithDanishLetterAndEnter() {
+    fun typingAndEnter() {
         start(ExerciseType.WRITE)
+        // Nothing typed: nothing to check.
+        compose.onNode(androidx.compose.ui.test.hasText("Перевірити") and androidx.compose.ui.test.hasClickAction()).assertIsNotEnabled()
         tag("answer-field").performTextInput("x")
-        click("ø")
         tag("answer-field").performImeAction()
         compose.waitForIdle()
         assertTrue(exists("Не зовсім."))

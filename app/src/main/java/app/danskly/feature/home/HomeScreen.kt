@@ -156,7 +156,7 @@ fun HomeScreen(graph: AppGraph, hour: Int = LocalTime.now().hour) {
         }
         val goal = progress.settings.goal
         Text(
-            listOfNotNull(goal?.let { "${it.emoji} ${it.title}" }, progress.settings.level.label).joinToString(" · "),
+            listOfNotNull(goal?.title, progress.settings.level.label).joinToString(" · "),
             color = p.muted,
             fontSize = 13.sp,
             modifier = Modifier

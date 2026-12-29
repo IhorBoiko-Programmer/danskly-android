@@ -1,5 +1,6 @@
 package app.danskly.feature.games
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,12 +40,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.games.ArticlesState
 import app.danskly.core.games.GameKind
 import app.danskly.core.games.GuessProblem
@@ -73,7 +77,6 @@ import app.danskly.ui.components.animationsOn
 import app.danskly.ui.components.beatOn
 import app.danskly.ui.components.shakeOn
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.delay
 
 /** The «Ігри» tab: Бліц and the games, each with its record. */
@@ -86,12 +89,12 @@ fun GamesScreen(graph: AppGraph) {
         GroupedList(listOf<GameKind?>(null) + GameKind.entries) { kind ->
             if (kind == null) {
                 val best = progress.blitzBest
-                ListRow("⚡", "Бліц", if (best > 0) "🏆 Рекорд: $best" else "Хвилина · три життя", TileColors.quiz.first) {
+                ListRow(R.drawable.ic_section_blitz, "Бліц", if (best > 0) "Рекорд: $best" else "Хвилина · три життя", LocalPalette.current.accent) {
                     graph.navigator.open(Route.Quiz(null))
                 }
             } else {
                 val best = progress.gameBest[kind.key]
-                ListRow(kind.emoji, kind.title, best?.let { "🏆 " + recordText(kind, it) } ?: kind.about, kind.colors.first) {
+                ListRow(kind.iconRes(), kind.title, best?.let { recordText(kind, it) } ?: kind.about, kind.colors.first) {
                     graph.navigator.open(Route.Game(kind))
                 }
             }
@@ -99,15 +102,23 @@ fun GamesScreen(graph: AppGraph) {
     }
 }
 
-/** Each game's own pair of colours: its icon, its timer line, its score and its big buttons. */
-private val GAME_COLORS = mapOf(
-    GameKind.ORDLE to TileColors.reading,
-    GameKind.PAIRS to TileColors.tutor,
-    GameKind.LETTERS to TileColors.writing,
-    GameKind.TRUE_FALSE to TileColors.exercises,
-    GameKind.ARTICLES to TileColors.quiz,
-)
-private val GameKind.colors: Pair<Color, Color> get() = GAME_COLORS.getValue(this)
+/**
+ * Every game in the app's own colour (its icon, timer line, score and big buttons): the accent and a lighter
+ * end for gradients. Green and red stay for right and wrong.
+ */
+@Suppress("UnusedReceiverParameter")
+private val GameKind.colors: Pair<Color, Color>
+    @Composable get() = LocalPalette.current.accent.let { it to it.copy(alpha = GRADIENT_END) }
+
+/** Each game's line icon. */
+@DrawableRes
+private fun GameKind.iconRes(): Int = when (this) {
+    GameKind.ORDLE -> R.drawable.ic_grid
+    GameKind.PAIRS -> R.drawable.ic_pairs
+    GameKind.LETTERS -> R.drawable.ic_tiles
+    GameKind.TRUE_FALSE -> R.drawable.ic_check
+    GameKind.ARTICLES -> R.drawable.ic_tag
+}
 
 /** A record as it is shown: guesses for Ordle, a time for «Знайди пару», points for the others. */
 private fun recordText(kind: GameKind, best: Int) = when {
@@ -167,7 +178,7 @@ private fun PairsGame(graph: AppGraph) {
             return@ScreenColumn
         }
         Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("⏱ $seconds с", Modifier.weight(1f).testTag("pairs-time"), color = p.ink, fontWeight = FontWeight.Bold)
+            Text("$seconds с", Modifier.weight(1f).testTag("pairs-time"), color = p.ink, fontWeight = FontWeight.Bold)
             Text("Пар: ${board.matched.size} з ${board.words.size} · помилок: ${board.misses}", color = p.muted, fontSize = 14.sp, modifier = Modifier.testTag("pairs-count"))
         }
         board.tiles.chunked(COLUMNS).forEach { row ->
@@ -270,14 +281,14 @@ private fun TrueFalseGame(graph: AppGraph) {
             true -> {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "⏱ $seconds с",
+                        "$seconds с",
                         Modifier.weight(1f).beatOn(seconds, seconds <= HURRY).testTag("tf-time"),
                         color = if (seconds <= HURRY) p.bad else p.ink,
                         fontWeight = FontWeight.Bold,
                     )
                     if (game.multiplier > 1) Text("×${game.multiplier}  ", color = p.ok, fontWeight = FontWeight.Bold, modifier = Modifier.popIn(game.multiplier).testTag("tf-multiplier"))
                     Box(contentAlignment = Alignment.Center) {
-                        Text("✅ ${game.score}", color = colors.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("tf-score"))
+                        Text("✓ ${game.score}", color = colors.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("tf-score"))
                         FloatUp(game.right, "+${game.multiplier}", p.ok)
                     }
                 }
@@ -371,16 +382,18 @@ private fun ArticlesGame(graph: AppGraph) {
             true -> {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "❤️".repeat(game.lives) + "🤍".repeat(ArticlesState.LIVES - game.lives),
+                        "♥".repeat(game.lives) + "♡".repeat(ArticlesState.LIVES - game.lives),
                         Modifier.weight(1f).shakeOn(game.lives).testTag("articles-lives"),
+                        color = p.bad,
+                        fontSize = 20.sp,
                     )
                     Box(contentAlignment = Alignment.Center) {
-                        Text("🔤 ${game.score}", color = TileColors.quiz.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("articles-score"))
+                        Text("✓ ${game.score}", color = p.accent, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("articles-score"))
                         FloatUp(game.score, "+1", p.ok)
                     }
                 }
                 Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 28.dp).height(8.dp).clip(RoundedCornerShape(4.dp)).background(p.line)) {
-                    Box(Modifier.fillMaxWidth(left.value).height(8.dp).background(if (left.value < HURRY_SHARE) p.bad else TileColors.quiz.first))
+                    Box(Modifier.fillMaxWidth(left.value).height(8.dp).background(if (left.value < HURRY_SHARE) p.bad else p.accent))
                 }
                 Text(
                     word.danish,
@@ -394,7 +407,7 @@ private fun ArticlesGame(graph: AppGraph) {
                 Text(word.ukrainian, color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
                 Row(Modifier.fillMaxWidth().padding(top = 36.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Article.entries.forEach { a ->
-                        BigChoice(a.text, TileColors.quiz.first, Modifier.weight(1f).testTag("article:${a.text}")) {
+                        BigChoice(a.text, p.accent, Modifier.weight(1f).testTag("article:${a.text}")) {
                             repo.recordAction()
                             speaker.speak(word.display)
                             next(game.answer(word, a))
@@ -504,19 +517,19 @@ private fun OrdleGame(graph: AppGraph) {
         } else {
             // The translation as a way out, when nothing comes to mind.
             // Two kinds of help: the translation, and one letter at a time.
-            if (hint) Text("💡 ${word.ukrainian}", color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp).testTag("ordle-hint"))
+            if (hint) Text(word.ukrainian, color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp).testTag("ordle-hint"))
             Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.Center) {
                 if (!hint) {
                     TextButton(onClick = {
                         hint = true
                         if (daily) repo.saveOrdle(game.guesses, true, game.revealed)
-                    }, Modifier.testTag("ordle-show-hint")) { Text("💡 Переклад", color = p.accent) }
+                    }, Modifier.testTag("ordle-show-hint")) { Text("Переклад", color = p.accent) }
                 }
                 if (game.canReveal) {
                     TextButton(onClick = {
                         game = game.reveal()
                         if (daily) repo.saveOrdle(game.guesses, hint, game.revealed)
-                    }, Modifier.testTag("ordle-letter")) { Text("🔤 Одна літера", color = p.accent) }
+                    }, Modifier.testTag("ordle-letter")) { Text("Одна літера", color = p.accent) }
                 }
             }
             OrdleKeyboard(game.keyMarks, onKey = {
@@ -579,7 +592,7 @@ private fun OrdleEnd(word: Word, game: OrdleState, record: Boolean, daily: Boole
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        if (record) Text("🏆 Новий рекорд!", color = p.ok, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+        if (record) Text("Новий рекорд!", color = p.ok, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
         // The word, its translation and the speak buttons, one under another in the middle.
         Text(word.display, color = p.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 14.dp).testTag("ordle-word"))
         Text(word.ukrainian, color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
@@ -659,13 +672,13 @@ private fun LettersBoard(game: LettersState, seconds: Int, onTap: (Int) -> Unit,
     val colors = GameKind.LETTERS.colors
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            "⏱ $seconds с",
+            "$seconds с",
             Modifier.weight(1f).beatOn(seconds, seconds <= HURRY).testTag("letters-time"),
             color = if (seconds <= HURRY) p.bad else p.ink,
             fontWeight = FontWeight.Bold,
         )
         Box(contentAlignment = Alignment.Center) {
-            Text("🔡 ${game.score}", color = colors.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("letters-score"))
+            Text("✓ ${game.score}", color = colors.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("letters-score"))
             FloatUp(game.solved, "+", p.ok)
         }
     }
@@ -716,21 +729,21 @@ private fun LettersBoard(game: LettersState, seconds: Int, onTap: (Int) -> Unit,
     }
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         SecondaryButton("⌫", Modifier.weight(1f).testTag("letters-back"), enabled = game.typed.isNotEmpty(), onClick = onBack)
-        SecondaryButton("💡 Підказка", Modifier.weight(2f).testTag("letters-help"), onClick = onHint)
+        SecondaryButton("Підказка", Modifier.weight(2f).testTag("letters-help"), onClick = onHint)
         SecondaryButton("Далі ›", Modifier.weight(1.4f).testTag("letters-skip"), onClick = onSkip)
     }
 }
 
 // ---------- parts ----------
 
-/** The game's emoji in a round of its colours, springing in. */
+/** The game's line icon, white in a round of the accent, springing in. */
 @Composable
-private fun Hero(kind: GameKind, emoji: String = kind.emoji) {
+private fun Hero(kind: GameKind, @DrawableRes icon: Int = kind.iconRes()) {
     Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 18.dp), contentAlignment = Alignment.Center) {
         Box(
-            Modifier.size(HERO.dp).popIn(emoji).clip(CircleShape).background(Brush.linearGradient(listOf(kind.colors.first, kind.colors.second))),
+            Modifier.size(HERO.dp).popIn(icon).clip(CircleShape).background(Brush.linearGradient(listOf(kind.colors.first, kind.colors.second))),
             contentAlignment = Alignment.Center,
-        ) { Text(emoji, fontSize = HERO_EMOJI.sp) }
+        ) { Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(HERO_ICON.dp)) }
     }
 }
 
@@ -743,7 +756,7 @@ private fun Rules(kind: GameKind, text: String, best: Int?, onStart: () -> Unit)
     }
     Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.Center) {
         Text(
-            best?.let { "🏆 Твій рекорд: ${recordText(kind, it).removePrefix("Рекорд: ")}" } ?: "Рекорду ще немає — постав перший!",
+            best?.let { "Твій рекорд: ${recordText(kind, it).removePrefix("Рекорд: ")}" } ?: "Рекорду ще немає — постав перший!",
             Modifier.clip(RoundedCornerShape(50)).background(kind.colors.first.copy(alpha = CHOSEN)).padding(horizontal = 16.dp, vertical = 8.dp),
             color = p.ink,
             fontWeight = FontWeight.SemiBold,
@@ -755,7 +768,7 @@ private fun Rules(kind: GameKind, text: String, best: Int?, onStart: () -> Unit)
 @Composable
 private fun Result(kind: GameKind, big: String, line: String, record: Boolean, best: String, onAgain: () -> Unit) {
     val p = LocalPalette.current
-    Hero(kind, if (record) "🏆" else "🎯")
+    Hero(kind, if (record) R.drawable.ic_trophy else R.drawable.ic_target)
     Text(
         big,
         fontSize = 60.sp,
@@ -766,7 +779,7 @@ private fun Result(kind: GameKind, big: String, line: String, record: Boolean, b
     )
     Text(line, color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
     Text(
-        if (record) "🏆 Новий рекорд!" else best,
+        if (record) "Новий рекорд!" else best,
         color = if (record) p.ok else p.muted,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.Center,
@@ -851,7 +864,8 @@ private const val CHOSEN_SCALE = 1.06f
 private const val USED_SCALE = 0.85f
 private const val POP_FROM = 0.7f
 private const val HERO = 96
-private const val HERO_EMOJI = 46
+private const val HERO_ICON = 44
+private const val GRADIENT_END = 0.6f
 private const val TINT = 0.16f
 private const val FLOAT_MS = 600
 private const val FLOAT_UP = 26

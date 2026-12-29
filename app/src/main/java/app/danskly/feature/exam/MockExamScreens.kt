@@ -105,7 +105,7 @@ internal fun ClockBar(left: Int, info: String) {
     val p = LocalPalette.current
     Glass(Modifier.fillMaxWidth().padding(top = 8.dp), padding = 12.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("⏱ ${clockText(left)}", color = if (left < WARN_SECONDS) p.bad else p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp, modifier = Modifier.testTag("exam-clock"))
+            Text(clockText(left), color = if (left < WARN_SECONDS) p.bad else p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp, modifier = Modifier.testTag("exam-clock"))
             Text(info, color = p.muted, fontSize = 14.sp, modifier = Modifier.padding(start = 12.dp))
         }
     }
@@ -397,6 +397,7 @@ private fun Chart(rows: List<Pair<String, Int>>) {
 private fun AnswerField(text: String, tag: String, minWords: Int, onChange: (String) -> Unit) {
     val p = LocalPalette.current
     OutlinedTextField(
+        shape = RoundedCornerShape(16.dp),
         value = text,
         onValueChange = onChange,
         label = { Text("Твій текст данською") },

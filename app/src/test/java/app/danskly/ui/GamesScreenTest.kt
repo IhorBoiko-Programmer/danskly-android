@@ -51,9 +51,9 @@ class GamesScreenTest : UiTest() {
         g.repository.saveGame(GameKind.PAIRS, 41)
         g.repository.saveGame(GameKind.TRUE_FALSE, 23)
         launch(Route.Games, g)
-        assertTrue(exists("🏆 Рекорд: 9"))
-        assertTrue(exists("🏆 Рекорд: 41 с"))
-        assertTrue(exists("🏆 Рекорд: 23"))
+        assertTrue(exists("Рекорд: 9"))
+        assertTrue(exists("Рекорд: 41 с"))
+        assertTrue(exists("Рекорд: 23"))
     }
 
     @Test
@@ -62,7 +62,7 @@ class GamesScreenTest : UiTest() {
         val board = PairsState.start(pool(), Random(7))
         compose.mainClock.autoAdvance = false
         compose.mainClock.advanceTimeBy(3_100)
-        assertEquals(listOf("⏱ 3 с"), texts("pairs-time"))
+        assertEquals(listOf("3 с"), texts("pairs-time"))
         val da = board.tiles.filter { it.danish }
         val uk = board.tiles.filter { !it.danish }
         // A miss first.
@@ -86,7 +86,7 @@ class GamesScreenTest : UiTest() {
         val seconds = result.removeSuffix(" с").toInt()
         assertTrue(seconds in 3..5)
         assertTrue(exists("Помилок: 1"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         assertEquals(seconds, graph.repository.progress.value.gameBest["pairs"])
         assertEquals(6, graph.repository.todayLog().actions)
         clickTag("game-again")
@@ -113,7 +113,7 @@ class GamesScreenTest : UiTest() {
             compose.mainClock.advanceTimeBy(400)
         }
         assertEquals(listOf("×2  "), texts("tf-multiplier"))
-        assertEquals(listOf("✅ 7"), texts("tf-score"))
+        assertEquals(listOf("✓ 7"), texts("tf-score"))
         // A wrong answer ends the series.
         clickTag(if (claim.isTrue) "tf-no" else "tf-yes")
         compose.mainClock.advanceTimeBy(400)
@@ -121,10 +121,10 @@ class GamesScreenTest : UiTest() {
         compose.mainClock.advanceTimeBy(61_000)
         assertEquals(listOf("7"), texts("game-result"))
         assertTrue(exists("Правильно: 6 · помилок: 1"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         clickTag("game-again")
         compose.mainClock.advanceTimeBy(100)
-        assertTrue(exists("🏆 Твій рекорд: 7"))
+        assertTrue(exists("Твій рекорд: 7"))
         clickTag("game-start")
         compose.mainClock.advanceTimeBy(61_000)
         assertTrue(exists("Рекорд: 7"))
@@ -149,23 +149,23 @@ class GamesScreenTest : UiTest() {
         clickTag("article:${word.article!!.text}")
         assertEquals(word.display, speaker.last)
         next()
-        assertEquals(listOf("🔤 1"), texts("articles-score"))
+        assertEquals(listOf("✓ 1"), texts("articles-score"))
         // A wrong article takes a life.
         clickTag("article:${if (word.article == Article.EN) "et" else "en"}")
         next()
-        assertEquals(listOf("❤️❤️🤍"), texts("articles-lives"))
+        assertEquals(listOf("♥♥♡"), texts("articles-lives"))
         assertTrue(exists("Було не так — дивись уважно"))
         // Time running out takes one too.
         compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200)
         next()
-        assertEquals(listOf("❤️🤍🤍"), texts("articles-lives"))
+        assertEquals(listOf("♥♡♡"), texts("articles-lives"))
         compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200)
         assertEquals(listOf("1"), texts("game-result"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         assertEquals(1, repo.progress.value.gameBest["articles"])
         clickTag("game-again")
         compose.mainClock.advanceTimeBy(100)
-        assertTrue(exists("🏆 Твій рекорд: 1"))
+        assertTrue(exists("Твій рекорд: 1"))
     }
 
     @Test
@@ -176,7 +176,7 @@ class GamesScreenTest : UiTest() {
         compose.mainClock.advanceTimeBy(100)
         repeat(3) { compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200) }
         assertEquals(listOf("0"), texts("game-result"))
-        assertFalse(exists("🏆 Новий рекорд!"))
+        assertFalse(exists("Новий рекорд!"))
         assertTrue(graph.repository.progress.value.gameBest.isEmpty())
     }
 
@@ -206,7 +206,7 @@ class GamesScreenTest : UiTest() {
         assertEquals(game.word.display, speaker.last)
         game = game.solvedThen(nextWord(), mirror)
         assertEquals(listOf(game.word.ukrainian), texts("letters-hint"))
-        assertEquals(listOf("🔡 ${game.score}"), texts("letters-score"))
+        assertEquals(listOf("✓ ${game.score}"), texts("letters-score"))
         // A letter taken back, a hint, then skipping.
         tap(game.tiles[0].id)
         clickTag("letters-back")
@@ -227,11 +227,11 @@ class GamesScreenTest : UiTest() {
         compose.mainClock.advanceTimeBy(91_000)
         assertEquals(listOf("${game.score}"), texts("game-result"))
         assertTrue(exists("Слів: 1 · помилок: 1"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         assertEquals(game.score, repo.progress.value.gameBest["letters"])
         clickTag("game-again")
         compose.mainClock.advanceTimeBy(100)
-        assertTrue(exists("🏆 Твій рекорд: ${game.score}"))
+        assertTrue(exists("Твій рекорд: ${game.score}"))
     }
 
     private fun typeWord(word: String) {
@@ -261,7 +261,7 @@ class GamesScreenTest : UiTest() {
         assertEquals(listOf(other), repo.ordleToday()!!.guesses)
         compose.onNode(androidx.compose.ui.test.hasTestTag("cell:0:0")).assert(androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText(other[0].uppercase())))
         clickTag("ordle-show-hint")
-        assertTrue(exists("💡 ${word.ukrainian}"))
+        assertEquals(listOf(word.ukrainian), texts("ordle-hint"))
         assertTrue(repo.ordleToday()!!.hint)
         // One letter: shown faintly in the row being typed, kept for the day.
         clickTag("ordle-letter")
@@ -271,7 +271,7 @@ class GamesScreenTest : UiTest() {
         // The word itself: won in two, said aloud, a record.
         typeWord(answer)
         assertTrue(exists("Вгадано за 2 спроби!"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         assertEquals(listOf(word.display), texts("ordle-word"))
         assertEquals(word.display, speaker.last)
         assertEquals(2, repo.progress.value.gameBest["ordle"])
@@ -282,19 +282,19 @@ class GamesScreenTest : UiTest() {
         assertTrue(has("key-enter"))
         assertFalse(has("ordle-end"))
         clickTag("ordle-show-hint")
-        val more = Ordle.answers(repo.words).first { "💡 ${it.ukrainian}".let { t -> exists(t) } && Ordle.answerOf(it) != answer }
+        val more = Ordle.answers(repo.words).first { texts("ordle-hint") == listOf(it.ukrainian) && Ordle.answerOf(it) != answer }
         typeWord(Ordle.answerOf(more))
         assertTrue(exists("Вгадано за 1 спробу!"))
-        assertTrue(exists("🏆 Новий рекорд!"))
+        assertTrue(exists("Новий рекорд!"))
         assertFalse(exists("Нове слово дня — завтра"))
         assertEquals(listOf(other, answer), repo.ordleToday()!!.guesses)
         // Opened again the same day: the finished game, no keyboard.
         compose.runOnUiThread { graph.navigator.open(Route.Games) }
         compose.waitForIdle()
-        assertTrue(exists("🏆 Рекорд: за 1 спробу"))
+        assertTrue(exists("Рекорд: за 1 спробу"))
         clickTag("row:Ordle")
         assertTrue(has("ordle-end"))
-        assertTrue(exists("💡 ${word.ukrainian}").not())
+        assertTrue(texts("ordle-hint").isEmpty())
     }
 
     @Test

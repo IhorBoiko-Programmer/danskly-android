@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.exam.CitizenExam
 import app.danskly.core.model.CitizenQuestion
 import app.danskly.core.navigation.Route
@@ -71,7 +72,7 @@ fun CitizenScreen(graph: AppGraph) {
         SectionTitle("Тренування за темами")
         GroupedList(citizen.topics) { t ->
             val count = citizen.questions.count { it.topic == t.key }
-            ListRow(t.icon, t.title, "${t.danish} · $count питань", TileColors.exam.first) { graph.navigator.open(Route.CitizenTest(t.key)) }
+            ListRow(R.drawable.ic_flag, t.title, "${t.danish} · $count питань", TileColors.exam.first) { graph.navigator.open(Route.CitizenTest(t.key)) }
         }
         Note("Питання складені Danskly за темами офіційного матеріалу «Læremateriale til Medborgerskabsprøven». Перед іспитом перечитай його: справжні питання беруться звідти.", Modifier.padding(top = 12.dp))
     }

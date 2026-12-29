@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
@@ -59,7 +61,7 @@ fun WritingListScreen(graph: AppGraph) {
         levels.forEach { (level, list) ->
             SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
             GroupedList(list) { (i, t) ->
-                ListRow(t.icon, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first) {
+                ListRow(R.drawable.ic_section_writing, t.title, t.task.substringBefore(". ").take(SUBTITLE_LENGTH) + "…", TileColors.writing.first) {
                     graph.navigator.open(Route.Writing(i))
                 }
             }
@@ -116,6 +118,7 @@ fun WritingScreen(graph: AppGraph, index: Int) {
         Glass(padding = 16.dp) { content.writingPhrases.forEach { Text(it, color = p.ink, modifier = Modifier.padding(vertical = 3.dp)) } }
         SectionTitle("Твій текст")
         OutlinedTextField(
+            shape = RoundedCornerShape(16.dp),
             value = draft,
             onValueChange = { draft = it },
             placeholder = { Text("Напиши свій текст данською…") },

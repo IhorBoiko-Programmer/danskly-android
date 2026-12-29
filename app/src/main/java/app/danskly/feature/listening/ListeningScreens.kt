@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.exercise.ShadowCheck
 import app.danskly.core.exercise.Shadowing
 import app.danskly.core.exercise.SoundDrill
@@ -227,7 +228,7 @@ fun DialoguesScreen(graph: AppGraph) {
         dialogues.withIndex().groupBy { it.value.level }.toList().sortedBy { (level, _) -> if (level == mine) 0 else level }.forEach { (level, list) ->
             SectionTitle(Level.of(level).let { "${it.title} · ${it.cefr}" } + if (level == mine) " · твій рівень" else "")
             GroupedList(list) { (i, d) ->
-                ListRow(d.icon, d.ukrainian, "${d.title} · ${d.questions.size} питання", TileColors.exercises.first) {
+                ListRow(R.drawable.ic_section_reading, d.ukrainian, "${d.title} · ${d.questions.size} питання", TileColors.exercises.first) {
                     graph.navigator.open(Route.Dialogue(i))
                 }
             }

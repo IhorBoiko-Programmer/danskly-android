@@ -148,19 +148,19 @@ class QuizGeneratorTest {
     }
 
     @Test
-    fun heartsShowTheLifeJustLostAsBroken() {
+    fun heartsShowLivesLeftAndLost() {
         val gen = QuizGenerator(app.danskly.core.TestContent.content.words.take(40), kotlin.random.Random(5))
         var game = BlitzState(gen.blitzQuestion())
-        assertEquals("❤️❤️❤️", game.hearts)
+        assertEquals("♥♥♥", game.hearts)
         game = game.answer(game.question.answer)
-        assertEquals("❤️❤️❤️", game.hearts)
+        assertEquals("♥♥♥", game.hearts)
         game = game.next(gen.blitzQuestion())
         game = game.answer(game.question.options.first { it != game.question.answer })
-        assertEquals("❤️❤️💔", game.hearts)
+        assertEquals("♥♥♡", game.hearts)
         game = game.next(gen.blitzQuestion())
-        assertEquals("❤️❤️🤍", game.hearts)
+        assertEquals("♥♥♡", game.hearts)
         game = game.answer(game.question.options.first { it != game.question.answer })
-        assertEquals("❤️💔🤍", game.hearts)
+        assertEquals("♥♡♡", game.hearts)
     }
 
     @Test

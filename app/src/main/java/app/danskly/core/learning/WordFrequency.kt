@@ -4,10 +4,10 @@ import app.danskly.core.model.Word
 
 /** The orders of «Усі слова». */
 enum class WordOrder(val title: String) {
-    TOPICS("За темами"),
-    FREQUENT("Найчастіші"),
-    PD3("Для ПД3"),
-    LEVEL("За рівнем"),
+    TOPICS("Теми"),
+    FREQUENT("Частота"),
+    PD3("ПД3"),
+    LEVEL("Рівень"),
 }
 
 /**

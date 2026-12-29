@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.learning.LearningRepository
 import app.danskly.core.model.AccentColor
 import app.danskly.core.model.LearningGoal
@@ -59,7 +60,6 @@ import app.danskly.core.reminder.Reminders
 import app.danskly.core.speech.Voice
 import app.danskly.core.speech.VoiceSelector
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.Chip
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
@@ -155,7 +155,7 @@ fun SettingsScreen(graph: AppGraph) {
 
         SectionTitle("Мій рівень")
         Text(
-            "Слова в темах — усі одразу. Рівень визначає, які нові слова дня приходять першими, і складність текстів, листів, іспиту та ШІ.",
+            "Від рівня залежать нові слова, тексти й завдання.",
             color = p.muted,
             fontSize = 13.sp,
             lineHeight = 18.sp,
@@ -167,11 +167,11 @@ fun SettingsScreen(graph: AppGraph) {
         Picker("goal", LearningGoal.entries.map { Option(it, it.emoji, it.title) }, s.goal, "Слова й теми підбираються під мету") { repo.setGoal(it) }
 
         SectionTitle("Вигляд")
-        Segmented(ThemeMode.entries.map { it to it.title }, s.theme) { mode -> repo.updateSettings { it.copy(theme = mode) } }
+        Segmented(ThemeMode.entries.map { it to it.title }, s.theme, Modifier, { "theme:${it.name}" }) { mode -> repo.updateSettings { it.copy(theme = mode) } }
         Text("Колір акценту: ${s.accent.title.lowercase()}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
         AccentPicker(s.accent) { color -> repo.updateSettings { it.copy(accent = color) } }
         GroupedList(listOf(0)) {
-            ListRow("📳", "Вібрація при натисканні", if (s.haptics) "Увімкнено" else "Вимкнено", trailing = if (s.haptics) "✓" else "") {
+            ListRow(R.drawable.ic_vibrate, "Вібрація при натисканні", if (s.haptics) "Увімкнено" else "Вимкнено", switch = s.haptics) {
                 repo.updateSettings { it.copy(haptics = !it.haptics) }
             }
         }
@@ -195,13 +195,11 @@ fun SettingsScreen(graph: AppGraph) {
                 colors = SliderDefaults.colors(thumbColor = p.accent, activeTrackColor = p.accent),
                 modifier = Modifier.testTag("rate-slider"),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RATE_PRESETS.forEach { (label, rate) ->
-                    Chip(label, selected = Math.abs(s.speechRate - rate) < RATE_EPSILON) {
-                        repo.updateSettings { it.copy(speechRate = rate) }
-                        speaker.speak(VoiceSelector.PREVIEW)
-                    }
-                }
+            // The presets as one track; a speed set by the slider between them lights none.
+            val preset = RATE_PRESETS.firstOrNull { Math.abs(s.speechRate - it.second) < RATE_EPSILON }?.second
+            Segmented(RATE_PRESETS.map { it.second to it.first }, preset, Modifier.padding(top = 2.dp), { "rate:$it" }) { rate ->
+                repo.updateSettings { it.copy(speechRate = rate) }
+                speaker.speak(VoiceSelector.PREVIEW)
             }
             LabeledValue("Гучність", "${Math.round(s.volume * 100)}%", Modifier.padding(top = 12.dp))
             Slider(
@@ -216,55 +214,29 @@ fun SettingsScreen(graph: AppGraph) {
 
         SectionTitle("Навчання")
         // Android's own backup already carries the progress (see backup_rules.xml); saying so saves worry.
-        Note("☁️ Прогрес сам зберігається в Google-акаунті телефона й повертається на новому телефоні, якщо в Android увімкнено резервне копіювання.", Modifier.padding(bottom = 8.dp).testTag("auto-backup"))
+        Note("Прогрес зберігається в Google-акаунті й повертається на новому телефоні.", Modifier.padding(bottom = 8.dp).testTag("auto-backup"))
         // How many new words each day's plan brings; the rest wait, so reviews never pile up.
         Glass(Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("new-words-per-day"), padding = 16.dp) {
             Text("Нових слів на день", Modifier.fillMaxWidth(), color = p.ink, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, textAlign = TextAlign.Center)
-            // Four equal parts of one track, the chosen one filled with the accent.
-            Row(
-                Modifier
-                    .padding(top = 14.dp)
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(50))
-                    .background(p.glass)
-                    .border(1.dp, p.line, RoundedCornerShape(50))
-                    .padding(4.dp),
-            ) {
-                LearningRepository.NEW_WORDS_CHOICES.forEach { n ->
-                    val on = s.newWordsPerDay == n
-                    Text(
-                        "$n",
-                        Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(50))
-                            .background(if (on) p.accent else Color.Transparent)
-                            .clickable(role = SemanticsRole.Tab) { repo.setNewWordsPerDay(n) }
-                            .semantics { selected = on }
-                            .padding(vertical = 10.dp)
-                            .testTag("new-words:$n"),
-                        color = if (on) Color.White else p.muted,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                    )
-                }
+            Segmented(LearningRepository.NEW_WORDS_CHOICES.map { it to "$it" }, s.newWordsPerDay, Modifier.padding(top = 14.dp), { "new-words:$it" }) { n ->
+                repo.setNewWordsPerDay(n)
             }
         }
         val removed = progress.removedWords.size
         GroupedList(listOfNotNull(0, 3, 4, 1, 5.takeIf { removed > 0 }, 2)) { row ->
             when (row) {
-                3 -> ListRow("💾", "Зберегти прогрес у файл", "Щоб перенести на інший телефон чи зберегти про запас", trailing = "") {
+                3 -> ListRow(R.drawable.ic_save, "Зберегти прогрес у файл", "Щоб перенести на інший телефон чи зберегти про запас", trailing = "") {
                     saveBackup.launch("danskly-${repo.todayLog().date}.json")
                 }
-                4 -> ListRow("📂", "Відновити прогрес з файлу", "Замінить поточний прогрес збереженим", trailing = "") {
+                4 -> ListRow(R.drawable.ic_restore, "Відновити прогрес з файлу", "Замінить поточний прогрес збереженим", trailing = "") {
                     openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                 }
-                0 -> ListRow("🔁", "Автоозвучення в картках", if (s.autoSpeak) "Увімкнено" else "Вимкнено", trailing = if (s.autoSpeak) "✓" else "") {
+                0 -> ListRow(R.drawable.ic_speaker, "Автоозвучення в картках", if (s.autoSpeak) "Увімкнено" else "Вимкнено", switch = s.autoSpeak) {
                     repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                 }
-                5 -> ListRow("↩️", "Повернути видалені слова", "Видалено слів: $removed", trailing = "") { repo.restoreWords() }
-                1 -> ListRow("🧹", "Очистити збережені приклади", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
-                else -> ListRow("⚠️", "Скинути прогрес", "Рівні слів, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
+                5 -> ListRow(R.drawable.ic_undo, "Повернути видалені слова", "Видалено слів: $removed", trailing = "") { repo.restoreWords() }
+                1 -> ListRow(R.drawable.ic_eraser, "Очистити збережені приклади", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
+                else -> ListRow(R.drawable.ic_warning, "Скинути прогрес", "Рівні слів, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
             }
         }
 
@@ -272,10 +244,10 @@ fun SettingsScreen(graph: AppGraph) {
         val reminder = s.reminderMinutes
         GroupedList(listOf(0)) {
             ListRow(
-                "🔔",
+                R.drawable.ic_bell,
                 "Щоденне нагадування",
                 if (reminder != null) "Щодня о ${Reminders.label(reminder)}" else "Вимкнено",
-                trailing = if (reminder != null) "✓" else "",
+                switch = reminder != null,
             ) {
                 if (reminder != null) {
                     setReminder(null)
@@ -330,18 +302,18 @@ fun SettingsScreen(graph: AppGraph) {
 private fun VoicePicker(voices: List<Voice>, chosen: Voice?, automatic: Boolean, onPick: (String?) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Glass {
-        ListRow("🔊", chosen?.name.orEmpty(), (if (automatic) "Автоматично · " else "") + describe(chosen), trailing = if (open) "▴" else "▾") {
+        ListRow(R.drawable.ic_speaker, chosen?.name.orEmpty(), (if (automatic) "Автоматично · " else "") + describe(chosen), trailing = if (open) "▴" else "▾") {
             open = !open
         }
         if (open) {
             RowDivider()
-            ListRow("✨", "Автоматично", "Найкращий голос на телефоні", trailing = if (automatic) "✓" else "") {
+            ListRow(R.drawable.ic_section_tutor, "Автоматично", "Найкращий голос на телефоні", trailing = if (automatic) "✓" else "") {
                 open = false
                 onPick(null)
             }
             voices.forEach { v ->
                 RowDivider()
-                ListRow("🔈", v.name, describe(v), trailing = if (!automatic && v == chosen) "✓" else "") {
+                ListRow(R.drawable.ic_speaker, v.name, describe(v), trailing = if (!automatic && v == chosen) "✓" else "") {
                     open = false
                     onPick(v.name)
                 }
@@ -360,13 +332,13 @@ private fun <T> Picker(name: String, options: List<Option<T>>, chosen: T?, hint:
     val current = options.firstOrNull { it.value == chosen }
     Glass {
         Box(Modifier.testTag("picker:$name")) {
-            ListRow(current?.icon ?: "🎯", current?.title ?: "Не вибрано", hint, trailing = if (open) "▴" else "▾") { open = !open }
+            ListRow(R.drawable.ic_target, current?.title ?: "Не вибрано", hint, trailing = if (open) "▴" else "▾") { open = !open }
         }
         if (open) {
             options.forEach { o ->
                 RowDivider()
                 Box(Modifier.testTag("option:$name:${o.title}")) {
-                    ListRow(o.icon, o.title, null, trailing = if (o.value == chosen) "✓" else "") {
+                    ListRow(R.drawable.ic_target, o.title, null, trailing = if (o.value == chosen) "✓" else "") {
                         open = false
                         onPick(o.value)
                     }

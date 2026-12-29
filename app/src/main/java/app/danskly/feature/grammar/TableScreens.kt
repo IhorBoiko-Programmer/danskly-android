@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +40,7 @@ private fun matches(query: String, vararg text: String) = query.isBlank() || tex
 @Composable
 private fun SearchField(query: String, onChange: (String) -> Unit) {
     OutlinedTextField(
+        shape = RoundedCornerShape(16.dp),
         value = query,
         onValueChange = onChange,
         placeholder = { Text("Пошук данською чи українською") },

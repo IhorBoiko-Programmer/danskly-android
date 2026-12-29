@@ -22,11 +22,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.VoiceSelector
 import app.danskly.feature.words.LevelPill
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.ExampleRow
 import app.danskly.ui.components.Glass
@@ -37,6 +37,7 @@ import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.theme.LocalPalette
 import app.danskly.ui.theme.TileColors
 
@@ -49,16 +50,16 @@ fun GrammarScreen(graph: AppGraph) {
         val tables = graph.repository.content.tables
         GroupedList(listOf(0, 1)) { t ->
             if (t == 0) {
-                ListRow("📋", "Неправильні дієслова", "Таблиця: ${tables.verbs.size} дієслів — gå, gik, gået", TileColors.grammar.first) { graph.navigator.open(Route.VerbTable) }
+                ListRow(R.drawable.ic_table, "Неправильні дієслова", "Таблиця: ${tables.verbs.size} дієслів — gå, gik, gået", TileColors.grammar.first) { graph.navigator.open(Route.VerbTable) }
             } else {
-                ListRow("📊", "Ступені порівняння", "Таблиця: god – bedre – bedst і ще ${tables.adjectives.size - 1}", TileColors.grammar.first) {
+                ListRow(R.drawable.ic_section_progress, "Ступені порівняння", "Таблиця: god – bedre – bedst і ще ${tables.adjectives.size - 1}", TileColors.grammar.first) {
                     graph.navigator.open(Route.ComparisonTable)
                 }
             }
         }
         SectionTitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
-            ListRow(s.icon, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
+            ListRow(R.drawable.ic_section_grammar, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
         }
     }
 }
@@ -102,7 +103,7 @@ fun PronunciationScreen(graph: AppGraph) {
             else -> Subtitle("Слухай літери й звуки, а потім перевір себе вголос")
         }
         Glass(Modifier.padding(top = 6.dp)) {
-            ListRow("🎤", "Перевір свою вимову", "Скажи слово — телефон підкаже, чи тебе зрозуміло", p.accent) {
+            ListRow(R.drawable.ic_mic, "Перевір свою вимову", "Скажи слово — телефон підкаже, чи тебе зрозуміло", p.accent) {
                 graph.navigator.open(Route.Speaking)
             }
         }

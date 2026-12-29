@@ -20,8 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
@@ -46,9 +47,9 @@ import app.danskly.core.ai.Role
 import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.GroupedList
-import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.ICON_TINT
 import app.danskly.ui.components.LargeTitle
+import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.ReportAi
 import app.danskly.ui.components.SectionTitle
@@ -106,7 +107,7 @@ fun TutorScreen(graph: AppGraph) {
                 // Earlier chats, the latest first: tap to go on where you stopped.
                 SectionTitle("Продовжити розмову")
                 GroupedList(if (allChats) chats else chats.take(SHOWN_CHATS)) { chat ->
-                    ListRow("💬", chat.title.replaceFirstChar { it.uppercase() }, plural(chat.messages.size, "повідомлення", "повідомлення", "повідомлень"), p.accent) {
+                    ListRow(R.drawable.ic_chat, chat.title.replaceFirstChar { it.uppercase() }, plural(chat.messages.size, "повідомлення", "повідомлення", "повідомлень"), p.accent) {
                         messages.clear()
                         messages.addAll(chat.messages)
                         failed.clear()

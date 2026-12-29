@@ -20,27 +20,28 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
-import app.danskly.core.learning.WordsSkill
+import app.danskly.R
 import app.danskly.core.exercise.BlitzState
 import app.danskly.core.exercise.QuizGenerator
+import app.danskly.core.learning.WordsSkill
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
+import app.danskly.ui.components.ResultMark
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.beatOn
 import app.danskly.ui.components.shakeOn
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.delay
 
 /** Where a Бліц game is: the rules, playing, or the result. */
 private enum class BlitzStage { RULES, PLAYING, OVER }
 
 /**
- * ⚡ Бліц: as many words as possible in a minute, with three lives. Words of the learner's level,
+ * Бліц: as many words as possible in a minute, with three lives. Words of the learner's level,
  * translated one way or the other; the next word comes on its own right after an answer.
  */
 @Composable
@@ -77,10 +78,10 @@ fun BlitzScreen(graph: AppGraph) {
     ScreenColumn {
         // if/else rather than `when`: no generated fallback branch that could never run.
         if (stage == BlitzStage.RULES) {
-            LargeTitle("⚡ Бліц", danish = "Lynquiz")
-            Subtitle("Хвилина, три життя ❤️❤️❤️ і якомога більше слів. Помилка забирає одне життя.")
+            LargeTitle("Бліц", danish = "Lynquiz")
+            Subtitle("Хвилина і три життя. Помилка забирає одне.")
             Text(
-                if (repo.progress.value.blitzBest > 0) "🏆 Твій рекорд: ${repo.progress.value.blitzBest}" else "Рекорду ще немає — постав перший!",
+                if (repo.progress.value.blitzBest > 0) "Твій рекорд: ${repo.progress.value.blitzBest}" else "Рекорду ще немає — постав перший!",
                 Modifier.padding(top = 12.dp),
                 color = p.ink,
                 fontWeight = FontWeight.SemiBold,
@@ -96,7 +97,7 @@ fun BlitzScreen(graph: AppGraph) {
                 val hurry = secondsLeft <= HURRY_SECONDS
                 Box(Modifier.weight(1f)) {
                     Text(
-                        "⏱ $secondsLeft с",
+                        "$secondsLeft с",
                         Modifier.beatOn(secondsLeft, hurry).testTag("blitz-time"),
                         color = if (hurry) p.bad else p.ink,
                         fontWeight = FontWeight.Bold,
@@ -106,10 +107,12 @@ fun BlitzScreen(graph: AppGraph) {
                 Text(
                     game.hearts,
                     Modifier.padding(end = 12.dp).shakeOn(game.lives).testTag("blitz-lives"),
+                    color = p.bad,
+                    fontSize = 20.sp,
                 )
-                Text("⚡ ${game.score}", color = TileColors.quiz.first, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("blitz-score"))
+                Text("✓ ${game.score}", color = p.accent, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("blitz-score"))
             }
-            ProgressLine(secondsLeft / BlitzState.SECONDS.toFloat(), TileColors.quiz.first, TileColors.quiz.second, Modifier.padding(top = 6.dp, bottom = 16.dp))
+            ProgressLine(secondsLeft / BlitzState.SECONDS.toFloat(), p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(top = 6.dp, bottom = 16.dp))
             Text(game.question.prompt, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, color = p.ink, modifier = Modifier.padding(bottom = 14.dp).testTag("blitz-prompt"))
             game.question.options.forEach { option ->
                 val state = when {
@@ -126,18 +129,18 @@ fun BlitzScreen(graph: AppGraph) {
                 }
             }
         } else {
-            Text(if (game.isOver) "💔" else "⏱", fontSize = 64.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+            ResultMark(if (record) R.drawable.ic_trophy else R.drawable.ic_section_blitz, Modifier.padding(top = 12.dp, bottom = 12.dp))
             Text(if (game.isOver) "Життя закінчились" else "Час вийшов!", color = p.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             Text(
                 "${game.score}",
                 fontSize = 56.sp,
                 fontWeight = FontWeight.Bold,
-                color = TileColors.quiz.first,
+                color = p.accent,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("blitz-result"),
             )
             Text(
-                if (record) "🏆 Новий рекорд!" else "Рекорд: ${repo.progress.value.blitzBest}",
+                if (record) "Новий рекорд!" else "Рекорд: ${repo.progress.value.blitzBest}",
                 color = if (record) p.ok else p.muted,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,

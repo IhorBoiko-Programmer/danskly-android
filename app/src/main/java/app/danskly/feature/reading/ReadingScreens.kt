@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.model.Level
 import app.danskly.core.model.Settings
 import app.danskly.core.navigation.Route
@@ -73,7 +74,7 @@ fun ReadingListScreen(graph: AppGraph) {
         )
         GroupedList(topics) { (i, t) ->
             val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
-            ListRow(t.icon, t.title, t.titleDanish + score, TileColors.reading.first) { graph.navigator.open(Route.Reading(i)) }
+            ListRow(R.drawable.ic_section_reading, t.title, t.titleDanish + score, TileColors.reading.first) { graph.navigator.open(Route.Reading(i)) }
         }
         SectionTitle("Поговоримо")
         Text(
@@ -83,7 +84,7 @@ fun ReadingListScreen(graph: AppGraph) {
             modifier = Modifier.padding(bottom = 8.dp).testTag("speak-note"),
         )
         GroupedList(topics) { (i, t) ->
-            ListRow(t.icon, t.title, "Картинки · ${t.talk.size} питань · розмова з ШІ", TileColors.reading.first) { graph.navigator.open(Route.TopicSpeak(i)) }
+            ListRow(R.drawable.ic_image, t.title, "Картинки · ${t.talk.size} питань · розмова з ШІ", TileColors.reading.first) { graph.navigator.open(Route.TopicSpeak(i)) }
         }
         // The learner's level first, then the others.
         val mine = graph.repository.level
@@ -93,7 +94,7 @@ fun ReadingListScreen(graph: AppGraph) {
             SectionTitle(if (level == mine) "${level.label} · твій рівень" else level.label)
             GroupedList(list) { (i, t) ->
                 val score = progress.readingScores[i]?.let { " · ✓ $it/${t.questions.size}" }.orEmpty()
-                ListRow(t.icon, t.title, t.kind + score, TileColors.reading.first) { graph.navigator.open(Route.Reading(i)) }
+                ListRow(R.drawable.ic_section_reading, t.title, t.kind + score, TileColors.reading.first) { graph.navigator.open(Route.Reading(i)) }
             }
         }
     }

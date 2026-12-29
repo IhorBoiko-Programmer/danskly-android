@@ -1,5 +1,6 @@
 package app.danskly.feature.exercises
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.keyframes
@@ -42,7 +43,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -51,11 +51,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.danskly.AppGraph
-import app.danskly.core.exam.ExamLevel
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
 import app.danskly.core.ai.Role as ChatRole
+import app.danskly.core.exam.ExamLevel
 import app.danskly.core.exercise.ChoiceQuestion
 import app.danskly.core.exercise.ExerciseSession
 import app.danskly.core.exercise.ExerciseType
@@ -70,8 +71,6 @@ import app.danskly.core.learning.WordsSkill
 import app.danskly.core.model.DailyTask
 import app.danskly.core.navigation.Route
 import app.danskly.ui.ScreenColumn
-import app.danskly.ui.components.TypingDots
-import app.danskly.ui.components.DanishLetters
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
 import app.danskly.ui.components.LargeTitle
@@ -79,12 +78,14 @@ import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
+import app.danskly.ui.components.ResultMark
 import app.danskly.ui.components.RowDivider
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
+import app.danskly.ui.components.TypingDots
 import app.danskly.ui.components.popIn
 import app.danskly.ui.components.shakeOn
 import app.danskly.ui.theme.LocalPalette
@@ -101,23 +102,23 @@ fun ExercisesScreen(graph: AppGraph) {
         val kept = progress.mistakeLog.size
         GroupedList(listOf(0)) {
             val subtitle = if (kept == 0) "Тут збираються неправильні відповіді" else "На сьогодні: $due · усього: $kept"
-            ListRow("🔁", "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
+            ListRow(R.drawable.ic_repeat, "Мої помилки", subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Mistakes) }
         }
         SectionTitle("Іспит")
         GroupedList(ExamLevel.entries.map<ExamLevel, ExamLevel?> { it } + null) { level ->
             if (level == null) {
-                ListRow("🇩🇰", "Тест про Данію", "Medborgerskabsprøven: суспільство, культура й історія", TileColors.exam.first) {
+                ListRow(R.drawable.ic_flag, "Тест про Данію", "Medborgerskabsprøven: суспільство, культура й історія", TileColors.exam.first) {
                     graph.navigator.open(Route.Citizen)
                 }
             } else {
-                ListRow("🎓", "Іспит ${level.short}", "${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) {
+                ListRow(R.drawable.ic_cap, "Іспит ${level.short}", "${level.cefr}: пробне читання й письмо, усна частина з ШІ", TileColors.exam.first) {
                     graph.navigator.open(Route.Exam(level))
                 }
             }
         }
         SectionTitle("Вправи")
         GroupedList(types.withIndex().toList()) { (i, t) ->
-            ListRow(t.icon, t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }
+            ListRow(t.iconRes(), t.title, t.subtitle, TileColors.exercises.first) { graph.navigator.open(Route.Exercise(t)) }
         }
         SectionTitle("Слухання й говоріння")
         GroupedList(LISTENING_ROWS) { row ->
@@ -126,14 +127,26 @@ fun ExercisesScreen(graph: AppGraph) {
     }
 }
 
-private class PracticeRow(val icon: String, val title: String, val subtitle: String, val route: Route)
+private class PracticeRow(@DrawableRes val icon: Int, val title: String, val subtitle: String, val route: Route)
+
+/** Each exercise's line icon. */
+@DrawableRes
+fun ExerciseType.iconRes(): Int = when (this) {
+    ExerciseType.MIX -> R.drawable.ic_shuffle
+    ExerciseType.GAP -> R.drawable.ic_gap
+    ExerciseType.BUILD -> R.drawable.ic_blocks
+    ExerciseType.WRITE -> R.drawable.ic_keyboard
+    ExerciseType.VERB -> R.drawable.ic_section_grammar
+    ExerciseType.NOUN -> R.drawable.ic_tag
+    ExerciseType.DICTATION -> R.drawable.ic_section_reading
+}
 
 private val LISTENING_ROWS = listOf(
-    PracticeRow("👂", "Що ти почув?", "Слова, що звучать схоже: by, bi чи bo?", Route.Hear),
-    PracticeRow("🎧", "Діалоги на слух", "Коротка розмова й три питання до неї", Route.Dialogues),
-    PracticeRow("🔢", "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", Route.Numbers),
-    PracticeRow("🗣️", "Повтори за диктором", "Скажи речення так само — побачиш, які слова зрозуміло", Route.Shadow),
-    PracticeRow("🎤", "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", Route.Speaking),
+    PracticeRow(R.drawable.ic_ear, "Що ти почув?", "Слова, що звучать схоже: by, bi чи bo?", Route.Hear),
+    PracticeRow(R.drawable.ic_section_reading, "Діалоги на слух", "Коротка розмова й три питання до неї", Route.Dialogues),
+    PracticeRow(R.drawable.ic_hash, "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", Route.Numbers),
+    PracticeRow(R.drawable.ic_speaker, "Повтори за диктором", "Скажи речення так само — побачиш, які слова зрозуміло", Route.Shadow),
+    PracticeRow(R.drawable.ic_mic, "Говоримо вголос", "Скажи слово — телефон перевірить, чи тебе зрозуміло", Route.Speaking),
 )
 
 /** How an answer option looks: open to tap, picked (can still change), or graded. */
@@ -378,20 +391,17 @@ private fun TypingExercise(q: TypingQuestion, answered: Boolean, onAnswer: (Stri
     }
     val submit = { if (value.text.isNotBlank() && !answered) onAnswer(value.text) }
     OutlinedTextField(
+        shape = RoundedCornerShape(16.dp),
         value = value,
         onValueChange = { value = it },
         enabled = !answered,
         singleLine = true,
-        placeholder = { Text("Напиши данською…") },
+        placeholder = { Text("Напиши данською", color = p.muted) },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { submit() }),
         modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("answer-field"),
     )
-    DanishLetters { letter ->
-        val t = value.text
-        value = TextFieldValue(t.substring(0, value.selection.min) + letter + t.substring(value.selection.max), TextRange(value.selection.min + 1))
-    }
-    PrimaryButton("Перевірити", Modifier.fillMaxWidth(), enabled = !answered) { submit() }
+    PrimaryButton("Перевірити", Modifier.fillMaxWidth().padding(top = 12.dp), enabled = value.text.isNotBlank() && !answered) { submit() }
 }
 
 @Composable
@@ -430,12 +440,12 @@ private fun Feedback(v: Verdict, q: Question) {
 private fun Results(session: SessionState, againText: String, onAgain: () -> Unit, onBack: () -> Unit, onHome: () -> Unit) {
     val p = LocalPalette.current
     val percent = session.score * 100 / session.length
-    val (emoji, text) = when {
-        percent >= 80 -> "🏆" to "Чудовий результат!"
-        percent >= 50 -> "💪" to "Непогано, ще трохи практики."
-        else -> "📚" to "Повтори правила й спробуй ще раз."
+    val (icon, text) = when {
+        percent >= 80 -> R.drawable.ic_trophy to "Чудовий результат!"
+        percent >= 50 -> R.drawable.ic_target to "Непогано, ще трохи практики."
+        else -> R.drawable.ic_section_words to "Повтори правила й спробуй ще раз."
     }
-    Text(emoji, Modifier.fillMaxWidth().padding(top = 24.dp), fontSize = 64.sp, textAlign = TextAlign.Center)
+    ResultMark(icon, Modifier.padding(top = 24.dp, bottom = 8.dp))
     Text("${session.score}/${session.length}", Modifier.fillMaxWidth().testTag("score"), fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, color = p.ink)
     Subtitle(text, center = true)
     if (session.mistakes.isNotEmpty()) {

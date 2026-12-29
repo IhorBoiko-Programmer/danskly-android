@@ -11,8 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -87,7 +85,6 @@ import app.danskly.core.learning.LearningRepository
 import app.danskly.core.learning.NewWordResult
 import app.danskly.core.learning.WordFrequency
 import app.danskly.core.learning.WordKind
-import app.danskly.core.learning.WordLevels
 import app.danskly.core.learning.WordOrder
 import app.danskly.core.learning.WordSearch
 import app.danskly.core.model.LabeledExample
@@ -112,8 +109,10 @@ import app.danskly.ui.components.QuietToast
 import app.danskly.ui.components.RowDivider
 import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
+import app.danskly.ui.components.Segmented
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.SpeakPair
+import app.danskly.ui.components.StageLine
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.components.TrackTitle
@@ -151,7 +150,7 @@ fun TopicsScreen(graph: AppGraph) {
         }
         val goal = progress.settings.goal
         if (goal != null && repo.recommendedTopics.isNotEmpty()) {
-            SectionTitle("Для тебе · ${goal.emoji} ${goal.title}")
+            SectionTitle("Для тебе · ${goal.title}")
             TopicGrid(repo.recommendedTopics, { topicColor(repo, it.name) }) { topic, color ->
                 TopicTile(topic, repo.wordsIn(topic.name), progress, color) { graph.navigator.open(Route.Topic(topic.name)) }
             }
@@ -219,45 +218,15 @@ internal fun LevelPill(level: Int) {
     )
 }
 
-/** Two ways to learn with cards, side by side: «Писати» or «Відкривати». */
+/** Two ways to learn with cards, side by side: «Писати» or «Відкривати». Cards and the daily review share it. */
 @Composable
-private fun CardMode(write: Boolean, modifier: Modifier, onChange: (Boolean) -> Unit) {
-    val p = LocalPalette.current
-    val haptic = LocalHapticFeedback.current
-    Row(
-        modifier
-            .clip(RoundedCornerShape(50))
-            .background(p.glass)
-            .border(1.dp, p.line, RoundedCornerShape(50))
-            .padding(4.dp),
-    ) {
-        listOf(true to "Писати", false to "Відкривати").forEach { (mode, label) ->
-            val on = mode == write
-            Text(
-                label,
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(50))
-                    .background(if (on) p.accent else Color.Transparent)
-                    .clickable(role = Role.Tab) {
-                        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                        onChange(mode)
-                    }
-                    .semantics { selected = on }
-                    .padding(vertical = 10.dp)
-                    .testTag(if (mode) "mode:write" else "mode:flip"),
-                color = if (on) Color.White else p.muted,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-            )
-        }
-    }
+internal fun CardMode(write: Boolean, modifier: Modifier, onChange: (Boolean) -> Unit) {
+    Segmented(listOf(true to "Писати", false to "Відкривати"), write, modifier, { if (it) "mode:write" else "mode:flip" }, onChange)
 }
 
 /** «Українська → Данська» under the mode switch; a tap turns the cards the other way. */
 @Composable
-private fun Direction(fromDanish: Boolean, onSwap: () -> Unit) {
+internal fun Direction(fromDanish: Boolean, onSwap: () -> Unit) {
     val p = LocalPalette.current
     val (from, to) = if (fromDanish) "Данська" to "Українська" else "Українська" to "Данська"
     Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
@@ -493,7 +462,6 @@ private const val TOPICS_PER_ROW = 3
 private const val OUTLINE_MS = 700
 private const val MAX_NAME_SCALE = 1.1f
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TopicScreen(graph: AppGraph, topic: String?) {
     val repo = graph.repository
@@ -547,10 +515,10 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
                 val left = words.count { !progress.isKnown(it) }
                 Text(
                     when {
-                        done -> "✓ Тему пройдено: усі слова вивчено, тест складено"
-                        progress.hasPassed(topic, words) -> "Тест складено ✓ Залишилось вивчити в картках: $left — і тему пройдено"
-                        left == 0 -> "Усі слова вивчено ✓ Склади тест на $PASS_PERCENT% — і тему пройдено"
-                        else -> "Вивчи всі слова в картках і склади тест на $PASS_PERCENT% — і тему буде пройдено ✓"
+                        done -> "Тему пройдено"
+                        progress.hasPassed(topic, words) -> "Тест складено · залишилось вивчити: $left"
+                        left == 0 -> "Слова вивчено · залишився тест"
+                        else -> "Щоб пройти тему: усі слова й тест на $PASS_PERCENT%"
                     },
                     Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("topic-test-status"),
                     color = if (done) p.ok else p.muted,
@@ -596,13 +564,7 @@ fun TopicScreen(graph: AppGraph, topic: String?) {
             message?.let { Note(it) }
             // All the words can also go by how often they are used.
             if (topic == null) {
-                FlowRow(
-                    Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("word-order"),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    WordOrder.entries.forEach { o -> Chip(o.title, selected = order == o, modifier = Modifier.testTag("order:${o.name}")) { order = o } }
-                }
+                Segmented(WordOrder.entries.map { it to it.title }, order, Modifier.padding(bottom = 12.dp).testTag("word-order"), { "order:${it.name}" }) { order = it }
             }
         }
         if (words.isEmpty()) item { EmptyState("📝", "Тут поки порожньо", "Додай слова через «Додати своє слово» — вони з’являться тут.") }
@@ -802,7 +764,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
                 }
             }
             // Dots in the theme's colour, like the card's outline.
-            WordLevel(progress.boxOf(word), p.accent)
+            WordLevel(progress.boxOf(word))
         }
         if (learnedNote) QuietToast("Усі картки вивчено!", emoji = "✅") { learnedNote = false }
     }
@@ -810,28 +772,10 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
 
 /** How well the word is known: four dots in the theme's colour. */
 @Composable
-private fun WordLevel(box: Int, color: Color) {
-    val p = LocalPalette.current
-    Column(
-        Modifier.fillMaxWidth().padding(top = 14.dp).semantics(mergeDescendants = true) { contentDescription = "Рівень слова: $box з $MAX_BOX" },
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Рівень слова", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(end = 10.dp))
-            repeat(MAX_BOX) { i ->
-                Box(
-                    Modifier
-                        .padding(horizontal = 3.dp)
-                        .size(14.dp)
-                        .clip(CircleShape)
-                        .background(if (i < box) color else p.line),
-                )
-            }
-        }
-    }
+private fun WordLevel(box: Int) {
+    Box(Modifier.fillMaxWidth().padding(top = 14.dp), contentAlignment = Alignment.Center) { StageLine("Рівень слова", box, Modifier) }
 }
 
-private const val MAX_BOX = WordLevels.MAX
 
 /** Form for adding the learner's own word. */
 @Composable
@@ -875,7 +819,7 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
                 },
                 placeholder = { Text("наприклад: en bog") },
                 singleLine = true,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = fieldColors(),
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("field-danish"),
             )
@@ -885,7 +829,7 @@ fun AddWordScreen(graph: AppGraph, topic: String?) {
                 onValueChange = { ukrainian = it },
                 placeholder = { Text("наприклад: книга") },
                 singleLine = true,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = fieldColors(),
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("field-ukrainian"),
             )
@@ -1030,6 +974,7 @@ fun SearchScreen(graph: AppGraph) {
         item {
             LargeTitle("Пошук слова", danish = "Søg efter et ord")
             OutlinedTextField(
+                shape = RoundedCornerShape(16.dp),
                 value = query,
                 onValueChange = { query = it },
                 label = { Text("Данською чи українською") },
