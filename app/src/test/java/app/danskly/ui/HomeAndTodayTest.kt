@@ -269,6 +269,33 @@ class TodayScreenTest : UiTest() {
 }
 
 class ReviewScreenTest : UiTest() {
+    private fun texts(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
+        .flatMap { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() } }.map { it.text }
+
+    @Test
+    fun theReviewHasTheCardsChoicesAndAChangeMovesTheWordToTheEnd() {
+        val g = app.danskly.support.testGraph()
+        g.repository.setNewWordsPerDay(5)
+        launch(Route.Review, g)
+        val words = g.repository.todaysReview()
+        assertTrue(exists(words[0].ukrainian))
+        // Writing instead: the word just seen goes to the end, the next one is asked.
+        clickTag("mode:write")
+        assertTrue(g.repository.progress.value.settings.recallCards)
+        assertEquals(listOf(words[1].ukrainian), texts("recall-prompt"))
+        // The same way again changes nothing; the other direction moves on too.
+        clickTag("mode:write")
+        assertEquals(listOf(words[1].ukrainian), texts("recall-prompt"))
+        clickTag("direction")
+        assertTrue(g.repository.progress.value.settings.cardsFromDanish)
+        assertEquals(listOf(words[2].display), texts("recall-prompt"))
+        // «Важко»: the word comes again at the end, the count stays.
+        tag("recall-input").performTextInput(app.danskly.core.text.TextTools.meaningList(words[2].ukrainian).first())
+        clickTag("recall-check")
+        clickTag("recall:HARD")
+        assertTrue(exists("0 з 5", substring = true))
+        assertEquals(listOf(words[3].display), texts("recall-prompt"))
+    }
 
     @Test
     fun withRecallCardsTheReviewAsksForEachWord() {
