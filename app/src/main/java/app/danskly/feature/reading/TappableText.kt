@@ -166,7 +166,7 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
                     proposal = null
                 }
                 // One under the other, full width: a long topic name stays on one line and both buttons line up.
-                PrimaryButton("➕ Додати в «$fits»", Modifier.fillMaxWidth().padding(top = 10.dp)) { add(fits) }
+                PrimaryButton("Додати в «$fits»", Modifier.fillMaxWidth().padding(top = 10.dp)) { add(fits) }
                 if (fits != LearningRepository.MY_WORDS) {
                     SecondaryButton("Або в «${LearningRepository.MY_WORDS}»", Modifier.fillMaxWidth().padding(top = 8.dp)) { add(LearningRepository.MY_WORDS) }
                 }

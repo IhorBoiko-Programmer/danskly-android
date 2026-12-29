@@ -34,7 +34,7 @@ class StatsAndSearchScreensTest : UiTest() {
         launch(Route.Search)
         tag("search-field").performTextInput("qqqzz")
         assertTrue(exists("Нічого не знайдено", substring = true))
-        click("➕ Додати своє слово")
+        click("Додати своє слово")
         assertEquals(Route.AddWord(null), graph.navigator.current)
     }
 

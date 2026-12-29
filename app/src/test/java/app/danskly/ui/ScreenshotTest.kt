@@ -365,11 +365,11 @@ class ScreenshotTest : UiTest() {
                 android.content.Intent().putStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS, arrayListOf(said)),
             )
         }
-        click("🎤 Сказати")
+        click("Сказати")
     }
     @Test fun speakingListening() = shoot("19e_speaking_listening", Route.Speaking) {
         activityResults.hold = true
-        click("🎤 Сказати")
+        click("Сказати")
     }
     @Test fun blitzLastSeconds() {
         launch(Route.Quiz(null), testGraph())

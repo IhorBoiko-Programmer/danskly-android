@@ -48,7 +48,7 @@ class RecallCardTest : UiTest() {
         assertEquals(listOf("Правильна відповідь"), texts("recall-verdict"))
         clickTag("recall-next")
         assertEquals(1, g.repository.progress.value.mistakes[second.danish])
-        // «Не пам'ятаю» does the same.
+        // «Не пам’ятаю» does the same.
         clickTag("recall-reveal")
         assertTrue(exists(pool[2].display))
         clickTag("recall-next")

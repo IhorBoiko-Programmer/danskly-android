@@ -108,7 +108,7 @@ private val RECALLS = listOf(Recall.HARD to "Важко", Recall.GOOD to "Доб
 
 /**
  * A card that asks for the word: the translation is shown, the learner types or says the Danish word, then sees
- * whether it was right. Right: how easily it came decides when it comes back. Wrong or «Не пам'ятаю»: the
+ * whether it was right. Right: how easily it came decides when it comes back. Wrong or «Не пам’ятаю»: the
  * answer is shown and the word stays in today's cards. [onAnswer] gets the result once the learner moves on.
  */
 @Composable

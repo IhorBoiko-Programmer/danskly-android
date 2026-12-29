@@ -67,7 +67,7 @@ class LargeFontScreenshotTest : UiTest() {
                 android.content.Intent().putStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS, arrayListOf(said)),
             )
         }
-        click("🎤 Сказати")
+        click("Сказати")
     }
     @Test fun stats() {
         val g = app.danskly.support.testGraph()

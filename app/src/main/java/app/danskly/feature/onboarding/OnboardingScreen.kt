@@ -74,7 +74,7 @@ fun OnboardingScreen(repository: LearningRepository) {
                 Subtitle("Слова, тести й вправи підберемо під нього")
                 // Not sure? A five-minute test finds the level instead.
                 Glass(Modifier.padding(bottom = 6.dp), padding = 16.dp) {
-                    Text("Не впевнений?", color = LocalPalette.current.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Не знаєш свого рівня?", color = LocalPalette.current.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                     Text("16 коротких питань — слова й граматика. Займе близько 5 хвилин.", color = LocalPalette.current.muted, fontSize = 14.sp, lineHeight = 20.sp)
                     PrimaryButton("Пройти тест рівня", Modifier.fillMaxWidth().padding(top = 12.dp).testTag("level-test")) { step = LEVEL_TEST }
                 }

@@ -142,7 +142,7 @@ fun ExerciseType.iconRes(): Int = when (this) {
 }
 
 private val LISTENING_ROWS = listOf(
-    PracticeRow(R.drawable.ic_ear, "Що ти почув?", "Слова, що звучать схоже: by, bi чи bo?", Route.Hear),
+    PracticeRow(R.drawable.ic_ear, "Що прозвучало?", "Слова, що звучать схоже: by, bi чи bo?", Route.Hear),
     PracticeRow(R.drawable.ic_section_reading, "Діалоги на слух", "Коротка розмова й три питання до неї", Route.Dialogues),
     PracticeRow(R.drawable.ic_hash, "Числа на слух", "Ціни, час, дати й телефони данською — пиши цифрами", Route.Numbers),
     PracticeRow(R.drawable.ic_speaker, "Повтори за диктором", "Скажи речення так само — побачиш, які слова зрозуміло", Route.Shadow),
@@ -466,7 +466,7 @@ private fun Results(session: SessionState, againText: String, onAgain: () -> Uni
         SecondaryButton("До завдань", Modifier.weight(1f), onClick = onBack)
         PrimaryButton(againText, Modifier.weight(1f), onClick = onAgain)
     }
-    SecondaryButton("🏠 На головну", Modifier.fillMaxWidth().padding(top = 10.dp), onClick = onHome)
+    SecondaryButton("На головну", Modifier.fillMaxWidth().padding(top = 10.dp), onClick = onHome)
 }
 
 private const val BOUNCE = 1.05f

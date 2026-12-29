@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,11 +32,13 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.danskly.R
 import app.danskly.ui.theme.LocalPalette
 import kotlin.math.PI
 import kotlin.math.roundToInt
@@ -213,7 +216,7 @@ fun ListeningMic(color: Color, modifier: Modifier = Modifier) {
             )
         }
         Box(Modifier.size(MIC.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
-            Text("🎤", fontSize = 30.sp)
+            Icon(painterResource(R.drawable.ic_mic), contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
         }
     }
 }

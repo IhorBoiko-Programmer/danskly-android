@@ -4,8 +4,8 @@ import app.danskly.core.model.Word
 import kotlin.random.Random
 
 enum class QuizMode(val label: String) {
-    TRANSLATE("Данська → укр"),
-    REVERSE("Укр → данська"),
+    TRANSLATE("Данська → українська"),
+    REVERSE("Українська → данська"),
     LISTEN("На слух"),
     ARTICLE("en чи et"),
 }

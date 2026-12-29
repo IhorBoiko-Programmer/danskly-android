@@ -740,7 +740,7 @@ fun CardsScreen(graph: AppGraph, topic: String?) {
             // Dots in the theme's colour, like the card's outline.
             WordLevel(progress.boxOf(word))
         }
-        if (learnedNote) QuietToast("Усі картки вивчено!", emoji = "✅") { learnedNote = false }
+        if (learnedNote) QuietToast("Усі картки вивчено!") { learnedNote = false }
     }
 }
 
@@ -959,7 +959,7 @@ fun SearchScreen(graph: AppGraph) {
                 query.trim().length < WordSearch.MIN_LENGTH -> Note(SEARCH_HELP)
                 results.isEmpty() -> {
                     EmptyState(R.drawable.ic_search, "Нічого не знайдено", "Це слово можна додати самому: «Слова» → «Додати своє слово».")
-                    SecondaryButton("➕ Додати своє слово", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.AddWord(null)) }
+                    SecondaryButton("Додати своє слово", Modifier.fillMaxWidth().padding(top = 10.dp)) { graph.navigator.open(Route.AddWord(null)) }
                 }
             }
         }

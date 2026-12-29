@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +40,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -47,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import app.danskly.AppGraph
+import app.danskly.R
 import app.danskly.core.ai.AiException
 import app.danskly.core.ai.AiTasks
 import app.danskly.core.ai.ChatMessage
@@ -58,7 +62,6 @@ import app.danskly.core.navigation.Route
 import app.danskly.core.photo.PhotoText
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
-import app.danskly.ui.components.tileEdge
 import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
@@ -66,6 +69,7 @@ import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
+import app.danskly.ui.components.tileEdge
 import app.danskly.ui.theme.LocalPalette
 import java.io.File
 import kotlinx.coroutines.launch
@@ -138,14 +142,14 @@ fun PhotoWordsScreen(graph: AppGraph) {
         LargeTitle("Слова з фото", danish = "Ord fra et foto")
         Subtitle("Сфотографуй лист, оголошення чи сторінку підручника, а потім вибери слова для свого словника.")
         Row(Modifier.padding(top = 14.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SourceTile("📷", "Камера", "Сфотографувати текст", "source:camera", !busy, Modifier.weight(1f)) {
+            SourceTile(R.drawable.ic_camera, "Камера", "Сфотографувати текст", "source:camera", !busy, Modifier.weight(1f)) {
                 start {
                     val uri = newPhotoUri(context)
                     photoUri = uri
                     camera.launch(uri)
                 }
             }
-            SourceTile("🖼️", "Галерея", "Вибрати готове фото", "source:gallery", !busy, Modifier.weight(1f)) {
+            SourceTile(R.drawable.ic_image, "Галерея", "Вибрати готове фото", "source:gallery", !busy, Modifier.weight(1f)) {
                 start { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             }
         }
@@ -268,7 +272,7 @@ fun PhotoWordsScreen(graph: AppGraph) {
 
 /** Camera or gallery: a big emoji, a name and a line about it, all centred. */
 @Composable
-private fun SourceTile(icon: String, title: String, about: String, tag: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun SourceTile(@DrawableRes icon: Int, title: String, about: String, tag: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(20.dp)
     Column(
@@ -284,7 +288,7 @@ private fun SourceTile(icon: String, title: String, about: String, tag: String, 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(52.dp).clip(CircleShape).background(p.accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-            Text(icon, fontSize = 26.sp)
+            Icon(painterResource(icon), contentDescription = null, tint = p.accent, modifier = Modifier.size(26.dp))
         }
         Text(title, color = p.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
         Text(about, color = p.muted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))

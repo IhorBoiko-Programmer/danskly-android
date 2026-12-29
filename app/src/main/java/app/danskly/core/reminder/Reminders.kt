@@ -58,13 +58,13 @@ object Reminders {
         val left = repo.tasksLeft().size
         val word = repo.wordOfDay()
         val title = if (streak > 1) {
-            "🔥 Серія: ${TextTools.days(streak)}. Продовж її сьогодні"
+            "Серія: ${TextTools.days(streak)}. Продовж її сьогодні"
         } else {
             when (Math.floorMod(repo.today().toEpochDay(), TITLES)) {
-                0L -> "Hej! 👋 Час для данської"
-                1L -> "☕ П'ять хвилин данської?"
-                2L -> "📖 Слово дня: ${word.display}"
-                else -> "🇩🇰 Klar? Твоя сесія чекає"
+                0L -> "Hej! Час для данської"
+                1L -> "П’ять хвилин данської?"
+                2L -> "Слово дня: ${word.display}"
+                else -> "Klar? Твоя сесія чекає"
             }
         }
         val what = when {

@@ -1,5 +1,6 @@
 package app.danskly.feature.tutor
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -156,7 +159,7 @@ fun TutorScreen(graph: AppGraph) {
                     )
                 }
                 Text(
-                    "＋ Нова розмова",
+                    "Нова розмова",
                     Modifier
                         .clip(RoundedCornerShape(50))
                         .clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button) {
@@ -181,7 +184,7 @@ fun TutorScreen(graph: AppGraph) {
             ) {
                 if (!mine) {
                     Box(Modifier.padding(end = 8.dp).size(30.dp).clip(CircleShape).background(p.accent.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
-                        Text("🤖", fontSize = 15.sp)
+                        Icon(painterResource(R.drawable.ic_section_tutor), contentDescription = null, tint = p.accent, modifier = Modifier.size(16.dp))
                     }
                 }
                 // Mine on the right in the accent colour, the tutor's on the left on glass, each with one sharper corner.
@@ -231,16 +234,16 @@ fun TutorScreen(graph: AppGraph) {
     }
 }
 
-/** Emoji and a short line for each ready-made starter, in the order of [AiTasks.chatStarters]. */
+/** A line icon and a short line for each ready-made starter, in the order of [AiTasks.chatStarters]. */
 private val STARTER_LOOKS = listOf(
-    "💬" to "Питання по одному, з виправленнями",
-    "🔁" to "5 речень про роботу, потім перевірка",
-    "📘" to "Де ставити ikke — простими словами",
-    "🎤" to "Коротке інтерв’ю, як на іспиті",
+    R.drawable.ic_chat to "Питання по одному, з виправленнями",
+    R.drawable.ic_repeat to "5 речень про роботу, потім перевірка",
+    R.drawable.ic_section_grammar to "Де ставити ikke простими словами",
+    R.drawable.ic_mic to "Коротке інтерв’ю, як на іспиті",
 )
 
 @Composable
-private fun RowScope.StarterCard(emoji: String, title: String, note: String, color: Color, onClick: () -> Unit) {
+private fun RowScope.StarterCard(@DrawableRes icon: Int, title: String, note: String, color: Color, onClick: () -> Unit) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(18.dp)
     Column(
@@ -256,7 +259,7 @@ private fun RowScope.StarterCard(emoji: String, title: String, note: String, col
     ) {
         // Centred like every tile: a round icon, the name and what will happen.
         Box(Modifier.size(52.dp).clip(CircleShape).background(color.copy(alpha = ICON_TINT)), contentAlignment = Alignment.Center) {
-            Text(emoji, fontSize = 24.sp)
+            Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
         }
         Text(title, Modifier.padding(top = 12.dp), color = p.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp, textAlign = TextAlign.Center)
         Text(note, Modifier.padding(top = 4.dp), color = p.muted, fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center)

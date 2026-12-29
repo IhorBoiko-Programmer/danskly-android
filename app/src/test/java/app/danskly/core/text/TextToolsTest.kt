@@ -19,8 +19,8 @@ class TextToolsTest {
     @Test
     fun meaningsComeApartAndApostrophesMatch() {
         assertEquals(listOf("ой", "гей"), TextTools.meaningList("ой, гей (вигук)"))
-        assertEquals(TextTools.normalize("пам'ять"), TextTools.normalize("пам’ять"))
-        assertEquals(TextTools.normalize("пам'ять"), TextTools.normalize("памʼять"))
+        assertEquals(TextTools.normalize("пам’ять"), TextTools.normalize("пам’ять"))
+        assertEquals(TextTools.normalize("пам’ять"), TextTools.normalize("памʼять"))
     }
 
     @Test

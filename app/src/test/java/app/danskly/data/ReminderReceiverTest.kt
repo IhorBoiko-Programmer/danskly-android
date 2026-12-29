@@ -50,7 +50,7 @@ class ReminderReceiverTest {
         assertEquals("10 нових слів · 4 завдання на сьогодні", shown.extras.getString("android.text"))
         // Pulled open it shows the word of the day; the button starts today's session.
         assertEquals(message.details, shown.extras.getCharSequence("android.bigText").toString())
-        assertEquals("▶ Почати сесію", shown.actions.single().title.toString())
+        assertEquals("Почати сесію", shown.actions.single().title.toString())
         assertEquals(g.repository.progress.value.settings.accent.light.toInt(), shown.color)
         assertNotNull(shown.contentIntent)
         assertNotNull(app.getSystemService(NotificationManager::class.java).getNotificationChannel(ReminderReceiver.CHANNEL))

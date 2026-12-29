@@ -15,7 +15,7 @@ class SkillsScreenTest : UiTest() {
     @Test
     fun beforeAnyAnswerItSaysWhatToDo() {
         launch(Route.Stats)
-        assertTrue(exists("Пройди картки чи вправу — і тут з'явиться картина"))
+        assertTrue(exists("Картина з’явиться після карток чи вправ"))
         assertTrue(has("skill:WORDS"))
     }
 

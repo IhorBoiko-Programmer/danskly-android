@@ -100,10 +100,10 @@ class ReadingWordsTest : UiTest() {
         val prompt = ai.requests.last().last().content
         assertTrue(prompt.contains(word))
         assertTrue(exists("мешканець"))
-        click("➕ Додати в «${LearningRepository.MY_WORDS}»")
+        click("Додати в «${LearningRepository.MY_WORDS}»")
         assertTrue(exists("Додано в «${LearningRepository.MY_WORDS}» ✓"))
         assertNotNull(graph.repository.findWord("beboer"))
-        assertFalse(exists("➕ Додати в «${LearningRepository.MY_WORDS}»"))
+        assertFalse(exists("Додати в «${LearningRepository.MY_WORDS}»"))
         // The sentence it was met in is kept for its card, the word marked.
         assertTrue(graph.repository.progress.value.contexts.getValue("beboer").lowercase().contains("*${word.lowercase()}*"))
     }
@@ -115,7 +115,7 @@ class ReadingWordsTest : UiTest() {
         tapWord(tag)
         click("Перекласти з ШІ")
         assertTrue(exists("Або в «${LearningRepository.MY_WORDS}»"))
-        click("➕ Додати в «Здоров’я»")
+        click("Додати в «Здоров’я»")
         assertTrue(exists("Додано в «Здоров’я» ✓"))
         assertEquals("Здоров’я", graph.repository.findWord("hospitalsseng")!!.topic)
     }
@@ -128,7 +128,7 @@ class ReadingWordsTest : UiTest() {
         tapWord(tag)
         click("Перекласти з ШІ")
         assertTrue(fake.requests.last().last().content.contains("Дім і побут"))
-        click("➕ Додати в «Дім і побут»")
+        click("Додати в «Дім і побут»")
         assertEquals("Дім і побут", graph.repository.findWord("plast")!!.topic)
     }
 
@@ -148,7 +148,7 @@ class ReadingWordsTest : UiTest() {
         val (tag, _) = wordTag(0, known = false)
         tapWord(tag)
         click("Перекласти з ШІ")
-        click("➕ Додати в «${LearningRepository.MY_WORDS}»")
+        click("Додати в «${LearningRepository.MY_WORDS}»")
         assertTrue(exists("Це слово вже є в словнику: en bog"))
     }
 

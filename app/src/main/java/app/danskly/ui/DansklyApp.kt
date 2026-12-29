@@ -228,7 +228,7 @@ private fun MainScreen(graph: AppGraph) {
                 }
             }
             // Moments worth marking get a quiet note at the top, never confetti over the screen.
-            party?.let { moment -> QuietToast(moment.text, moment.emoji) { party = null } }
+            party?.let { moment -> QuietToast(moment.text) { party = null } }
         }
     }
 }
@@ -370,7 +370,7 @@ fun titleOf(route: Route, graph: AppGraph): String {
         Route.PhotoWords -> "Слова з фото"
         Route.Speaking -> "Говоримо вголос"
         Route.Numbers -> "Числа на слух"
-        Route.Hear -> "Що ти почув?"
+        Route.Hear -> "Що прозвучало?"
         Route.Shadow -> "Повтори за диктором"
         Route.Dialogues -> "Діалоги на слух"
         is Route.Dialogue -> content.listening.dialogues.getOrNull(route.index)?.ukrainian ?: "Діалог"

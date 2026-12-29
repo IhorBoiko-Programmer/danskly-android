@@ -60,9 +60,9 @@ class OralExamScreenTest : UiTest() {
 
         // The first part by voice, in two goes, then a correction by hand.
         heard("Jeg cykler hver dag")
-        click("🎤 Говорити")
+        click("Говорити")
         heard("og jeg spiser sundt")
-        click("🎤 Говорити")
+        click("Говорити")
         tag("oral-answer").assertTextContains("Jeg cykler hver dag og jeg spiser sundt", substring = true)
         click("Відповісти")
         val prompt = ai.requests.last().single().content
@@ -164,7 +164,7 @@ class OralExamScreenTest : UiTest() {
         launch(Route.Oral(ExamLevel.PD3))
         click("Sundhed og motion")
         activityResults.noApp = true
-        click("🎤 Говорити")
+        click("Говорити")
         assertTrue(exists(NO_RECOGNIZER))
     }
 
@@ -174,7 +174,7 @@ class OralExamScreenTest : UiTest() {
         click("Sundhed og motion")
         heard("Hej")
         activityResults.hold = true
-        click("🎤 Говорити")
+        click("Говорити")
         assertTrue(has("listening"))
         activityResults.finish()
         compose.waitForIdle()
@@ -182,7 +182,7 @@ class OralExamScreenTest : UiTest() {
         // A cancelled recognizer adds nothing.
         activityResults.hold = false
         activityResults.answer = { ActivityResult(Activity.RESULT_CANCELED, null) }
-        click("🎤 Говорити")
+        click("Говорити")
         text("Відповісти").assertIsEnabled()
     }
 

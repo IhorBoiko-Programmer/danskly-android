@@ -99,15 +99,15 @@ class MotionTest : UiTest() {
         launch(Route.Speaking)
         activityResults.answer = { input -> ActivityResult(android.app.Activity.RESULT_OK, Intent().putStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS, arrayListOf((input as Intent).getStringExtra(RecognizerIntent.EXTRA_PROMPT)!!))) }
         activityResults.hold = true
-        click("🎤 Сказати")
+        click("Сказати")
         assertTrue(has("listening"))
         assertTrue(exists("Слухаю… говори данською"))
-        assertFalse(exists("🎤 Сказати"))
+        assertFalse(exists("Сказати"))
         activityResults.finish()
         compose.waitForIdle()
         assertFalse(has("listening"))
         assertTrue(exists("✓ Чудово!", substring = true))
-        assertTrue(exists("🎤 Сказати"))
+        assertTrue(exists("Сказати"))
     }
 
     @Test

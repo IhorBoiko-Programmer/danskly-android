@@ -58,7 +58,7 @@ fun CitizenScreen(graph: AppGraph) {
             }
             best?.let {
                 Text(
-                    "Найкращий результат: $it з ${CitizenExam.QUESTIONS}" + if (CitizenExam.passed(it)) " · склав ✓" else "",
+                    "Найкращий результат: $it з ${CitizenExam.QUESTIONS}" + if (CitizenExam.passed(it)) " · складено ✓" else "",
                     Modifier.fillMaxWidth().padding(top = 12.dp).testTag("citizen-best"),
                     color = if (CitizenExam.passed(it)) p.ok else p.muted,
                     fontSize = 14.sp,
@@ -169,17 +169,17 @@ private fun CitizenMock(graph: AppGraph) {
         LargeTitle("Пробний тест", danish = "Medborgerskabsprøven")
         if (!started) {
             Subtitle("${CitizenExam.QUESTIONS} питань данською, ${CitizenExam.MINUTES} хвилин, без словника. Щоб скласти, потрібно щонайменше ${CitizenExam.PASS} правильних відповідей.")
-            Note("Переклад і пояснення з'являться після того, як здаси роботу.", Modifier.padding(top = 10.dp))
+            Note("Переклад і пояснення з’являться після того, як здаси роботу.", Modifier.padding(top = 10.dp))
             PrimaryButton("Почати · ${CitizenExam.MINUTES} хв", Modifier.fillMaxWidth().padding(top = 14.dp)) { started = true }
             return@ScreenColumn
         }
         if (handedIn) {
             val passed = CitizenExam.passed(score)
             Glass(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("citizen-result"), padding = 20.dp) {
-                if (timeUp) Text("⏰ Час вийшов — роботу здано автоматично.", Modifier.fillMaxWidth(), color = p.bad, fontSize = 14.sp, textAlign = TextAlign.Center)
+                if (timeUp) Text("Час вийшов, роботу здано автоматично.", Modifier.fillMaxWidth(), color = p.bad, fontSize = 14.sp, textAlign = TextAlign.Center)
                 Text("$score з ${questions.size}", Modifier.fillMaxWidth(), color = if (passed) p.ok else p.bad, fontSize = 34.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text(
-                    if (passed) "Склав! Потрібно ${CitizenExam.PASS} правильних." else "Поки не склав: потрібно ${CitizenExam.PASS} правильних. Перечитай пояснення нижче.",
+                    if (passed) "Складено! Потрібно щонайменше ${CitizenExam.PASS} правильних." else "Поки не складено: потрібно ${CitizenExam.PASS} правильних. Перечитай пояснення нижче.",
                     Modifier.fillMaxWidth().padding(top = 4.dp),
                     color = p.muted,
                     textAlign = TextAlign.Center,

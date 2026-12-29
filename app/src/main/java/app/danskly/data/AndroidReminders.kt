@@ -73,7 +73,7 @@ class ReminderReceiver : BroadcastReceiver() {
             .setContentText(message.text)
             .setStyle(Notification.BigTextStyle().bigText(message.details))
             .setContentIntent(open)
-            .addAction(Notification.Action.Builder(null, "▶ Почати сесію", start).build())
+            .addAction(Notification.Action.Builder(null, "Почати сесію", start).build())
             .setAutoCancel(true)
             .build()
         manager.notify(NOTIFICATION_ID, notification)

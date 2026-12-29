@@ -299,13 +299,13 @@ private fun Answer(
             value = draft,
             onValueChange = onDraft,
             label = { Text("Твоя відповідь") },
-            placeholder = { Text("Натисни 🎤 і говори, або пиши тут…") },
+            placeholder = { Text("Говори або пиши тут…") },
             minLines = 3,
             modifier = Modifier.fillMaxWidth().testTag("oral-answer"),
         )
         note?.let { Note(it, Modifier.padding(top = 6.dp)) }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton("🎤 Говорити", Modifier.weight(1f), enabled = !listening, onClick = onSpeak)
+            SecondaryButton("Говорити", Modifier.weight(1f), enabled = !listening, onClick = onSpeak)
             PrimaryButton("Відповісти", Modifier.weight(1f), enabled = draft.isNotBlank() && !listening, onClick = onSend)
         }
     }

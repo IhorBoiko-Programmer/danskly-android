@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -87,8 +89,8 @@ fun StatsScreen(graph: AppGraph) {
         // The three tiles are one height; in each the icon, the number and its label stand centred, one above the other.
         Row(Modifier.padding(top = 12.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatBox({ Flame(streak, 20.sp) }, streak, "", "днів поспіль")
-            StatBox({ Text("📚", fontSize = 20.sp, lineHeight = 24.sp) }, known, "", "слів вивчено")
-            StatBox({ Text("🎯", fontSize = 20.sp, lineHeight = 24.sp) }, quiz, "%", "правильно в тестах")
+            StatBox({ Icon(painterResource(R.drawable.ic_section_words), contentDescription = null, tint = LocalPalette.current.accent, modifier = Modifier.size(24.dp)) }, known, "", "слів вивчено")
+            StatBox({ Icon(painterResource(R.drawable.ic_target), contentDescription = null, tint = LocalPalette.current.accent, modifier = Modifier.size(24.dp)) }, quiz, "%", "правильно в тестах")
         }
 
         SkillsCard(graph, progress)
@@ -124,7 +126,7 @@ fun StatsScreen(graph: AppGraph) {
 
         SectionTitle("Важкі слова")
         if (hard.isEmpty()) {
-            EmptyState(R.drawable.ic_section_words, "Поки що важких слів немає", "Сюди потрапляють слова, у яких ти помиляєшся, доки ти їх не вивчиш.")
+            EmptyState(R.drawable.ic_section_words, "Поки що важких слів немає", "Слова з помилками, поки їх не вивчено.")
         } else {
             PrimaryButton("Повторити важкі слова (${hard.size})", Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                 graph.navigator.open(Route.Cards(LearningRepository.HARD_WORDS))
@@ -162,7 +164,7 @@ private fun SkillsCard(graph: AppGraph, progress: app.danskly.core.model.Progres
             Column(Modifier.padding(start = 16.dp).weight(1f)) {
                 Text("Загалом", color = p.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (overall == null) "Пройди картки чи вправу — і тут з'явиться картина" else "З останніх відповідей у картках, вправах, тестах і текстах",
+                    if (overall == null) "Картина з’явиться після карток чи вправ" else "З останніх відповідей у картках, вправах, тестах і текстах",
                     color = p.muted,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,

@@ -414,7 +414,7 @@ private fun ArticlesGame(graph: AppGraph) {
                         }
                     }
                 }
-                if (game.lastWrong) Text("Було не так — дивись уважно", color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 14.dp))
+                if (game.lastWrong) Text("Неправильно", color = p.bad, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 14.dp))
             }
             else -> Result(
                 kind = GameKind.ARTICLES,

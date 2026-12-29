@@ -77,13 +77,13 @@ fun HearScreen(graph: AppGraph) {
     LaunchedEffect(round, index) { item?.let { speaker.speak(it.said.danish) } }
 
     ScreenColumn {
-        LargeTitle("Що ти почув?", danish = "Hvad hørte du?")
+        LargeTitle("Що прозвучало?", danish = "Hvad hørte du?")
         if (item == null) {
-            RoundResult(right, rounds.size, "Вухо звикає до данських звуків — так і тримай!", "Слухай повільно 🐢 і порівнюй голосні: саме вони тут різні.")
+            RoundResult(right, rounds.size, "Вухо звикає до данських звуків — так і тримай!", "Слухай повільно й порівнюй голосні: саме вони тут різні.")
             PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { round++ }
             return@ScreenColumn
         }
-        Subtitle("Ці слова звучать схоже. Послухай і вибери, яке почув.")
+        Subtitle("Ці слова звучать схоже. Послухай і вибери те, що прозвучало.")
         ProgressLine(index / rounds.size.toFloat(), colors.first, colors.second, Modifier.padding(top = 10.dp))
         Text("${index + 1} з ${rounds.size}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
         Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 20.dp) {
@@ -213,7 +213,7 @@ fun shadowFeedback(c: ShadowCheck): String = when {
     c.heard.isBlank() -> "Нічого не почуто. Говори трохи голосніше й спробуй ще раз."
     c.result == Spoken.RIGHT -> "✓ Чудово! Зрозуміло все речення."
     c.result == Spoken.CLOSE -> "Майже! Зрозуміло ${c.score}%. Червоні слова послухай ще раз."
-    else -> "Зрозуміло ${c.score}%. Послухай повільно 🐢 і повтори частинами."
+    else -> "Зрозуміло ${c.score}%. Послухай повільно й повтори частинами."
 }
 
 /** The list of dialogues to listen to. */
@@ -253,8 +253,8 @@ fun DialogueScreen(graph: AppGraph, index: Int) {
         LargeTitle(d.ukrainian, danish = d.title)
         Subtitle("Рівень ${d.level} · послухай розмову, можна кілька разів")
         Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 16.dp) {
-            PrimaryButton("▶  Прослухати діалог", Modifier.fillMaxWidth().testTag("play-dialogue")) { speaker.speak(all) }
-            SecondaryButton("🐢  Повільно", Modifier.fillMaxWidth().padding(top = 8.dp)) { speaker.speak(all, slow = true) }
+            PrimaryButton("Прослухати діалог", Modifier.fillMaxWidth().testTag("play-dialogue")) { speaker.speak(all) }
+            SecondaryButton("Повільно", Modifier.fillMaxWidth().padding(top = 8.dp)) { speaker.speak(all, slow = true) }
         }
         SectionTitle("Питання")
         d.questions.forEachIndexed { qi, q ->
@@ -279,7 +279,7 @@ fun DialogueScreen(graph: AppGraph, index: Int) {
             }
         }
         if (!done) {
-            Note("📄 Текст розмови з перекладом з'явиться, коли відповіси на всі питання.", Modifier.padding(top = 4.dp))
+            Note("Текст розмови з перекладом з’явиться після відповідей на всі питання.", Modifier.padding(top = 4.dp))
             return@ScreenColumn
         }
         Note(if (right == d.questions.size) "✓ Усе правильно — $right з ${d.questions.size}!" else "Правильно $right з ${d.questions.size}. Прочитай текст і послухай ще раз.", Modifier.padding(top = 4.dp).testTag("dialogue-result"))

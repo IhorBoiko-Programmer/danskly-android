@@ -25,7 +25,7 @@ class ListeningScreenTest : UiTest() {
     @Test
     fun opensFromExercises() {
         launch(Route.Exercises)
-        click("Що ти почув?")
+        click("Що прозвучало?")
         assertEquals(Route.Hear, graph.navigator.current)
         graph.navigator.back()
         compose.waitForIdle()
@@ -41,7 +41,7 @@ class ListeningScreenTest : UiTest() {
         assertEquals(Route.Dialogue(1), graph.navigator.current)
         assertEquals(listening.dialogues[1].ukrainian, titleOf(Route.Dialogue(1), graph))
         assertEquals("Діалог", titleOf(Route.Dialogue(99), graph))
-        assertEquals("Що ти почув?", titleOf(Route.Hear, graph))
+        assertEquals("Що прозвучало?", titleOf(Route.Hear, graph))
         assertEquals("Повтори за диктором", titleOf(Route.Shadow, graph))
         assertEquals("Діалоги на слух", titleOf(Route.Dialogues, graph))
     }
@@ -148,9 +148,9 @@ class ListeningScreenTest : UiTest() {
         val d = listening.dialogues[0]
         clickTag("play-dialogue")
         assertEquals(d.lines.joinToString(" ") { it.danish } to false, speaker.spoken.last())
-        click("🐢  Повільно")
+        click("Повільно")
         assertTrue(speaker.spoken.last().second)
-        assertTrue(exists("з'явиться, коли відповіси", substring = true))
+        assertTrue(exists("з’явиться, коли відповіси", substring = true))
         assertFalse(has("dialogue-text"))
         d.questions.forEach { q -> clickTag("option:${q.options[q.answer]}") }
         assertTrue(exists("✓ Усе правильно — 3 з 3!"))

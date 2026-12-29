@@ -154,7 +154,7 @@ class GamesScreenTest : UiTest() {
         clickTag("article:${if (word.article == Article.EN) "et" else "en"}")
         next()
         assertEquals(listOf("♥♥♡"), texts("articles-lives"))
-        assertTrue(exists("Було не так — дивись уважно"))
+        assertTrue(exists("Неправильно"))
         // Time running out takes one too.
         compose.mainClock.advanceTimeBy(ArticlesState.START_MS.toLong() + 200)
         next()

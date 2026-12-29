@@ -119,7 +119,7 @@ class CitizenScreenTest : UiTest() {
         press("Здати роботу")
         compose.mainClock.advanceTimeBy(3_500)
         assertTrue(exists("25 з 25"))
-        assertTrue(exists("Склав! Потрібно 20 правильних."))
+        assertTrue(exists("Складено! Потрібно щонайменше 20 правильних."))
         assertTrue(exists(first.ukrainian))
         assertFalse(has("exam-clock"))
         assertEquals(25, graph.repository.progress.value.examBest[CitizenExam.SCORE_KEY])
@@ -129,7 +129,7 @@ class CitizenScreenTest : UiTest() {
         assertTrue(exists("Почати · 30 хв"))
         graph.navigator.replace(Route.Citizen)
         compose.waitForIdle()
-        assertTrue(exists("Найкращий результат: 25 з 25 · склав ✓"))
+        assertTrue(exists("Найкращий результат: 25 з 25 · складено ✓"))
     }
 
     @Test
@@ -138,9 +138,9 @@ class CitizenScreenTest : UiTest() {
         val q = mockQuestion(0)
         tap("cq:0:${(q.answer + 1) % q.options.size}")
         compose.mainClock.advanceTimeBy(CitizenExam.MINUTES * 60_000L + 3_500)
-        assertTrue(exists("⏰ Час вийшов — роботу здано автоматично."))
+        assertTrue(exists("Час вийшов, роботу здано автоматично."))
         assertTrue(exists("0 з 25"))
-        assertTrue(exists("Поки не склав", substring = true))
+        assertTrue(exists("Поки не складено", substring = true))
         compose.mainClock.autoAdvance = true
         graph.navigator.replace(Route.Citizen)
         compose.waitForIdle()

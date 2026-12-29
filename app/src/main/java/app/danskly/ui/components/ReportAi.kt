@@ -38,7 +38,7 @@ fun ReportAi(content: String, ai: AiClient, modifier: Modifier = Modifier) {
         Text(shown, color = p.muted, fontSize = 13.sp, modifier = modifier.testTag("report-status"))
     } else {
         TextButton(onClick = { choosing = true }, modifier = modifier.testTag("report")) {
-            Text("⚑ Поскаржитися на відповідь", color = p.muted, fontSize = 13.sp)
+            Text("Поскаржитися на відповідь", color = p.muted, fontSize = 13.sp)
         }
     }
 

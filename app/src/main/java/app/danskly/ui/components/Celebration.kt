@@ -59,7 +59,7 @@ fun animationsOn(): Boolean {
  * slides away. It covers nothing else and can be tapped away early. No confetti.
  */
 @Composable
-fun QuietToast(message: String, emoji: String? = null, onDone: () -> Unit) {
+fun QuietToast(message: String, onDone: () -> Unit) {
     val p = LocalPalette.current
     val moving = animationsOn()
     val haptic = LocalHapticFeedback.current
@@ -97,7 +97,7 @@ fun QuietToast(message: String, emoji: String? = null, onDone: () -> Unit) {
                 .testTag("toast"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (emoji != null) Text(emoji, fontSize = 20.sp) else Canvas(Modifier.size(22.dp)) {
+            Canvas(Modifier.size(22.dp)) {
                 val stroke = 2.2.dp.toPx()
                 drawCircle(p.ok, radius = size.minDimension / 2 - stroke / 2, style = Stroke(stroke))
                 // The tick draws itself from its short stroke to the long one.

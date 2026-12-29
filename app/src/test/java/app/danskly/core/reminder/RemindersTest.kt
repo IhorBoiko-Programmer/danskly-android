@@ -60,10 +60,10 @@ class RemindersTest {
             title
         }
         assertEquals(4, titles.toSet().size)
-        assertTrue(titles.toString(), titles.any { it.startsWith("Hej! 👋") })
-        assertTrue(titles.toString(), titles.any { it.startsWith("☕") })
-        assertTrue(titles.toString(), titles.any { it.startsWith("🇩🇰 Klar?") })
-        assertTrue(titles.toString(), titles.any { it.startsWith("📖 Слово дня: ") })
+        assertTrue(titles.toString(), titles.any { it.startsWith("Hej!") })
+        assertTrue(titles.toString(), titles.any { it.startsWith("П’ять") })
+        assertTrue(titles.toString(), titles.any { it.startsWith("Klar?") })
+        assertTrue(titles.toString(), titles.any { it.startsWith("Слово дня: ") })
     }
 
     @Test
@@ -77,7 +77,7 @@ class RemindersTest {
         // A two-day streak that today has not continued yet.
         val m = Reminders.message(repo)!!
         assertEquals("3 слова на повторення · 4 завдання на сьогодні", m.text)
-        assertEquals("🔥 Серія: 2 дні. Продовж її сьогодні", m.title)
+        assertEquals("Серія: 2 дні. Продовж її сьогодні", m.title)
         // With the day's tasks done there is no reminder at all.
         repo.finishDay()
         assertNull(Reminders.message(repo))

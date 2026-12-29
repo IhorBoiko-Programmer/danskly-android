@@ -95,7 +95,7 @@ fun SpeakingScreen(graph: AppGraph) {
                 Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
             }
         } else {
-            PrimaryButton("🎤 Сказати", Modifier.fillMaxWidth().padding(top = 14.dp)) {
+            PrimaryButton("Сказати", Modifier.fillMaxWidth().padding(top = 14.dp)) {
                 note = null
                 listening = true
                 try {
@@ -129,7 +129,7 @@ fun feedback(c: SpeakingCheck): String = when {
     c.heard.isBlank() -> "Нічого не почуто. Говори трохи голосніше й спробуй ще раз."
     c.result == Spoken.RIGHT -> "✓ Чудово! Почуто: «${c.heard}»"
     c.result == Spoken.CLOSE -> "Майже! Почуто: «${c.heard}». Послухай ще раз і повтори."
-    else -> "Не зовсім. Почуто: «${c.heard}». Послухай повільно (🐢) і спробуй ще."
+    else -> "Не зовсім. Почуто: «${c.heard}». Послухай повільно й спробуй ще раз."
 }
 
 const val DANISH = "da-DK"

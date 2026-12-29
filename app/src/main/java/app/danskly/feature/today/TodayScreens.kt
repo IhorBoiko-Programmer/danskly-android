@@ -178,7 +178,7 @@ fun ReviewScreen(graph: AppGraph) {
                 color = LocalPalette.current.ink,
                 textAlign = TextAlign.Center,
             )
-            Subtitle(if (toGo > 0) "Ти пройшов $total слів. Наступні повторення з’являться завтра." else "На сьогодні все повторено. Можеш узяти нову тему в розділі «Слова».", center = true)
+            Subtitle(if (toGo > 0) "Повторено слів: $total. Наступні повторення будуть завтра." else "На сьогодні все повторено. Можеш узяти нову тему в розділі «Слова».", center = true)
             PrimaryButton("Зробити вправу дня", Modifier.fillMaxWidth()) { graph.navigator.open(Route.Exercise(ExerciseType.MIX)) }
             return@ScreenColumn
         }

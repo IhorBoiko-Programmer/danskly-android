@@ -151,7 +151,7 @@ internal fun TopicWords(graph: AppGraph, words: List<KeyWord>, level: Int) {
             }
         }
         if (!repo.hasWords(words)) {
-            SecondaryButton("⭐ Додати всі — кожне у свою тему", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
+            SecondaryButton("Додати всі, кожне у свою тему", Modifier.fillMaxWidth().padding(top = 10.dp).testTag("add-topic-words")) {
                 repo.addTopicWords(words, level)
             }
         }
@@ -191,7 +191,7 @@ private fun TalkAbout(graph: AppGraph, index: Int, text: ReadingText) {
     SubTitle("Питання екзаменатора")
     text.talk.forEachIndexed { i, q -> TalkCard(graph, i, q) }
     Phrases("Як висловити думку", OPINION_PHRASES)
-    PrimaryButton("🎙 Поговорити з ШІ-екзаменатором", Modifier.fillMaxWidth().padding(top = 12.dp).testTag("talk-with-ai")) {
+    PrimaryButton("Поговорити з ШІ-екзаменатором", Modifier.fillMaxWidth().padding(top = 12.dp).testTag("talk-with-ai")) {
         graph.navigator.open(Route.TopicTalk(index))
     }
 }
@@ -229,7 +229,7 @@ private fun TalkCard(graph: AppGraph, i: Int, q: TalkQuestion) {
         }
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             LinkText("Приклад відповіді ${if (sample) "▴" else "▾"}", "sample:$i") { sample = !sample }
-            LinkText("🎤 Моя відповідь ${if (mine) "▴" else "▾"}", "mine:$i") { mine = !mine }
+            LinkText("Моя відповідь ${if (mine) "▴" else "▾"}", "mine:$i") { mine = !mine }
         }
         if (sample) {
             Tinted(Modifier.testTag("sample-answer:$i")) {
@@ -297,13 +297,13 @@ private fun AnswerCheck(graph: AppGraph, i: String, question: String) {
                 value = draft,
                 onValueChange = { draft = it },
                 label = { Text("Твоя відповідь") },
-                placeholder = { Text("Натисни 🎤 і говори, або пиши тут…") },
+                placeholder = { Text("Говори або пиши тут…") },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth().testTag("my-answer:$i"),
             )
             note?.let { Note(it, Modifier.padding(top = 6.dp)) }
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton("🎤 Говорити", Modifier.weight(1f).testTag("speak-answer:$i"), enabled = !listening && !checking) {
+                SecondaryButton("Говорити", Modifier.weight(1f).testTag("speak-answer:$i"), enabled = !listening && !checking) {
                     note = null
                     listening = true
                     try {

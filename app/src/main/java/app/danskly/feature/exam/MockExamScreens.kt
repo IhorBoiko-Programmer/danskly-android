@@ -166,9 +166,9 @@ private fun ExamReadingScreen(graph: AppGraph, level: ExamLevel, index: Int, par
 private fun ResultCard(score: Int, total: Int, timeUp: Boolean, tag: String) {
     val p = LocalPalette.current
     Glass(Modifier.fillMaxWidth().padding(top = 8.dp).testTag(tag), padding = 16.dp) {
-        if (timeUp) Text("⏰ Час вийшов — роботу здано автоматично.", color = p.bad, fontSize = 14.sp)
+        if (timeUp) Text("Час вийшов, роботу здано автоматично.", color = p.bad, fontSize = 14.sp)
         Text("Результат: $score з $total (${score * 100 / total} %)", color = p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-        Text("Нижче — правильні відповіді й переклад. Перечитай тексти, де помилився.", color = p.muted, fontSize = 14.sp)
+        Text("Нижче правильні відповіді й переклад. Перечитай тексти, де були помилки.", color = p.muted, fontSize = 14.sp)
     }
 }
 

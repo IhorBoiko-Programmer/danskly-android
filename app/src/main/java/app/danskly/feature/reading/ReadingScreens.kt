@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -193,7 +195,7 @@ private fun ReadingToolbar(size: Float, onChange: (Float) -> Unit) {
     Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 10.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(36.dp).clip(CircleShape).background(p.accent.copy(alpha = HINT_ALPHA)), contentAlignment = Alignment.Center) {
-                Text("👆", fontSize = 18.sp)
+                Icon(painterResource(R.drawable.ic_section_words), contentDescription = null, tint = p.accent, modifier = Modifier.size(20.dp))
             }
             Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                 Text("Натисни на слово", color = p.ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)

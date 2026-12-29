@@ -130,7 +130,7 @@ class MockExamScreenTest : UiTest() {
         handIn()
         assertTrue(exists("Результат: 15 з 15 (100 %)"))
         assertTrue(has("exam-result") && has("exam-result-end"))
-        assertFalse(exists("⏰ Час вийшов — роботу здано автоматично."))
+        assertFalse(exists("Час вийшов, роботу здано автоматично."))
         // After handing in: translations and the right answers.
         assertTrue(exists(booklet.texts.first().ukrainian))
         assertTrue(exists(booklet.questions.first().ukrainian))
@@ -154,7 +154,7 @@ class MockExamScreenTest : UiTest() {
         compose.mainClock.advanceTimeBy(61_000)
         assertTrue(exists("23:59"))
         compose.mainClock.advanceTimeBy(24 * 60_000L + 3_500)
-        assertTrue(exists("⏰ Час вийшов — роботу здано автоматично."))
+        assertTrue(exists("Час вийшов, роботу здано автоматично."))
         assertTrue(exists("Результат: 0 з 15 (0 %)"))
         assertTrue(exists("✗ ${booklet.texts[wrong].id}"))
         assertFalse(has("exam-clock"))

@@ -43,7 +43,7 @@ class SpeakingTest : UiTest() {
         sayItRight()
         repeat(10) { i ->
             assertTrue(exists("${i + 1} з 10", substring = true))
-            click("🎤 Сказати")
+            click("Сказати")
             assertTrue(exists("✓ Чудово!", substring = true))
             click(if (i < 9) "Далі ›" else "Підсумок ›")
         }
@@ -60,10 +60,10 @@ class SpeakingTest : UiTest() {
     fun aSecondTryAfterAMistakeDoesNotCountTwice() {
         launch(Route.Speaking)
         activityResults.result = heard("noget helt andet")
-        click("🎤 Сказати")
+        click("Сказати")
         assertTrue(exists("Не зовсім. Почуто: «noget helt andet»", substring = true))
         sayItRight()
-        click("🎤 Сказати")
+        click("Сказати")
         assertTrue(exists("✓ Чудово!", substring = true))
         assertEquals(1, graph.repository.todayLog().actions)
     }
@@ -72,10 +72,10 @@ class SpeakingTest : UiTest() {
     fun cancelledOrSilentListening() {
         launch(Route.Speaking)
         activityResults.result = heard("hej", code = Activity.RESULT_CANCELED)
-        click("🎤 Сказати")
+        click("Сказати")
         assertFalse(exists("Почуто", substring = true))
         activityResults.result = ActivityResult(Activity.RESULT_OK, null)
-        click("🎤 Сказати")
+        click("Сказати")
         assertTrue(exists("Нічого не почуто", substring = true))
     }
 
@@ -83,7 +83,7 @@ class SpeakingTest : UiTest() {
     fun phoneWithoutSpeechRecognition() {
         launch(Route.Speaking)
         activityResults.noApp = true
-        click("🎤 Сказати")
+        click("Сказати")
         assertTrue(exists(NO_RECOGNIZER))
     }
 
