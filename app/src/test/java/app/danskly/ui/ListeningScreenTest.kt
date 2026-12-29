@@ -150,7 +150,7 @@ class ListeningScreenTest : UiTest() {
         assertEquals(d.lines.joinToString(" ") { it.danish } to false, speaker.spoken.last())
         click("Повільно")
         assertTrue(speaker.spoken.last().second)
-        assertTrue(exists("з’явиться, коли відповіси", substring = true))
+        assertTrue(exists("з’явиться після відповідей", substring = true))
         assertFalse(has("dialogue-text"))
         d.questions.forEach { q -> clickTag("option:${q.options[q.answer]}") }
         assertTrue(exists("✓ Усе правильно — 3 з 3!"))
