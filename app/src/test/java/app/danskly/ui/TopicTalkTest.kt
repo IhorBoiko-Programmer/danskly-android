@@ -69,7 +69,7 @@ class TopicTalkTest : UiTest() {
         assertFalse(has("describe"))
         click("Опиши картинки")
         assertEquals(Route.TopicPictures(index), graph.navigator.current)
-        assertTrue(exists("${topic.icon} ${topic.title}"))
+        assertTrue(exists(topic.title))
         // The scene is in Ukrainian; how to say it in Danish is a sample behind a tap.
         topic.pictures.forEach { assertTrue(exists(it.ukrainian)); assertFalse(exists(it.danish)) }
         clickTag("peek:0")

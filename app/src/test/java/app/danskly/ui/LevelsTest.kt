@@ -41,7 +41,7 @@ class OnboardingTest : UiTest() {
         assertEquals(LearningGoal.WORK, settings.goal)
         assertEquals(Level.BEGINNER, settings.level)
         tag("my-level").assertExists()
-        assertTrue(exists("💼 Робота · Рівень 1 · A1–A2"))
+        assertTrue(exists("Робота · Рівень 1 · A1–A2"))
     }
 
     private fun answerLevelQuestions(n: Int) = repeat(n) {

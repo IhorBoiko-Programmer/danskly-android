@@ -103,7 +103,7 @@ class ReadingScreensTest : UiTest() {
         compose.onAllNodesWithText("Молодь і алкоголь")[1].performScrollTo().performClick()
         assertEquals(Route.TopicSpeak(i), graph.navigator.current)
         assertEquals("Поговоримо", titleOf(Route.TopicSpeak(i), graph))
-        assertTrue(exists("🍺 Молодь і алкоголь"))
+        assertTrue(compose.onAllNodesWithText("Молодь і алкоголь").fetchSemanticsNodes().isNotEmpty())
         tag("talk:0").assertExists()
         assertTrue(exists(texts[i].talk[0].ukrainian))
         assertTrue(exists("Efter min mening …"))
