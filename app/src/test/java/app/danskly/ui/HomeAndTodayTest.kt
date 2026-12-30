@@ -163,7 +163,7 @@ class HomeScreenTest : UiTest() {
     fun showsBrandGreetingAndDailyProgress() {
         launch()
         assertTrue(exists("Dansk", substring = true))
-        assertTrue(exists("0 на повторення · 10 нових"))
+        assertTrue(exists("На повторення: 0 · нових: 10"))
         assertTrue(exists("Завдання дня: 0 з 4"))
         graph.repository.recordAction()
         graph.repository.grade(graph.repository.findWord("bog")!!, true)

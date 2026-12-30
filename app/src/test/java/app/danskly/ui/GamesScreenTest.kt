@@ -247,7 +247,7 @@ class GamesScreenTest : UiTest() {
         val answer = Ordle.answerOf(word)
         val other = Ordle.dictionary(repo.content).first { it != answer && it.length == answer.length && it.all { c -> c in "qwertyuiopåasdfghjklæøzxcvbnm" } }
         // Too short, then not a word: shaken, not counted.
-        assertTrue(exists("Вгадай данське слово з ${answer.length} ${if (answer.length < 5) "літери" else "літер"} за 6 спроб"))
+        assertTrue(exists("Вгадай данське слово з ${answer.length} літер за 6 спроб"))
         typeWord("ab")
         assertTrue(exists("Потрібно ${answer.length} ${if (answer.length < 5) "літери" else "літер"}"))
         clickTag("key-back")

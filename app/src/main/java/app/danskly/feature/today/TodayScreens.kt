@@ -92,7 +92,7 @@ fun TodayScreen(graph: AppGraph, date: LocalDate = LocalDate.now()) {
     val (section, rule) = repo.ruleOfDay()
     val text = repo.textOfDay()
     val items = listOf(
-        TodayItem(DailyTask.REVIEW, "🔁", "Повторити слова", if (due + fresh > 0) "$due на повторення · $fresh нових" else "На сьогодні все повторено", Route.Review),
+        TodayItem(DailyTask.REVIEW, "🔁", "Повторити слова", if (due + fresh > 0) "На повторення: $due · нових: $fresh" else "На сьогодні все повторено", Route.Review),
         TodayItem(DailyTask.RULE, "🧩", "Правило дня", repo.content.grammar[section].rules[rule].title, Route.Rule(section, rule)),
         TodayItem(DailyTask.EXERCISE, "🎲", "Вправа дня", "10 завдань різних типів", Route.Exercise(ExerciseType.MIX)),
         TodayItem(DailyTask.READING, "📖", "Текст дня", repo.content.reading[text].title, Route.Reading(text)),

@@ -42,6 +42,7 @@ import app.danskly.core.navigation.Route
 import app.danskly.core.text.TextTools
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.Glass
@@ -86,7 +87,7 @@ fun ReadingListScreen(graph: AppGraph) {
             modifier = Modifier.padding(bottom = 8.dp).testTag("speak-note"),
         )
         GroupedList(topics) { (i, t) ->
-            ListRow(R.drawable.ic_image, t.title, "Картинки · ${t.talk.size} питань · розмова з ШІ", TileColors.reading.first) { graph.navigator.open(Route.TopicSpeak(i)) }
+            ListRow(R.drawable.ic_image, t.title, "Картинки · ${plural(t.talk.size, "питання", "питання", "питань")} · розмова з ШІ", TileColors.reading.first) { graph.navigator.open(Route.TopicSpeak(i)) }
         }
         // The learner's level first, then the others.
         val mine = graph.repository.level

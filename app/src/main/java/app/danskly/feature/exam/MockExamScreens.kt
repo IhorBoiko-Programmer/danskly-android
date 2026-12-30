@@ -58,6 +58,7 @@ import app.danskly.core.model.QuestionsTask
 import app.danskly.core.model.ReadingPart
 import app.danskly.core.model.WritingPart
 import app.danskly.core.model.WritingSlot
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.ICON_TINT
@@ -407,7 +408,7 @@ private fun AnswerField(text: String, tag: String, minWords: Int, onChange: (Str
     val words = wordCount(text)
     val short = minWords > 0 && words < minWords
     Text(
-        if (minWords > 0) "$words слів · мінімум $minWords" else "$words слів",
+        if (minWords > 0) "${plural(words, "слово", "слова", "слів")} · мінімум $minWords" else plural(words, "слово", "слова", "слів"),
         color = if (short) p.bad else p.muted,
         fontSize = 13.sp,
         modifier = Modifier.padding(top = 4.dp).testTag("$tag-words"),

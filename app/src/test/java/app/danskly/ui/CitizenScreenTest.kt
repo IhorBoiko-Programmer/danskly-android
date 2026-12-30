@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import app.danskly.core.exam.CitizenExam
 import app.danskly.core.model.CitizenQuestion
 import app.danskly.core.navigation.Route
+import app.danskly.feature.words.plural
 import app.danskly.support.UiTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -58,7 +59,7 @@ class CitizenScreenTest : UiTest() {
         assertEquals(Route.Citizen, graph.navigator.current)
         assertTrue(exists("треба правильних"))
         assertFalse(has("citizen-best"))
-        citizen.topics.forEach { t -> assertTrue(exists("${t.danish} · ${citizen.questions.count { it.topic == t.key }} питань")) }
+        citizen.topics.forEach { t -> assertTrue(exists("${t.danish} · ${plural(citizen.questions.count { it.topic == t.key }, "питання", "питання", "питань")}")) }
         click("Історія")
         assertEquals(Route.CitizenTest("history"), graph.navigator.current)
         assertEquals("Історія", titleOf(Route.CitizenTest("history"), graph))

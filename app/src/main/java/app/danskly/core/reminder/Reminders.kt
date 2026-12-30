@@ -69,7 +69,7 @@ object Reminders {
         }
         val what = when {
             due > 0 -> "$due ${words(due)} на повторення"
-            fresh > 0 -> "$fresh нових ${words(fresh)}"
+            fresh > 0 -> "$fresh ${newWords(fresh)}"
             else -> "Кілька хвилин практики"
         }
         // «4 завдання на сьогодні» before starting, then how far it is to the day's goal.
@@ -80,9 +80,13 @@ object Reminders {
 
     private const val TITLES = 4L
 
-    private fun words(n: Int): String = when {
-        n % 10 == 1 && n % 100 != 11 -> "слово"
-        n % 10 in 2..4 && n % 100 !in 12..14 -> "слова"
-        else -> "слів"
+    private fun words(n: Int): String = form(n, "слово", "слова", "слів")
+
+    private fun newWords(n: Int): String = form(n, "нове слово", "нові слова", "нових слів")
+
+    private fun form(n: Int, one: String, few: String, many: String): String = when {
+        n % 10 == 1 && n % 100 != 11 -> one
+        n % 10 in 2..4 && n % 100 !in 12..14 -> few
+        else -> many
     }
 }

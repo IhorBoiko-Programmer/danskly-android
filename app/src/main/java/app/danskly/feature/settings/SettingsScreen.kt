@@ -235,7 +235,7 @@ fun SettingsScreen(graph: AppGraph) {
                     repo.updateSettings { it.copy(autoSpeak = !it.autoSpeak) }
                 }
                 5 -> ListRow(R.drawable.ic_undo, "Повернути видалені слова", "Видалено слів: $removed", trailing = "") { repo.restoreWords() }
-                1 -> ListRow(R.drawable.ic_eraser, "Очистити збережені приклади", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
+                1 -> ListRow(R.drawable.ic_eraser, "Очистити збережені приклади", "Збережено слів: ${progress.wordDetails.size}", trailing = "") { repo.clearAiCache() }
                 else -> ListRow(R.drawable.ic_warning, "Скинути прогрес", "Вивчені слова, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
             }
         }

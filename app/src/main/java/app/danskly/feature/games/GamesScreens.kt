@@ -466,7 +466,7 @@ private fun OrdleGame(graph: AppGraph) {
     }
     ScreenColumn {
         LargeTitle(GameKind.ORDLE.title, danish = GameKind.ORDLE.danish, center = true)
-        Subtitle("Вгадай данське слово з ${lettersText(game.answer.length)} за ${Ordle.TRIES} спроб", center = true)
+        Subtitle("Вгадай данське слово з ${game.answer.length} літер за ${Ordle.TRIES} спроб", center = true)
         // The board: six rows of five; a row's colours spring in when it is guessed.
         Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             repeat(Ordle.TRIES) { row ->

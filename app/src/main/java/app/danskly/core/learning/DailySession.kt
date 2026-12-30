@@ -42,7 +42,7 @@ class DailySession(private val repo: LearningRepository, private val navigator: 
         return listOfNotNull(
             SessionStep(
                 DailyTask.REVIEW, "Повторити слова",
-                if (due + fresh > 0) "$due на повторення · $fresh нових" else "На сьогодні все повторено",
+                if (due + fresh > 0) "На повторення: $due · нових: $fresh" else "На сьогодні все повторено",
                 Route.Review, DailyTask.REVIEW !in left,
             ),
             SessionStep(DailyTask.RULE, "Правило дня", repo.content.grammar[section].rules[rule].title, Route.Rule(section, rule), DailyTask.RULE !in left),

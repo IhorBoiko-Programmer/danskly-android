@@ -26,6 +26,7 @@ import app.danskly.R
 import app.danskly.core.navigation.Route
 import app.danskly.core.speech.VoiceSelector
 import app.danskly.feature.words.LevelPill
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.DanishLine
 import app.danskly.ui.components.ExampleRow
@@ -59,7 +60,7 @@ fun GrammarScreen(graph: AppGraph) {
         }
         SectionTitle("Частини мови")
         GroupedList(sections.withIndex().toList()) { (i, s) ->
-            ListRow(R.drawable.ic_section_grammar, s.title, "${s.rules.size} правил з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
+            ListRow(R.drawable.ic_section_grammar, s.title, "${plural(s.rules.size, "правило", "правила", "правил")} з прикладами", TileColors.grammar.first) { graph.navigator.open(Route.GrammarSection(i)) }
         }
     }
 }

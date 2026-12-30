@@ -41,6 +41,7 @@ import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
 import app.danskly.feature.speaking.NO_RECOGNIZER
 import app.danskly.feature.speaking.recognizeIntent
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -227,7 +228,7 @@ fun DialoguesScreen(graph: AppGraph) {
         dialogues.withIndex().groupBy { it.value.level }.toList().sortedBy { (level, _) -> if (level == mine) 0 else level }.forEach { (level, list) ->
             SectionTitle(Level.of(level).let { "${it.title} · ${it.cefr}" } + if (level == mine) " · твій рівень" else "")
             GroupedList(list) { (i, d) ->
-                ListRow(R.drawable.ic_section_reading, d.ukrainian, "${d.title} · ${d.questions.size} питання", TileColors.exercises.first) {
+                ListRow(R.drawable.ic_section_reading, d.ukrainian, "${d.title} · ${plural(d.questions.size, "питання", "питання", "питань")}", TileColors.exercises.first) {
                     graph.navigator.open(Route.Dialogue(i))
                 }
             }

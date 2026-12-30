@@ -27,6 +27,7 @@ import app.danskly.core.model.CitizenQuestion
 import app.danskly.core.navigation.Route
 import app.danskly.feature.exercises.OptionButton
 import app.danskly.feature.exercises.OptionState
+import app.danskly.feature.words.plural
 import app.danskly.ui.ScreenColumn
 import app.danskly.ui.components.Glass
 import app.danskly.ui.components.GroupedList
@@ -72,7 +73,7 @@ fun CitizenScreen(graph: AppGraph) {
         SectionTitle("Тренування за темами")
         GroupedList(citizen.topics) { t ->
             val count = citizen.questions.count { it.topic == t.key }
-            ListRow(R.drawable.ic_flag, t.title, "${t.danish} · $count питань", TileColors.exam.first) { graph.navigator.open(Route.CitizenTest(t.key)) }
+            ListRow(R.drawable.ic_flag, t.title, "${t.danish} · ${plural(count, "питання", "питання", "питань")}", TileColors.exam.first) { graph.navigator.open(Route.CitizenTest(t.key)) }
         }
         Note("Питання складені Danskly за темами офіційного матеріалу «Læremateriale til Medborgerskabsprøven». Перед іспитом перечитай його: справжні питання беруться звідти.", Modifier.padding(top = 12.dp))
     }
