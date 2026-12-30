@@ -186,7 +186,7 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
         Glass(Modifier.padding(top = 12.dp), padding = 16.dp) {
-            LabeledValue("Швидкість", String.format(Locale.ROOT, "%.2f×", s.speechRate).replace('.', ','))
+            LabeledValue("Швидкість", String.format(Locale.ROOT, "%.2f×", s.speechRate))
             Slider(
                 value = s.speechRate,
                 onValueChange = { v -> repo.updateSettings { it.copy(speechRate = Math.round(v * 20) / 20f) } },

@@ -72,7 +72,7 @@ class SettingsScreenTest : UiTest() {
         click("Швидко")
         assertEquals(1.25f, settings.speechRate)
         assertEquals(VoiceSelector.PREVIEW, speaker.last)
-        assertTrue(exists("1,25×"))
+        assertTrue(exists("1.25×"))
         setSlider("rate-slider", 0.7f)
         assertEquals(0.7f, settings.speechRate, 0.001f)
         setSlider("volume-slider", 0.5f)
