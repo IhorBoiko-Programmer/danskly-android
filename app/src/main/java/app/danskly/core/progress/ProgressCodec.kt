@@ -268,7 +268,8 @@ object ProgressCodec {
             val x = e as? JsonValue.Obj ?: return@mapNotNull null
             val da = x.strOrNull("da")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
             val uk = x.strOrNull("uk")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-            Example(da, uk)
+            // Older entries from the AI may still split meanings with «;» or « / ».
+            Example(da, TextTools.tidyMeaning(uk))
         },
     )
 

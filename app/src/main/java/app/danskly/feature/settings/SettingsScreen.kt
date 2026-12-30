@@ -186,7 +186,7 @@ fun SettingsScreen(graph: AppGraph) {
             }
         }
         Glass(Modifier.padding(top = 12.dp), padding = 16.dp) {
-            LabeledValue("Швидкість", String.format(Locale.ROOT, "%.2f×", s.speechRate))
+            LabeledValue("Швидкість", String.format(Locale.ROOT, "%.2f×", s.speechRate).replace('.', ','))
             Slider(
                 value = s.speechRate,
                 onValueChange = { v -> repo.updateSettings { it.copy(speechRate = Math.round(v * 20) / 20f) } },
@@ -236,7 +236,7 @@ fun SettingsScreen(graph: AppGraph) {
                 }
                 5 -> ListRow(R.drawable.ic_undo, "Повернути видалені слова", "Видалено слів: $removed", trailing = "") { repo.restoreWords() }
                 1 -> ListRow(R.drawable.ic_eraser, "Очистити збережені приклади", "Збережено для ${progress.wordDetails.size} слів", trailing = "") { repo.clearAiCache() }
-                else -> ListRow(R.drawable.ic_warning, "Скинути прогрес", "Рівні слів, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
+                else -> ListRow(R.drawable.ic_warning, "Скинути прогрес", "Вивчені слова, серія днів, результати тестів", color = p.bad, trailing = "") { confirmReset = true }
             }
         }
 
@@ -285,7 +285,7 @@ fun SettingsScreen(graph: AppGraph) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
             title = { Text("Скинути прогрес?") },
-            text = { Text("Рівні слів, серія днів і результати тестів буде видалено. Свої слова й налаштування залишаться.") },
+            text = { Text("Вивчені слова, серія днів і результати тестів буде видалено. Свої слова й налаштування залишаться.") },
             confirmButton = {
                 TextButton(onClick = {
                     repo.resetProgress()

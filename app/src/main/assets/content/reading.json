@@ -347,7 +347,7 @@
   "icon": "📚",
   "level": 1,
   "da": "Velkommen til Hovedbiblioteket\n\nÅbningstider med personale:\nMandag–fredag kl. 10–18\nLørdag kl. 10–14\nSøndag lukket\n\nMed dit sundhedskort kan du komme ind fra kl. 7 til 22 alle dage.\nDu kan låne bøger, film og spil gratis. Du må låne en bog i 30 dage.\nHver tirsdag kl. 16 er der sprogcafé, hvor du kan øve dansk.",
-  "uk": "Ласкаво просимо до Центральної бібліотеки\n\nГодини роботи з персоналом:\nПонеділок–п'ятниця 10:00–18:00\nСубота 10:00–14:00\nНеділя — вихідний\n\nЗ картою медичного страхування можна заходити з 7:00 до 22:00 щодня.\nКниги, фільми й ігри можна брати безкоштовно. Книгу можна взяти на 30 днів.\nЩовівторка о 16:00 працює мовне кафе, де можна практикувати данську.",
+  "uk": "Ласкаво просимо до Центральної бібліотеки\n\nГодини роботи з персоналом:\nПонеділок–п’ятниця 10:00–18:00\nСубота 10:00–14:00\nНеділя — вихідний\n\nЗ картою медичного страхування можна заходити з 7:00 до 22:00 щодня.\nКниги, фільми й ігри можна брати безкоштовно. Книгу можна взяти на 30 днів.\nЩовівторка о 16:00 працює мовне кафе, де можна практикувати данську.",
   "questions": [
    {
     "question": "Hvornår er der personale om lørdagen?",
@@ -385,7 +385,7 @@
   "icon": "🌦️",
   "level": 1,
   "da": "Vejret i dag: Om morgenen bliver det gråt og koldt med 4 grader. Ved middagstid kommer der regn fra vest, og det blæser meget ved kysten. Om eftermiddagen holder regnen op, og solen kommer frem. I aften bliver det klart og koldt, og der kan komme frost om natten. Husk en varm jakke og en paraply, hvis du skal ud.",
-  "uk": "Погода на сьогодні: вранці буде сіро й холодно, 4 градуси. Опівдні із заходу прийде дощ, а на узбережжі буде сильний вітер. Після обіду дощ припиниться, і з'явиться сонце. Увечері буде ясно й холодно, а вночі можливі заморозки. Не забудьте теплу куртку й парасольку, якщо збираєтеся виходити.",
+  "uk": "Погода на сьогодні: вранці буде сіро й холодно, 4 градуси. Опівдні із заходу прийде дощ, а на узбережжі буде сильний вітер. Після обіду дощ припиниться, і з’явиться сонце. Увечері буде ясно й холодно, а вночі можливі заморозки. Не забудьте теплу куртку й парасольку, якщо збираєтеся виходити.",
   "questions": [
    {
     "question": "Hvordan er vejret om morgenen?",
@@ -651,7 +651,7 @@
   "icon": "🚲",
   "level": 2,
   "da": "Ny cykelsti åbner i Roskilde\n\nI weekenden åbnede en ny cykelsti mellem Roskilde station og universitetet. Den er fire kilometer lang og har lys hele vejen. Kommunen har brugt 12 millioner kroner på stien.\n\n\"Mange studerende har savnet en sikker vej, især om vinteren, når det er mørkt,\" siger borgmesteren. Før skulle cyklisterne køre på en stor vej med mange lastbiler.\n\nKommunen håber, at flere vil tage cyklen i stedet for bilen. Næste år kommer der også en ny parkeringsplads til 300 cykler ved stationen.",
-  "uk": "Нова велодоріжка відкривається в Роскілле\n\nНа вихідних відкрили нову велодоріжку між вокзалом Роскілле й університетом. Вона завдовжки чотири кілометри й освітлена на всьому шляху. Комуна витратила на неї 12 мільйонів крон.\n\n«Багатьом студентам бракувало безпечної дороги, особливо взимку, коли темно», — каже мер. Раніше велосипедистам доводилося їхати великою дорогою з великою кількістю вантажівок.\n\nКомуна сподівається, що більше людей пересяде з автомобіля на велосипед. Наступного року біля вокзалу також з'явиться нова парковка на 300 велосипедів.",
+  "uk": "Нова велодоріжка відкривається в Роскілле\n\nНа вихідних відкрили нову велодоріжку між вокзалом Роскілле й університетом. Вона завдовжки чотири кілометри й освітлена на всьому шляху. Комуна витратила на неї 12 мільйонів крон.\n\n«Багатьом студентам бракувало безпечної дороги, особливо взимку, коли темно», — каже мер. Раніше велосипедистам доводилося їхати великою дорогою з великою кількістю вантажівок.\n\nКомуна сподівається, що більше людей пересяде з автомобіля на велосипед. Наступного року біля вокзалу також з’явиться нова парковка на 300 велосипедів.",
   "questions": [
    {
     "question": "Hvor går den nye cykelsti?",
@@ -673,7 +673,7 @@
    },
    {
     "question": "Hvad kommer der næste år?",
-    "hint": "Що з'явиться наступного року?",
+    "hint": "Що з’явиться наступного року?",
     "options": [
      "En parkeringsplads til 300 cykler.",
      "En ny busrute.",
@@ -689,7 +689,7 @@
   "icon": "💼",
   "level": 3,
   "da": "Når udlændinge begynder at arbejde i Danmark, bliver mange overraskede over, hvor uformelt det er. Man siger du til chefen, og man kalder hende ofte ved fornavn. Hierarkiet er fladt, og medarbejderne forventes at komme med egne idéer og tage ansvar uden at blive bedt om det.\n\nDet betyder dog ikke, at alt er afslappet. Danskerne lægger stor vægt på at overholde aftaler og møde til tiden. Til gengæld er det helt normalt at gå hjem klokken fire for at hente børn, og overarbejde ses ikke nødvendigvis som et tegn på flid, men snarere på dårlig planlægning.\n\nMange nye medarbejdere synes, det kan være svært at forstå de uskrevne regler, for eksempel hvornår man kan sige sin mening direkte. Et godt råd er at spørge en kollega og deltage i de sociale arrangementer, som fredagsbar og fælles frokost, hvor man lærer kulturen at kende.",
-  "uk": "Коли іноземці починають працювати в Данії, багатьох дивує, наскільки все неформально. До начальниці звертаються на «ти» і часто називають її на ім'я. Ієрархія пласка, і від працівників очікують, що вони пропонуватимуть власні ідеї й братимуть на себе відповідальність без нагадувань.\n\nПроте це не означає, що все розслаблено. Данці дуже цінують дотримання домовленостей і пунктуальність. Натомість цілком нормально піти додому о четвертій, щоб забрати дітей, а понаднормова робота не обов'язково вважається ознакою старанності — радше поганого планування.\n\nБагатьом новим працівникам важко зрозуміти неписані правила, наприклад коли можна прямо висловлювати свою думку. Добра порада — запитати колегу й брати участь у спільних заходах, як-от п'ятничний бар і спільний обід, де можна познайомитися з культурою.",
+  "uk": "Коли іноземці починають працювати в Данії, багатьох дивує, наскільки все неформально. До начальниці звертаються на «ти» і часто називають її на ім’я. Ієрархія пласка, і від працівників очікують, що вони пропонуватимуть власні ідеї й братимуть на себе відповідальність без нагадувань.\n\nПроте це не означає, що все розслаблено. Данці дуже цінують дотримання домовленостей і пунктуальність. Натомість цілком нормально піти додому о четвертій, щоб забрати дітей, а понаднормова робота не обов’язково вважається ознакою старанності — радше поганого планування.\n\nБагатьом новим працівникам важко зрозуміти неписані правила, наприклад коли можна прямо висловлювати свою думку. Добра порада — запитати колегу й брати участь у спільних заходах, як-от п’ятничний бар і спільний обід, де можна познайомитися з культурою.",
   "questions": [
    {
     "question": "Hvad overrasker mange udlændinge?",
@@ -760,12 +760,12 @@
   "titleDa": "Nye regler for affaldssortering"
  },
  {
-  "title": "Інтерв'ю з волонтеркою",
-  "kind": "Інтерв'ю",
+  "title": "Інтерв’ю з волонтеркою",
+  "kind": "Інтерв’ю",
   "icon": "🤝",
   "level": 3,
   "da": "Journalist: Du har været frivillig i Røde Kors i fem år. Hvordan begyndte det?\nHanne: Da jeg gik på pension, savnede jeg at være en del af et fællesskab. En veninde fortalte mig om lektiehjælpen for flygtningebørn, og jeg tænkte, at det kunne jeg godt.\nJournalist: Hvad går arbejdet ud på?\nHanne: To eftermiddage om ugen hjælper jeg børn med dansk og matematik. Men ofte handler det lige så meget om at lytte. Nogle af børnene har oplevet ting, som ingen børn burde opleve.\nJournalist: Hvad har du selv fået ud af det?\nHanne: Utroligt meget. Jeg har lært om andre kulturer, og flere af familierne er blevet mine venner. Det har også fået mig til at se mit eget land med nye øjne. Jeg vil anbefale alle at prøve det, uanset alder.",
-  "uk": "Журналіст: Ви вже п'ять років волонтерка Червоного Хреста. Як це почалося?\nГанне: Коли я вийшла на пенсію, мені бракувало відчуття, що я частина спільноти. Подруга розповіла мені про допомогу з домашніми завданнями для дітей-біженців, і я подумала, що зможу.\nЖурналіст: У чому полягає робота?\nГанне: Два дні на тиждень після обіду я допомагаю дітям з данською й математикою. Але часто йдеться не менше й про те, щоб вислухати. Деякі з дітей пережили те, чого не мала б пережити жодна дитина.\nЖурналіст: Що це дало вам самій?\nГанне: Неймовірно багато. Я дізналася про інші культури, а кілька родин стали моїми друзями. Це також змусило мене подивитися на свою країну по-новому. Я раджу всім спробувати, незалежно від віку.",
+  "uk": "Журналіст: Ви вже п’ять років волонтерка Червоного Хреста. Як це почалося?\nГанне: Коли я вийшла на пенсію, мені бракувало відчуття, що я частина спільноти. Подруга розповіла мені про допомогу з домашніми завданнями для дітей-біженців, і я подумала, що зможу.\nЖурналіст: У чому полягає робота?\nГанне: Два дні на тиждень після обіду я допомагаю дітям з данською й математикою. Але часто йдеться не менше й про те, щоб вислухати. Деякі з дітей пережили те, чого не мала б пережити жодна дитина.\nЖурналіст: Що це дало вам самій?\nГанне: Неймовірно багато. Я дізналася про інші культури, а кілька родин стали моїми друзями. Це також змусило мене подивитися на свою країну по-новому. Я раджу всім спробувати, незалежно від віку.",
   "questions": [
    {
     "question": "Hvorfor begyndte Hanne som frivillig?",
@@ -803,7 +803,7 @@
   "icon": "🏡",
   "level": 3,
   "da": "Efter pandemien arbejder mange danskere hjemme en eller to dage om ugen. Jeg synes, det er en god udvikling, men den har også sine skyggesider.\n\nFordelene er tydelige. Man sparer tid på transport, man kan koncentrere sig uden afbrydelser, og det er lettere at få hverdagen til at hænge sammen med børn. Samtidig sparer samfundet CO2, når færre sidder i kø på motorvejen.\n\nMen når vi arbejder hjemme, mister vi også noget. De spontane samtaler ved kaffemaskinen, hvor idéer opstår, og hvor nye kolleger lærer kulturen at kende, forsvinder. Desuden har mange svært ved at holde fri, når computeren står på køkkenbordet.\n\nDerfor mener jeg, at løsningen er en balance: to dage hjemme og tre på kontoret. Det kræver dog, at lederne stoler på deres medarbejdere og måler dem på resultater i stedet for på, hvor mange timer de sidder ved skrivebordet.",
-  "uk": "Після пандемії багато данців працюють з дому один-два дні на тиждень. Я вважаю, що це добра зміна, але вона має й свої темні сторони.\n\nПереваги очевидні. Економиш час на дорогу, можна зосередитися без відволікань, і легше поєднувати буденне життя з дітьми. Водночас суспільство заощаджує CO2, коли менше людей стоїть у заторах на автостраді.\n\nАле працюючи з дому, ми також дещо втрачаємо. Зникають спонтанні розмови біля кавоварки, де народжуються ідеї і де нові колеги знайомляться з культурою. Крім того, багатьом важко відпочивати, коли комп'ютер стоїть на кухонному столі.\n\nТому я вважаю, що рішення — баланс: два дні вдома й три в офісі. Проте для цього керівники мають довіряти працівникам і оцінювати їх за результатами, а не за тим, скільки годин вони сидять за столом.",
+  "uk": "Після пандемії багато данців працюють з дому один-два дні на тиждень. Я вважаю, що це добра зміна, але вона має й свої темні сторони.\n\nПереваги очевидні. Економиш час на дорогу, можна зосередитися без відволікань, і легше поєднувати буденне життя з дітьми. Водночас суспільство заощаджує CO2, коли менше людей стоїть у заторах на автостраді.\n\nАле працюючи з дому, ми також дещо втрачаємо. Зникають спонтанні розмови біля кавоварки, де народжуються ідеї і де нові колеги знайомляться з культурою. Крім того, багатьом важко відпочивати, коли комп’ютер стоїть на кухонному столі.\n\nТому я вважаю, що рішення — баланс: два дні вдома й три в офісі. Проте для цього керівники мають довіряти працівникам і оцінювати їх за результатами, а не за тим, скільки годин вони сидять за столом.",
   "questions": [
    {
     "question": "Hvad er skribentens holdning til hjemmearbejde?",
@@ -841,7 +841,7 @@
   "icon": "🗳️",
   "level": 3,
   "da": "Danmark er et konstitutionelt monarki, men det er Folketinget, der har den lovgivende magt. Folketinget har 179 medlemmer, som vælges mindst hvert fjerde år. Fordi ingen partier normalt får flertal alene, bliver regeringen ofte dannet af flere partier, som må indgå kompromiser.\n\nValgdeltagelsen i Danmark er høj, ofte over 80 procent ved folketingsvalg. Mange forklarer det med en stærk tillid til både politikerne og hinanden. Ved kommunal- og regionsrådsvalg må udenlandske borgere stemme, hvis de har boet lovligt i landet i en vis periode, mens kun danske statsborgere kan stemme ved folketingsvalg.\n\nDemokrati handler dog ikke kun om valg. Foreninger, fagforeninger og borgermøder spiller en stor rolle, og mange danskere er aktive i mindst én forening. Her lærer man at diskutere, lytte til andre og træffe fælles beslutninger.",
-  "uk": "Данія — конституційна монархія, але законодавча влада належить Фолькетингу. У Фолькетингу 179 членів, яких обирають щонайменше раз на чотири роки. Оскільки зазвичай жодна партія не отримує більшості сама, уряд часто формують кілька партій, яким доводиться йти на компроміси.\n\nЯвка на виборах у Данії висока, на парламентських виборах часто понад 80 відсотків. Багато хто пояснює це великою довірою і до політиків, і одне до одного. На виборах до комунальних і регіональних рад можуть голосувати іноземці, якщо вони законно прожили в країні певний час, а на парламентських виборах голосувати можуть лише громадяни Данії.\n\nПроте демократія — це не лише вибори. Велику роль відіграють об'єднання, профспілки й громадські збори, і багато данців беруть участь щонайменше в одному об'єднанні. Там вчаться дискутувати, слухати інших і ухвалювати спільні рішення.",
+  "uk": "Данія — конституційна монархія, але законодавча влада належить Фолькетингу. У Фолькетингу 179 членів, яких обирають щонайменше раз на чотири роки. Оскільки зазвичай жодна партія не отримує більшості сама, уряд часто формують кілька партій, яким доводиться йти на компроміси.\n\nЯвка на виборах у Данії висока, на парламентських виборах часто понад 80 відсотків. Багато хто пояснює це великою довірою і до політиків, і одне до одного. На виборах до комунальних і регіональних рад можуть голосувати іноземці, якщо вони законно прожили в країні певний час, а на парламентських виборах голосувати можуть лише громадяни Данії.\n\nПроте демократія — це не лише вибори. Велику роль відіграють об’єднання, профспілки й громадські збори, і багато данців беруть участь щонайменше в одному об’єднанні. Там вчаться дискутувати, слухати інших і ухвалювати спільні рішення.",
   "questions": [
    {
     "question": "Hvem har den lovgivende magt i Danmark?",
@@ -863,7 +863,7 @@
    },
    {
     "question": "Hvad lærer man ifølge teksten i foreninger?",
-    "hint": "Чого, за текстом, вчаться в об'єднаннях?",
+    "hint": "Чого, за текстом, вчаться в об’єднаннях?",
     "options": [
      "At diskutere, lytte og træffe fælles beslutninger.",
      "At stemme ved folketingsvalg.",
@@ -1330,8 +1330,8 @@
   "titleDa": "Danskerne og cyklen"
  },
  {
-  "title": "Інтерв'ю: як я відкрив свою справу",
-  "kind": "Інтерв'ю",
+  "title": "Інтерв’ю: як я відкрив свою справу",
+  "kind": "Інтерв’ю",
   "icon": "🧁",
   "level": 3,
   "da": "Journalist: Du åbnede dit bageri for to år siden. Hvordan begyndte det?\nYulia: Jeg bagte kager til venner og kolleger, og mange sagde, at jeg burde sælge dem. Først solgte jeg på et marked om lørdagen.\nJournalist: Hvad var det sværeste?\nYulia: Bureaukratiet. Jeg skulle forstå regler om moms, fødevarekontrol og regnskab — på dansk. Heldigvis fik jeg gratis rådgivning hos kommunens erhvervskontor.\nJournalist: Hvad vil du sige til andre, der drømmer om at starte selv?\nYulia: Start i det små, lav en realistisk plan, og vær ikke bange for at bede om hjælp. Man lærer undervejs.",

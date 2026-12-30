@@ -48,7 +48,7 @@ class NumbersScreenTest : UiTest() {
             click(if (i == 9) "Подивитися результат" else "Далі")
         }
         assertTrue(exists("Результат: 8 з 10"))
-        assertTrue(exists("Чудово! Данські числа тобі вже не страшні."))
+        assertTrue(exists("Числа на слух уже добре виходять."))
         assertEquals(10, graph.repository.progress.value.history.values.sum())
         val said = speaker.spoken.size
         click("Ще раз")

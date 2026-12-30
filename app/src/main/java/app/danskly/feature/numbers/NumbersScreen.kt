@@ -94,7 +94,7 @@ fun NumbersScreen(graph: AppGraph) {
         if (done == ROUND && v == null) {
             Glass(Modifier.fillMaxWidth().testTag("numbers-result"), padding = 16.dp) {
                 Text("Результат: $right з $ROUND", color = if (right == ROUND) p.ok else p.ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                Text(if (right >= GOOD) "Чудово! Данські числа тобі вже не страшні." else "Тренуйся ще: послухай повільно й зверни увагу на кінець слова.", color = p.muted)
+                Text(if (right >= GOOD) "Числа на слух уже добре виходять." else "Тренуйся ще: послухай повільно й зверни увагу на кінець слова.", color = p.muted)
             }
             PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { newRound(kind) }
         } else {

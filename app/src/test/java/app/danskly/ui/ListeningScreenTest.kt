@@ -60,7 +60,7 @@ class ListeningScreenTest : UiTest() {
             click(if (i < 9) "Далі ›" else "Підсумок ›")
         }
         assertTrue(exists("8 з 10"))
-        assertTrue(exists("Вухо звикає до данських звуків — так і тримай!"))
+        assertTrue(exists("Добрий результат, ці звуки ти вже розрізняєш."))
         assertEquals(10, graph.repository.todayLog().actions)
         click("Ще раз")
         assertTrue(exists("1 з 10"))
@@ -96,7 +96,7 @@ class ListeningScreenTest : UiTest() {
             click(if (i < 7) "Далі ›" else "Підсумок ›")
         }
         assertTrue(exists("8 з 8"))
-        assertTrue(exists("Звучиш як справжній данець!"))
+        assertTrue(exists("Добрий результат, тебе добре зрозуміло."))
         click("Ще 8 речень")
         assertTrue(exists("1 з 8"))
     }

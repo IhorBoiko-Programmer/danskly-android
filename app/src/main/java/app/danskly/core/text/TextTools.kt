@@ -55,6 +55,18 @@ object TextTools {
     fun meaningList(ukrainian: String): List<String> =
         ukrainian.split(',', ';').map { it.replace(Regex("\\(.*?\\)"), "").trim() }.filter { it.isNotEmpty() }
 
+    /**
+     * A translation the way the app writes them: meanings split by commas, never by «;» or « / », and the
+     * Ukrainian apostrophe ’ — «гаразд; нічого» → «гаразд, нічого», «Що? / Чому?» → «Що? Чому?».
+     */
+    fun tidyMeaning(ukrainian: String): String =
+        ukrainian.replace(semicolons, ", ").replace(slashAfterMark, "$1 ").replace(slashBetween, ", ").replace(apostrophe, "$1’$2")
+
+    private val semicolons = Regex("\\s*;\\s*")
+    private val slashAfterMark = Regex("([.?!…]) / ")
+    private val slashBetween = Regex(" / ")
+    private val apostrophe = Regex("(\\p{IsCyrillic})['ʼ](\\p{IsCyrillic})")
+
     /** Edit distance between two strings (insertions, deletions and substitutions all cost 1). */
     fun levenshtein(a: String, b: String): Int {
         var prev = IntArray(b.length + 1) { it }

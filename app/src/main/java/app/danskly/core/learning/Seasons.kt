@@ -15,6 +15,7 @@ object Seasons {
             day.month == Month.DECEMBER && day.dayOfMonth in 24..26 -> Season("🎄", "Glædelig jul!", "Веселого Різдва!", snow = true)
             day.month == Month.DECEMBER && day.dayOfMonth == 31 || day.month == Month.JANUARY && day.dayOfMonth == 1 ->
                 Season("🎆", "Godt nytår!", "З Новим роком!", snow = true)
+            day.month == Month.DECEMBER && day.dayOfMonth > CHRISTMAS_LAST -> Season("🎆", "Snart er det nytår.", "Скоро Новий рік.", snow = true)
             day.month == Month.DECEMBER -> Season("🎄", "Snart er det jul.", "Скоро Різдво.", snow = true)
             day.month == Month.JANUARY && day.dayOfMonth <= SNOW_UNTIL -> Season("❄️", "Godt nytår, og god vinter!", "З Новим роком і гарної зими!", snow = true)
             day == easter.minusDays(FASTELAVN_BEFORE_EASTER) -> Season("🎭", "God fastelavn!", "Гарного Фастелавну (данського карнавалу)!", snow = false)
@@ -44,6 +45,7 @@ object Seasons {
     }
 
     private const val SNOW_UNTIL = 6
+    private const val CHRISTMAS_LAST = 26
     private const val FASTELAVN_BEFORE_EASTER = 49L
     private const val PALM_SUNDAY_BEFORE = 7L
     private const val MIDSUMMER_EVE = 23

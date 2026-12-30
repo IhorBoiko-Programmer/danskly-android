@@ -19,6 +19,10 @@ class TextToolsTest {
     @Test
     fun meaningsComeApartAndApostrophesMatch() {
         assertEquals(listOf("ой", "гей"), TextTools.meaningList("ой, гей (вигук)"))
+        assertEquals("Усе гаразд, нічого страшного.", TextTools.tidyMeaning("Усе гаразд; нічого страшного."))
+        assertEquals("Що ти робиш? Чим займаєшся?", TextTools.tidyMeaning("Що ти робиш? / Чим займаєшся?"))
+        assertEquals("неправильно, неправда", TextTools.tidyMeaning("неправильно / неправда"))
+        assertEquals("пам’ятати, з’їсти", TextTools.tidyMeaning("пам'ятати, зʼїсти"))
         assertEquals(TextTools.normalize("пам’ять"), TextTools.normalize("пам’ять"))
         assertEquals(TextTools.normalize("пам’ять"), TextTools.normalize("памʼять"))
     }

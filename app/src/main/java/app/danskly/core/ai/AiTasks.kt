@@ -12,6 +12,7 @@ import app.danskly.core.model.Word
 import app.danskly.core.model.WordDetails
 import app.danskly.core.model.WritingTask
 import app.danskly.core.progress.ProgressCodec
+import app.danskly.core.text.TextTools
 
 /** The prompts the app sends to the AI, and the parsing of the structured answers. */
 object AiTasks {
@@ -68,7 +69,7 @@ object AiTasks {
             "Правила: forms — для дієслова рівно 4 рядки: Інфінітив, Теперішній, Минулий і «Førnutid / førdatid» у вигляді «har / havde spist» (або «er / var gået»), інших часів не додавай; " +
             "для іменника: Однина, Однина, означена, Множина, Множина, означена; для прикметника: en-форма, et-форма, множина й означена форма, " +
             "вищий ступінь, найвищий ступінь; для інших частин мови порожній масив. $examples phrases — 3–5 частих сполучень або сталих виразів. " +
-            "Рівень A2–B1, природна сучасна данська, кожен приклад з точним перекладом.$JSON_ONLY"
+            "Рівень A2–B1, природна сучасна данська, кожен приклад з точним перекладом. Кілька значень розділяй комами, без «;» і «/».$JSON_ONLY"
     }
 
     fun parseWordDetails(reply: String): WordDetails {
@@ -117,7 +118,6 @@ object AiTasks {
 
     private const val MAX_WORDS_IN_WORD = 4
 
-    /** Parses "en bil|автомобіль" entries, skipping anything malformed. */
     /**
      * Words as "danish|ukrainian", or "danish|ukrainian|topic" when the AI was asked to pick one of [topics]:
      * a topic it names from that list is kept, anything else falls back to [topic].
@@ -131,7 +131,7 @@ object AiTasks {
             val match = Regex("^(en|et) (.+)$").find(parts[0])
             val danish = match?.groupValues?.get(2) ?: parts[0]
             val picked = parts.getOrNull(2)?.takeIf { it in topics } ?: topic
-            Word(danish, parts[1], picked, Article.fromText(match?.groupValues?.get(1)), isCustom = true)
+            Word(danish, TextTools.tidyMeaning(parts[1]), picked, Article.fromText(match?.groupValues?.get(1)), isCustom = true)
         }
     }
 

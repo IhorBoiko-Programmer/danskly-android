@@ -78,7 +78,7 @@ fun HearScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Що прозвучало?", danish = "Hvad hørte du?")
         if (item == null) {
-            RoundResult(right, rounds.size, "Вухо звикає до данських звуків — так і тримай!", "Слухай повільно й порівнюй голосні: саме вони тут різні.")
+            RoundResult(right, rounds.size, "Добрий результат, ці звуки ти вже розрізняєш.", "Слухай повільно й порівнюй голосні: саме вони тут різні.")
             PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { round++ }
             return@ScreenColumn
         }
@@ -158,7 +158,7 @@ fun ShadowScreen(graph: AppGraph) {
     ScreenColumn {
         LargeTitle("Повтори за диктором", danish = "Sig det efter")
         if (sentence == null) {
-            RoundResult(right, sentences.size, "Звучиш як справжній данець!", "Слухай речення кілька разів і повторюй разом із диктором.")
+            RoundResult(right, sentences.size, "Добрий результат, тебе добре зрозуміло.", "Слухай речення кілька разів і повторюй разом із диктором.")
             PrimaryButton("Ще ${Shadowing.LENGTH} речень", Modifier.fillMaxWidth().padding(top = 12.dp)) { round++ }
             return@ScreenColumn
         }
