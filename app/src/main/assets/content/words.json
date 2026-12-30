@@ -7484,7 +7484,7 @@
    "da": "ris",
    "uk": "рис",
    "topic": "Продукти",
-   "article": null,
+   "article": "en",
    "level": 1,
    "rank": 1159
   },
@@ -7492,7 +7492,7 @@
    "da": "pasta",
    "uk": "макарони",
    "topic": "Продукти",
-   "article": null,
+   "article": "en",
    "level": 1,
    "rank": 1248
   },
@@ -7548,7 +7548,7 @@
    "da": "smør",
    "uk": "вершкове масло",
    "topic": "Продукти",
-   "article": null,
+   "article": "et",
    "level": 1,
    "rank": 1044
   },
@@ -7580,7 +7580,7 @@
    "da": "vand",
    "uk": "вода",
    "topic": "Напої й кухня",
-   "article": null,
+   "article": "et",
    "level": 1,
    "rank": 389
   },
@@ -8086,7 +8086,7 @@
    "da": "kvalme",
    "uk": "нудота",
    "topic": "Здоров’я",
-   "article": null,
+   "article": "en",
    "level": 2,
    "rank": 1022
   },
@@ -8212,7 +8212,7 @@
    "da": "angst",
    "uk": "тривога",
    "topic": "Почуття й характер",
-   "article": null,
+   "article": "en",
    "level": 2,
    "rank": 1092
   },
