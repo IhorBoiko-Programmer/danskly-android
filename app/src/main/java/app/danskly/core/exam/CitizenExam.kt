@@ -20,12 +20,12 @@ object CitizenExam {
         while (picked.size < QUESTIONS && byTopic.any { it.isNotEmpty() }) {
             byTopic.filter { it.isNotEmpty() }.forEach { if (picked.size < QUESTIONS) picked += it.removeAt(0) }
         }
-        return picked.shuffled(random)
+        return picked.shuffled(random).map { it.mixed(random) }
     }
 
     /** [PRACTICE] questions of one topic. */
     fun practice(questions: List<CitizenQuestion>, topic: String, random: Random): List<CitizenQuestion> =
-        questions.filter { it.topic == topic }.shuffled(random).take(PRACTICE)
+        questions.filter { it.topic == topic }.shuffled(random).take(PRACTICE).map { it.mixed(random) }
 
     /** Right answers in [chosen] (the option picked for each question, or null). */
     fun score(questions: List<CitizenQuestion>, chosen: List<Int?>): Int = questions.indices.count { chosen.getOrNull(it) == questions[it].answer }

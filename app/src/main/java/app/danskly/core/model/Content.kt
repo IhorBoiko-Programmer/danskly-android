@@ -1,5 +1,7 @@
 package app.danskly.core.model
 
+import kotlin.random.Random
+
 /** Grammatical gender of a Danish noun: common ("en") or neuter ("et"). */
 enum class Article(val text: String) {
     EN("en"),
@@ -240,7 +242,13 @@ data class GrammarTables(val verbs: List<IrregularVerb> = emptyList(), val adjec
 data class DialogueLine(val who: String, val danish: String, val ukrainian: String)
 
 /** A question about what was heard, in Ukrainian, with the index of the right option. */
-data class ListenQuestion(val question: String, val options: List<String>, val answer: Int)
+data class ListenQuestion(val question: String, val options: List<String>, val answer: Int) {
+    /** The same question with the options in a random order, so the right one isn't always in the same place. */
+    fun mixed(random: Random): ListenQuestion {
+        val order = options.indices.shuffled(random)
+        return copy(options = order.map { options[it] }, answer = order.indexOf(answer))
+    }
+}
 
 data class Dialogue(
     val icon: String,
@@ -275,7 +283,13 @@ data class CitizenQuestion(
     val options: List<Example>,
     val answer: Int,
     val why: String,
-)
+) {
+    /** The same question with the options in a random order, so the right one isn't always first. */
+    fun mixed(random: Random): CitizenQuestion {
+        val order = options.indices.shuffled(random)
+        return copy(options = order.map { options[it] }, answer = order.indexOf(answer))
+    }
+}
 
 /** Practice for «Medborgerskabsprøven» from `citizen.json`. */
 data class Citizen(val topics: List<CitizenTopic> = emptyList(), val questions: List<CitizenQuestion> = emptyList())

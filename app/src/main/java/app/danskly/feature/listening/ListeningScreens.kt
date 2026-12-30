@@ -244,9 +244,10 @@ fun DialogueScreen(graph: AppGraph, index: Int) {
     val speaker = LocalSpeaker.current
     val dialogues = repo.content.listening.dialogues
     val d = dialogues.getOrNull(index) ?: return ScreenColumn { Subtitle("Діалог не знайдено.") }
-    val answers = remember(index) { mutableStateListOf<Int?>().apply { repeat(d.questions.size) { add(null) } } }
+    val questions = remember(index) { d.questions.map { it.mixed(graph.random) } }
+    val answers = remember(index) { mutableStateListOf<Int?>().apply { repeat(questions.size) { add(null) } } }
     val done = answers.all { it != null }
-    val right = d.questions.indices.count { answers[it] == d.questions[it].answer }
+    val right = questions.indices.count { answers[it] == questions[it].answer }
     val all = d.lines.joinToString(" ") { it.danish }
 
     ScreenColumn {
@@ -257,7 +258,7 @@ fun DialogueScreen(graph: AppGraph, index: Int) {
             SecondaryButton("Повільно", Modifier.fillMaxWidth().padding(top = 8.dp)) { speaker.speak(all, slow = true) }
         }
         SectionTitle("Питання")
-        d.questions.forEachIndexed { qi, q ->
+        questions.forEachIndexed { qi, q ->
             Glass(Modifier.fillMaxWidth().padding(bottom = 10.dp), padding = 16.dp) {
                 Text("${qi + 1}. ${q.question}", color = p.ink, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, modifier = Modifier.padding(bottom = 6.dp))
                 q.options.forEachIndexed { oi, option ->
@@ -271,7 +272,7 @@ fun DialogueScreen(graph: AppGraph, index: Int) {
                     OptionButton(option, state) {
                         answers[qi] = oi
                         if (answers.all { it != null }) {
-                            repo.recordSkill(Skill.LISTENING, d.questions.indices.count { answers[it] == d.questions[it].answer }, d.questions.size)
+                            repo.recordSkill(Skill.LISTENING, questions.indices.count { answers[it] == questions[it].answer }, questions.size)
                             repo.recordAction()
                         }
                     }

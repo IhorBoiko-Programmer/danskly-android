@@ -46,4 +46,17 @@ class CitizenExamTest {
         assertTrue(CitizenExam.passed(20))
         assertFalse(CitizenExam.passed(19))
     }
+
+    @Test
+    fun optionsComeInAMixedOrderWithTheSameRightAnswer() {
+        val mixed = citizen.questions.map { it.mixed(Random(3)) }
+        citizen.questions.zip(mixed).forEach { (q, m) ->
+            assertEquals(q.options.toSet(), m.options.toSet())
+            assertEquals(q.options[q.answer], m.options[m.answer])
+        }
+        // The right answer is no longer mostly the first one.
+        assertTrue(mixed.count { it.answer == 0 } < citizen.questions.size / 2)
+        val listen = TestContent.content.listening.dialogues.flatMap { it.questions }
+        listen.forEach { q -> q.mixed(Random(5)).let { m -> assertEquals(q.options[q.answer], m.options[m.answer]) } }
+    }
 }

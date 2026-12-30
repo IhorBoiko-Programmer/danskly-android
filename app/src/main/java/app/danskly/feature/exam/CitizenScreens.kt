@@ -195,7 +195,7 @@ private fun CitizenMock(graph: AppGraph) {
                 if (handedIn) Text(q.ukrainian, color = p.muted, fontSize = 13.sp)
                 q.options.forEachIndexed { o, option ->
                     val state = if (handedIn) graded(chosen[i], o, q.answer) else if (chosen[i] == o) OptionState.SELECTED else OptionState.OPEN
-                    OptionButton(option.danish, state, tag = "cq:$i:$o") { chosen[i] = o }
+                    OptionButton(option.danish, state, tag = "cq:$i:${option.danish}") { chosen[i] = o }
                 }
                 if (handedIn) Text(why(q), color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
             }

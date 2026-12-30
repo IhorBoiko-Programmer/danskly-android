@@ -115,8 +115,8 @@ class CitizenScreenTest : UiTest() {
         val first = mockQuestion(0)
         assertFalse(exists(first.ukrainian))
         // A pick can be changed before handing in.
-        tap("cq:0:${(first.answer + 1) % first.options.size}")
-        repeat(CitizenExam.QUESTIONS) { i -> tap("cq:$i:${mockQuestion(i).answer}") }
+        tap("cq:0:${first.options[(first.answer + 1) % first.options.size].danish}")
+        repeat(CitizenExam.QUESTIONS) { i -> tap("cq:$i:${mockQuestion(i).let { it.options[it.answer].danish }}") }
         press("Здати роботу")
         compose.mainClock.advanceTimeBy(3_500)
         assertTrue(exists("25 з 25"))
@@ -137,7 +137,7 @@ class CitizenScreenTest : UiTest() {
     fun theTimeRunsOut() {
         startMock()
         val q = mockQuestion(0)
-        tap("cq:0:${(q.answer + 1) % q.options.size}")
+        tap("cq:0:${q.options[(q.answer + 1) % q.options.size].danish}")
         compose.mainClock.advanceTimeBy(CitizenExam.MINUTES * 60_000L + 3_500)
         assertTrue(exists("Час вийшов, роботу здано автоматично."))
         assertTrue(exists("0 з 25"))
