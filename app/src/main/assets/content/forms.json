@@ -2242,7 +2242,7 @@
     "present": "springer",
     "past": "sprang",
     "participle": "sprunget",
-    "aux": "har",
+    "aux": "har/er",
     "uk": "стрибати"
    },
    {
@@ -2322,7 +2322,7 @@
     "present": "synker",
     "past": "sank",
     "participle": "sunket",
-    "aux": "er",
+    "aux": "har/er",
     "uk": "тонути, ковтати"
    },
    {
@@ -2432,8 +2432,8 @@
    {
     "inf": "vække",
     "present": "vækker",
-    "past": "vakte",
-    "participle": "vakt",
+    "past": "vækkede",
+    "participle": "vækket",
     "aux": "har",
     "uk": "будити"
    },

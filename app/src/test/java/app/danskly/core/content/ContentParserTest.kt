@@ -133,6 +133,19 @@ class ContentParserTest {
     }
 
     @Test
+    fun verbsCarryAtAndNounsTheirArticle() {
+        // Verb topics hold only verbs written with at; a verb never has en or et.
+        val verbTopics = content.topics.filter { it.group == "Дієслова" }.map { it.name }.toSet()
+        val notVerbs = content.words.filter { it.topic in verbTopics && !it.isVerb }
+        assertTrue(notVerbs.map { it.danish }.toString(), notVerbs.isEmpty())
+        assertTrue(content.words.none { it.isVerb && it.article != null })
+        // Mass nouns keep their gender too: vandet, smørret, risen.
+        mapOf("vand" to Article.ET, "smør" to Article.ET, "ris" to Article.EN, "idé" to Article.EN).forEach { (da, article) ->
+            assertEquals(da, article, content.words.first { it.danish == da }.article)
+        }
+    }
+
+    @Test
     fun everyExampleHasATranslation() {
         content.grammar.flatMap { it.rules }.flatMap { it.examples }.forEach { assertTrue(it.danish, it.ukrainian.isNotBlank()) }
         content.sounds.flatMap { it.examples }.forEach { assertTrue(it.ukrainian.isNotBlank()) }

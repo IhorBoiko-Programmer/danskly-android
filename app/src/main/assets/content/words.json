@@ -9279,6 +9279,7 @@
    "da": "fuldkorn",
    "uk": "цільне зерно",
    "topic": "Продукти",
+   "article": "et",
    "level": 3,
    "rank": 0
   },
@@ -9463,6 +9464,7 @@
    "da": "uld",
    "uk": "вовна",
    "topic": "Одяг",
+   "article": "en",
    "level": 3,
    "rank": 1084
   },
@@ -9470,6 +9472,7 @@
    "da": "bomuld",
    "uk": "бавовна",
    "topic": "Одяг",
+   "article": "en",
    "level": 3,
    "rank": 1341
   },
@@ -9822,6 +9825,7 @@
    "da": "ytringsfrihed",
    "uk": "свобода слова",
    "topic": "Суспільство й держава",
+   "article": "en",
    "level": 3,
    "rank": 1439
   },
@@ -9883,6 +9887,7 @@
    "da": "databeskyttelse",
    "uk": "захист даних",
    "topic": "Техніка й інтернет",
+   "article": "en",
    "level": 3,
    "rank": 0
   },
@@ -10091,6 +10096,7 @@
    "da": "luftfugtighed",
    "uk": "вологість повітря",
    "topic": "Погода",
+   "article": "en",
    "level": 3,
    "rank": 1536
   },
@@ -10121,6 +10127,7 @@
    "da": "forurening",
    "uk": "забруднення",
    "topic": "Природа й тварини",
+   "article": "en",
    "level": 3,
    "rank": 1370
   },
@@ -10391,7 +10398,8 @@
   {
    "da": "livskvalitet",
    "uk": "якість життя",
-   "topic": "Життя й почуття",
+   "topic": "Почуття й характер",
+   "article": "en",
    "level": 3,
    "rank": 1503
   },
@@ -11470,7 +11478,7 @@
   {
    "da": "forudsætning",
    "uk": "передумова",
-   "topic": "Мова й думки",
+   "topic": "Робота й навчання",
    "article": "en",
    "level": 3,
    "rank": 1494
@@ -11485,7 +11493,7 @@
   {
    "da": "udholdenhed",
    "uk": "витривалість",
-   "topic": "Рух і дозвілля",
+   "topic": "Дозвілля й спорт",
    "article": "en",
    "level": 3,
    "rank": 1345
@@ -11514,7 +11522,7 @@
   {
    "da": "konsekvens",
    "uk": "наслідок",
-   "topic": "Справи й рішення",
+   "topic": "Робота й навчання",
    "article": "en",
    "level": 3,
    "rank": 1218
@@ -11529,7 +11537,7 @@
   {
    "da": "tilknytning",
    "uk": "прив’язаність",
-   "topic": "Життя й почуття",
+   "topic": "Почуття й характер",
    "article": "en",
    "level": 3,
    "rank": 1371
@@ -11543,7 +11551,7 @@
   {
    "da": "ensomhed",
    "uk": "самотність",
-   "topic": "Життя й почуття",
+   "topic": "Почуття й характер",
    "article": "en",
    "level": 3,
    "rank": 1148
@@ -13420,7 +13428,7 @@
   {
    "da": "idé",
    "uk": "ідея",
-   "topic": "Мова й думки",
+   "topic": "Спілкування",
    "article": "en",
    "level": 1,
    "rank": 377
