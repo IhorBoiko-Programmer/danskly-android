@@ -65,7 +65,7 @@ class ScreenshotTest : UiTest() {
         tag("oral-answer").performTextInput("Jeg ser en mand, der cykler til arbejde.")
         click("Відповісти")
     }
-    @Test fun mineNumbers() = mine("10d_numbers_answered", Route.Numbers) {
+    @Test fun mineNumbersAnswered() = mine("10d_numbers_answered", Route.Numbers) {
         tag("number-answer").performTextInput("12")
         click("Перевірити")
     }
