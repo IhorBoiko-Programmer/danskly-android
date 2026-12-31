@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.RuleScreenTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:07.359Z" hostname="ip-10-0-141-40" time="0.597">
+  <properties/>
+  <testcase name="aRulesLevelGrowsWithPracticeAndWeakRulesShowInProgress" classname="app.danskly.ui.RuleScreenTest" time="0.094"/>
+  <testcase name="practisesTheRuleWithItsOwnSentencesAndTheAis" classname="app.danskly.ui.RuleScreenTest" time="0.055"/>
+  <testcase name="aRuleOfTablesWithoutTheAiFallsBackToGaps" classname="app.danskly.ui.RuleScreenTest" time="0.098"/>
+  <testcase name="showsRuleWithExamplesAndLinks" classname="app.danskly.ui.RuleScreenTest" time="0.129"/>
+  <testcase name="whileTheAiWorksAndWhenItFails" classname="app.danskly.ui.RuleScreenTest" time="0.079"/>
+  <testcase name="aRulesPracticeHasNoNextStepBarUntilItsResults" classname="app.danskly.ui.RuleScreenTest" time="0.085"/>
+  <testcase name="withoutTheAiOnlyTheRulesOwnSentences" classname="app.danskly.ui.RuleScreenTest" time="0.054"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

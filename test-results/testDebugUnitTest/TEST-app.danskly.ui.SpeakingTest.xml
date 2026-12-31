@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.SpeakingTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:48.436Z" hostname="ip-10-0-141-40" time="0.965">
+  <properties/>
+  <testcase name="feedbackForEveryResult" classname="app.danskly.ui.SpeakingTest" time="0.027"/>
+  <testcase name="phoneWithoutSpeechRecognition" classname="app.danskly.ui.SpeakingTest" time="0.083"/>
+  <testcase name="aSecondTryAfterAMistakeDoesNotCountTwice" classname="app.danskly.ui.SpeakingTest" time="0.109"/>
+  <testcase name="tenWordsSaidRightThenAnotherRound" classname="app.danskly.ui.SpeakingTest" time="0.423"/>
+  <testcase name="opensFromExercisesAndPronunciation" classname="app.danskly.ui.SpeakingTest" time="0.209"/>
+  <testcase name="cancelledOrSilentListening" classname="app.danskly.ui.SpeakingTest" time="0.11"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

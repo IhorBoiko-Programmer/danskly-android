@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.CardsScreenTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:54.844Z" hostname="ip-10-0-141-40" time="1.689">
+  <properties/>
+  <testcase name="aCardThatIsGoneIsReplaced" classname="app.danskly.ui.CardsScreenTest" time="0.101"/>
+  <testcase name="flipGradeSpeakAndExample" classname="app.danskly.ui.CardsScreenTest" time="0.224"/>
+  <testcase name="opensDetailsAndShowsExampleErrors" classname="app.danskly.ui.CardsScreenTest" time="0.123"/>
+  <testcase name="aCardWithItsOwnExampleOffersNoOther" classname="app.danskly.ui.CardsScreenTest" time="0.096"/>
+  <testcase name="ownWordsGetALevelFromTheAi" classname="app.danskly.ui.CardsScreenTest" time="0.095"/>
+  <testcase name="theSameCardIsBackAfterItsDetailsUntilItIsAnswered" classname="app.danskly.ui.CardsScreenTest" time="0.23"/>
+  <testcase name="shuffleToggle" classname="app.danskly.ui.CardsScreenTest" time="0.136"/>
+  <testcase name="aNewCardShowsItsWordAtOnceNotItsTranslation" classname="app.danskly.ui.CardsScreenTest" time="0.114"/>
+  <testcase name="withoutAnAnswerOwnWordsStayWithoutALevel" classname="app.danskly.ui.CardsScreenTest" time="0.087"/>
+  <testcase name="aLearnedTopicSaysSoOnOpening" classname="app.danskly.ui.CardsScreenTest" time="0.084"/>
+  <testcase name="noExampleButtonWithoutServer" classname="app.danskly.ui.CardsScreenTest" time="0.086"/>
+  <testcase name="autoSpeakToggle" classname="app.danskly.ui.CardsScreenTest" time="0.164"/>
+  <testcase name="allLearnedPopsUpASmallNote" classname="app.danskly.ui.CardsScreenTest" time="0.144"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

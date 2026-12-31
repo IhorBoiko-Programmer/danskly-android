@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.text.TextToolsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:48.710Z" hostname="ip-10-0-141-40" time="0.002">
+  <properties/>
+  <testcase name="datesReadAsDayAndMonth" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="meaningsAreListedWithCommas" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="highlightsSplitMarkedParts" classname="app.danskly.core.text.TextToolsTest" time="0.001"/>
+  <testcase name="splitsSentencesButKeepsAbbreviations" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="theSentenceAWordWasMetInIsFoundAndCanBeAskedWithAGap" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="levenshteinCountsEdits" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="forSpeechCleansMarkup" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="meaningsComeApartAndApostrophesMatch" classname="app.danskly.core.text.TextToolsTest" time="0.001"/>
+  <testcase name="normalizeIgnoresCasePunctuationAndSpaces" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="daysAreCountedInWords" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <testcase name="removesSpeakerNames" classname="app.danskly.core.text.TextToolsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

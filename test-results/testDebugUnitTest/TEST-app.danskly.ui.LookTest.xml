@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.LookTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:35:51.736Z" hostname="ip-10-0-141-40" time="1.134">
+  <properties/>
+  <testcase name="theBackOfACardHasAnExample" classname="app.danskly.ui.LookTest" time="0.073"/>
+  <testcase name="hapticsCanBeTurnedOff" classname="app.danskly.ui.LookTest" time="0.092"/>
+  <testcase name="themeAndAccentAreChosenInSettings" classname="app.danskly.ui.LookTest" time="0.148"/>
+  <testcase name="aDanishHolidayGreetingWithSnow" classname="app.danskly.ui.LookTest" time="0.075"/>
+  <testcase name="homeSettingsButtonSitsBesideTheGreeting" classname="app.danskly.ui.LookTest" time="0.065"/>
+  <testcase name="theGoalRingCloses" classname="app.danskly.ui.LookTest" time="0.065"/>
+  <testcase name="readingTextSize" classname="app.danskly.ui.LookTest" time="0.17"/>
+  <testcase name="anEmptyTopicSaysWhatToDo" classname="app.danskly.ui.LookTest" time="0.056"/>
+  <testcase name="backFromATopicLandsWhereThatTopicWas" classname="app.danskly.ui.LookTest" time="0.155"/>
+  <testcase name="noGreetingOnAnOrdinaryDay" classname="app.danskly.ui.LookTest" time="0.059"/>
+  <testcase name="onlyTheHomePageHasTheSettingsGear" classname="app.danskly.ui.LookTest" time="0.171"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

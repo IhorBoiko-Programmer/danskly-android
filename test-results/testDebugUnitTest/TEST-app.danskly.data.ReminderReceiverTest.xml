@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.data.ReminderReceiverTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:50.189Z" hostname="ip-10-0-141-40" time="0.115">
+  <properties/>
+  <testcase name="staysQuietWhenTodaysGoalIsReached" classname="app.danskly.data.ReminderReceiverTest" time="0.032"/>
+  <testcase name="turnedOffMeansNoReminderAndNoAlarm" classname="app.danskly.data.ReminderReceiverTest" time="0.011"/>
+  <testcase name="showsTheReminderAndSetsTheNextOne" classname="app.danskly.data.ReminderReceiverTest" time="0.06"/>
+  <testcase name="afterARestartOnlyTheAlarmIsSetAgain" classname="app.danskly.data.ReminderReceiverTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

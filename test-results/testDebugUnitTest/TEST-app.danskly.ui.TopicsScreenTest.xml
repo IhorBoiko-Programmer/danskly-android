@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.TopicsScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:55.278Z" hostname="ip-10-0-141-40" time="0.758">
+  <properties/>
+  <testcase name="learnedTopicTurnsGreenUntilANewWordIsAdded" classname="app.danskly.ui.TopicsScreenTest" time="0.107"/>
+  <testcase name="topicsAreGroupedIntoTilesWithProgress" classname="app.danskly.ui.TopicsScreenTest" time="0.124"/>
+  <testcase name="ownTopicsAppearAboveTheGroups" classname="app.danskly.ui.TopicsScreenTest" time="0.124"/>
+  <testcase name="learnedTopTopicSaysSo" classname="app.danskly.ui.TopicsScreenTest" time="0.059"/>
+  <testcase name="topicScreenSaysWhatIsLeftBeforeTheTopicTurnsGreen" classname="app.danskly.ui.TopicsScreenTest" time="0.109"/>
+  <testcase name="listsTopicsAndOpensThem" classname="app.danskly.ui.TopicsScreenTest" time="0.233"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

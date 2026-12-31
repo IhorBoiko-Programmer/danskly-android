@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.UpdatesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:56.555Z" hostname="ip-10-0-141-40" time="1.08">
+  <properties/>
+  <testcase name="updateDownloadsInsideTheAppWithProgress" classname="app.danskly.ui.UpdatesTest" time="0.16"/>
+  <testcase name="failedDownloadOffersTheBrowser" classname="app.danskly.ui.UpdatesTest" time="0.135"/>
+  <testcase name="playBuildsLeaveUpdatesToPlay" classname="app.danskly.ui.UpdatesTest" time="0.11"/>
+  <testcase name="noBannerWhenUpToDateOrInstalledFromPlay" classname="app.danskly.ui.UpdatesTest" time="0.142"/>
+  <testcase name="contentIsDownloadedOnStart" classname="app.danskly.ui.UpdatesTest" time="0.155"/>
+  <testcase name="settingsShowVersions" classname="app.danskly.ui.UpdatesTest" time="0.187"/>
+  <testcase name="newerAppIsOfferedOnHome" classname="app.danskly.ui.UpdatesTest" time="0.124"/>
+  <testcase name="settingsShowBundledContent" classname="app.danskly.ui.UpdatesTest" time="0.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

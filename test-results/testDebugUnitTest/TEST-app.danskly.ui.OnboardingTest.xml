@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.OnboardingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:35:56.762Z" hostname="ip-10-0-141-40" time="0.234">
+  <properties/>
+  <testcase name="shownOnlyOnce" classname="app.danskly.ui.OnboardingTest" time="0.059"/>
+  <testcase name="firstStartAsksForGoalThenLevel" classname="app.danskly.ui.OnboardingTest" time="0.071"/>
+  <testcase name="theLevelTestFindsTheLevel" classname="app.danskly.ui.OnboardingTest" time="0.102"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.content.ContentUpdateTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:40.676Z" hostname="ip-10-0-141-40" time="0.535">
+  <properties/>
+  <testcase name="newAppIsOfferedOnlyWhenNewerAndAllowed" classname="app.danskly.core.content.ContentUpdateTest" time="0.258"/>
+  <testcase name="brokenDownloadsNeverReplaceContent" classname="app.danskly.core.content.ContentUpdateTest" time="0.069"/>
+  <testcase name="newerFormatWaitsForANewerApp" classname="app.danskly.core.content.ContentUpdateTest" time="0.013"/>
+  <testcase name="manifestWithoutVersionIsRejected" classname="app.danskly.core.content.ContentUpdateTest" time="0.013"/>
+  <testcase name="startsWithCachedContentOnlyWhenItIsValid" classname="app.danskly.core.content.ContentUpdateTest" time="0.068"/>
+  <testcase name="sameVersionIsNotDownloadedAgain" classname="app.danskly.core.content.ContentUpdateTest" time="0.013"/>
+  <testcase name="manifestParsing" classname="app.danskly.core.content.ContentUpdateTest" time="0.014"/>
+  <testcase name="offlineCheckerFindsNothing" classname="app.danskly.core.content.ContentUpdateTest" time="0.015"/>
+  <testcase name="downloadsValidatesAndCachesNewContent" classname="app.danskly.core.content.ContentUpdateTest" time="0.069"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

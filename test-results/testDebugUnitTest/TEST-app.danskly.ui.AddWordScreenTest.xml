@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.AddWordScreenTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:50.321Z" hostname="ip-10-0-141-40" time="3.179">
+  <properties/>
+  <testcase name="returnsToTheTopicItCameFrom" classname="app.danskly.ui.AddWordScreenTest" time="1.05"/>
+  <testcase name="validatesAndDetectsDuplicates" classname="app.danskly.ui.AddWordScreenTest" time="0.415"/>
+  <testcase name="replacingTextKeepsKindWhenNotDetectable" classname="app.danskly.ui.AddWordScreenTest" time="0.317"/>
+  <testcase name="addsANounWithDetectedArticleAndDanishLetters" classname="app.danskly.ui.AddWordScreenTest" time="0.363"/>
+  <testcase name="verbWithDanishLettersInTopicFromPicker" classname="app.danskly.ui.AddWordScreenTest" time="0.513"/>
+  <testcase name="aPickedTopicWinsOverTheSuggestion" classname="app.danskly.ui.AddWordScreenTest" time="0.249"/>
+  <testcase name="suggestsTheTopicAWordFitsUntilOneIsPicked" classname="app.danskly.ui.AddWordScreenTest" time="0.265"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

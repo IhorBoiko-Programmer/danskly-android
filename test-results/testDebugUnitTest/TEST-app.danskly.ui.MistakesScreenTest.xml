@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.MistakesScreenTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:35:52.875Z" hostname="ip-10-0-141-40" time="0.643">
+  <properties/>
+  <testcase name="todaysMistakesAndASingleOne" classname="app.danskly.ui.MistakesScreenTest" time="0.09"/>
+  <testcase name="allMistakesAtOnceAndBackToWhereTheReviewWasLeft" classname="app.danskly.ui.MistakesScreenTest" time="0.12"/>
+  <testcase name="todayShowsMistakesThatAreDue" classname="app.danskly.ui.MistakesScreenTest" time="0.074"/>
+  <testcase name="aWrongAnswerInATopicTestIsKept" classname="app.danskly.ui.MistakesScreenTest" time="0.066"/>
+  <testcase name="emptyAtFirst" classname="app.danskly.ui.MistakesScreenTest" time="0.053"/>
+  <testcase name="allOfThemNowIsOneReviewToo" classname="app.danskly.ui.MistakesScreenTest" time="0.062"/>
+  <testcase name="aWrongAnswerInAnExerciseIsKept" classname="app.danskly.ui.MistakesScreenTest" time="0.058"/>
+  <testcase name="keptMistakesComeBackAndMoveOn" classname="app.danskly.ui.MistakesScreenTest" time="0.117"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

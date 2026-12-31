@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.WordDetailsScreenTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:57.640Z" hostname="ip-10-0-141-40" time="0.625">
+  <properties/>
+  <testcase name="withoutServerExplainsWhereExamplesComeFrom" classname="app.danskly.ui.WordDetailsScreenTest" time="0.051"/>
+  <testcase name="customWordsCanBeDeleted" classname="app.danskly.ui.WordDetailsScreenTest" time="0.088"/>
+  <testcase name="aiFormsAreUsedWhenNoTableExists" classname="app.danskly.ui.WordDetailsScreenTest" time="0.046"/>
+  <testcase name="verbShowsAllTensesAiDetailsAndGrammarExamples" classname="app.danskly.ui.WordDetailsScreenTest" time="0.048"/>
+  <testcase name="aPhraseHasNoGrammarExamplesForItsFirstWord" classname="app.danskly.ui.WordDetailsScreenTest" time="0.042"/>
+  <testcase name="bundledEntryIsShownWithoutAskingTheAi" classname="app.danskly.ui.WordDetailsScreenTest" time="0.044"/>
+  <testcase name="builtInWordsCanBeDeletedToo" classname="app.danskly.ui.WordDetailsScreenTest" time="0.1"/>
+  <testcase name="loadingStateIsShownWhileWaiting" classname="app.danskly.ui.WordDetailsScreenTest" time="0.046"/>
+  <testcase name="nounAndAdjectiveTables" classname="app.danskly.ui.WordDetailsScreenTest" time="0.058"/>
+  <testcase name="errorsAndRetry" classname="app.danskly.ui.WordDetailsScreenTest" time="0.06"/>
+  <testcase name="missingWordShowsNothing" classname="app.danskly.ui.WordDetailsScreenTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

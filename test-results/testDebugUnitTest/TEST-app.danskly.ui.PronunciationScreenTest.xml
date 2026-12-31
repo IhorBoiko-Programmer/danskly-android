@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.PronunciationScreenTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:35:59.057Z" hostname="ip-10-0-141-40" time="0.193">
+  <properties/>
+  <testcase name="explainsWhenSpeechIsUnavailable" classname="app.danskly.ui.PronunciationScreenTest" time="0.062"/>
+  <testcase name="explainsMissingVoiceOrSpeech" classname="app.danskly.ui.PronunciationScreenTest" time="0.067"/>
+  <testcase name="lettersAndSoundsSpeak" classname="app.danskly.ui.PronunciationScreenTest" time="0.063"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

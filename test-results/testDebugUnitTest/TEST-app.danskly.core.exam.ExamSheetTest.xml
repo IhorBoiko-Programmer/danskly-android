@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.exam.ExamSheetTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:41.239Z" hostname="ip-10-0-141-40" time="0.07">
+  <properties/>
+  <testcase name="clockWordsAndTimes" classname="app.danskly.core.exam.ExamSheetTest" time="0.004"/>
+  <testcase name="bothExamsAreThere" classname="app.danskly.core.exam.ExamSheetTest" time="0.002"/>
+  <testcase name="pd3HasTheShapeOfTheRealOne" classname="app.danskly.core.exam.ExamSheetTest" time="0.0"/>
+  <testcase name="pd2HasTheShapeOfTheRealOne" classname="app.danskly.core.exam.ExamSheetTest" time="0.0"/>
+  <testcase name="aBrokenExamFileIsAnError" classname="app.danskly.core.exam.ExamSheetTest" time="0.061"/>
+  <testcase name="theSheetCountsRightAnswers" classname="app.danskly.core.exam.ExamSheetTest" time="0.001"/>
+  <testcase name="gradingQuotesTheTaskAndTheText" classname="app.danskly.core.exam.ExamSheetTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

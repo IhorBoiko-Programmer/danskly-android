@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.SettingsScreenTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:44.278Z" hostname="ip-10-0-141-40" time="3.699">
+  <properties/>
+  <testcase name="deletedWordsCanBeBroughtBack" classname="app.danskly.ui.SettingsScreenTest" time="0.554"/>
+  <testcase name="withoutNotificationPermissionTheLearnerIsTold" classname="app.danskly.ui.SettingsScreenTest" time="0.347"/>
+  <testcase name="cancellingTheFilePickerChangesNothing" classname="app.danskly.ui.SettingsScreenTest" time="0.258"/>
+  <testcase name="dailyReminderAsksForNotificationsThenSetsTheTime" classname="app.danskly.ui.SettingsScreenTest" time="0.536"/>
+  <testcase name="progressIsSavedToAFile" classname="app.danskly.ui.SettingsScreenTest" time="0.195"/>
+  <testcase name="voiceRowOpensAListOfVoices" classname="app.danskly.ui.SettingsScreenTest" time="0.225"/>
+  <testcase name="brokenFilesAreReported" classname="app.danskly.ui.SettingsScreenTest" time="0.142"/>
+  <testcase name="theNumberOfNewWordsADayIsChosenHere" classname="app.danskly.ui.SettingsScreenTest" time="0.148"/>
+  <testcase name="withPermissionAlreadyGrantedNothingIsAsked" classname="app.danskly.ui.SettingsScreenTest" time="0.151"/>
+  <testcase name="saysTheProgressIsBackedUpByItself" classname="app.danskly.ui.SettingsScreenTest" time="0.107"/>
+  <testcase name="noVoicesExplainsHowToInstall" classname="app.danskly.ui.SettingsScreenTest" time="0.139"/>
+  <testcase name="aFileThatIsNotABackupChangesNothing" classname="app.danskly.ui.SettingsScreenTest" time="0.241"/>
+  <testcase name="speedPresetsSlidersAndTest" classname="app.danskly.ui.SettingsScreenTest" time="0.277"/>
+  <testcase name="progressIsRestoredFromAFile" classname="app.danskly.ui.SettingsScreenTest" time="0.145"/>
+  <testcase name="learningOptionsAndResetWithConfirmation" classname="app.danskly.ui.SettingsScreenTest" time="0.226"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

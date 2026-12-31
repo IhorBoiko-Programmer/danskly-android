@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.RecallCardTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:03.847Z" hostname="ip-10-0-141-40" time="0.717">
+  <properties/>
+  <testcase name="aWordsPageShowsItsLevelsAndWhenTheNextCanCome" classname="app.danskly.ui.RecallCardTest" time="0.073"/>
+  <testcase name="theWordCanBeSaidOrTypedWithDanishLettersAndAForgottenArticleIsForgiven" classname="app.danskly.ui.RecallCardTest" time="0.115"/>
+  <testcase name="aLevelCountedTodayAfterAWaitSaysTheDateOfTheNext" classname="app.danskly.ui.RecallCardTest" time="0.048"/>
+  <testcase name="cardsCanAskTheOtherWayFromDanish" classname="app.danskly.ui.RecallCardTest" time="0.141"/>
+  <testcase name="aWordFromATextIsAskedInItsSentence" classname="app.danskly.ui.RecallCardTest" time="0.073"/>
+  <testcase name="aCardAsksForTheWordAndRightAnswersSayHowEasily" classname="app.danskly.ui.RecallCardTest" time="0.108"/>
+  <testcase name="whenAWordComesBackIsSaidInWords" classname="app.danskly.ui.RecallCardTest" time="0.019"/>
+  <testcase name="theDailyReviewAsksTheChosenWayToo" classname="app.danskly.ui.RecallCardTest" time="0.051"/>
+  <testcase name="cardsCanBeTurnedOverInstead" classname="app.danskly.ui.RecallCardTest" time="0.084"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

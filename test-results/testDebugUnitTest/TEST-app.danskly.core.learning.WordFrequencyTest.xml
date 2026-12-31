@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.core.learning.WordFrequencyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:48.352Z" hostname="ip-10-0-141-40" time="0.004">
+  <properties/>
+  <testcase name="wordsGoByTopicFrequencyPd3OrLevel" classname="app.danskly.core.learning.WordFrequencyTest" time="0.003"/>
+  <testcase name="theContentHasRanksForSingleWordsOnly" classname="app.danskly.core.learning.WordFrequencyTest" time="0.001"/>
+  <testcase name="theMostUsedWordsAreTagged" classname="app.danskly.core.learning.WordFrequencyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

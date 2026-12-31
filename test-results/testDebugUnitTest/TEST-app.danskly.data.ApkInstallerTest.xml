@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.data.ApkInstallerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:49.012Z" hostname="ip-10-0-141-40" time="0.238">
+  <properties/>
+  <testcase name="downloadsTheUpdateAndOpensTheSystemInstaller" classname="app.danskly.data.ApkInstallerTest" time="0.192"/>
+  <testcase name="failedDownloadThrows" classname="app.danskly.data.ApkInstallerTest" time="0.019"/>
+  <testcase name="firstTimeAsksToAllowInstallsFromDanskly" classname="app.danskly.data.ApkInstallerTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

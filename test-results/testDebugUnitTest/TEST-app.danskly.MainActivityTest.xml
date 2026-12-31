@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.MainActivityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:34:28.515Z" hostname="ip-10-0-141-40" time="11.874">
+  <properties/>
+  <testcase name="launchesTheAppAndHandlesSystemBack" classname="app.danskly.MainActivityTest" time="8.189"/>
+  <testcase name="leavingTheAppInDecemberPutsTheHatOnTheIcon" classname="app.danskly.MainActivityTest" time="0.113"/>
+  <testcase name="theRemindersButtonOpensTodaysSession" classname="app.danskly.MainActivityTest" time="0.169"/>
+  <testcase name="theButtonWaitsUntilTheAppIsSetUp" classname="app.danskly.MainActivityTest" time="0.117"/>
+  <testcase name="applicationCreatesItsGraphOnFirstUse" classname="app.danskly.MainActivityTest" time="0.378"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

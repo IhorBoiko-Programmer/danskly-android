@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.ExerciseSessionScreenTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:35:27.241Z" hostname="ip-10-0-141-40" time="2.128">
+  <properties/>
+  <testcase name="tilesExercise" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.115"/>
+  <testcase name="typingCorrectAnswerGradesTheWord" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.111"/>
+  <testcase name="typingAndEnter" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.093"/>
+  <testcase name="mixSessionRuns" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.062"/>
+  <testcase name="gapSessionToResultsAndAgain" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.271"/>
+  <testcase name="theSessionsNextStepWaitsForTheResults" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.248"/>
+  <testcase name="dictationSpeaksAndHidesTheWord" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.092"/>
+  <testcase name="goodButNotGreatResult" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.535"/>
+  <testcase name="forgivenMistakeShowsANote" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.11"/>
+  <testcase name="perfectSessionListsNoMistakes" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.238"/>
+  <testcase name="poorResultAndBackToList" classname="app.danskly.ui.ExerciseSessionScreenTest" time="0.246"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

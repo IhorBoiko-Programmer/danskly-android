@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.OralExamScreenTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:35:57Z" hostname="ip-10-0-141-40" time="1.069">
+  <properties/>
+  <testcase name="withoutARecognizerOrAServer" classname="app.danskly.ui.OralExamScreenTest" time="0.061"/>
+  <testcase name="theMicListensUntilThePhoneAnswers" classname="app.danskly.ui.OralExamScreenTest" time="0.076"/>
+  <testcase name="pd2ShowsOnePicture" classname="app.danskly.ui.OralExamScreenTest" time="0.069"/>
+  <testcase name="aPhoneWithoutSpeechRecognition" classname="app.danskly.ui.OralExamScreenTest" time="0.053"/>
+  <testcase name="theExaminerThinksWithDots" classname="app.danskly.ui.OralExamScreenTest" time="0.069"/>
+  <testcase name="pd2HasPersonalTopicsOnePictureAndAPairTalk" classname="app.danskly.ui.OralExamScreenTest" time="0.064"/>
+  <testcase name="aPairTalkWithTheAiAsTheOtherCandidate" classname="app.danskly.ui.OralExamScreenTest" time="0.114"/>
+  <testcase name="theFeedbackIsAwaitedWithAThinkingNote" classname="app.danskly.ui.OralExamScreenTest" time="0.17"/>
+  <testcase name="theExamIsUnderExercisesNotOnTheHomeScreen" classname="app.danskly.ui.OralExamScreenTest" time="0.08"/>
+  <testcase name="aPictureTalkShowsBothPictures" classname="app.danskly.ui.OralExamScreenTest" time="0.112"/>
+  <testcase name="aPresentationWithFollowUpQuestionsEndsWithFeedback" classname="app.danskly.ui.OralExamScreenTest" time="0.097"/>
+  <testcase name="aiErrorsCanBeRetriedForQuestionsAndForTheFeedback" classname="app.danskly.ui.OralExamScreenTest" time="0.1"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

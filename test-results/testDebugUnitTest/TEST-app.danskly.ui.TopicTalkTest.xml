@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.danskly.ui.TopicTalkTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:36:54.205Z" hostname="ip-10-0-141-40" time="1.07">
+  <properties/>
+  <testcase name="thePicturesAreAnExerciseOfTheirOwn" classname="app.danskly.ui.TopicTalkTest" time="0.159"/>
+  <testcase name="aSpokenAnswerIsCheckedByTheAi" classname="app.danskly.ui.TopicTalkTest" time="0.125"/>
+  <testcase name="thePicturesAreDescribedAndCheckedByTheAi" classname="app.danskly.ui.TopicTalkTest" time="0.096"/>
+  <testcase name="checkingShowsThatTheAiIsThinkingAndItsErrors" classname="app.danskly.ui.TopicTalkTest" time="0.097"/>
+  <testcase name="theAiExaminerTalksAboutThePicturesThenTheQuestions" classname="app.danskly.ui.TopicTalkTest" time="0.17"/>
+  <testcase name="withoutSpeechRecognitionTheLearnerTypes" classname="app.danskly.ui.TopicTalkTest" time="0.066"/>
+  <testcase name="everyQuestionHasASampleAnswer" classname="app.danskly.ui.TopicTalkTest" time="0.056"/>
+  <testcase name="wordsAlreadyLearnedNeedNoButton" classname="app.danskly.ui.TopicTalkTest" time="0.083"/>
+  <testcase name="withoutAnAiServerTheTalkExplainsWhatToSetUp" classname="app.danskly.ui.TopicTalkTest" time="0.084"/>
+  <testcase name="eachKeyWordGoesIntoItsOwnTopic" classname="app.danskly.ui.TopicTalkTest" time="0.129"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
