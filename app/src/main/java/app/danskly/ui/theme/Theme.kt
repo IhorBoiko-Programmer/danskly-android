@@ -82,10 +82,20 @@ object TileColors {
 fun DansklyTheme(dark: Boolean = isSystemInDarkTheme(), accent: AccentColor = AccentColor.RED, content: @Composable () -> Unit) {
     val base = if (dark) DarkPalette else LightPalette
     val palette = base.copy(accent = Color(if (dark) accent.dark else accent.light), fill = Color(if (dark) accent.darkFill else accent.light))
+    // Dialogs and menus sit on a plain card colour instead of Material's default lilac tint.
+    val card = if (dark) Color(0xFF1B1C27) else Color.White
     val scheme = if (dark) {
-        darkColorScheme(primary = palette.accent, background = palette.background, surface = palette.background, onSurface = palette.ink, onBackground = palette.ink)
+        darkColorScheme(
+            primary = palette.accent, background = palette.background, surface = palette.background, onSurface = palette.ink, onBackground = palette.ink,
+            onSurfaceVariant = palette.muted, surfaceContainerLowest = card, surfaceContainerLow = card, surfaceContainer = card,
+            surfaceContainerHigh = card, surfaceContainerHighest = card, surfaceTint = Color.Transparent,
+        )
     } else {
-        lightColorScheme(primary = palette.accent, background = palette.background, surface = palette.background, onSurface = palette.ink, onBackground = palette.ink)
+        lightColorScheme(
+            primary = palette.accent, background = palette.background, surface = palette.background, onSurface = palette.ink, onBackground = palette.ink,
+            onSurfaceVariant = palette.muted, surfaceContainerLowest = card, surfaceContainerLow = card, surfaceContainer = card,
+            surfaceContainerHigh = card, surfaceContainerHighest = card, surfaceTint = Color.Transparent,
+        )
     }
     MaterialTheme(colorScheme = scheme) {
         CompositionLocalProvider(LocalPalette provides palette, content = content)

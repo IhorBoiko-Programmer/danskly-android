@@ -286,7 +286,7 @@ fun ListRow(
             Switch(
                 checked = switch,
                 onCheckedChange = null,
-                colors = SwitchDefaults.colors(checkedTrackColor = p.accent, checkedThumbColor = Color.White, uncheckedTrackColor = p.glass, uncheckedBorderColor = p.line),
+                colors = SwitchDefaults.colors(checkedTrackColor = p.fill, checkedThumbColor = Color.White, uncheckedTrackColor = p.glass, uncheckedBorderColor = p.line),
             )
         } else {
             Text(trailing, color = p.muted, fontSize = 22.sp)
