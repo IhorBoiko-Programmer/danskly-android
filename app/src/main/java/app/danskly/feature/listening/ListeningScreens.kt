@@ -182,7 +182,7 @@ fun ShadowScreen(graph: AppGraph) {
         }
         if (listening) {
             Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ListeningMic(LocalPalette.current.accent)
+                ListeningMic(LocalPalette.current.fill)
                 Text("Слухаю… повторюй данською", color = p.muted, fontSize = 14.sp)
             }
         } else {

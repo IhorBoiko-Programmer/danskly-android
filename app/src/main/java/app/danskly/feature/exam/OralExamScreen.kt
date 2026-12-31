@@ -291,7 +291,7 @@ private fun Answer(
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
         if (listening) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                ListeningMic(p.accent)
+                ListeningMic(p.fill)
                 Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
             }
         }

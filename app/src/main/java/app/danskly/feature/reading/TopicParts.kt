@@ -288,7 +288,7 @@ private fun AnswerCheck(graph: AppGraph, i: String, question: String) {
         } else {
             if (listening) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    ListeningMic(LocalPalette.current.accent)
+                    ListeningMic(LocalPalette.current.fill)
                     Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
                 }
             }
