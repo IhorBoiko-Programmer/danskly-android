@@ -39,7 +39,6 @@ import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 
 /**
  * «Числа на слух»: the app says a number, price, time, date, phone number or year in Danish and the
@@ -59,7 +58,6 @@ fun NumbersScreen(graph: AppGraph) {
     var verdict by remember { mutableStateOf<Boolean?>(null) }
     var done by remember { mutableIntStateOf(0) }
     var right by remember { mutableIntStateOf(0) }
-    val colors = TileColors.exercises
 
     fun newRound(k: NumberKind?) {
         kind = k
@@ -98,7 +96,7 @@ fun NumbersScreen(graph: AppGraph) {
             }
             PrimaryButton("Ще раз", Modifier.fillMaxWidth().padding(top = 12.dp)) { newRound(kind) }
         } else {
-            ProgressLine(done / ROUND.toFloat(), colors.first, colors.second, Modifier.padding(top = 6.dp))
+            ProgressLine(done / ROUND.toFloat(), p.accent, p.accent.copy(alpha = 0.6f), Modifier.padding(top = 6.dp))
             Text("${if (v == null) done + 1 else done} з $ROUND · ${item.kind.title}", color = p.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
             Glass(Modifier.fillMaxWidth().padding(top = 10.dp), padding = 16.dp) {
                 SpeakPair(item.spoken, big = true)

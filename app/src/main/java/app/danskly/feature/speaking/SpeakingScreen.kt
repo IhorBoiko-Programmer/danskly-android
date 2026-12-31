@@ -41,7 +41,6 @@ import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 
 /**
  * "Говоримо вголос": the learner listens to a word or phrase, says it, and the phone's speech
@@ -91,7 +90,7 @@ fun SpeakingScreen(graph: AppGraph) {
         }
         if (listening) {
             Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ListeningMic(TileColors.pronunciation.first)
+                ListeningMic(LocalPalette.current.accent)
                 Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
             }
         } else {

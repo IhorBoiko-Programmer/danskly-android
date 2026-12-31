@@ -289,7 +289,7 @@ private fun WeekChart(week: List<Pair<LocalDate, Int>>, goalDays: Set<String>) {
                             .fillMaxWidth()
                             .height((BAR_HEIGHT * actions / top * grow.value).coerceAtLeast(MIN_BAR.toFloat()).dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(if (day.toString() in goalDays) p.ok else TileColors.stats.second.copy(alpha = 0.5f)),
+                            .background(if (day.toString() in goalDays) p.ok else p.accent.copy(alpha = 0.45f)),
                     )
                 }
                 Text(DAYS[day.dayOfWeek.value - 1], color = p.ink, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))

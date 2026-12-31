@@ -193,7 +193,7 @@ fun TutorScreen(graph: AppGraph) {
                     .widthIn(max = 300.dp)
                     .clip(shape)
                     .background(if (mine) p.fill else p.glass)
-                    .border(1.dp, if (mine) p.accent else p.line, shape)
+                    .border(1.dp, if (mine) p.fill else p.line, shape)
                     .padding(horizontal = 14.dp, vertical = 10.dp)
                     .testTag("message:$i")
                 if (m.content.isEmpty()) {

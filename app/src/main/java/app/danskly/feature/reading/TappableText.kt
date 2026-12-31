@@ -48,7 +48,6 @@ import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakButton
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.launch
 
 /** Which word of the text the learner tapped: the line it is on, its place in the line and the bare word. */
@@ -87,7 +86,7 @@ private fun PieceText(piece: TextPiece, selected: Boolean, scale: Float, modifie
         piece.text,
         modifier
             .clip(RoundedCornerShape(5.dp))
-            .background(if (selected) TileColors.reading.first.copy(alpha = 0.28f) else Color.Transparent)
+            .background(if (selected) p.accent.copy(alpha = 0.28f) else Color.Transparent)
             .then(tappable)
             .padding(horizontal = 1.dp),
         color = p.ink,
@@ -117,7 +116,7 @@ fun WordCard(graph: AppGraph, tapped: Tap, context: String, onClose: () -> Unit)
             .fillMaxWidth()
             .padding(vertical = 8.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(TileColors.reading.first.copy(alpha = 0.12f))
+            .background(p.accent.copy(alpha = 0.12f))
             .padding(14.dp)
             .testTag("word-card"),
     ) {

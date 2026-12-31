@@ -71,7 +71,6 @@ import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.components.Thinking
 import app.danskly.ui.theme.LocalPalette
-import app.danskly.ui.theme.TileColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -83,7 +82,7 @@ fun MockExamScreen(graph: AppGraph, level: ExamLevel, part: Int) {
     if (part < exam.reading.size) ExamReadingScreen(graph, level, part, exam.reading[part]) else ExamWritingScreen(graph, level, exam.writing)
 }
 
-private val examColor: Color get() = TileColors.exam.first
+private val examColor: Color @Composable get() = LocalPalette.current.accent
 
 /** Counts down once a second while [running]; calls [onTimeUp] at zero. */
 @Composable

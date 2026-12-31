@@ -6,6 +6,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -136,8 +138,6 @@ internal fun OralConversation(
     var error by remember { mutableStateOf<String?>(null) }
     var feedback by remember { mutableStateOf<String?>(null) }
     var feedbackDone by remember { mutableStateOf(false) }
-    val color = TileColors.exam.first
-
     // What the phone heard is added to the answer, so a long presentation can be said in several goes.
     val listen = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         listening = false
@@ -199,7 +199,7 @@ internal fun OralConversation(
                 }
             }
             exam.isOver -> FeedbackCard(graph, feedback, feedbackDone)
-            else -> Answer(draft, listening, note, color, onDraft = { draft = it }, onSpeak = {
+            else -> Answer(draft, listening, note, onDraft = { draft = it }, onSpeak = {
                 note = null
                 listening = true
                 try {
@@ -261,16 +261,18 @@ internal fun Pictures(talk: PictureTalk, danish: Boolean, peek: Boolean = false)
 @Composable
 private fun Bubble(examiner: Boolean, text: String?, modifier: Modifier, thinking: String = "") {
     val p = LocalPalette.current
-    val shape = RoundedCornerShape(18.dp)
+    // The same bubbles as the tutor's: the examiner on glass, mine in the accent colour.
+    val shape = if (examiner) RoundedCornerShape(18.dp, 18.dp, 18.dp, 4.dp) else RoundedCornerShape(18.dp, 18.dp, 4.dp, 18.dp)
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = if (examiner) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier
                 .widthIn(max = 300.dp)
                 .clip(shape)
-                .background(if (examiner) TileColors.exam.first.copy(alpha = 0.14f) else p.accent.copy(alpha = 0.16f))
+                .background(if (examiner) p.glass else p.fill)
+                .border(1.dp, if (examiner) p.line else p.fill, shape)
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
-            if (text == null) TypingDots(thinking) else Text(text, color = p.ink, fontSize = 16.sp, lineHeight = 22.sp)
+            if (text == null) TypingDots(thinking) else Text(text, color = if (examiner) p.ink else Color.White, fontSize = 16.sp, lineHeight = 22.sp)
         }
         if (examiner && text != null) Box(Modifier.padding(start = 6.dp)) { SpeakButton(text) }
     }
@@ -281,7 +283,6 @@ private fun Answer(
     draft: String,
     listening: Boolean,
     note: String?,
-    color: androidx.compose.ui.graphics.Color,
     onDraft: (String) -> Unit,
     onSpeak: () -> Unit,
     onSend: () -> Unit,
@@ -290,7 +291,7 @@ private fun Answer(
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
         if (listening) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                ListeningMic(color)
+                ListeningMic(p.accent)
                 Text("Слухаю… говори данською", color = p.muted, fontSize = 14.sp)
             }
         }
