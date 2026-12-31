@@ -728,9 +728,9 @@ private fun LettersBoard(game: LettersState, seconds: Int, onTap: (Int) -> Unit,
         }
     }
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        SecondaryButton("⌫", Modifier.weight(1f).testTag("letters-back"), enabled = game.typed.isNotEmpty(), onClick = onBack)
-        SecondaryButton("Підказка", Modifier.weight(2f).testTag("letters-help"), onClick = onHint)
-        SecondaryButton("Пропустити", Modifier.weight(1.4f).testTag("letters-skip"), onClick = onSkip)
+        SecondaryButton("⌫", Modifier.weight(0.8f).testTag("letters-back"), enabled = game.typed.isNotEmpty(), onClick = onBack)
+        SecondaryButton("Підказка", Modifier.weight(1.5f).testTag("letters-help"), onClick = onHint)
+        SecondaryButton("Пропустити", Modifier.weight(1.9f).testTag("letters-skip"), onClick = onSkip)
     }
 }
 
