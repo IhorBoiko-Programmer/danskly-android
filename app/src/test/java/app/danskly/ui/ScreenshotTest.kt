@@ -60,6 +60,19 @@ class ScreenshotTest : UiTest() {
         compose.onNodeWithTag("tile:Ігри").performScrollTo()
     }
     @Test fun mineFreshStats() = mine("24c_stats_fresh", Route.Stats)
+    @Test fun mineOral() = mine("10g_oral_pictures", Route.Oral(app.danskly.core.exam.ExamLevel.PD3)) {
+        click(graph.repository.content.pictureTalks.first().title)
+        tag("oral-answer").performTextInput("Jeg ser en mand, der cykler til arbejde.")
+        click("Відповісти")
+    }
+    @Test fun mineNumbers() = mine("10d_numbers_answered", Route.Numbers) {
+        tag("number-answer").performTextInput("12")
+        click("Перевірити")
+    }
+    @Test fun mineSpeakingListening() = mine("19e_speaking_listening", Route.Speaking) {
+        activityResults.hold = true
+        click("Сказати")
+    }
     @Test fun homeTilesLight() = shoot("01c_home_tiles", Route.Home) {
         graph.repository.updateSettings { it.copy(tipsSeen = true) }
         compose.waitForIdle()

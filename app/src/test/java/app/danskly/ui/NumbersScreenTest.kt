@@ -45,7 +45,7 @@ class NumbersScreenTest : UiTest() {
                 assertTrue(exists("✗ Правильно: $n"))
                 assertTrue(exists(DanishNumbers.words(n)))
             }
-            click(if (i == 9) "Подивитися результат" else "Далі")
+            click(if (i == 9) "Результат" else "Далі")
         }
         assertTrue(exists("Результат: 8 з 10"))
         assertTrue(exists("Числа на слух уже добре виходять."))
@@ -63,7 +63,7 @@ class NumbersScreenTest : UiTest() {
         repeat(10) { i ->
             tag("number-answer").performTextInput("1")
             click("Перевірити")
-            click(if (i == 9) "Подивитися результат" else "Далі")
+            click(if (i == 9) "Результат" else "Далі")
         }
         assertTrue(exists("Результат: 0 з 10"))
         assertTrue(exists("Тренуйся ще", substring = true))
@@ -90,7 +90,7 @@ class NumbersScreenTest : UiTest() {
         repeat(10) { i ->
             tag("number-answer").performTextInput("${heardNumber()}")
             click("Перевірити")
-            click(if (i == 9) "Подивитися результат" else "Далі")
+            click(if (i == 9) "Результат" else "Далі")
         }
         assertTrue(exists("Результат: 10 з 10"))
     }

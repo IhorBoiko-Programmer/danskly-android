@@ -118,7 +118,7 @@ fun HearScreen(graph: AppGraph) {
                 }
             }
             val last = index + 1 == rounds.size
-            SecondaryButton(if (last) "Підсумок ›" else "Далі ›", Modifier.fillMaxWidth().padding(top = 12.dp)) {
+            PrimaryButton(if (last) "Результат" else "Далі", Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 picked = null
                 index++
             }
@@ -201,7 +201,7 @@ fun ShadowScreen(graph: AppGraph) {
         note?.let { Note(it, Modifier.padding(top = 10.dp)) }
         check?.let { c ->
             Note(shadowFeedback(c), Modifier.padding(top = 10.dp).testTag("shadow-result"))
-            SecondaryButton(if (index + 1 < sentences.size) "Далі ›" else "Підсумок ›", Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            PrimaryButton(if (index + 1 < sentences.size) "Далі" else "Результат", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 index++
                 check = null
             }

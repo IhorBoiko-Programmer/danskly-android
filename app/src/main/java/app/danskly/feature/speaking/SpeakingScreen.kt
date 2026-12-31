@@ -37,7 +37,6 @@ import app.danskly.ui.components.ListeningMic
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
-import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -108,7 +107,7 @@ fun SpeakingScreen(graph: AppGraph) {
         note?.let { Note(it, Modifier.padding(top = 10.dp)) }
         check?.let { c ->
             Note(feedback(c), Modifier.padding(top = 10.dp).testTag("speaking-result"))
-            SecondaryButton(if (index + 1 < words.size) "Далі ›" else "Підсумок ›", Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            PrimaryButton(if (index + 1 < words.size) "Далі" else "Результат", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 index++
                 check = null
             }

@@ -86,7 +86,7 @@ class CitizenScreenTest : UiTest() {
                 assertTrue(exists("✗ Правильно: ${q.options[q.answer].danish} — ${q.options[q.answer].ukrainian}.", substring = true))
             }
             assertTrue(has("citizen-why"))
-            click(if (i < CitizenExam.PRACTICE - 1) "Далі ›" else "Підсумок ›")
+            click(if (i < CitizenExam.PRACTICE - 1) "Далі" else "Результат")
         }
         assertTrue(exists("8 з 10"))
         assertTrue(exists("Чудово, цю тему ти знаєш!"))
@@ -94,7 +94,7 @@ class CitizenScreenTest : UiTest() {
         repeat(CitizenExam.PRACTICE) { i ->
             val q = shown("culture")
             clickTag("option:${q.options[(q.answer + 1) % q.options.size].danish}")
-            click(if (i < CitizenExam.PRACTICE - 1) "Далі ›" else "Підсумок ›")
+            click(if (i < CitizenExam.PRACTICE - 1) "Далі" else "Результат")
         }
         assertTrue(exists("0 з 10"))
         assertTrue(exists("Повтори пояснення й спробуй ще раз."))

@@ -57,7 +57,7 @@ class ListeningScreenTest : UiTest() {
             clickTag("option:$pick")
             assertTrue(has("hear-words"))
             assertTrue(exists(" — ${group.first().ukrainian}"))
-            click(if (i < 9) "Далі ›" else "Підсумок ›")
+            click(if (i < 9) "Далі" else "Результат")
         }
         assertTrue(exists("8 з 10"))
         assertTrue(exists("Добрий результат, ці звуки ти вже розрізняєш."))
@@ -73,7 +73,7 @@ class ListeningScreenTest : UiTest() {
             val said = speaker.last!!
             val other = listening.pairs.first { g -> g.any { it.danish == said } }.first { it.danish != said }.danish
             clickTag("option:$other")
-            click(if (i < 9) "Далі ›" else "Підсумок ›")
+            click(if (i < 9) "Далі" else "Результат")
         }
         assertTrue(exists("0 з 10"))
         assertTrue(exists("Слухай повільно", substring = true))
@@ -93,7 +93,7 @@ class ListeningScreenTest : UiTest() {
                 click("Ще раз")
                 assertEquals(1, graph.repository.todayLog().actions)
             }
-            click(if (i < 7) "Далі ›" else "Підсумок ›")
+            click(if (i < 7) "Далі" else "Результат")
         }
         assertTrue(exists("8 з 8"))
         assertTrue(exists("Добрий результат, тебе добре зрозуміло."))
@@ -107,7 +107,7 @@ class ListeningScreenTest : UiTest() {
         activityResults.result = heard("noget helt andet")
         click("Повторити")
         assertTrue(exists("Зрозуміло", substring = true))
-        click("Далі ›")
+        click("Далі")
         activityResults.result = heard("hej", code = Activity.RESULT_CANCELED)
         click("Повторити")
         assertFalse(has("shadow-result"))
@@ -127,10 +127,10 @@ class ListeningScreenTest : UiTest() {
             activityResults.noApp = false
             activityResults.result = heard("x")
             click("Повторити")
-            click(if (it < 6) "Далі ›" else "Підсумок ›")
+            click(if (it < 6) "Далі" else "Результат")
         }
         click("Повторити")
-        click("Підсумок ›")
+        click("Результат")
         assertTrue(exists("0 з 8"))
         assertTrue(exists("Слухай речення кілька разів", substring = true))
     }

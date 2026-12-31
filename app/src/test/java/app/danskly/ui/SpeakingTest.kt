@@ -45,7 +45,7 @@ class SpeakingTest : UiTest() {
             assertTrue(exists("${i + 1} з 10", substring = true))
             click("Сказати")
             assertTrue(exists("✓ Чудово!", substring = true))
-            click(if (i < 9) "Далі ›" else "Підсумок ›")
+            click(if (i < 9) "Далі" else "Результат")
         }
         assertTrue(exists("Без помилок вимовлено 10 з 10", substring = true))
         assertEquals(10, graph.repository.todayLog().actions)

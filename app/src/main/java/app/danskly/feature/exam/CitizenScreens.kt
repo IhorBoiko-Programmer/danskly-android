@@ -36,7 +36,6 @@ import app.danskly.ui.components.ListRow
 import app.danskly.ui.components.Note
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
-import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SectionTitle
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -136,7 +135,7 @@ private fun CitizenPractice(graph: AppGraph, topic: String) {
         picked?.let { chosen ->
             val answer = q.options[q.answer]
             Note((if (chosen == q.answer) "✓ " else "✗ Правильно: ${answer.danish} — ${answer.ukrainian}. ") + q.why, Modifier.padding(top = 8.dp).testTag("citizen-why"))
-            SecondaryButton(if (index + 1 < questions.size) "Далі ›" else "Підсумок ›", Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            PrimaryButton(if (index + 1 < questions.size) "Далі" else "Результат", Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 picked = null
                 index++
             }

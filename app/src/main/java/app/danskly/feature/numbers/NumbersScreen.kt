@@ -35,7 +35,6 @@ import app.danskly.ui.components.LargeTitle
 import app.danskly.ui.components.LocalSpeaker
 import app.danskly.ui.components.PrimaryButton
 import app.danskly.ui.components.ProgressLine
-import app.danskly.ui.components.SecondaryButton
 import app.danskly.ui.components.SpeakPair
 import app.danskly.ui.components.Subtitle
 import app.danskly.ui.theme.LocalPalette
@@ -122,7 +121,7 @@ fun NumbersScreen(graph: AppGraph) {
                     Text(item.spoken, color = p.ink, fontSize = 16.sp, modifier = Modifier.padding(top = 6.dp))
                 }
                 val last = done == ROUND
-                SecondaryButton(if (last) "Подивитися результат" else "Далі", Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                PrimaryButton(if (last) "Результат" else "Далі", Modifier.fillMaxWidth().padding(top = 12.dp)) {
                     verdict = null
                     typed = ""
                     if (!last) {
